@@ -7,6 +7,7 @@ import { checkDependencies } from '../../gates/dependency.mjs';
 import { checkPlatformApis } from '../../gates/platform-apis.mjs';
 import { checkOwnImplementations } from '../../gates/own-implementations.mjs';
 import { checkFileCount, FILE_LIMIT } from '../../gates/file-count.mjs';
+import { checkServedImports } from '../../gates/served-imports.mjs';
 import { checkManifests } from '../../gates/manifests.mjs';
 import { checkCeii, ceiiFindings } from '../../gates/ceii.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
@@ -82,6 +83,18 @@ test('own-implementations gate: fails on an unlisted general-purpose module', ()
     'core/tools/x/tool.mjs': '',
   });
   assert.deepEqual(checkOwnImplementations(root), ['parsers/xml.mjs: general-purpose module has no entry in docs/own-implementations.md']);
+});
+
+test('served-imports gate: the built site has no import it does not serve, and a missing one fails', async () => {
+  // The real build: a tool page imports its tool, which imports its curated data. A file left out of
+  // the build's shared list answers 404 in a browser and nowhere else, so this gate is the only check.
+  assert.deepEqual(checkServedImports(await sharedSite()), []);
+  const root = fixtureRepo({
+    'dist/core/tools/t/tool.mjs': "import A from '../../../data/curated/assumptions.mjs';\nimport { x } from './helper.mjs';\n",
+    'dist/core/tools/t/helper.mjs': 'export const x = 1;\n',
+  });
+  assert.deepEqual(checkServedImports(join(root, 'dist')),
+    ['core/tools/t/tool.mjs imports ../../../data/curated/assumptions.mjs, which the build does not serve (data/curated/assumptions.mjs)']);
 });
 
 test('file-count gate: fails on a fixture build over the limit', () => {

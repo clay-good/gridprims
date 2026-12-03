@@ -13,6 +13,8 @@ import { sharedSite } from '../../lib/shared-site.mjs';
 import { rateBucket } from '../../../core/lib/tariff-record.mjs';
 
 const out = await sharedSite();
+// The URDB snapshot the built site serves, so a refreshed snapshot does not fail this test.
+const urdbAsOf = JSON.parse(readFileSync(join(out, `data/urdb/${JSON.parse(readFileSync(join(out, 'data/urdb/current.json'), 'utf8')).version}/manifest.json`), 'utf8')).asOf;
 const ratesOf = (id) => JSON.parse(readFileSync(join(out, `bills/rates/${rateBucket(id)}.json`), 'utf8')).rates.filter((r) => String(r.utilityId) === String(id));
 const austin = ratesOf(1015);
 // A rate the sample office (a peak well under 300 kW) is eligible for, with a monthly demand charge.
@@ -105,7 +107,7 @@ for (const kind of ['chrome', 'firefox']) {
       await waitFor(browser, "document.querySelector('[data-bill]').dataset.card?.startsWith('What this load would have cost')");
       const card = await browser.evaluate("document.querySelector('[data-bill]').dataset.card");
       assert.match(card, /^What this load would have cost on Austin Energy's rates, 2026-06-01 to 2026-06-14:\n1\. /);
-      assert.match(card, /snapshot of 2026-10-30\.\ngridprims\.com · workbench /);
+      assert.match(card, new RegExp(`snapshot of ${urdbAsOf}\\.\\ngridprims\\.com · workbench `), 'the card names the snapshot the site serves');
       await browser.evaluate("(() => { const f = document.querySelector('[data-shift]'); f.kw.value = '20'; f.from.value = '14'; f.to.value = '11'; f.requestSubmit(); })()");
       await waitFor(browser, "document.querySelector('[data-bill]').dataset.compared === '2'");
       assert.match(await browser.evaluate("document.querySelector('[data-compare-result] .strip').textContent"), /With 20 kW moved from 2 pm to 11 am for 4 hours, on weekdays\./);

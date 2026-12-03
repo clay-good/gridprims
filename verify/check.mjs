@@ -7,6 +7,7 @@ import { checkDependencies } from './gates/dependency.mjs';
 import { checkPlatformApis } from './gates/platform-apis.mjs';
 import { checkOwnImplementations } from './gates/own-implementations.mjs';
 import { checkFileCount } from './gates/file-count.mjs';
+import { checkServedImports } from './gates/served-imports.mjs';
 import { checkManifests } from './gates/manifests.mjs';
 import { checkStyle } from './gates/style.mjs';
 import { checkCopy } from './gates/copy.mjs';
@@ -36,6 +37,7 @@ const gates = [
   ['platform APIs', () => checkPlatformApis(root)],
   ['own implementations', () => checkOwnImplementations(root)],
   ['deployable file count', () => checkFileCount(join(root, 'dist'))],
+  ['every module the site serves can be imported', () => checkServedImports(join(root, 'dist'))],
   ['manifests and worked examples', () => checkManifests(root)],
   ['no CEII fields in the queue or project JSON', () => checkCeii(join(root, 'dist'))],
   ['command index within its size budget', () => checkIndexSize(join(root, 'dist'))],
