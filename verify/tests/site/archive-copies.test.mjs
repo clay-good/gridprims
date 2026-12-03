@@ -60,7 +60,7 @@ test('a version the archive has not taken yet says the next run retries, and poi
 });
 
 const node = readFileSync(join(ROOT, '.node-version'), 'utf8').trim();
-const page = (deposits, now, datasets = [], restoreTest = null) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits, restoreTest }));
+const page = (deposits, now, datasets = [], restoreTest = null, releaseTag = null) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits, restoreTest, releaseTag }));
 const bare = { archives: {}, series: {}, versions: {} };
 const NOW = Date.parse('2026-12-03T00:00:00Z');
 
@@ -115,4 +115,19 @@ test('the data ledger names the archive\u2019s state: the last deposit, the reco
   assert.match(said, /The sandbox deposit canary last passed on 2026-12-02\./);
   assert.match(html, /data-archive-pending/);
   assert.match(said, /Archive pending: urdb 2026-12, since 2026-12-02 \u2014 HTTP 503\./);
+});
+
+test('the continuity page names the release tag to rebuild from, and each dataset\u2019s raw-input tag', () => {
+  const withTag = plain(page(bare, NOW, [], null, 'v1.4.0'));
+  assert.match(withTag, /Clone the repository, or download the source at a release tag \u2014 v1\.4\.0 is the latest\. Every tag starting with v carries the source, SHA256SUMS for every deployed file, and an SBOM\./);
+
+  // No tags yet in a fresh clone: the page still says where the source and its digests are.
+  const noTag = plain(page(bare, NOW));
+  assert.match(noTag, /download the source at a release tag: every tag starting with v carries the source, SHA256SUMS for every deployed file, and an SBOM\./);
+
+  // The publisher's own file for a version is a release asset, so name the tag that holds it.
+  const raw = { ...manifest, raw: [{ url: 'https://www.eia.gov/f8612025.zip', name: 'f8612025.zip', bytes: 1, sha256: 'a'.repeat(64), release: 'https://github.com/clay-good/gridprims/releases/download/data-eia-861-2026-11/f8612025.zip' }] };
+  const html = page(bare, NOW, [raw]);
+  assert.match(html, /data-raw-tag="eia-861"/);
+  assert.match(plain(html), /The publisher\u2019s own file for this version is a release asset on tag data-eia-861-2026-11\./);
 });

@@ -155,6 +155,9 @@ export async function build(opts = {}) {
   // The build's date is the commit's, never the wall clock (platform/privacy-and-security, supply-chain integrity).
   let buildDate = '2026-10-31T00:00:00Z';
   try { buildDate = execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || buildDate; } catch { /* not a git checkout */ }
+  // The newest source release tag, which the continuity page names as the one to rebuild from.
+  let releaseTag = null;
+  try { releaseTag = execFileSync('git', ['tag', '--list', 'v*', '--sort=-version:refname'], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n')[0].trim() || null; } catch { /* not a git checkout */ }
   // The corrections log: hand-written entries, and every logged change to a published curated figure, each
   // with both values and comments open at least 30 days (add-trust-and-continuity 2.3). Newest first.
   const curatedLog = JSON.parse(readFileSync(join(ROOT, 'data/curated/curated-changes.json'), 'utf8'));
@@ -237,7 +240,7 @@ export async function build(opts = {}) {
   write('/terms/', termsPage({ i18n }));
   // What the research archive holds, as the last pipeline run left it (trust/data-continuity).
   const deposits = readDeposits(ROOT);
-  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits, restoreTest: health?.deposits?.restoreTest ?? null }));
+  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits, restoreTest: health?.deposits?.restoreTest ?? null, releaseTag }));
   for (const id of existsSync(join(ROOT, 'data')) ? readdirSync(join(ROOT, 'data')) : []) {
     const cur = join(ROOT, 'data', id, 'current.json');
     if (!existsSync(cur)) continue;

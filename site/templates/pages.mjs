@@ -587,8 +587,8 @@ export function termsPage({ i18n }) {
   return layout({ i18n, title: `${t('terms.title')} · ${t('site.name')}`, description: t('terms.screening'), path: '/terms/', body });
 }
 
-/** @param {{i18n: any, datasets: any[], node: string, archives?: any[], deposits?: any, restoreTest?: any}} p */
-export function continuityPage({ i18n, datasets, node, archives = [], deposits = null, restoreTest = null }) {
+/** @param {{i18n: any, datasets: any[], node: string, archives?: any[], deposits?: any, restoreTest?: any, releaseTag?: string|null}} p */
+export function continuityPage({ i18n, datasets, node, archives = [], deposits = null, restoreTest = null, releaseTag = null }) {
   const { t, date } = i18n;
   const doiOf = (id) => {
     const series = deposits?.series?.[id] ?? null;
@@ -596,14 +596,15 @@ export function continuityPage({ i18n, datasets, node, archives = [], deposits =
     return { series, version: versions.at(-1)?.[1] ?? null };
   };
   const body = html`<h1>${t('continuity.title')}</h1><p class="purpose">${t('continuity.intro')}</p>
-<h2>${t('continuity.steps')}</h2><ol><li>${t('continuity.step1', { node })}</li><li>${t('continuity.step2')}</li><li>${t('continuity.step3')}</li><li>${t('continuity.step4')}</li></ol>
+<h2>${t('continuity.steps')}</h2><ol><li>${t('continuity.step1', { node })}</li><li data-step-source>${releaseTag ? t('continuity.step2Tag', { tag: releaseTag }) : t('continuity.step2')}</li><li>${t('continuity.step3')}</li><li>${t('continuity.step4')}</li></ol>
 <p>${t('continuity.unreachable')}</p>
 <h2>${t('continuity.permission')}</h2><p>${t('continuity.licenses')}</p><p>${t('continuity.inherit')}</p>
 <h2>${t('continuity.upstreams')}</h2><ul data-continuity-upstreams>${datasets.map((d) => {
     const archived = d.raw?.find((r) => r.release)?.release ?? null;
     const dep = doiOf(d.dataset);
     return html`<li data-upstream="${d.dataset}"><strong>${d.title}</strong> (<span class="mono">${d.dataset}</span>, ${d.version}): ${d.license}${d.terms?.url ? html`, ${t('continuity.termsAt')} <a href="${d.terms.url}">${d.terms.url}</a>` : ''}.
-  ${(d.raw ?? []).length ? html`<br><span class="unit-hint">${t('continuity.sourceFile')} <a href="${d.raw[0].url}">${d.raw[0].name}</a>, ${t('data.sha')} <span class="mono">${d.raw[0].sha256}</span>${archived ? html`; ${t('continuity.archivedAt')} <a href="${archived}">${archived}</a>` : ''}.</span>` : ''}${dep.version?.doi ? html`<br><span class="unit-hint" data-archive-doi="${d.dataset}">${t('continuity.datasetDoi', { series: dep.series?.doi ?? '', version: dep.version.doi })}</span>` : ''}</li>`;
+  ${(d.raw ?? []).length ? html`<br><span class="unit-hint">${t('continuity.sourceFile')} <a href="${d.raw[0].url}">${d.raw[0].name}</a>, ${t('data.sha')} <span class="mono">${d.raw[0].sha256}</span>${archived ? html`; ${t('continuity.archivedAt')} <a href="${archived}">${archived}</a>` : ''}.</span>` : ''}${dep.version?.doi ? html`<br><span class="unit-hint" data-archive-doi="${d.dataset}">${t('continuity.datasetDoi', { series: dep.series?.doi ?? '', version: dep.version.doi })}</span>` : ''}
+  ${archived ? html`<br><span class="unit-hint" data-raw-tag="${d.dataset}">${t('continuity.rawTag', { tag: `data-${d.dataset}-${d.version}` })}</span>` : ''}</li>`;
   })}</ul>
 <h2>${t('continuity.archives')}</h2><p>${t('continuity.archivesIntro')}</p>
 ${archives.length ? html`<div class="table-wrap"><table data-continuity-archives><caption>${t('continuity.archives')}</caption>
