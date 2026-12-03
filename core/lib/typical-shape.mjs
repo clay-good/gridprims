@@ -2,6 +2,8 @@
 // spread over its days and hours with a typical single-family home's hourly pattern for the state, then summed
 // into each time-of-use period of the rate's own weekday and weekend schedules. The result is labeled as an
 // estimate from a typical home's pattern; a bill that prints kWh by period, or a meter file, prices exactly.
+// The same published shapes give the added-load panel a typical electric space-heating pattern for a state
+// (add-electrification-tools: added-load), so a household with no shape file can still add a heat pump.
 
 export const ESTIMATE_LABEL = 'Estimate from a typical home\'s hourly pattern in your state';
 const DAY = 86_400_000;
@@ -17,6 +19,40 @@ const DAY = 86_400_000;
  */
 export function shapeFor(state, heat = 'unknown') {
   return heat === 'not-electric' ? state.noElectricHeat : state.all;
+}
+
+/**
+ * A typical electric space-heating load for a state as a schedule of kW by hour of day for each month
+ * (add-electrification-tools: added-load), scaled to the annual kWh the user enters: what a heat pump or an
+ * electric furnace adds, hour by hour, when they have no shape file of their own. The schedule is the shape of
+ * the state's single-family stock's space heating, not of one home, and it has no weekday and weekend split,
+ * because the aligner it feeds applies one set of hours to every day; weekday and weekend hours are averaged by
+ * their day counts in 2018, the shape's year.
+ * @param {{monthShare: number[] | null, hours: Array<number[][] | null>}} heat one state's electricHeat
+ * @param {number} annualKwh the year's added kWh
+ * @param {string} [place] the state, named in the receipt
+ * @returns {{status: 'ok', byMonth: number[][], steps: string[]} | {status: 'refused', reason: string}}
+ */
+export function heatSchedule(heat, annualKwh, place = 'your state') {
+  if (!(Number.isFinite(annualKwh) && annualKwh > 0)) return { status: 'refused', reason: 'Enter the kWh the new electric heating would use in a year.' };
+  if (!heat?.monthShare) return { status: 'refused', reason: `No typical electric heating pattern is published for ${place}.` };
+  const byMonth = heat.monthShare.map((share, m) => {
+    const hours = heat.hours[m];
+    if (!hours) return Array(24).fill(0);
+    const days = [0, 0];
+    for (let d = new Date(Date.UTC(2018, m, 1)); d.getUTCMonth() === m; d = new Date(d.getTime() + DAY)) days[d.getUTCDay() === 0 || d.getUTCDay() === 6 ? 1 : 0]++;
+    const kwh = annualKwh * share;
+    // Each hour's kWh in the month, weighted by how many weekdays and weekend days it falls on.
+    return Array.from({ length: 24 }, (_, h) => (kwh * (hours[0][h] * days[0] + hours[1][h] * days[1])) / (days[0] + days[1]));
+  });
+  return {
+    status: 'ok',
+    byMonth,
+    steps: [
+      `A typical pattern for electric space heating in ${place}, from the single-family stock of NLR's End-Use Load Profiles (ResStock AMY2018), scaled to ${annualKwh.toLocaleString('en-US')} kWh a year.`,
+      'Each month holds the share of that year\'s heating the stock has, with weekday and weekend hours averaged by their day counts; this is the stock\'s pattern, not one home\'s.',
+    ],
+  };
 }
 
 /** What the result says the pattern was, so the estimate never claims to be the household's own shape. */

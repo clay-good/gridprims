@@ -116,6 +116,7 @@ import { redirectsFile } from './lib/redirects.mjs';
 import redirects from '../data/curated/redirects.mjs';
 import { readdirSync, existsSync } from 'node:fs';
 import strings from './strings/en-US.mjs';
+import LOAD_SHAPES from '../data/curated/load-shapes/residential-sfd-by-state.json' with { type: 'json' };
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -431,6 +432,13 @@ export async function build(opts = {}) {
       writeFileSync(join(outDir, projectsJsonPath(state.state).slice(1)), JSON.stringify(projectStateJson(projects, state)));
     }
   }
+  // The typical electric space-heating pattern a household can add without a shape file, one file a state
+  // (add-electrification-tools: added-load). Only the visitor's own state is fetched, so these are not precached.
+  mkdirSync(join(outDir, 'load-shapes'), { recursive: true });
+  for (const [st, s] of Object.entries(LOAD_SHAPES.states)) {
+    writeFileSync(join(outDir, `load-shapes/${st}.json`), JSON.stringify({ state: st, source: LOAD_SHAPES.source, electricHeat: s.electricHeat, electricHeatShare: s.electricHeatShare }));
+  }
+
   // The on-device lookup: a prefix table, one shard per state, and which utilities have pages.
   const lookup = lookupData(join(ROOT, 'data'));
   if (lookup) {
@@ -604,7 +612,7 @@ export async function build(opts = {}) {
   // Dataset shards are cached as they are visited, not precached, so the shell stays small as data grows.
   // Entity pages (thousands of plants) are cached as visited too, not precached.
   // So are the lookup's state shards (2.4 MB in all) and the bill tools' rate files (about 50 MB): a visitor needs only their own utility's.
-  const shell = walk(outDir).filter((f) => !f.startsWith('_') && !f.startsWith('data/') && !ENTITY_FAMILIES.some((d) => f.startsWith(d)) && !(f.startsWith('lookup/') && f.endsWith('.json') && f !== 'lookup/zip3.json') && !f.startsWith('bills/tariffs/') && !f.startsWith('bills/rates/') && !f.startsWith('outages/') && !f.startsWith('carbon/') && !f.startsWith('large-load/') && !f.startsWith('reliability/') && !f.startsWith('weather/') && !f.startsWith('site/cards/'));
+  const shell = walk(outDir).filter((f) => !f.startsWith('_') && !f.startsWith('data/') && !ENTITY_FAMILIES.some((d) => f.startsWith(d)) && !(f.startsWith('lookup/') && f.endsWith('.json') && f !== 'lookup/zip3.json') && !f.startsWith('bills/tariffs/') && !f.startsWith('bills/rates/') && !f.startsWith('outages/') && !f.startsWith('carbon/') && !f.startsWith('large-load/') && !f.startsWith('reliability/') && !f.startsWith('weather/') && !f.startsWith('load-shapes/') && !f.startsWith('site/cards/'));
   const version = sha256(shell.map((f) => `${f}:${sha256(readFileSync(join(outDir, f)))}`).join('\n')).slice(0, 12);
   const urls = shell.map((f) => `/${f.replace(/(^|\/)index\.html$/, '$1')}`);
   writeFileSync(join(outDir, 'sw.js'), serviceWorkerSource({ version, files: urls }));

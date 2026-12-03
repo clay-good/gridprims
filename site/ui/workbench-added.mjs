@@ -1,5 +1,6 @@
 // The workbench's added-load panel (add-electrification-tools: added-load):
-// a shape file or an hour-by-hour schedule added to the loaded file, with
+// a shape file, an hour-by-hour schedule, or the published typical pattern
+// for electric space heating in a state, added to the loaded file, with
 // the receipt of how it was aligned and the combined load's peaks, bill, and
 // headroom beside the file's own.
 
@@ -9,17 +10,25 @@ import { reviewChip } from './workbench-review.mjs';
 const n1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const money = (x) => `$${x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-/** The panel's form. @param {{t: Function}} i18n @param {Set<string>} [reviewed] */
-export function addedPanel({ t }, reviewed = new Set()) {
+/**
+ * The panel's form. The state names come from the caller, because this module also runs in the browser and
+ * the entity tables do not ship there.
+ * @param {{t: Function}} i18n @param {Set<string>} [reviewed] @param {Record<string, string>} [states]
+ */
+export function addedPanel({ t }, reviewed = new Set(), states = {}) {
   return html`<section class="panel picker" data-added aria-labelledby="added-title">
   <h2 id="added-title">${t('added.title')} ${reviewChip('electrify.added-load', reviewed, { t })}</h2>
   <p>${t('added.intro')}</p>
   <form data-added-form novalidate>
     <div class="picker-row">
-      <div class="field"><label for="added-kind">${t('added.kind')}</label><select id="added-kind" name="kind"><option value="file">${t('added.kindFile')}</option><option value="schedule">${t('added.kindSchedule')}</option></select></div>
+      <div class="field"><label for="added-kind">${t('added.kind')}</label><select id="added-kind" name="kind"><option value="file">${t('added.kindFile')}</option><option value="schedule">${t('added.kindSchedule')}</option><option value="typical">${t('added.kindTypical')}</option></select></div>
       <div class="field" data-added-file><label for="added-file">${t('added.file')}</label><input id="added-file" name="file" type="file" accept=".csv,.txt"></div>
       <div class="field" data-added-file><label for="added-unit">${t('added.unit')}</label><select id="added-unit" name="unit"><option value="">${t('added.unitHeader')}</option><option value="kW">${t('added.unitKw')}</option><option value="kWh">${t('added.unitKwh')}</option></select></div>
       <div class="field" data-added-file><label for="added-basis">${t('added.basis')}</label><select id="added-basis" name="basis"><option value="prevailing">${t('added.basisPrevailing')}</option><option value="standard">${t('added.basisStandard')}</option><option value="utc">${t('added.basisUtc')}</option></select></div>
+    </div>
+    <div class="picker-row" data-added-typical hidden>
+      <div class="field"><label for="added-state">${t('added.state')}</label><select id="added-state" name="state"><option value="">${t('added.stateHeader')}</option>${Object.entries(states).map(([code, name]) => html`<option value="${code}">${name}</option>`)}</select></div>
+      <div class="field"><label for="added-annual">${t('added.annual')}</label><input id="added-annual" name="annual" type="number" min="1" step="1" inputmode="numeric"><p class="unit-hint">${t('added.annualHint')}</p></div>
     </div>
     <div class="field wide" data-added-schedule hidden><label for="added-schedule">${t('added.schedule')}</label><textarea id="added-schedule" name="schedule" class="mono" rows="3"></textarea><p class="unit-hint">${t('added.scheduleHint')}</p></div>
     <p><button class="button" type="submit">${t('added.run')}</button></p>

@@ -1,11 +1,14 @@
 // Added load (add-electrification-tools: added-load): energy preserved
 // hourly-on-15-minute and 15-minute-on-hourly, the messy shape file, a
-// schedule, and a heat pump moving the annual peak to winter.
+// schedule, a heat pump moving the annual peak to winter, and the published
+// typical pattern for a state's electric space heating.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { alignSchedule, alignShape, combined, readSchedule, readShape } from '../../../core/lib/added-load.mjs';
 import { utcToLocal } from '../../../parsers/time.mjs';
+import { heatSchedule } from '../../../core/lib/typical-shape.mjs';
+import SHAPES from '../../../data/curated/load-shapes/residential-sfd-by-state.json' with { type: 'json' };
 
 const ZONE = 'America/Chicago';
 const sum = (a) => a.reduce((x, y) => x + y, 0);
@@ -82,4 +85,41 @@ test('new winter peak: a heat pump raises January above the summer peak, and the
   assert.equal(r.after.month, '2025-01');
   assert.equal(r.after.kw, 50);
   assert.equal(r.moved, 'The annual peak moved to winter: from July to January.');
+});
+
+// The published typical pattern (add-electrification-tools 1.4): a household with no shape file adds a heat pump
+// by naming a state and the kWh a year, and the state's electric space heating supplies the hours.
+test('a typical heat pump for a state: the year\'s kWh lands month by month as the state\'s heating does, in winter and overnight', () => {
+  const mn = SHAPES.states.MN;
+  const s = heatSchedule(mn.electricHeat, 12_000, 'Minnesota');
+  assert.equal(s.status, 'ok');
+  assert.match(s.steps[0], /typical pattern for electric space heating in Minnesota.*12,000 kWh a year/);
+  // Each month holds the share of the year the stock's heating holds, to within a rounding of the shares.
+  const daysIn = (m) => new Date(Date.UTC(2018, m + 1, 0)).getUTCDate();
+  let year = 0;
+  for (let m = 0; m < 12; m++) {
+    const kwh = sum(s.byMonth[m]) * daysIn(m);
+    assert.ok(Math.abs(kwh - 12_000 * mn.electricHeat.monthShare[m]) < 0.01, `month ${m + 1}: ${kwh}`);
+    year += kwh;
+  }
+  assert.ok(Math.abs(year - 12_000) < 1, `year ${year}`);
+  // January takes far more than July, and the small hours take more than the evening, because heating runs then.
+  assert.ok(sum(s.byMonth[0]) > 20 * sum(s.byMonth[6]));
+  assert.ok(sum(s.byMonth[0].slice(0, 6)) > sum(s.byMonth[0].slice(17, 21)));
+
+  // It aligns onto a meter file like any schedule, and adds the month's kWh to the month's intervals.
+  const from = Date.UTC(2025, 0, 1, 6);
+  const m = meter(from, 24 * 31, 60);
+  const a = alignSchedule(m, s, ZONE);
+  assert.ok(Math.abs(sum([...a.added]) - sum(s.byMonth[0]) * 31) < 0.01);
+  assert.match(a.steps[2], /Applied each hour's kW/);
+});
+
+test('the typical pattern refuses rather than guessing: no kWh, and a state with no published heating', () => {
+  assert.equal(heatSchedule(SHAPES.states.MN.electricHeat, 0).status, 'refused');
+  assert.match(heatSchedule(SHAPES.states.MN.electricHeat, Number.NaN).reason, /kWh the new electric heating would use/);
+  assert.match(heatSchedule({ monthShare: null, hours: [] }, 500, 'Guam').reason, /No typical electric heating pattern is published for Guam/);
+  // A month the stock never heats in adds nothing, instead of spreading the year's kWh into it.
+  const quiet = heatSchedule({ monthShare: Array(12).fill(1 / 12), hours: Array.from({ length: 12 }, (_, m) => (m === 6 ? null : SHAPES.states.MN.electricHeat.hours[m])) }, 1200);
+  assert.equal(sum(quiet.byMonth[6]), 0);
 });

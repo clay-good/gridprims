@@ -1,7 +1,9 @@
 // The workbench's service headroom panel in real browsers
 // (add-electrification-tools 1.2): the two-week sample is too short, a
 // four-month 15-minute file qualifies for the 30-day period with every step
-// shown, and a site with solar gets no 30-day figure.
+// shown, and a site with solar gets no 30-day figure. It also adds a load by
+// schedule and from the published typical pattern for a state's electric space
+// heating (1.4), which is fetched for that state alone.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,6 +80,23 @@ for (const kind of ['chrome', 'firefox']) {
       const [before, after] = await browser.evaluate("[...document.querySelector('[data-added-month]').querySelectorAll('td')].slice(0, 2).map((td) => Number(td.textContent.replace(/,/g, '')))");
       assert.ok(Math.abs(after - before - 50) < 0.11, `${before} → ${after}`);
       assert.match(await browser.evaluate("document.querySelector('[data-added-headroom]').textContent"), /Service headroom goes from [\d,.]+ A to [\d,.]+ A\./);
+
+      // The published typical pattern instead of a file: a state and the kWh a year. This file is June to
+      // September, where Minnesota's stock does almost no electric heating, so almost none of the year's kWh
+      // lands in it and the peaks barely move. The receipt names the state and says whose pattern it is.
+      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.kind.value = 'typical'; f.kind.dispatchEvent(new Event('change')); f.state.value = 'MN'; f.annual.value = '12000'; f.requestSubmit(); })()");
+      await waitFor(browser, "document.querySelector('[data-added]').dataset.ran === '2'");
+      const steps = await browser.evaluate("document.querySelector('[data-added-steps]').textContent");
+      assert.match(steps, /typical pattern for electric space heating in Minnesota/);
+      assert.match(steps, /12,000 kWh a year/);
+      assert.match(steps, /this is the stock's pattern, not one home's/);
+      const summer = await browser.evaluate("[...document.querySelectorAll('[data-added-month]')].map((tr) => Number(tr.querySelectorAll('td')[2].textContent.replace(/,/g, '')))");
+      assert.ok(summer.every((kwh) => kwh > 0), `${summer}`);
+      assert.ok(summer.reduce((a, b) => a + b, 0) < 120, `June to September should hold under 1% of the year: ${summer}`);
+      // Asking for the pattern without a state or the kWh is refused, not guessed at.
+      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.state.value = ''; f.requestSubmit(); })()");
+      await waitFor(browser, "document.querySelector('[data-added]').dataset.ran === '3'");
+      assert.match(await browser.evaluate("document.querySelector('[data-added-result]').textContent"), /Choose a state and the kWh a year first\./);
     } finally {
       await browser.close();
       await server.close();

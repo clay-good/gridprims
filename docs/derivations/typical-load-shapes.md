@@ -24,7 +24,7 @@ Each state's file is recorded with its byte count and SHA-256, so the derivation
 | `noElectricHeat` | The same stock with the space-heating electricity taken out. The furnace fan stays in, because a gas-heated home runs one too. | A household whose space heat is gas, oil or propane. |
 | `electricHeat` | That space heating on its own: each month's share of the year, and the pattern within the month. | Spreading an annual kWh entered for a heat pump over the year. |
 
-`shapeFor(state, heat)` picks the first two; `shapeBasis` writes the sentence the result carries, which names the variant and what share of that stock's electricity is space heating (Minnesota 23.6%, Florida 6.0%).
+`shapeFor(state, heat)` picks the first two; `heatSchedule(electricHeat, annualKwh, place)` turns the third into kW by hour for each month, which the added-load panel adds to a meter file when a household has no shape file of its own (the build serves it one file a state at `/load-shapes/<ST>.json`, so only the visitor's own state is fetched); `shapeBasis` writes the sentence the result carries, which names the variant and what share of that stock's electricity is space heating (Minnesota 23.6%, Florida 6.0%).
 
 Taking the heating out is not cosmetic. In Minnesota's January weekday, electric space heating runs through the small hours and peaks in the morning, so the stock as published puts more weight on the overnight hours and less on the 5 p.m. to 9 p.m. hours where a time-of-use peak sits. A gas-heated home priced on the published stock pattern would be told its evening use is smaller than it is.
 

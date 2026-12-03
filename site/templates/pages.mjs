@@ -36,6 +36,7 @@ import REGULATORS from '../../data/curated/regulators.mjs';
 import { headroomPanel } from '../ui/workbench-headroom.mjs';
 import { evPanel } from '../ui/workbench-ev.mjs';
 import { addedPanel } from '../ui/workbench-added.mjs';
+import { STATE_NAMES } from '../entities/regions.mjs';
 import { carbonPanel } from '../ui/workbench-carbon.mjs';
 
 /** Sections a tool's page adds below its inputs, with the script that runs them. */
@@ -320,7 +321,7 @@ export function filesPage({ i18n, reviewed = new Set() }) {
   <details class="panel more-tools" data-more-electrify><summary>${t('files.more')}</summary>
   ${headroomPanel(i18n, reviewed)}
   ${evPanel(i18n, reviewed)}
-  ${addedPanel(i18n, reviewed)}
+  ${addedPanel(i18n, reviewed, STATE_NAMES)}
   </details>
   ${carbonPanel(i18n, reviewed)}
   <section class="panel" data-receipt></section>
