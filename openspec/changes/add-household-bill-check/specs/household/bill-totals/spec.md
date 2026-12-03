@@ -40,6 +40,10 @@ Input SHALL accept thousands separators, and SHALL flag overlapping periods, dup
 ### Requirement: Price what totals can price
 The bill engine SHALL price fixed, minimum, flat, tiered, and seasonal energy charges from totals to the cent. Time-of-use energy SHALL be priced only as an estimate per `household/plan-finder`, and demand charges SHALL be marked "needs meter data" with a link to the user's get-your-data guide. Nothing SHALL be estimated without a label.
 
+#### Scenario: Time-of-use bill with no kWh by period
+- **WHEN** a time-of-use bill prints only the month's total kWh
+- **THEN** the tool asks for the kWh in each period and names the page that can estimate the split instead; given that page's typical pattern for the state and the rate's own weekday and weekend schedules, it spreads the month's kWh over its hours, prices each period, and says in the receipt and in its sentence that the split is an estimate from a typical home's pattern, which pattern was used, and that it is not the household's own use
+
 #### Scenario: Tiered bill
 - **WHEN** a tariff has a $10.00 monthly fixed charge, $0.12/kWh for the first 500 kWh, and $0.15/kWh above, and the period has 800 kWh in one season
 - **THEN** the bill is $115.00 ($10.00 + $60.00 + $45.00), with each line shown

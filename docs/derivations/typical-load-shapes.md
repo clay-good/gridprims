@@ -2,7 +2,7 @@
 
 Used by `core/lib/typical-shape.mjs`, which spreads a bill's total kWh over its hours when a household has no meter file. The shapes are in `data/curated/load-shapes/residential-sfd-by-state.json`, derived by `verify/tools/state-load-shapes.py`.
 
-**What it gives you:** a time-of-use estimate from a paper bill. A rate with a 4 p.m. to 9 p.m. peak cannot be priced from a monthly total alone, so the total is spread by a published pattern for single-family homes in your state and the answer is labeled an estimate, never your own usage.
+**What it gives you:** a time-of-use estimate from a paper bill. The bill check uses it when a time-of-use bill prints only the month's total: the tariff picker hands the tool the state's pattern, how the household heats, and the rate's own weekday and weekend schedules, and every such answer says in its receipt and its sentence that the split was estimated. A rate with a 4 p.m. to 9 p.m. peak cannot be priced from a monthly total alone, so the total is spread by a published pattern for single-family homes in your state and the answer is labeled an estimate, never your own usage.
 
 ## Where the pattern comes from
 

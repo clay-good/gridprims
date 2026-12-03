@@ -17,6 +17,8 @@ import { sharedSite } from '../../lib/shared-site.mjs';
 const out = await sharedSite();
 const PAGE = '/tools/household/bill-totals/check/';
 const austin = JSON.parse(readFileSync(join(out, 'bills/tariffs/TX.json'), 'utf8'))[1015];
+const touIndex = austin.findIndex((r) => r.tou && r.schedule);
+const TX_SHAPE = JSON.parse(readFileSync(join(out, 'load-shapes/TX.json'), 'utf8'));
 
 const setPeriods = (text) => `(() => { const a = document.querySelector('#in-periods'); a.value = ${JSON.stringify(text)}; a.dispatchEvent(new Event('input', { bubbles: true })); })()`;
 const answer = "document.querySelector('[data-output=total]')?.textContent ?? ''";
@@ -54,6 +56,45 @@ for (const kind of ['chrome', 'firefox']) {
       assert.deepEqual(seen.filter((u) => u.includes('78701')), [], 'the ZIP appears in no request');
       const tariffShards = [...new Set(log.map((u) => new URL(u, server.url).pathname).filter((p) => p.startsWith('/bills/tariffs/')))];
       assert.deepEqual(tariffShards, ['/bills/tariffs/TX.json'], 'only the utility\'s state');
+    } finally {
+      await browser.close();
+      await server.close();
+    }
+  });
+
+  test(`${kind}: a time-of-use rate prices a bill that prints no kWh by period, from the published pattern for the state`, { skip, timeout: 60_000 }, async () => {
+    const log = [];
+    const server = await serve(out, { onRequest: (r) => log.push(r.url) });
+    const browser = await launch(kind);
+    try {
+      await browser.goto(`${server.url}${PAGE}#utility=1015&state=TX`);
+      await waitFor(browser, "document.documentElement.dataset.utilityPreset === '1015'");
+      log.length = 0;
+      await browser.evaluate(`(() => { const s = document.querySelector('#picker-rate'); s.value = '${touIndex}'; s.dispatchEvent(new Event('change')); })()`);
+      await waitFor(browser, "document.querySelector('[data-tariff-picker]').dataset.estimate === 'TX'");
+      assert.equal(await browser.evaluate("document.querySelector('[data-picker-heat]').hidden"), false, 'the heating question is asked');
+      assert.match(await browser.evaluate("document.querySelector('[data-picker-note]').textContent"), /Your bill does not have to print the kWh in each period/);
+
+      // The month's total alone, with no kWh by period on it.
+      const periods = '2026-01-01 to 2026-01-31, 1,000 kWh';
+      await browser.evaluate(setPeriods(periods));
+      const { manifest, impl } = getTool('household.bill-totals.check');
+      const rate = austin[touIndex];
+      const estimate = (heat) => JSON.stringify({ state: { all: TX_SHAPE.all, noElectricHeat: TX_SHAPE.noElectricHeat, electricHeatShare: TX_SHAPE.electricHeatShare }, heat, weekday: rate.schedule.weekday, weekend: rate.schedule.weekend });
+      const expected = (heat) => runTool(manifest, impl, { periods, tariff: JSON.stringify(rate.tariff), prorate: 'yes', estimate: estimate(heat) });
+      const gas = expected('not-electric');
+      assert.equal(gas.status, 'ok');
+      await waitFor(browser, `${answer} === ${JSON.stringify(`$${gas.outputs.total.display}`)}`);
+      assert.match(await browser.evaluate('document.body.textContent'), /the kWh in each period is estimated, not off the bill/);
+
+      // Saying the home heats with electricity moves the split, and the answer follows.
+      await browser.evaluate("(() => { const s = document.querySelector('#picker-heat'); s.value = 'electric'; s.dispatchEvent(new Event('change')); })()");
+      const electric = expected('electric');
+      assert.notEqual(electric.outputs.total.display, gas.outputs.total.display, 'the two patterns do not price the same');
+      await waitFor(browser, `${answer} === ${JSON.stringify(`$${electric.outputs.total.display}`)}`);
+
+      const shapes = [...new Set(log.map((u) => new URL(u, server.url).pathname).filter((x) => x.startsWith('/load-shapes/')))];
+      assert.deepEqual(shapes, ['/load-shapes/TX.json'], 'only the chosen state');
     } finally {
       await browser.close();
       await server.close();

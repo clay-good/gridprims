@@ -21,12 +21,43 @@ const note = picker.querySelector('[data-picker-note]');
 const manual = picker.querySelector('[data-picker-manual]');
 const retail = picker.querySelector('[data-picker-retail]');
 const cca = picker.querySelector('[data-picker-cca]');
+const heatField = picker.querySelector('[data-picker-heat]');
+const heatSelect = picker.querySelector('[data-picker-heat-select]');
+const estimateInput = document.querySelector('[data-inputs] [name=estimate]');
 
 const el = (tag, text, attrs = {}) => Object.assign(document.createElement(tag), { textContent: text ?? '' }, attrs);
 const cents = (rate) => `${(rate * 100).toLocaleString('en-US', { maximumFractionDigits: 3 })}¢`;
 let utilities = [];
 let rates = [];
 let base = null; // the tariff chosen or entered, before any CCA charges are added
+let touRate = null; // the chosen time-of-use rate and the state it was found in, for the estimated split
+const shapeCache = new Map();
+
+/** The published hourly pattern for a state, fetched once, for a bill that does not print its time-of-use kWh. */
+const stateShape = (st) => shapeCache.get(st) ?? shapeCache.set(st, get(`/load-shapes/${st}.json`)).get(st);
+
+/**
+ * Fill the tool's typical-pattern input, or clear it. With it a time-of-use bill can be priced from the month's
+ * total kWh; the tool labels every such answer an estimate.
+ */
+async function setEstimate() {
+  if (!estimateInput) return;
+  const write = (value) => {
+    if (estimateInput.value === value) return;
+    estimateInput.value = value;
+    estimateInput.dispatchEvent(new Event('input', { bubbles: true }));
+  };
+  heatField.hidden = !touRate;
+  if (!touRate) return write('none');
+  try {
+    const published = await stateShape(touRate.state);
+    write(JSON.stringify({ state: { all: published.all, noElectricHeat: published.noElectricHeat, electricHeatShare: published.electricHeatShare }, heat: heatSelect.value, weekday: touRate.schedule.weekday, weekend: touRate.schedule.weekend }));
+    picker.dataset.estimate = touRate.state;
+  } catch {
+    // Offline, or no pattern for that state: the bill's own kWh by period are still accepted.
+    write('none');
+  }
+}
 
 /** Write the tariff the tool reads and let the calculator recompute. CCA charges, when entered, ride on top. */
 function setTariff(tariff, { keepBase = false } = {}) {
@@ -58,10 +89,13 @@ function showRate() {
     const ul = el('ul');
     for (const s of rate.tariff.seasons) for (const p of s.periods) ul.append(el('li', `${s.name}: ${p.name}, ${p.hours}, ${cents(p.rate)}`));
     note.append(ul);
+    note.append(el('p', t('bill.heat.filled', { state: utilities[Number(utilitySelect.value)]?.state ?? '' }), { className: 'unit-hint' }));
   }
   for (const n of rate.notes) note.append(el('p', n, { className: 'unit-hint' }));
   if (rate.source) note.append(el('p', '', {}), el('a', t('bill.picker.source'), { href: rate.source, className: 'handoff' }));
   setTariff(rate.tariff);
+  touRate = rate.tou && rate.schedule ? { schedule: rate.schedule, state: utilities[Number(utilitySelect.value)]?.state } : null;
+  setEstimate();
   document.documentElement.dataset.tariffChosen = rate.label;
 }
 
@@ -105,6 +139,7 @@ zipForm.addEventListener('submit', async (e) => {
 });
 utilitySelect.addEventListener('change', showUtility);
 rateSelect.addEventListener('change', showRate);
+heatSelect.addEventListener('change', setEstimate);
 
 // Arriving from a utility page or a data guide: the utility and its state ride in the fragment, which no
 // request carries, and the picker opens on that utility's rates without asking for a ZIP.
@@ -150,6 +185,8 @@ retail.addEventListener('input', () => {
     ...(charges.length ? { charges } : {}),
     ...(v.credit > 0 && v.creditKwh >= 0 ? { credits: [{ label: t('bill.retail.creditLine', { kwh: v.creditKwh.toLocaleString('en-US') }), atLeastKwh: v.creditKwh, amount: v.credit }] } : {}),
   });
+  touRate = null;
+  setEstimate();
   note.replaceChildren(el('p', t('bill.retail.used')));
 });
 
@@ -166,6 +203,8 @@ manual.addEventListener('input', () => {
   if (!(v.rate >= 0) || manual.querySelector('[name=rate]').value.trim() === '') return;
   const tiers = v.tier > 0 && v.rate2 >= 0 ? [{ upTo: v.tier, rate: v.rate / 100 }, { rate: v.rate2 / 100 }] : [{ rate: v.rate / 100 }];
   setTariff({ ...(v.fixed > 0 ? { fixedMonthly: v.fixed } : {}), seasons: [{ name: 'all year', from: '01-01', tiers }] });
+  touRate = null;
+  setEstimate();
   note.replaceChildren(el('p', t('bill.picker.manualUsed')));
 });
 

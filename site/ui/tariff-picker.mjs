@@ -22,6 +22,11 @@ export function tariffPicker({ t }) {
   <div class="field" data-picker-rate-field hidden><label for="picker-rate">${t('bill.picker.rate')}</label>
     <select id="picker-rate" data-picker-rate></select></div>
   <div data-picker-note aria-live="polite"></div>
+  <div class="field" data-picker-heat hidden><label for="picker-heat">${t('bill.heat.label')}</label>
+    <select id="picker-heat" data-picker-heat-select>
+      <option value="not-electric">${t('bill.heat.notElectric')}</option>
+      <option value="electric">${t('bill.heat.electric')}</option>
+    </select><p class="unit-hint">${t('bill.heat.hint')}</p></div>
   <details data-picker-manual>
     <summary>${t('bill.picker.manual')}</summary>
     <div class="picker-row">

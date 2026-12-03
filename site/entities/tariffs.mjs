@@ -20,7 +20,7 @@ export function tariffData(dataDir) {
     const s = shards.get(r.state) ?? shards.set(r.state, {}).get(r.state);
     (s[r.utility_id] ??= []).push({
       label: r.label, name: r.rate_name, effective: r.effective_date, service: c.service, conditions: c.conditions,
-      ...(t ? { tariff: t.tariff, tou: t.tou, notes: t.notes } : { reasons: c.reasons }),
+      ...(t ? { tariff: t.tariff, tou: t.tou, notes: t.notes, ...(t.schedule ? { schedule: t.schedule } : {}) } : { reasons: c.reasons }),
       ...(r.source_reference ? { source: r.source_reference } : {}),
     });
   }

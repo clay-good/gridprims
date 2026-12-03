@@ -432,11 +432,13 @@ export async function build(opts = {}) {
       writeFileSync(join(outDir, projectsJsonPath(state.state).slice(1)), JSON.stringify(projectStateJson(projects, state)));
     }
   }
-  // The typical electric space-heating pattern a household can add without a shape file, one file a state
-  // (add-electrification-tools: added-load). Only the visitor's own state is fetched, so these are not precached.
+  // The published typical hourly patterns, one file a state: the electric space heating the added-load panel can
+  // add without a shape file (add-electrification-tools: added-load), and the whole-home patterns the bill check
+  // spreads a time-of-use month over (add-household-bill-check design D3). Only the visitor's own state is
+  // fetched, so these are not precached.
   mkdirSync(join(outDir, 'load-shapes'), { recursive: true });
   for (const [st, s] of Object.entries(LOAD_SHAPES.states)) {
-    writeFileSync(join(outDir, `load-shapes/${st}.json`), JSON.stringify({ state: st, source: LOAD_SHAPES.source, electricHeat: s.electricHeat, electricHeatShare: s.electricHeatShare }));
+    writeFileSync(join(outDir, `load-shapes/${st}.json`), JSON.stringify({ state: st, source: LOAD_SHAPES.source, all: s.all, noElectricHeat: s.noElectricHeat, electricHeat: s.electricHeat, electricHeatShare: s.electricHeatShare }));
   }
 
   // The on-device lookup: a prefix table, one shard per state, and which utilities have pages.

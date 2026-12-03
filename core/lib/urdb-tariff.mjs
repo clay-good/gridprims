@@ -81,7 +81,8 @@ function seasonsBy(keyOf) {
 /**
  * The bill engine's tariff for a rate totals can price, or that kWh by time-of-use period can.
  * @returns {{tariff: {fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: any[]}, tou: boolean, notes: string[]} | null}
- *   with tou, each season lists periods ({name, rate, hours}) in place of tiers
+ *   with tou, each season lists periods ({name, rate, hours}) in place of tiers, and schedule carries the
+ *   rate's own weekday and weekend hour tables, 12 months of 24 period numbers
  */
 export function toTariff(r) {
   const c = classify(r);
@@ -132,5 +133,7 @@ export function toTariff(r) {
   if (adj) notes.push('URDB lists an adjustment beside some rates (a rider or fuel charge); it is added to each rate.');
   if (r.fuel_adjustments_monthly) notes.push('URDB lists monthly fuel adjustments for this rate; they are not applied.');
   if (r.min_charge && r.min_charge_units !== '$/month') notes.push(`a minimum charge in ${r.min_charge_units ?? 'unstated units'} is not applied`);
-  return { tariff, tou: c.tou, notes };
+  // A time-of-use rate also hands back the hours each period covers, which is what the bill check needs to
+  // estimate the kWh in each period from a month's total (add-household-bill-check, design D3).
+  return { tariff, tou: c.tou, notes, ...(c.tou && weekday ? { schedule: { weekday, weekend } } : {}) };
 }

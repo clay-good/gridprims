@@ -1,13 +1,13 @@
 {
   "toolId": "household.bill-totals.check",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "results": [
     {
       "example": "tiered",
       "result": {
         "status": "ok",
         "toolId": "household.bill-totals.check",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "total": {
             "value": 115,
@@ -23,7 +23,7 @@
         "sentence": "This period comes to $115.00 on this tariff.",
         "notes": [],
         "work": {
-          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them.",
+          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them, or, when a typical pattern is given, from the period's total kWh spread over its hours by that pattern and summed into the rate's own weekday and weekend schedules; an estimated split says so in the receipt and in the sentence.",
           "steps": [
             "March 1 to March 30, 2026 (30 days, 800 kWh): fixed $10.00; all year tier 1, 500 kWh × 12¢ = $60.00; all year tier 2, 300 kWh × 15¢ = $45.00. Total $115.00.",
             "Effective price: $115.00 ÷ 800 kWh = 14.38¢ per kWh, from the computed bills."
@@ -64,7 +64,7 @@
       "result": {
         "status": "ok",
         "toolId": "household.bill-totals.check",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "total": {
             "value": 106.8,
@@ -80,7 +80,7 @@
         "sentence": "This period comes to $106.80 on this tariff.",
         "notes": [],
         "work": {
-          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them.",
+          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them, or, when a typical pattern is given, from the period's total kWh spread over its hours by that pattern and summed into the rate's own weekday and weekend schedules; an estimated split says so in the receipt and in the sentence.",
           "steps": [
             "June 15 to July 14, 2026 (30 days, 900 kWh): non-summer tier 1, 480 kWh × 10¢ = $48.00; summer tier 1, 420 kWh × 14¢ = $58.80. Total $106.80. Season change split by days: 16 days at non-summer rates, 14 days at summer rates.",
             "Effective price: $106.80 ÷ 900 kWh = 11.87¢ per kWh, from the computed bills."
@@ -121,7 +121,7 @@
       "result": {
         "status": "ok",
         "toolId": "household.bill-totals.check",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "total": {
             "value": 115,
@@ -147,7 +147,7 @@
         "sentence": "This period comes to $115.00 on this tariff; you paid $16.40 more (14.3%).",
         "notes": [],
         "work": {
-          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them.",
+          "method": "Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them, or, when a typical pattern is given, from the period's total kWh spread over its hours by that pattern and summed into the rate's own weekday and weekend schedules; an estimated split says so in the receipt and in the sentence.",
           "steps": [
             "March 1 to March 30, 2026 (30 days, 800 kWh): fixed $10.00; all year tier 1, 500 kWh × 12¢ = $60.00; all year tier 2, 300 kWh × 15¢ = $45.00. Total $115.00.",
             "Effective price: $131.40 ÷ 800 kWh = 16.43¢ per kWh, from the amounts paid.",

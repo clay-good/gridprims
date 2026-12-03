@@ -3,7 +3,7 @@ const seasonal = JSON.stringify({ seasons: [{ name: 'non-summer', from: '01-01',
 
 export default {
   id: 'household.bill-totals.check',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'Bill check',
   purpose: 'Price your bills from the kWh printed on them, line by line, and see how they compare with what you paid.',
   archetype: 'calculator',
@@ -11,6 +11,7 @@ export default {
   inputs: [
     { name: 'periods', label: 'Billing periods', type: 'text', multiline: true, example: '2026-03-01 to 2026-03-30, 800 kWh, paid $131.40', hint: 'One period a line: the dates (or a month, as 2026-03), the kWh, and optionally what you paid. For a time-of-use bill, the kWh in each period, as period 1 300 kWh.' },
     { name: 'tariff', label: 'Tariff', type: 'text', picker: 'urdb-tariff', example: tiered, hint: 'The tariff as JSON: fixedMonthly, minimumMonthly, and seasons with tiers or time-of-use periods. The bill check page fills it from your utility\'s rates.' },
+    { name: 'estimate', label: 'Typical pattern for a time-of-use bill', type: 'text', multiline: true, private: true, optional: true, example: 'none', hint: 'Optional: none, or the JSON the bill check page fills in when a time-of-use bill does not print the kWh in each period: your state\'s published hourly pattern, how you heat, and the rate\'s own weekday and weekend schedules. With it the split is estimated and labeled; without it, enter the kWh in each period yourself.' },
     { name: 'prorate', label: 'Split a period that crosses a season by days', type: 'enum', options: [{ value: 'yes', label: 'Yes' }, { value: 'no', label: 'No, use the rates in force on the last day' }], example: 'yes' },
   ],
   outputs: [
@@ -19,7 +20,7 @@ export default {
     { name: 'difference', label: 'Paid minus computed', unit: '$', rounding: { decimals: 2, fixed: true } },
     { name: 'differencePct', label: 'Paid minus computed, percent', unit: '%', rounding: { decimals: 1 } },
   ],
-  method: 'Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier\'s kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them.',
+  method: 'Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier\'s kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them, or, when a typical pattern is given, from the period\'s total kWh spread over its hours by that pattern and summed into the rate\'s own weekday and weekend schedules; an estimated split says so in the receipt and in the sentence.',
   assumptions: [
     'The tariff is the one in force for the whole period; a rate change within a period is treated like a season change only when it is entered as one.',
     'A tier allowance stated per day is multiplied by the days in the period.',
@@ -50,7 +51,7 @@ export default {
   toRaise: 'Reproducing state regulators\' published bills for 20 rates spanning 5 states within 0.5% of the bill or $1 (the bill test vectors on /data/ground-truth/) raises it to cross-checked; the limits page shows the sample so far.',
   limitations: [
     'Taxes, local fees, and riders that the tariff data leaves out are not included, so a real bill is usually higher.',
-    'Time-of-use energy is priced only from the kWh in each period as the bill prints them; a tiered time-of-use rate cannot be priced from totals.',
+    'Time-of-use energy comes from the kWh in each period as the bill prints them, or from an estimate on a typical home\'s hourly pattern for your state, which is not your own use; a tiered time-of-use rate cannot be priced from totals either way.',
     'Demand charges need meter data and are not priced here.',
     'Export credits for net-metered months are not modeled; such a month prices only the charges that do not depend on kWh.',
   ],

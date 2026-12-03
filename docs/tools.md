@@ -404,12 +404,13 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 Price your bills from the kWh printed on them, line by line, and see how they compare with what you paid.
 
-Version 0.2.0 · experimental · validation level 1, self-checked
+Version 0.3.0 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
 | Billing periods | `periods` |  |  | 2026-03-01 to 2026-03-30, 800 kWh, paid $131.40 |
 | Tariff | `tariff` |  |  | {"fixedMonthly":10,"seasons":[{"name":"all year","from":"01-01","tiers":[{"upTo":500,"rate":0.12},{"rate":0.15}]}]} |
+| Typical pattern for a time-of-use bill | `estimate` |  |  | none |
 | Split a period that crosses a season by days | `prorate` | choice | `yes`, `no` | yes |
 
 | Output | Name | Unit | Rounding |
@@ -419,7 +420,7 @@ Version 0.2.0 · experimental · validation level 1, self-checked
 | Paid minus computed | `difference` | $ | 2 decimals |
 | Paid minus computed, percent | `differencePct` | % | 1 decimals |
 
-**Method.** Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them.
+**Method.** Check the periods first (overlaps, duplicates, periods over 45 days, a month that reads like an extra digit, negative kWh). Then price each period on the tariff: the fixed charge, each tier's kWh at its rate, and the minimum bill, in exact micro-dollars rounded to the cent line by line. A period that crosses a season splits its kWh and tier allowances by days. Time-of-use bills are priced from the kWh in each period as the bill prints them, or, when a typical pattern is given, from the period's total kWh spread over its hours by that pattern and summed into the rate's own weekday and weekend schedules; an estimated split says so in the receipt and in the sentence.
 
 **Sources.**
 
@@ -429,7 +430,7 @@ Version 0.2.0 · experimental · validation level 1, self-checked
 **Known limits.**
 
 - Taxes, local fees, and riders that the tariff data leaves out are not included, so a real bill is usually higher.
-- Time-of-use energy is priced only from the kWh in each period as the bill prints them; a tiered time-of-use rate cannot be priced from totals.
+- Time-of-use energy comes from the kWh in each period as the bill prints them, or from an estimate on a typical home's hourly pattern for your state, which is not your own use; a tiered time-of-use rate cannot be priced from totals either way.
 - Demand charges need meter data and are not priced here.
 - Export credits for net-metered months are not modeled; such a month prices only the charges that do not depend on kWh.
 
