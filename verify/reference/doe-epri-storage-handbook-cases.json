@@ -1,0 +1,19 @@
+{
+  "source": {
+    "title": "DOE/EPRI Electricity Storage Handbook in Collaboration with NRECA, Appendix B: Storage System Cost Details, Rev. 1, September 2014",
+    "report": "SAND2015-1002 (supersedes SAND2013-5131), Sandia National Laboratories",
+    "url": "https://www.osti.gov/servlets/purl/1170618",
+    "retrieved": "2026-12-03",
+    "bytes": 14337311,
+    "sha256": "3d8a7854d5dde88a7827d36c65b1eed2a53b1c9ba2315bc00a26bee70fea7615",
+    "note": "Read with pdftotext -layout. Each case is one column of a published input table: the charge/discharge capacity, the hours of storage at rated capacity, the depth of discharge per cycle, and both the useable and the installed energy storage capacity, all printed on the same table.",
+    "why": "A published worked example of the two conventions this tool applies: useable energy is the installed energy times the depth of discharge, and the hours a project is published as are the useable energy over the rated power, not the installed energy over it."
+  },
+  "cases": [
+    { "id": "b5-life-cycle-calculator", "table": "Table B-5. Example Life-Cycle Calculator", "powerKw": 1000, "installedKwh": 5000, "dodPercent": 80, "printed": { "usableKwh": 4000, "hoursAtRatedCapacity": 4.00 } },
+    { "id": "b7-nas-50mw-6h", "table": "Table B-7. Input Assumptions for 50-MW/6-hour NaS Battery", "powerKw": 50000, "installedKwh": 375000, "dodPercent": 80, "printed": { "usableKwh": 300000, "hoursAtRatedCapacity": 6.00 } },
+    { "id": "b11-ct", "table": "Table B-11. Inputs for the Combustion Turbine and Combined-Cycle Gas Turbine (CT column)", "powerKw": 100000, "installedKwh": 2400000, "dodPercent": 100, "printed": { "usableKwh": 2400000, "hoursAtRatedCapacity": 24.00 } },
+    { "id": "b11-ccgt", "table": "Table B-11. Inputs for the Combustion Turbine and Combined-Cycle Gas Turbine (CCGT column)", "powerKw": 500000, "installedKwh": 12000000, "dodPercent": 100, "printed": { "usableKwh": 12000000, "hoursAtRatedCapacity": 24.00 } }
+  ],
+  "corroboration": "Table B-7's own cost lines agree with the same ratio: $512 per useable kWh × 300,000 kWh and $409 per kWh at 100% depth of discharge × 375,000 kWh both give the printed $153.5 million total plant cost."
+}

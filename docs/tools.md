@@ -143,7 +143,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 How long a battery runs at a given power, its C-rate, and how much energy it delivers and needs to recharge.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.2.0 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -158,10 +158,11 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 | Duration at dispatch power | `durationDispatch` | h | 2 decimals |
 | C-rate at dispatch power | `cRate` |  | 4 significant figures |
 | Duration at rated power | `durationRated` | h | 2 decimals |
+| Duration on usable energy | `durationUsable` | h | 2 decimals |
 | Usable delivered energy | `usable` | MWh | 1 decimals |
 | Charging energy needed | `charging` | MWh | 1 decimals |
 
-**Method.** Duration is energy ÷ power; C-rate is power ÷ energy. Depth of discharge limits the energy delivered, and round-trip efficiency is a loss taken on charging, so charging energy is delivered energy ÷ efficiency. The same convention holds in the workbench's battery screen.
+**Method.** Duration is energy ÷ power; C-rate is power ÷ energy. Duration on usable energy is the usable energy over the rated power, which is the hours published cost tables give for a project. Depth of discharge limits the energy delivered, and round-trip efficiency is a loss taken on charging, so charging energy is delivered energy ÷ efficiency. The same convention holds in the workbench's battery screen.
 
 **Sources.**
 

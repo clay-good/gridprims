@@ -15,6 +15,13 @@ Given rated power (MW) and energy (MWh), the tool SHALL compute duration at rate
 - **WHEN** a 400 MWh battery has a 90% depth of discharge and 85% round-trip efficiency
 - **THEN** usable delivered energy is 360 MWh (400 × 0.90) and the charging energy required is 423.5 MWh (360 ÷ 0.85)
 
+### Requirement: Hours on usable energy, not only on nameplate
+The published hours a project is sold by are the hours of its usable energy, so the tool SHALL compute duration on usable energy (usable ÷ rated power) alongside duration at rated power, and SHALL label which is which.
+
+#### Scenario: Hours on nameplate and on usable energy
+- **WHEN** a 50 MW battery has 375,000 kWh installed and an 80% depth of discharge
+- **THEN** usable energy is 300,000 kWh and duration on usable energy is 6.00 h, the figure the published cost tables print, while duration on the nameplate 375 MWh is 7.50 h and is labeled as such
+
 ### Requirement: Levelized cost of energy
 The tool SHALL compute LCOE in $/MWh as (fixed charge rate × capital cost in $/kW + fixed O&M in $/kW-year) ÷ (capacity factor × 8.76 MWh per kW-year) + variable O&M + fuel cost in $/MWh, following the NLR ATB equations, with every input user-editable and defaults only from reusable sources, each cited with its year. Results SHALL match the ATB's published LCOE for the same inputs within 1%.
 

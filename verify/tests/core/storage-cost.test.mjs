@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runTool } from '../../../core/contract/run.mjs';
 import { getTool } from '../../../core/tools/index.mjs';
+import HANDBOOK from '../../reference/doe-epri-storage-handbook-cases.json' with { type: 'json' };
 
 const run = (id, inputs) => { const { manifest, impl } = getTool(id); return runTool(manifest, impl, inputs); };
 
@@ -34,4 +35,26 @@ test('the LCOE tool reproduces NLR ATB 2025\'s published LCOE from each case\'s 
     const r = run('calc.cost.lcoe', { fcr: c.fcr, capex: c.capexPerKw, fom: c.fomPerKwYear, cf: c.capacityFactor * 100, vom: c.vomPerMwh, fuel: c.fuelPerMwh });
     assert.ok(Math.abs(r.outputs.lcoe.value / c.publishedLcoe - 1) < 0.01, `${c.technology}: ${r.outputs.lcoe.value} against ${c.publishedLcoe}`);
   }
+});
+
+// A published worked example of both conventions (calc/storage-and-cost, "Hours on nameplate and on usable
+// energy"): the DOE/EPRI handbook's cost tables print the rated power, the installed and the useable energy,
+// the depth of discharge, and the hours of storage, so each column checks the tool against four printed figures.
+test('the DOE/EPRI Electricity Storage Handbook\'s four published cases reproduce, hours and useable energy both', () => {
+  for (const c of HANDBOOK.cases) {
+    // The table's own two energies imply its depth of discharge, before the tool is asked anything.
+    assert.equal(c.printed.usableKwh, c.installedKwh * (c.dodPercent / 100), `${c.id}: the table's own two energies`);
+    const r = run('calc.storage.basics', { powerMw: c.powerKw / 1000, energyMwh: c.installedKwh / 1000, dispatchMw: c.powerKw / 1000, dod: c.dodPercent, roundTrip: 75 });
+    assert.equal(r.status, 'ok', c.id);
+    assert.equal(r.outputs.usable.value * 1000, c.printed.usableKwh, `${c.id}: useable energy`);
+    assert.equal(r.outputs.durationUsable.display, c.printed.hoursAtRatedCapacity.toFixed(2), `${c.id}: hours of storage at rated capacity`);
+    // Where the depth of discharge is 100% the two durations agree; below it, the nameplate hours are longer.
+    if (c.dodPercent === 100) assert.equal(r.outputs.durationRated.display, r.outputs.durationUsable.display, `${c.id}: no depth limit`);
+    else assert.ok(Number(r.outputs.durationRated.display) > Number(r.outputs.durationUsable.display), `${c.id}: nameplate hours exceed useable hours`);
+  }
+  // The handbook's 50 MW NaS column, shown both ways in one answer.
+  const nas = run('calc.storage.basics', { powerMw: 50, energyMwh: 375, dispatchMw: 50, dod: 80, roundTrip: 75 });
+  assert.equal(nas.outputs.durationRated.display, '7.50');
+  assert.equal(nas.outputs.durationUsable.display, '6.00');
+  assert.match(nas.work.steps.join('\n'), /This is the figure published cost tables print as hours of storage/);
 });
