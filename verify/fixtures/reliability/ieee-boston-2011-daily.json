@@ -1,0 +1,193 @@
+{
+  "source": {
+    "title": "IEEE 1366 \u2014 Reliability Indices, J. Teixeira (National Grid), IEEE Boston Section PES, 2019-02-19, slide 88 \"An Actual Dataset\"",
+    "url": "https://site.ieee.org/boston-pes/files/2019/03/IEEE-1366-Reliability-Indices-2-2019.pdf",
+    "retrieved": "2026-12-03",
+    "bytes": 930620,
+    "sha256": "0150dcf4ba808c0c767b7106ce3a0e100c0edc46bb5972bf9bd4cff29e4d639b",
+    "note": "The slide's own columns, read with pdftotext -layout: the days a real utility had interruptions in 2011, with events, customers interrupted, customer minutes, customers served, SAIDI and its natural logarithm. Only the days with interruptions are on the slide; the quiet days are not, and the year is not complete.",
+    "why": "This table is usable where the deck\u2019s other two examples are not: every printed SAIDI is customer minutes divided by customers served, and every printed logarithm is the logarithm of it, so the numbers check against each other before we use them."
+  },
+  "columns": [
+    "day",
+    "events",
+    "customersInterrupted",
+    "customerMinutes",
+    "customersServed",
+    "saidi",
+    "lnSaidi"
+  ],
+  "days": [
+    {
+      "day": "2011-01-12",
+      "events": 2,
+      "customersInterrupted": 362,
+      "customerMinutes": 20198,
+      "customersServed": 12496,
+      "saidi": 1.6164,
+      "lnSaidi": 0.4802
+    },
+    {
+      "day": "2011-02-25",
+      "events": 1,
+      "customersInterrupted": 1,
+      "customerMinutes": 86,
+      "customersServed": 12517,
+      "saidi": 0.0069,
+      "lnSaidi": -4.9805
+    },
+    {
+      "day": "2011-03-01",
+      "events": 1,
+      "customersInterrupted": 7,
+      "customerMinutes": 469,
+      "customersServed": 12512,
+      "saidi": 0.0375,
+      "lnSaidi": -3.2838
+    },
+    {
+      "day": "2011-03-22",
+      "events": 1,
+      "customersInterrupted": 2,
+      "customerMinutes": 127,
+      "customersServed": 12512,
+      "saidi": 0.0102,
+      "lnSaidi": -4.5903
+    },
+    {
+      "day": "2011-04-13",
+      "events": 1,
+      "customersInterrupted": 9,
+      "customerMinutes": 630,
+      "customersServed": 12516,
+      "saidi": 0.0503,
+      "lnSaidi": -2.989
+    },
+    {
+      "day": "2011-05-02",
+      "events": 1,
+      "customersInterrupted": 6,
+      "customerMinutes": 80,
+      "customersServed": 12532,
+      "saidi": 0.0064,
+      "lnSaidi": -5.054
+    },
+    {
+      "day": "2011-05-04",
+      "events": 1,
+      "customersInterrupted": 6,
+      "customerMinutes": 1542,
+      "customersServed": 12532,
+      "saidi": 0.123,
+      "lnSaidi": -2.0952
+    },
+    {
+      "day": "2011-05-06",
+      "events": 2,
+      "customersInterrupted": 214,
+      "customerMinutes": 10908,
+      "customersServed": 12532,
+      "saidi": 0.8704,
+      "lnSaidi": -0.1388
+    },
+    {
+      "day": "2011-05-11",
+      "events": 1,
+      "customersInterrupted": 23,
+      "customerMinutes": 5428,
+      "customersServed": 12532,
+      "saidi": 0.4331,
+      "lnSaidi": -0.8367
+    },
+    {
+      "day": "2011-05-12",
+      "events": 1,
+      "customersInterrupted": 4,
+      "customerMinutes": 608,
+      "customersServed": 12532,
+      "saidi": 0.0485,
+      "lnSaidi": -3.0259
+    },
+    {
+      "day": "2011-05-19",
+      "events": 1,
+      "customersInterrupted": 616,
+      "customerMinutes": 30619,
+      "customersServed": 12532,
+      "saidi": 2.4433,
+      "lnSaidi": 0.8933
+    },
+    {
+      "day": "2011-05-21",
+      "events": 1,
+      "customersInterrupted": 35,
+      "customerMinutes": 6440,
+      "customersServed": 12532,
+      "saidi": 0.5139,
+      "lnSaidi": -0.6658
+    },
+    {
+      "day": "2011-05-24",
+      "events": 1,
+      "customersInterrupted": 174,
+      "customerMinutes": 15611,
+      "customersServed": 12532,
+      "saidi": 1.2457,
+      "lnSaidi": 0.2197
+    },
+    {
+      "day": "2011-05-27",
+      "events": 1,
+      "customersInterrupted": 3,
+      "customerMinutes": 234,
+      "customersServed": 12532,
+      "saidi": 0.0187,
+      "lnSaidi": -3.9807
+    },
+    {
+      "day": "2011-06-04",
+      "events": 1,
+      "customersInterrupted": 20,
+      "customerMinutes": 4000,
+      "customersServed": 12565,
+      "saidi": 0.3183,
+      "lnSaidi": -1.1446
+    },
+    {
+      "day": "2011-06-06",
+      "events": 1,
+      "customersInterrupted": 1564,
+      "customerMinutes": 79764,
+      "customersServed": 12565,
+      "saidi": 6.3481,
+      "lnSaidi": 1.8482
+    },
+    {
+      "day": "2011-06-09",
+      "events": 2,
+      "customersInterrupted": 4,
+      "customerMinutes": 421,
+      "customersServed": 12565,
+      "saidi": 0.0335,
+      "lnSaidi": -3.396
+    },
+    {
+      "day": "2011-06-22",
+      "events": 1,
+      "customersInterrupted": 15,
+      "customerMinutes": 5115,
+      "customersServed": 12565,
+      "saidi": 0.4071,
+      "lnSaidi": -0.8987
+    }
+  ],
+  "recomputed": {
+    "by": "gridprims, from the table\u2019s own customer minutes and customers served; the deck prints no threshold for this dataset.",
+    "activeDays": 18,
+    "alpha": -1.8688,
+    "betaSample": 2.1278,
+    "thresholdMinutes": 31.52,
+    "flagged": [],
+    "reading": "On these 18 days the IEEE 1366 2.5\u03b2 threshold is 31.52 minutes per customer in a day, above every day in the table, including 2011-06-06 at 6.35. The method flags no major event day here."
+  }
+}

@@ -1,10 +1,12 @@
 // Reliability indices and major event days (add-reliability-tools): the
 // spec's annual indices, the sustained threshold, the bases, and the 2.5 beta
-// threshold with the verified published vector.
+// threshold with the verified published vector and a real utility's published
+// daily table.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bases, classify, dailyMinutes, flagged, indices, mergePartial, minutesOf, momentaryIndex, review, threshold, UNAVAILABLE } from '../../../core/lib/reliability.mjs';
+import TABLE from '../../fixtures/reliability/ieee-boston-2011-daily.json' with { type: 'json' };
 
 const ZONE = 'America/Chicago';
 const DAY = 86_400_000;
@@ -123,6 +125,33 @@ test('the published vector: a mean of −2.86 and a standard deviation of 1.31 i
   assert.ok(Math.abs(t.beta.sample - beta) < 1e-9, `beta ${t.beta.sample}`);
   assert.equal(Number(t.value.toFixed(2)), 1.51, `threshold ${t.value}`);
   assert.equal(t.used, 'sample');
+});
+
+test('a real utility\'s published daily table: every printed value reproduces, and the method flags no day in it', () => {
+  // The day-flagging path on published daily values rather than built ones (add-reliability-tools 3.5).
+  // The table is usable because it checks against itself: SAIDI is customer minutes over customers served.
+  for (const d of TABLE.days) {
+    assert.equal(Number((d.customerMinutes / d.customersServed).toFixed(4)), d.saidi, d.day);
+    assert.equal(Number(Math.log(d.customerMinutes / d.customersServed).toFixed(4)), d.lnSaidi, d.day);
+  }
+  const daily = TABLE.days.map((d) => ({ day: d.day, minutesPerCustomer: d.customerMinutes / d.customersServed }));
+
+  // Our own floor comes first: 18 days with interruptions are too few, and the refusal says the floor is ours.
+  const refused = threshold(daily, { calendarDays: 365 });
+  assert.equal(refused.status, 'refused');
+  assert.equal(refused.activeDays, TABLE.recomputed.activeDays);
+  assert.match(refused.reason, /That floor is ours, not the method's/);
+
+  // Below that floor, on the table's own days, the threshold sits above every day in it.
+  const t = threshold(daily, { calendarDays: 365, minActiveDays: 18 });
+  assert.equal(Number(t.alpha.toFixed(4)), TABLE.recomputed.alpha);
+  assert.equal(Number(t.beta.sample.toFixed(4)), TABLE.recomputed.betaSample);
+  assert.equal(Number(t.value.toFixed(2)), TABLE.recomputed.thresholdMinutes);
+  assert.deepEqual(flagged(daily, t.value), TABLE.recomputed.flagged);
+  const worst = Math.max(...daily.map((d) => d.minutesPerCustomer));
+  assert.ok(worst < t.value, `worst day ${worst} against ${t.value}`);
+  // The deck prints no threshold for this dataset, so the three figures above are ours and say so in the fixture.
+  assert.match(TABLE.recomputed.by, /^gridprims,/);
 });
 
 test('the two unusable published examples: recomputed from their own stated inputs, they miss their printed thresholds', () => {

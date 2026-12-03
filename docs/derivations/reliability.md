@@ -51,7 +51,11 @@ Two published examples do not reproduce from their own stated inputs, so they ar
 
 CEA's province-wide example on page 9 (mean −1.31, sd 1.08, printed 4.04) recomputes to 4.01, within the rounding of its inputs; it is not used either.
 
-The deck's 2011 daily table (slide 89), whose ratios reproduce exactly, is the planned day-flagging fixture. Its site and the Internet Archive both refuse scripted downloads, so it waits on a copy saved by hand.
+The deck's 2011 daily table (slide 88, "An Actual Dataset") is the day-flagging fixture. The site served the deck to a plain request on 2026-12-03, where earlier attempts were refused, so it is stored in `verify/fixtures/reliability/ieee-boston-2011-daily.json` with the file's SHA-256: 18 days a real utility had interruptions, with events, customers interrupted, customer minutes, customers served, SAIDI and its logarithm.
+
+It is usable where the two examples above are not, because it checks against itself: every printed SAIDI is the customer minutes over the customers served, and every printed logarithm is the logarithm of that, to the four decimals the slide prints. The deck prints no threshold for this dataset, so these three figures are ours, recomputed from its own numbers: a mean of **-1.8688** and a sample standard deviation of **2.1278** in log space give **31.52** minutes per customer in a day, above every day in the table, the worst of which (2011-06-06) is 6.35. The method flags no major event day here.
+
+The fixture also exercises the refusal: 18 days with interruptions are fewer than our 30-day floor, so the tool declines to publish a threshold at all unless the floor is lowered, and says the floor is ours.
 
 ## Known limits of the method, which the tool shows rather than hides
 
