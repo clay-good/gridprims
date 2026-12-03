@@ -12,7 +12,11 @@ Given a utility, the tool SHALL price every active residential tariff in the URD
 - **THEN** the tool says the TOU plan would have cost $128 less (7.8%) on the last 12 months
 
 ### Requirement: Exact with a file, estimated from totals
-With interval data, or with kWh by TOU period from the bill, time-of-use plans SHALL be priced exactly by the bill engine. From totals only, TOU energy SHALL be split across periods with the typical residential hourly shape for the user's county, aligned to the weekdays of the billing year, and every such result SHALL carry the work-zone label "Estimate from a typical home's hourly pattern" and a link to get the meter file.
+With interval data, or with kWh by TOU period from the bill, time-of-use plans SHALL be priced exactly by the bill engine. From totals only, TOU energy SHALL be split across periods with the typical single-family hourly shape for the user's state, in the variant matching how the home heats, aligned to the weekdays of the billing year, and every such result SHALL carry the work-zone label "Estimate from a typical home's hourly pattern" and a link to get the meter file.
+
+#### Scenario: Heating fuel picks the shape
+- **WHEN** a household says its space heat is gas, oil or propane
+- **THEN** the pattern used is the state's single-family stock with the electricity that delivers space heat taken out, and the result says so and gives that stock's space-heating share; a household that heats with electricity, or does not say, gets the stock as published, named as such
 
 #### Scenario: Shape provenance
 - **WHEN** a totals-based estimate is shown

@@ -7,6 +7,27 @@ export const ESTIMATE_LABEL = 'Estimate from a typical home\'s hourly pattern in
 const DAY = 86_400_000;
 
 /**
+ * The state's pattern for a home, by how it heats (design D3). A home whose space heat is gas, oil or propane
+ * gets the state's single-family pattern with the electricity that delivers space heat taken out; anything else
+ * gets the stock as published, which carries electric space heating at the share the state's stock has. There is
+ * no pattern here for a home that heats with electricity on its own: that would need the per-building files.
+ * @param {{all: number[][][], noElectricHeat: number[][][], electricHeatShare: number}} state one state of the shape file
+ * @param {'electric' | 'not-electric' | 'unknown'} [heat] what the household said heats the home
+ * @returns {number[][][]} 12 months × [weekday, weekend] × 24 hours, each month summing to 1
+ */
+export function shapeFor(state, heat = 'unknown') {
+  return heat === 'not-electric' ? state.noElectricHeat : state.all;
+}
+
+/** What the result says the pattern was, so the estimate never claims to be the household's own shape. */
+export function shapeBasis(state, heat = 'unknown') {
+  const share = `${(state.electricHeatShare * 100).toFixed(1)}% of that stock's electricity is space heating`;
+  return heat === 'not-electric'
+    ? `${ESTIMATE_LABEL}, with the stock's electric space heating taken out (${share})`
+    : `${ESTIMATE_LABEL}: the single-family stock as published, where ${share}`;
+}
+
+/**
  * kWh in each time-of-use period for one billing period.
  * @param {{start: string, end: string, kwh: number}} period inclusive dates
  * @param {number[][][]} shape the state's 12 months × [weekday, weekend] × 24 hours, each month summing to 1
