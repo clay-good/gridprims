@@ -4,10 +4,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { build } from '../../../site/build.mjs';
 import { assetHash, assetManifest, deploy, workerModules } from '../../../pipeline/deploy.mjs';
-import { rollback, smoke } from '../../../pipeline/smoke.mjs';
+import { rollback, smoke, smokePages } from '../../../pipeline/smoke.mjs';
+import { SMOKE_ROUTES, stampsIn, thirdPartyRequests } from '../../lib/smoke.mjs';
+import { entitySample } from '../../browser/pages.mjs';
+import { securityHeaders } from '../../../worker/headers.mjs';
 import { importSpecifiers } from '../../lib/walk.mjs';
 import { serveWorker } from '../../lib/worker-server.mjs';
 import { tempDir } from '../../lib/temp.mjs';
@@ -117,4 +121,63 @@ test('the smoke test passes on the real Worker, fails on a header regression, an
   assert.equal(await rollback({ token: 't', account: 'a', worker: 'gridprims', fetch: cf }), 'v1');
   const post = cf.calls.find((c) => c.method === 'POST' && c.path.endsWith('/deployments'));
   assert.deepEqual(JSON.parse(post.body).versions, [{ version_id: 'v1', percentage: 100 }]);
+});
+
+test('the smoke test covers every route template and the fixed 200-page entity sample', () => {
+  const pages = smokePages(dist);
+  assert.deepEqual(pages.slice(0, SMOKE_ROUTES.length), SMOKE_ROUTES);
+  assert.equal(pages.length - SMOKE_ROUTES.length, 200, 'the 200-page entity spread the browser gates visit');
+  assert.deepEqual(pages.slice(SMOKE_ROUTES.length), entitySample(dist));
+});
+
+test('every page passes the live checks on the real Worker: digests match the built files, no third-party request, every stamp matches the registry', async () => {
+  const server = await serveWorker(dist);
+  try {
+    assert.deepEqual(await smoke({ base: server.url, pages: smokePages(dist), dist }), []);
+  } finally {
+    await server.close();
+  }
+});
+
+test('a digest that does not match the built file fails, and so does a page the build never made', async () => {
+  const origin = 'https://staging.gridprims.example';
+  const headers = { 'content-type': 'text/html; charset=utf-8', ...securityHeaders([]) };
+  const stale = async () => new Response('<p>the version before this deploy</p>', { status: 200, headers });
+  assert.deepEqual(await smoke({ base: origin, pages: ['/limits/'], dist, fetch: stale }),
+    ["/limits/: the bytes served differ from the built file's SHA-256"]);
+  const served = async () => new Response('<p>a page no build made</p>', { status: 200, headers });
+  const [problem] = await smoke({ base: origin, pages: ['/not-built/'], dist, fetch: served });
+  assert.match(problem, /^\/not-built\/: the built site has no .*not-built\/index\.html$/);
+  // The same bytes the build wrote pass.
+  const real = async (url) => new Response(readFileSync(join(dist, `${new URL(url).pathname}index.html`)), { status: 200, headers });
+  assert.deepEqual(await smoke({ base: origin, pages: ['/limits/'], dist, fetch: real }), []);
+});
+
+test('a page that loads anything from another origin fails; citations and canonical links do not', () => {
+  const origin = 'https://gridprims.com';
+  assert.deepEqual(thirdPartyRequests('<link rel="canonical" href="https://gridprims.com/x/"><a href="https://eia.gov/861">EIA-861</a><img src="/chart.svg">', origin), []);
+  assert.deepEqual(thirdPartyRequests('<script src="https://plausible.io/script.js"></script>', origin), ['script loads https://plausible.io/script.js']);
+  assert.deepEqual(thirdPartyRequests('<link rel="stylesheet" href="//fonts.example/f.css">', origin), ['link rel=stylesheet loads https://fonts.example/f.css']);
+  assert.deepEqual(thirdPartyRequests('<p style="background:url(https://cdn.example/bg.png)">', origin), ['style loads https://cdn.example/bg.png']);
+  assert.deepEqual(thirdPartyRequests('<img srcset="/a.png 1x, https://cdn.example/a2.png 2x">', origin), ['srcset loads https://cdn.example/a2.png']);
+  // Our own origin, however it is written, is not third-party.
+  assert.deepEqual(thirdPartyRequests('<script src="https://gridprims.com/site/app.mjs"></script><script src="/site/b.mjs"></script>', origin), []);
+});
+
+test('a half-deployed site fails: a page stamped with a version the origin no longer serves', async () => {
+  const dataset = 'eia-861';
+  const page = (version, asOf) => new Response(`<p data-stamp="${dataset} ${version} ${asOf}">stamp</p>`, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', ...securityHeaders([]) } });
+  const origin = 'https://staging.gridprims.example';
+  const serve = (stamp, live) => async (url) => {
+    const p = new URL(url).pathname;
+    if (p === `/data/${dataset}/current.json`) return Response.json({ version: live.version });
+    if (p === `/data/${dataset}/${live.version}/manifest.json`) return Response.json({ asOf: live.asOf });
+    if (p.endsWith('manifest.json') || p.endsWith('current.json')) return new Response('not found', { status: 404 });
+    return page(stamp.version, stamp.asOf);
+  };
+  const live = { version: '2026-10', asOf: '2026-10-07' };
+  assert.deepEqual(await smoke({ base: origin, pages: ['/data/eia-861/'], fetch: serve(live, live) }), []);
+  assert.deepEqual(await smoke({ base: origin, pages: ['/data/eia-861/'], fetch: serve({ version: '2026-09', asOf: '2026-09-07' }, live) }),
+    ['/data/eia-861/: the stamp says eia-861 2026-09 as of 2026-09-07, the registry says 2026-10 as of 2026-10-07']);
+  assert.deepEqual(stampsIn('<p data-stamp="eia-861 2026-10 2026-10-07">'), [{ dataset: 'eia-861', version: '2026-10', asOf: '2026-10-07' }]);
 });

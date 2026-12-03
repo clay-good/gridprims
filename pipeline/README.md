@@ -23,6 +23,10 @@ node --max-old-space-size=12288 pipeline/run.mjs eia-930 --year 2026-10  # 68 ho
 | `normalize/` | One normalizer per table |
 | `lib/registry.mjs` | Entry rules, the recipe step vocabulary, the CEII checklist, and the license matcher (mirror, derive, link) |
 | `lib/shard-writer.mjs` | Writes column shards (`docs/formats/column-shard.md`) |
+| `lib/archive.mjs` | The research-archive deposit: Zenodo's interface through `fetch`, the deposit record at `data/archive/deposits.json`, bundling to its per-record file limit |
+| `restore-test.mjs` | The yearly restore from the archives alone, checked against the digests this site publishes |
+| `deploy.mjs` | Uploads `dist/` and the Worker through Cloudflare's direct-upload API; only changed files are sent |
+| `smoke.mjs` | The post-deploy check of the live origin, and the rollback it triggers when anything fails |
 
 | Dataset | Owner | Served version |
 |---|---|---|

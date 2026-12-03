@@ -1,0 +1,57 @@
+# Deploy the built site and the Worker, then check the live origin and roll back
+# if anything is wrong (platform/data-operations, "Live-site checks"). Started by
+# hand, never by a push: a deploy is the one step this project does on purpose.
+# Point it at staging first (BASE_URL and the Worker name are inputs) so the
+# rollback path is exercised before it is needed on the public origin.
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker:
+        description: The Worker to deploy to, as Cloudflare names it (the staging Worker by default).
+        required: true
+        default: gridprims-staging
+      base_url:
+        description: The origin the smoke test fetches after the deploy.
+        required: true
+        default: https://staging.gridprims.com
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ inputs.worker }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Assert the Node floor
+        run: node verify/node-floor.mjs
+      - name: Build
+        run: node site/build.mjs
+      - name: Gates on the result
+        run: node verify/check.mjs
+      - name: Deploy
+        run: node pipeline/deploy.mjs dist
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_WORKER_NAME: ${{ inputs.worker }}
+          CF_D1_ID: ${{ secrets.CF_D1_ID }}
+      # Every route template and the fixed 200-page entity sample, from the live origin. On any
+      # failure this rolls the Worker back to the version deployed before this one and fails the run.
+      - name: Smoke test the live origin, rolling back on failure
+        run: node pipeline/smoke.mjs dist
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_WORKER_NAME: ${{ inputs.worker }}
