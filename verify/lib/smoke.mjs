@@ -20,8 +20,18 @@ export function checkHeaders(res) {
   return problems;
 }
 
-/** Every route template the smoke test fetches. */
-export const SMOKE_ROUTES = ['/', '/limits/', '/changelog/', '/files/', '/settings/', '/privacy/', '/report/', '/data/eia-861/', '/tools/calc/energy-units/convert/', '/site/styles/site.css', '/core/contract/run.mjs', '/health/pipeline.json'];
+/**
+ * Every route template the smoke test fetches: one page of each kind, the files a page loads, and
+ * the files nothing on the site links to and a bad deploy would therefore drop unnoticed — the
+ * sitemap, robots.txt, the feeds, the offline worker, the installable manifest, the command index,
+ * the 404 page, and the security contact.
+ */
+export const SMOKE_ROUTES = [
+  '/', '/limits/', '/changelog/', '/files/', '/settings/', '/privacy/', '/report/', '/data/eia-861/',
+  '/tools/calc/energy-units/convert/', '/site/styles/site.css', '/core/contract/run.mjs', '/health/pipeline.json',
+  '/404.html', '/robots.txt', '/sitemap.xml', '/feeds/data.xml', '/feeds/changelog.xml', '/feeds/corrections.xml',
+  '/sw.js', '/manifest.webmanifest', '/command-index.json', '/icon.svg', '/.well-known/security.txt',
+];
 
 // Attributes and elements that make the browser fetch something. An anchor or a canonical link is a
 // citation, not a request, so neither is checked here: the pages cite publishers on purpose.

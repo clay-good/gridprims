@@ -128,6 +128,11 @@ test('the smoke test covers every route template and the fixed 200-page entity s
   assert.deepEqual(pages.slice(0, SMOKE_ROUTES.length), SMOKE_ROUTES);
   assert.equal(pages.length - SMOKE_ROUTES.length, 200, 'the 200-page entity spread the browser gates visit');
   assert.deepEqual(pages.slice(SMOKE_ROUTES.length), entitySample(dist));
+  // The files nothing on the site links to: a deploy that drops one breaks search, the feeds, or
+  // offline use, and no page would 404, so only this list would notice.
+  for (const unlinked of ['/robots.txt', '/sitemap.xml', '/feeds/data.xml', '/sw.js', '/manifest.webmanifest', '/command-index.json', '/404.html', '/.well-known/security.txt']) {
+    assert.ok(SMOKE_ROUTES.includes(unlinked), unlinked);
+  }
 });
 
 test('every page passes the live checks on the real Worker: digests match the built files, no third-party request, every stamp matches the registry', async () => {
