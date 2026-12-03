@@ -369,7 +369,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 The reliability indices you report, from your own outage log, with every exclusion shown.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.2.0 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|

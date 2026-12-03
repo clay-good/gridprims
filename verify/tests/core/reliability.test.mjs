@@ -7,6 +7,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { bases, classify, dailyMinutes, flagged, indices, mergePartial, minutesOf, momentaryIndex, review, threshold, UNAVAILABLE } from '../../../core/lib/reliability.mjs';
 import TABLE from '../../fixtures/reliability/ieee-boston-2011-daily.json' with { type: 'json' };
+import WORKED from '../../reference/ieee-boston-worked-indices.json' with { type: 'json' };
+import { runTool } from '../../../core/contract/run.mjs';
+import { getTool } from '../../../core/tools/index.mjs';
 
 const ZONE = 'America/Chicago';
 const DAY = 86_400_000;
@@ -290,4 +293,26 @@ test('a basis that was never computed leaves its form line blank rather than gue
   const sheet = formSheet(only);
   assert.equal(sheet.rows[1].value, null);
   assert.match(sheet.rows[1].missing, /blank rather than guessed/);
+});
+
+// A published worked example of the sustained indices (reliability/index-calculator; the tool's toRaise): the
+// IEEE Boston PES tutorial works one feeder's four interruptions, and then four feeders, all the way to SAIFI,
+// SAIDI and CAIDI, and prints its answers. The tool is run as a user would run it, from the event log.
+test('the IEEE Boston tutorial\'s two worked examples reproduce to the precision they are printed at', () => {
+  const { manifest, impl } = getTool('reliability.outage-log.indices');
+  for (const c of WORKED.cases) {
+    // The slides give each event as customers interrupted and customer minutes; the log takes minutes per customer.
+    const events = c.events.map((e, i) => `2025-0${i + 1}-14 12:00, ${e.customersInterrupted}, ${e.customerMinutes / e.customersInterrupted}`).join('\n');
+    assert.equal(c.events.reduce((a, e) => a + e.customersInterrupted, 0), c.printed.customersInterrupted, `${c.id}: the slide's own interrupted total`);
+    assert.equal(c.events.reduce((a, e) => a + e.customerMinutes, 0), c.printed.customerMinutes, `${c.id}: the slide's own customer-minute total`);
+
+    const r = runTool(manifest, impl, { events, customersServed: c.customersServed, from: '2025-01-01', to: '2025-12-31', threshold: 5 });
+    assert.equal(r.status, 'ok', `${c.id}: ${JSON.stringify(r.errors ?? '')}`);
+    assert.equal(r.outputs.customerMinutes.value, c.printed.customerMinutes, `${c.id}: customer minutes`);
+    assert.equal(r.outputs.sustainedEvents.value, c.events.length, `${c.id}: every interruption is sustained`);
+    // SAIFI is printed to two decimals, SAIDI and CAIDI to whole minutes; each is compared at its own precision.
+    assert.equal(Number(r.outputs.perCustomer.display), c.printed.saifi, `${c.id}: SAIFI`);
+    assert.equal(Math.round(r.outputs.minutesPerCustomer.value), c.printed.saidi, `${c.id}: SAIDI`);
+    assert.equal(Math.round(r.outputs.minutesPerInterrupted.value), c.printed.caidi, `${c.id}: CAIDI`);
+  }
 });

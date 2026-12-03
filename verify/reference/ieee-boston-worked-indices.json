@@ -1,0 +1,37 @@
+{
+  "source": {
+    "title": "IEEE 1366 — Reliability Indices, J. Teixeira (National Grid), IEEE Boston Section PES, 2019-02-19, slides 38 to 44",
+    "url": "https://site.ieee.org/boston-pes/files/2019/03/IEEE-1366-Reliability-Indices-2-2019.pdf",
+    "retrieved": "2026-12-03",
+    "bytes": 930620,
+    "sha256": "0150dcf4ba808c0c767b7106ce3a0e100c0edc46bb5972bf9bd4cff29e4d639b",
+    "note": "The deck works one feeder's four interruptions through SAIFI, SAIDI and CAIDI (slides 38 to 41), then the same arithmetic over four feeders (slides 42 to 44). Read with pdftotext -layout. Every figure below is printed on the slides; the per-event minutes are the slide's own customer minutes divided by its own customers interrupted, since the slides give the events as customer totals.",
+    "why": "A published worked example of the sustained indices, which is what reliability.outage-log.indices said would raise it from its own examples to cross-checked."
+  },
+  "cases": [
+    {
+      "id": "one-feeder",
+      "slides": "38 to 41",
+      "customersServed": 1525,
+      "events": [
+        { "type": "Fuse Branch", "customersInterrupted": 10, "customerMinutes": 900 },
+        { "type": "Feeder Outage", "customersInterrupted": 1525, "customerMinutes": 180000 },
+        { "type": "Fuse Save", "customersInterrupted": 15, "customerMinutes": 675 },
+        { "type": "Step Restoration", "customersInterrupted": 1525, "customerMinutes": 61400 }
+      ],
+      "printed": { "customersInterrupted": 3075, "customerMinutes": 242975, "saifi": 2.02, "saidi": 159, "caidi": 79 }
+    },
+    {
+      "id": "four-feeders",
+      "slides": "42 to 44",
+      "customersServed": 6525,
+      "events": [
+        { "type": "Feeder 1", "customersInterrupted": 3075, "customerMinutes": 242975 },
+        { "type": "Feeder 2", "customersInterrupted": 3000, "customerMinutes": 120000 },
+        { "type": "Feeder 3", "customersInterrupted": 875, "customerMinutes": 50000 },
+        { "type": "Feeder 4", "customersInterrupted": 200, "customerMinutes": 15000 }
+      ],
+      "printed": { "customersInterrupted": 7150, "customerMinutes": 427975, "saifi": 1.10, "saidi": 66, "caidi": 60 }
+    }
+  ]
+}

@@ -57,6 +57,12 @@ It is usable where the two examples above are not, because it checks against its
 
 The fixture also exercises the refusal: 18 days with interruptions are fewer than our 30-day floor, so the tool declines to publish a threshold at all unless the floor is lowered, and says the floor is ours.
 
+### The sustained indices themselves
+
+The same deck works the three sustained indices twice, and prints its answers both times: slides 38 to 41 take one feeder's four interruptions (a fuse branch, a feeder outage, a fuse save, and a step restoration: 3,075 customers interrupted and 242,975 customer minutes against 1,525 customers served) to **SAIFI 2.02, SAIDI 159, CAIDI 79**, and slides 42 to 44 do the same arithmetic over four feeders (7,150 and 427,975 against 6,525) to **SAIFI 1.10, SAIDI 66, CAIDI 60**.
+
+`verify/reference/ieee-boston-worked-indices.json` holds both, and `verify/tests/core/reliability.test.mjs` runs `reliability.outage-log.indices` on each as a user would, from the event log, and compares at the precision the slide prints: two decimals for SAIFI, whole minutes for SAIDI and CAIDI. The slides give each event as customers interrupted and customer minutes, so the log is entered with the minutes those two imply. Both reproduce, which is what raised the tool from its own examples to cross-checked.
+
 ## Known limits of the method, which the tool shows rather than hides
 
 - CEA: "If the data is not log-normal, the IEEE 2.5β method is not advisable," and a small utility's data generally will not pass a normality test. One of CEA's own example utilities recorded zero major event days in a year where 2.3 were expected.

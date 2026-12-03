@@ -1,6 +1,6 @@
 export default {
   id: 'reliability.outage-log.indices',
-  version: '0.1.0',
+  version: '0.2.0',
   title: 'Reliability indices',
   purpose: 'The reliability indices you report, from your own outage log, with every exclusion shown.',
   archetype: 'calculator',
@@ -38,8 +38,14 @@ export default {
   related: [],
   handoffs: [{ label: 'Form EIA-861 instructions (EIA)', url: 'https://www.eia.gov/survey/form/eia_861/instructions.pdf' }],
   stability: 'experimental',
-  validation: { level: 1, evidence: [{ kind: 'own-examples', summary: 'The spec\'s 1.5 interruptions, 200.0 minutes, 133.33 minutes per interrupted customer, and 99.9619% availability pass, and the momentary split.' }] },
-  toRaise: 'Reproducing a published worked example of the sustained indices to its printed precision would raise it to cross-checked.',
+  validation: {
+    level: 2,
+    evidence: [
+      { kind: 'own-examples', summary: 'The spec\'s 1.5 interruptions, 200.0 minutes, 133.33 minutes per interrupted customer, and 99.9619% availability pass, and the momentary split.' },
+      { kind: 'published-example', path: 'verify/reference/ieee-boston-worked-indices.json', summary: 'The IEEE Boston PES tutorial\'s two worked examples, one feeder\'s four interruptions and then four feeders, reproduce the SAIFI, SAIDI and CAIDI the slides print, each at the precision it is printed at (2.02, 159, 79 and 1.10, 66, 60).' },
+    ],
+  },
+  toRaise: 'Three recorded cases where a utility\'s filed indices were reproduced from its own outage log would raise it to field-verified.',
   screeningLabel: 'You are responsible for what you file; this computes the indices from the log you give it.',
   limitations: [
     'Indices counting how often each customer was interrupted need per-customer records an event log does not hold; they are reported as unavailable, never estimated.',
