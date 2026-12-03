@@ -1,5 +1,7 @@
 # Weekly canary on the floating runner label (platform/automation): sees an
-# upcoming runner image change before it reaches the pinned jobs.
+# upcoming runner image change before it reaches the pinned jobs, and exercises
+# the research archive's deposit interface against its sandbox (trust design D2)
+# so a broken token or a changed API surfaces before a real deposit is due.
 name: canary
 
 on:
@@ -24,6 +26,12 @@ jobs:
         run: node verify/node-floor.mjs
       - name: Tests
         run: npm test
+      - name: Exercise the archive's deposit interface against its sandbox
+        continue-on-error: true  # a sandbox outage is reported on the health record, not a build failure
+        run: node pipeline/archive-canary.mjs
+        env:
+          ZENODO_SANDBOX_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}
+          ZENODO_SANDBOX_RECORD: ${{ vars.ZENODO_SANDBOX_RECORD }}
       - name: Record the run
         run: |
           node pipeline/record-run.mjs canary

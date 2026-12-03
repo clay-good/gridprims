@@ -37,13 +37,18 @@ export function libraryList({ datasets, entries, i18n }) {
   })}</ul>`;
 }
 
-/** A citation naming the publisher first, then gridprims as the redistributor, with the version and checksum. */
-export function citation(m, sha, { t, date }) {
-  return t('library.cite', { publisher: m.publisher, title: m.title, period: periods(m), asOf: date(m.asOf), version: m.version, sha, url: `${ORIGIN}/data/${m.dataset}/${m.version}/` });
+/**
+ * A citation naming the publisher first, then gridprims as the redistributor, with the version
+ * and checksum. Once the version is in the research archive the citation carries that version's
+ * persistent identifier, never the series identifier alone (trust/data-continuity).
+ */
+export function citation(m, sha, { t, date }, deposit = null) {
+  const base = t('library.cite', { publisher: m.publisher, title: m.title, period: periods(m), asOf: date(m.asOf), version: m.version, sha, url: `${ORIGIN}/data/${m.dataset}/${m.version}/` });
+  return deposit?.version?.doi ? `${base} ${t('library.citeDoi', { doi: deposit.version.doi })}` : base;
 }
 
-/** The library parts of a dataset page. @param {{manifest: any, entry: any, versions: any[], shas: Record<string, string>, i18n: any}} p */
-export function libraryParts({ manifest: m, entry, versions, shas, i18n }) {
+/** The library parts of a dataset page. @param {{manifest: any, entry: any, versions: any[], shas: Record<string, string>, i18n: any, deposit?: any}} p */
+export function libraryParts({ manifest: m, entry, versions, shas, i18n, deposit = null }) {
   const { t, date } = i18n;
   const change = (c) => (c.first ? t('library.first') : t('library.changes', { from: c.from, added: whole(c.added), removed: whole(c.removed), changed: whole(c.changed) }));
   return {
@@ -56,7 +61,14 @@ ${tb.changes?.by?.length ? html`<ul data-revised-by>${tb.changes.by.map((g) => h
     urls: html`<h3>${t('library.urlsTitle')}</h3>
 <p class="mono">${t('library.urls', { permanent: `/data/${m.dataset}/${m.version}/<file>`, latest: `/data/${m.dataset}/latest/<file>` })}</p>
 <p>${t('library.urlsNote')} <a href="/developers/#data-api">${t('library.urlsDocs')}</a></p>`,
-    cite: html`<h3>${t('library.citeTitle')}</h3><pre class="mono report-preview" data-citation>${citation(m, shas[m.version], i18n)}</pre>`,
+    cite: html`<h3>${t('library.citeTitle')}</h3><pre class="mono report-preview" data-citation>${citation(m, shas[m.version], i18n, deposit)}</pre>`,
+    // Both identifiers the archive mints: one for the series, one for this version.
+    archive: html`<h3>${t('library.archiveTitle')}</h3>${deposit?.series?.doi || deposit?.version?.doi
+      ? html`<dl class="facts mono" data-archive-dois>
+    <div><dt>${t('library.archiveSeries')}</dt><dd>${deposit.series?.url ? html`<a href="${deposit.series.url}">${deposit.series.doi}</a>` : deposit.series?.doi ?? ''}</dd></div>
+    <div><dt>${t('library.archiveVersion')}</dt><dd>${deposit.version?.url ? html`<a href="${deposit.version.url}">${deposit.version.doi}</a>` : deposit.version?.doi ?? ''}</dd></div>
+  </dl>${deposit.version?.bundled ? html`<p class="unit-hint">${t('library.archiveBundled', { files: deposit.version.files })}</p>` : ''}`
+      : html`<p class="unit-hint" data-archive-pending>${t(deposit?.pending ? 'library.archivePending' : 'library.archiveNone')}</p>`}`,
     versions: html`<section><h2>${t('library.versions')}</h2>
 <div class="table-wrap"><table><caption>${t('library.versions')}</caption>
 <thead><tr><th scope="col">${t('library.version')}</th><th scope="col">${t('library.period')}</th><th scope="col">${t('library.retrieved')}</th><th scope="col">${t('library.manifest')}</th></tr></thead>

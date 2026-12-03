@@ -89,7 +89,12 @@ export function buildLedger({ datasets, health = null, replies = [], generatedAt
     counts: { tracked: rows.length, current: count('current'), due: count('due'), late: count('late'), discontinued: count('discontinued') },
     graceDays: GRACE_DAYS,
     rows, automation,
-    deposits: { last: health?.deposits?.last ?? null, restoreTest: health?.deposits?.restoreTest ?? null },
+    // The archive's side: the last deposit, how many version records exist, and every
+    // version still "archive pending", which is the gap this page is meant to show.
+    deposits: {
+      last: health?.deposits?.last ?? null, restoreTest: health?.deposits?.restoreTest ?? null,
+      records: health?.deposits?.records ?? 0, pending: health?.deposits?.pending ?? [], canary: health?.deposits?.canary ?? null,
+    },
     deadLinks: dead, linksChecked: (health?.links ?? []).length,
   };
 }

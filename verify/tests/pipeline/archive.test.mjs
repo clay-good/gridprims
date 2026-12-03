@@ -1,0 +1,270 @@
+// Depositing every permanent dataset version to the public research archive
+// (add-trust-and-continuity task 3.1, trust/data-continuity): the deposit is
+// part of the run that cuts the version, both identifiers are recorded, a
+// version too large for one record is bundled with a manifest, an unreachable
+// archive leaves the version "archive pending" and the next run retries, the
+// sandbox canary exercises the interface, and an archive with no interface is
+// best-effort.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { join } from 'node:path';
+import {
+  ARCHIVES, FILES_PER_RECORD, archiveStatus, bundleFiles, canary, depositPending, depositSummary,
+  depositVersion, depositsPath, readDeposits, tarGz, versionFiles, zenodo,
+} from '../../../pipeline/lib/archive.mjs';
+import { fakeZenodo } from '../../fixtures/zenodo.mjs';
+import { tempDir } from '../../lib/temp.mjs';
+import { scheduledRun } from '../../../pipeline/scheduled.mjs';
+import { runCanary } from '../../../pipeline/archive-canary.mjs';
+import { readHealth } from '../../../pipeline/lib/health.mjs';
+import { buildLedger } from '../../../core/lib/ledger.mjs';
+import entry from '../../../pipeline/registry/eia-861.mjs';
+import { eia861Zip, smallTables } from '../../fixtures/data/eia-861/workbook.mjs';
+
+const at = (iso) => () => new Date(iso);
+const bytes = (s) => new TextEncoder().encode(s);
+
+/** A built dataset version on disk: a manifest and some shards. */
+function builtVersion({ dataset = 'eia-861', version = '2026-11', shards = 2 } = {}) {
+  const root = tempDir('gridprims-archive-');
+  const dir = join(root, 'data', dataset, version);
+  mkdirSync(join(dir, 'sales'), { recursive: true });
+  const manifest = {
+    dataset, version, title: 'Annual Electric Power Industry Report', publisher: 'U.S. Energy Information Administration',
+    sourceUrl: 'https://www.eia.gov/electricity/data/eia861/', license: 'public-domain', asOf: '2026-10-07', retrieved: '2026-11-04',
+    tables: [{ name: 'sales', dataPeriod: '2025', rows: 12 }],
+  };
+  writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+  for (let i = 0; i < shards; i += 1) writeFileSync(join(dir, 'sales', `S${i}.bin`), bytes(`shard ${i}`));
+  return { root, dir, dataset, version, manifest };
+}
+
+const archiveOf = (fake, o = {}) => zenodo({ token: 'test-token', base: fake.base, fetch: fake, ...o });
+
+test('deposit is part of the run: the version is published to the archive with a series and a version identifier', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const fake = fakeZenodo();
+  const r = await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+
+  assert.match(r.doi, /^10\.5072\/zenodo\.\d+$/);
+  assert.notEqual(r.doi, r.seriesDoi, 'the version identifier is not the series identifier');
+  const d = readDeposits(root);
+  assert.equal(d.versions[dataset][version].doi, r.doi);
+  assert.equal(d.series[dataset].doi, r.seriesDoi);
+  assert.equal(d.versions[dataset][version].depositedAt, '2026-11-04T09:17:00.000Z');
+  assert.deepEqual(d.pending, []);
+  // Every file of the version, and the manifest naming them, reached the archive, published.
+  const record = fake.published().at(-1);
+  assert.deepEqual([...record.files.keys()].sort(), ['bundle-manifest.json', 'manifest.json', 'sales/S0.bin', 'sales/S1.bin']);
+  assert.ok(record.metadata.title.includes('2026-11'), 'the record names the version');
+
+  // A second deposit of the same version is not repeated.
+  const again = await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-05T09:17:00Z') });
+  assert.equal(again.already, true);
+  assert.equal(fake.published().length, 1);
+});
+
+test('the next version is a new version of the same series, holding only its own files', async () => {
+  const first = builtVersion();
+  const fake = fakeZenodo();
+  const one = await depositVersion({ ...first, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+
+  const dir2 = join(first.root, 'data', first.dataset, '2026-12');
+  mkdirSync(join(dir2, 'sales'), { recursive: true });
+  writeFileSync(join(dir2, 'manifest.json'), readFileSync(join(first.dir, 'manifest.json'), 'utf8').replace('2026-11', '2026-12'));
+  writeFileSync(join(dir2, 'sales', 'S0.bin'), bytes('shard 0 revised'));
+  const two = await depositVersion({ root: first.root, dataset: first.dataset, version: '2026-12', dir: dir2, archive: archiveOf(fake), now: at('2026-12-04T09:17:00Z') });
+
+  assert.notEqual(two.doi, one.doi, 'each version gets its own identifier');
+  assert.equal(two.seriesDoi, one.seriesDoi, 'the series identifier stays the same');
+  assert.ok(fake.calls.some((c) => /actions\/newversion$/.test(c)), 'the second deposit is a new version of the first record');
+  const record = fake.published().at(-1);
+  assert.deepEqual([...record.files.keys()].sort(), ['bundle-manifest.json', 'manifest.json', 'sales/S0.bin'], 'the inherited S1 shard was dropped');
+});
+
+test('a version with more files than one record accepts is bundled, with a manifest listing what each bundle contains', () => {
+  const files = Array.from({ length: 240 }, (_, i) => ({ name: `sales/S${i}.bin`, bytes: bytes(`shard ${i}`) }));
+  const { files: out, manifest } = bundleFiles(files);
+
+  assert.ok(out.length <= FILES_PER_RECORD, `${out.length} files is within the archive's ${FILES_PER_RECORD} per record`);
+  assert.equal(manifest.bundled, true);
+  assert.equal(out.at(-1).name, 'bundle-manifest.json');
+  const named = manifest.bundles.flatMap((b) => b.files.map((f) => f.name));
+  assert.deepEqual(named.sort(), files.map((f) => f.name).sort(), 'the manifest accounts for every file');
+  for (const b of manifest.bundles) assert.ok(b.sha256.length === 64 && b.bytes > 0, `${b.name} carries its size and checksum`);
+  // A bundle is a real tar.gz holding the files the manifest says it holds.
+  const first = out[0];
+  const tar = gunzipSync(first.bytes);
+  const name = new TextDecoder().decode(tar.subarray(0, 100)).replace(/\0.*$/, '');
+  assert.equal(name, manifest.bundles[0].files[0].name);
+  assert.ok(bundleFiles(files.slice(0, 20)).manifest.bundled === false, 'a version that fits is not bundled');
+});
+
+test('tarGz is reproducible, so the same files bundle to the same bytes', () => {
+  const files = [{ name: 'a.bin', bytes: bytes('x') }, { name: 'b/c.bin', bytes: bytes('yy') }];
+  assert.deepEqual(tarGz(files), tarGz(files));
+});
+
+test('archive unreachable: the version is marked archive pending, the ledger shows the gap, and the next run retries', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const down = fakeZenodo({ fail: () => 503 });
+  const r = await depositVersion({ root, dataset, version, dir, archive: archiveOf(down), now: at('2026-11-04T09:17:00Z') });
+
+  assert.ok(r.pending, 'nothing throws: no release waits on an archive');
+  assert.match(r.pending.reason, /HTTP 503/);
+  assert.equal(r.pending.since, '2026-11-04T09:17:00.000Z');
+  const gap = depositSummary(readDeposits(root));
+  assert.equal(gap.last, null);
+  assert.deepEqual(gap.pending.map((p) => `${p.dataset} ${p.version}`), [`${dataset} ${version}`]);
+
+  // The next scheduled run retries it, and the gap closes.
+  const up = fakeZenodo();
+  const retried = await depositPending({ root, archive: archiveOf(up), dataDir: join(root, 'data'), now: at('2026-11-05T09:17:00Z') });
+  assert.equal(retried.length, 1);
+  assert.match(retried[0].doi, /^10\.5072/);
+  assert.deepEqual(readDeposits(root).pending, []);
+  assert.equal(depositSummary(readDeposits(root)).last, '2026-11-05');
+});
+
+test('a pending deposit that keeps failing keeps the date it first failed and counts its attempts', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const down = fakeZenodo({ fail: () => 500 });
+  await depositVersion({ root, dataset, version, dir, archive: archiveOf(down), now: at('2026-11-04T09:17:00Z') });
+  await depositPending({ root, archive: archiveOf(down), dataDir: join(root, 'data'), now: at('2026-11-05T09:17:00Z') });
+  const [p] = readDeposits(root).pending;
+  assert.equal(p.since, '2026-11-04T09:17:00.000Z');
+  assert.equal(p.last, '2026-11-05T09:17:00.000Z');
+  assert.equal(p.attempts, 2);
+});
+
+test('without a token the deposit is pending, not a failure, so a laptop run still cuts the version', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const r = await depositVersion({ root, dataset, version, dir, archive: zenodo({ token: '', fetch: fakeZenodo() }), now: at('2026-11-04T09:17:00Z') });
+  assert.match(r.pending.reason, /no archive token/);
+});
+
+test('deposit canary: a new version of a sandbox test record, and a failure reported before a real deposit is due', async () => {
+  const { root } = builtVersion();
+  const fake = fakeZenodo();
+  // Seed a published sandbox record for the canary to version.
+  const seed = await zenodo({ token: 't', base: fake.base, fetch: fake }).createDraft({ title: 'canary' });
+  await zenodo({ token: 't', base: fake.base, fetch: fake }).publish(seed.id);
+
+  const ok = await canary({ root, archive: archiveOf(fake, { sandbox: true }), recordId: seed.id, now: at('2026-11-06T05:41:00Z') });
+  assert.deepEqual([ok.ok, ok.sandbox], [true, true]);
+  assert.equal(readDeposits(root).canary.at, '2026-11-06T05:41:00.000Z');
+  const published = fake.published().at(-1);
+  assert.ok([...published.files.keys()].some((n) => n.startsWith('canary-')), 'the canary wrote a file and published');
+
+  const broken = await canary({ root, archive: archiveOf(fakeZenodo({ fail: () => 401 }), { sandbox: true }), recordId: seed.id, now: at('2026-11-13T05:41:00Z') });
+  assert.equal(broken.ok, false);
+  assert.match(broken.reason, /HTTP 401/);
+  assert.equal(readDeposits(root).canary.ok, false, 'the failure is published, not swallowed');
+
+  const unconfigured = await canary({ root, archive: archiveOf(fakeZenodo(), { sandbox: true }), recordId: '', now: at('2026-11-20T05:41:00Z') });
+  assert.match(unconfigured.reason, /no sandbox test record/);
+});
+
+test('an archive with no deposit interface is best-effort, and an annual deposit over 13 months old is overdue', () => {
+  const now = Date.parse('2026-12-03T00:00:00Z');
+  const status = archiveStatus({ archives: { zenodo: { lastDeposit: '2026-11-04T00:00:00Z' }, datalumos: { lastDeposit: '2025-09-01T00:00:00Z' } } }, now);
+
+  const zen = status.find((a) => a.id === 'zenodo');
+  assert.deepEqual([zen.automatic, zen.overdue], [true, false]);
+  const dl = status.find((a) => a.id === 'datalumos');
+  assert.deepEqual([dl.automatic, dl.overdue], [false, true], 'a best-effort deposit 15 months old shows as overdue');
+  const sh = status.find((a) => a.id === 'software-heritage');
+  assert.deepEqual([sh.automatic, sh.lastDeposit, sh.overdue], [false, null, true]);
+  assert.ok(ARCHIVES.filter((a) => a.automatic).length >= 1 && ARCHIVES.some((a) => !a.automatic), 'the list says which are automatic and which are not');
+});
+
+test('versionFiles reads every file of a built version by its path inside the version folder', () => {
+  const { dir } = builtVersion({ shards: 3 });
+  assert.deepEqual(versionFiles(dir).map((f) => f.name), ['manifest.json', 'sales/S0.bin', 'sales/S1.bin', 'sales/S2.bin']);
+});
+
+test('the deposit record is written where the site build and the ledger read it', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  await depositVersion({ root, dataset, version, dir, archive: archiveOf(fakeZenodo()), now: at('2026-11-04T09:17:00Z') });
+  assert.equal(depositsPath(root), join(root, 'data/archive/deposits.json'));
+  assert.ok(JSON.parse(readFileSync(depositsPath(root), 'utf8')).versions[dataset][version].doi);
+});
+
+// ---------------------------------------------------------------------------
+// The whole scheduled run: the deposit happens on the run that cuts the version.
+
+test('a scheduled run that cuts a version deposits it in the same run, and the health record carries both identifiers', async () => {
+  const r = tempDir('gridprims-root-');
+  mkdirSync(join(r, 'data/health'), { recursive: true });
+  const url = 'https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip';
+  const site = async (u, init = {}) => (u === url
+    ? new Response(init.method === 'HEAD' ? null : eia861Zip(), { status: 200, headers: { 'content-length': '1', 'last-modified': 'Wed, 07 Oct 2026 13:48:05 GMT' } })
+    : new Response('not found', { status: 404 }));
+  const entries = { 'eia-861': { ...entry, tables: smallTables(entry), vintages: { 2025: { url, asOf: '2026-10-07', sha256: null } }, releaseWatch: entry.releaseWatch } };
+  const host = { available: false };
+  const fake = fakeZenodo();
+
+  const run = await scheduledRun('refresh-data', {
+    root: r, outDir: join(r, 'data'), datasets: ['eia-861'], entries, host, fetch: site,
+    archive: archiveOf(fake), now: at('2026-10-31T09:17:00Z'),
+  });
+  assert.equal(run.datasets[0].refreshed, true);
+  assert.match(run.datasets[0].archive.doi, /^10\.5072/);
+  const h = readHealth(r);
+  assert.equal(h.deposits.records, 1);
+  assert.equal(h.deposits.last, '2026-10-31');
+  assert.deepEqual(h.deposits.pending, []);
+  assert.ok(fake.published().length === 1, 'exactly one record was published');
+
+  // The data ledger shows what the archive holds, and shows no gap.
+  const ledger = buildLedger({ datasets: [{ id: 'eia-861', title: 'EIA-861', publisher: 'EIA', sourceUrl: url, cadence: { every: 'year' }, asOf: '2026-10-07' }], health: h, generatedAt: h.generatedAt, contact: 'x' });
+  assert.equal(ledger.deposits.records, 1);
+  assert.deepEqual(ledger.deposits.pending, []);
+});
+
+test('the archive being down does not fail the run: the version ships, the gap is published, and the next run deposits it', async () => {
+  const r = tempDir('gridprims-root-');
+  mkdirSync(join(r, 'data/health'), { recursive: true });
+  const url = 'https://www.eia.gov/electricity/data/eia861/zip/f8612025.zip';
+  const site = async (u, init = {}) => (u === url
+    ? new Response(init.method === 'HEAD' ? null : eia861Zip(), { status: 200, headers: { 'content-length': '1', 'last-modified': 'Wed, 07 Oct 2026 13:48:05 GMT' } })
+    : new Response('not found', { status: 404 }));
+  const entries = { 'eia-861': { ...entry, tables: smallTables(entry), vintages: { 2025: { url, asOf: '2026-10-07', sha256: null } }, releaseWatch: entry.releaseWatch } };
+  const opts = { root: r, outDir: join(r, 'data'), datasets: ['eia-861'], entries, host: { available: false }, fetch: site };
+
+  const down = await scheduledRun('refresh-data', { ...opts, archive: archiveOf(fakeZenodo({ fail: () => 503 })), now: at('2026-10-31T09:17:00Z') });
+  assert.equal(down.datasets[0].refreshed, true, 'the version is still cut and served');
+  assert.equal(down.datasets[0].archive.pending, true);
+  assert.ok(down.notes.some((n) => /archive pending/.test(n)));
+  const gap = readHealth(r).deposits;
+  assert.deepEqual(gap.pending.map((p) => p.version), ['2026-10']);
+  assert.equal(gap.last, null);
+
+  const up = await scheduledRun('refresh-data', { ...opts, archive: archiveOf(fakeZenodo()), now: at('2026-10-31T21:17:00Z') });
+  assert.equal(up.datasets[0].refreshed, false, 'nothing new to refresh');
+  assert.deepEqual(readHealth(r).deposits.pending, [], 'the pending deposit was retried on the next schedule');
+  assert.equal(readHealth(r).deposits.last, '2026-10-31');
+  assert.ok(!up.notes.some((n) => /archive pending/.test(n)));
+});
+
+test('the canary run publishes its result on the health record, and a failure is a note there', async () => {
+  const r = tempDir('gridprims-root-');
+  mkdirSync(join(r, 'data/health'), { recursive: true });
+  const fake = fakeZenodo();
+  const client = archiveOf(fake, { sandbox: true });
+  const seed = await client.createDraft({ title: 'canary' });
+  await client.publish(seed.id);
+
+  const ok = await runCanary({ root: r, archive: client, now: at('2026-11-06T05:41:00Z'), recordId: seed.id });
+  assert.equal(ok.ok, true);
+  assert.equal(readHealth(r).deposits.canary.at, '2026-11-06T05:41:00.000Z');
+
+  const bad = await runCanary({ root: r, archive: archiveOf(fakeZenodo({ fail: () => 500 }), { sandbox: true }), now: at('2026-11-13T05:41:00Z'), recordId: seed.id });
+  assert.equal(bad.ok, false);
+  const h = readHealth(r);
+  assert.equal(h.deposits.canary.ok, false);
+  assert.ok(h.runs[0].notes.some((n) => /sandbox deposit canary failed/.test(n)));
+});

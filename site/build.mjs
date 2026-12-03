@@ -42,6 +42,7 @@ import { serviceWorkerSource } from './sw.mjs';
 import { securityTxt } from './security-txt.mjs';
 import { plantPages } from './entities/plants.mjs';
 import { postureOf } from '../pipeline/lib/registry.mjs';
+import { archiveStatus, readDeposits } from '../pipeline/lib/archive.mjs';
 import { plantPage, plantPath } from './templates/plant.mjs';
 import { utilityPages } from './entities/utilities.mjs';
 import { utilityPage, utilityPath } from './templates/utility.mjs';
@@ -234,7 +235,9 @@ export async function build(opts = {}) {
   write('/sources/', sourcesPage({ tools: TOOLS, datasets, i18n }));
   write('/review-status/', reviewPage({ tools: TOOLS, signoffs, i18n }));
   write('/terms/', termsPage({ i18n }));
-  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim() }));
+  // What the research archive holds, as the last pipeline run left it (trust/data-continuity).
+  const deposits = readDeposits(ROOT);
+  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits }));
   for (const id of existsSync(join(ROOT, 'data')) ? readdirSync(join(ROOT, 'data')) : []) {
     const cur = join(ROOT, 'data', id, 'current.json');
     if (!existsSync(cur)) continue;
@@ -246,7 +249,8 @@ export async function build(opts = {}) {
     // Every version folder, newest first, with its manifest's checksum for the citation.
     const versions = readdirSync(join(ROOT, 'data', id), { withFileTypes: true }).filter((d) => d.isDirectory() && /^\d{4}-\d{2}$/.test(d.name)).map((d) => d.name).sort().reverse();
     const shas = Object.fromEntries(versions.map((v) => [v, sha256(readFileSync(join(ROOT, 'data', id, v, 'manifest.json')))]));
-    write(`/data/${id}/`, datasetPage({ manifest: { ...JSON.parse(readFileSync(join(ROOT, 'data', id, version, 'manifest.json'), 'utf8')), cadence: entry.cadence }, i18n, posture, termsRow, takedown: entry.takedown, entry, shas,
+    const deposit = { series: deposits.series[id] ?? null, version: deposits.versions[id]?.[version] ?? null, pending: (deposits.pending ?? []).some((p) => p.dataset === id && p.version === version) };
+    write(`/data/${id}/`, datasetPage({ manifest: { ...JSON.parse(readFileSync(join(ROOT, 'data', id, version, 'manifest.json'), 'utf8')), cadence: entry.cadence }, i18n, posture, termsRow, takedown: entry.takedown, entry, shas, deposit,
       versions: versions.map((v) => JSON.parse(readFileSync(join(ROOT, 'data', id, v, 'manifest.json'), 'utf8'))) }));
     // Each version's diff against the one before, kept for every version we hold.
     for (const v of versions) {

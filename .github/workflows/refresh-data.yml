@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # commit the refreshed snapshot and the health record
+  contents: write  # commit the refreshed snapshot, the deposit record, and the health record
   issues: write    # open an issue when a validator fails
   actions: write   # re-enable workflows the host disabled for inactivity
 
@@ -34,6 +34,9 @@ jobs:
         run: node pipeline/scheduled.mjs refresh-data
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          # The research archive deposit (trust design D2). Without it the version still ships,
+          # marked "archive pending", and the next run retries.
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           # EIA-930's monthly version holds about five million hourly rows, and the previous version's, at once.
           NODE_OPTIONS: --max-old-space-size=12288
       - name: Rebuild the cross-source join report

@@ -1,0 +1,88 @@
+// What the pages say about the research archive (add-trust-and-continuity task
+// 3.1, trust/data-continuity): a dataset page shows the series identifier and
+// this version's, the citation carries the version identifier and never the
+// series alone, a version the archive has not taken yet says so and says the
+// run retries, and the continuity page names which archives are automatic,
+// which are best-effort, and when each last took a deposit.
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../../pipeline/run.mjs';
+import { citation, libraryParts } from '../../../site/templates/library.mjs';
+import { continuityPage } from '../../../site/templates/pages.mjs';
+import { archiveStatus } from '../../../pipeline/lib/archive.mjs';
+import { createI18n } from '../../../site/lib/i18n.mjs';
+import strings from '../../../site/strings/en-US.mjs';
+
+const i18n = createI18n(strings, 'en-US');
+const plain = (h) => String(h).replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+const manifest = {
+  dataset: 'eia-861', version: '2026-11', title: 'Annual Electric Power Industry Report', publisher: 'U.S. Energy Information Administration',
+  sourceUrl: 'https://www.eia.gov/electricity/data/eia861/', license: 'public-domain', asOf: '2026-10-07', retrieved: '2026-11-04',
+  generatedAt: '2026-11-04T00:00:00Z', cadence: { every: 'year' }, terms: { url: 'https://www.eia.gov/about/copyrights_reuse.php', captured: '2026-11-04' },
+  raw: [], tables: [{ name: 'sales', title: 'Sales', dataPeriod: '2025', rows: 12, license: 'public-domain', credits: [], shards: [], download: null, changes: { first: true } }],
+};
+const deposit = {
+  series: { archive: 'zenodo', doi: '10.5281/zenodo.4242', url: 'https://zenodo.org/records/4243/latest' },
+  version: { archive: 'zenodo', doi: '10.5281/zenodo.4243', url: 'https://zenodo.org/records/4243', depositedAt: '2026-11-04T09:17:00Z', bundled: false, files: 4 },
+};
+const parts = (d) => libraryParts({ manifest, entry: null, versions: [manifest], shas: { '2026-11': 'a'.repeat(64) }, i18n, deposit: d });
+
+test('a citation carries this version’s identifier, not the series identifier alone', () => {
+  const cited = citation(manifest, 'a'.repeat(64), i18n, deposit);
+  assert.match(cited, /Version DOI: https:\/\/doi\.org\/10\.5281\/zenodo\.4243$/);
+  assert.ok(!cited.includes('zenodo.4242'), 'the series identifier is not what a reader is told to cite');
+  assert.ok(!citation(manifest, 'a'.repeat(64), i18n, null).includes('Version DOI'), 'before a deposit there is no identifier to give');
+});
+
+test('the dataset page shows both identifiers, each linked to its record', () => {
+  const html = String(parts(deposit).archive);
+  assert.match(html, /data-archive-dois/);
+  assert.match(html, /<a href="https:\/\/zenodo\.org\/records\/4243\/latest">10\.5281\/zenodo\.4242<\/a>/);
+  assert.match(html, /<a href="https:\/\/zenodo\.org\/records\/4243">10\.5281\/zenodo\.4243<\/a>/);
+  assert.match(plain(html), /Dataset series .* This version/);
+});
+
+test('a bundled version says so, with how many bundles and that a manifest names what is in each', () => {
+  const html = plain(String(parts({ ...deposit, version: { ...deposit.version, bundled: true, files: 100 } }).archive));
+  assert.match(html, /holds more files than one archive record accepts, so it is deposited as 100 bundles with a manifest naming what each one contains/);
+});
+
+test('a version the archive has not taken yet says the next run retries, and points at the ledger', () => {
+  const pending = plain(String(parts({ series: null, version: null, pending: true }).archive));
+  assert.match(pending, /not in the research archive yet/);
+  assert.match(pending, /the next scheduled run retries the deposit, and the data ledger shows the gap/);
+  assert.match(plain(String(parts(null).archive)), /No archive deposit for this version yet\./);
+});
+
+const node = readFileSync(join(ROOT, '.node-version'), 'utf8').trim();
+const page = (deposits, now, datasets = []) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits }));
+
+test('the continuity page says which archives are automatic, which are best-effort, and when each last took a deposit', () => {
+  const html = page({ archives: { zenodo: { lastDeposit: '2026-11-04T09:17:00Z' }, datalumos: { lastDeposit: '2026-10-01T00:00:00Z' } }, series: {}, versions: {} }, Date.parse('2026-12-03T00:00:00Z'));
+  const row = (id) => plain(html.split(`data-archive="${id}"`)[1].split('</tr>')[0]);
+  assert.match(row('zenodo'), /Zenodo every dataset version Automatic Nov 4, 2026/);
+  assert.match(row('datalumos'), /DataLumos \(ICPSR\) .* Best-effort \(no deposit interface\) Oct 1, 2026/);
+  assert.match(row('software-heritage'), /Best-effort \(no deposit interface\) None yet/);
+  assert.ok(!row('zenodo').includes('Overdue'), 'the primary archive is deposited to on every version, not annually');
+  assert.match(plain(html), /nothing in a release waits on it, and nobody is obliged to do it by hand/);
+});
+
+test('an annual deposit more than 13 months old is shown as overdue', () => {
+  const html = page({ archives: { datalumos: { lastDeposit: '2025-09-01T00:00:00Z' } }, series: {}, versions: {} }, Date.parse('2026-12-03T00:00:00Z'));
+  const row = html.split('data-archive="datalumos"')[1].split('</tr>')[0];
+  assert.match(row, /data-overdue/);
+  assert.match(plain(row), /Overdue/);
+});
+
+test('the continuity page gives each dataset’s archive identifiers, so a reviver can fetch that release’s inputs', () => {
+  const html = page({
+    archives: {}, series: { 'eia-861': { doi: '10.5281/zenodo.4242' } },
+    versions: { 'eia-861': { '2026-10': { doi: '10.5281/zenodo.4240' }, '2026-11': { doi: '10.5281/zenodo.4243' } } },
+  }, Date.parse('2026-12-03T00:00:00Z'), [manifest]);
+  assert.match(html, /data-archive-doi="eia-861"/);
+  assert.match(plain(html), /Archive identifiers: series 10\.5281\/zenodo\.4242, this version 10\.5281\/zenodo\.4243\./);
+});

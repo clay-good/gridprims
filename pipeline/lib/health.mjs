@@ -22,7 +22,7 @@ export function readHealth(root) {
 /**
  * Record one run and republish the record.
  * @param {string} root
- * @param {{workflow: string, started: string, finished: string, ok: boolean, datasets?: Array<{id: string, checked: boolean, refreshed: boolean, version?: string, posture?: string, failure?: string}>, links?: any[], enabledEvents?: string[], notes?: string[]}} run
+ * @param {{workflow: string, started: string, finished: string, ok: boolean, datasets?: Array<{id: string, checked: boolean, refreshed: boolean, version?: string, posture?: string, failure?: string}>, links?: any[], enabledEvents?: string[], notes?: string[], deposits?: any}} run
  */
 export function recordRun(root, run) {
   const h = readHealth(root);
@@ -61,6 +61,9 @@ export function recordRun(root, run) {
     h.datasets = [...h.datasets.filter((x) => x.id !== d.id), row].sort((a, b) => a.id.localeCompare(b.id));
     if (d.release) row.lastRelease = d.release;
   }
+  // What the archive holds, as the last run left it: the last deposit, the record count,
+  // every version still "archive pending", and the sandbox canary.
+  if (run.deposits) h.deposits = { ...(h.deposits ?? {}), ...run.deposits };
   // Curated datasets a watch checks: which of their parts now read "needs review", for the chip on a result.
   if (run.curated) h.curated = { ...(h.curated ?? {}), ...run.curated };
   // Each link keeps when it was checked and when it last worked, so a dead citation shows how long it has been gone.

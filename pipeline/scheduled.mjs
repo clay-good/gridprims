@@ -1,7 +1,8 @@
 // One scheduled run (platform/automation): re-enable any workflow the host
 // disabled, check each of this workflow's datasets and refresh what changed,
-// open an issue for each failure, and republish the health record. The same
-// script runs on a laptop; only the credentials differ.
+// deposit every version it cuts to the public research archive, open an issue
+// for each failure, and republish the health record. The same script runs on a
+// laptop; only the credentials differ.
 //   node pipeline/scheduled.mjs refresh-data
 
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,17 +11,19 @@ import { fileURLToPath } from 'node:url';
 import { checkDataset } from './check.mjs';
 import { readHealth, recordRun } from './lib/health.mjs';
 import { github } from './lib/github.mjs';
+import { depositPending, depositSummary, depositVersion, readDeposits, zenodo } from './lib/archive.mjs';
 import { ROOT } from './run.mjs';
 import { stalled, WORKFLOWS } from './workflows.mjs';
 
 /**
  * @param {string} workflowId
- * @param {{root?: string, outDir?: string, fetch?: typeof fetch, host?: ReturnType<typeof github>, now?: () => Date, entries?: Record<string, any>}} [o]
+ * @param {{root?: string, outDir?: string, fetch?: typeof fetch, host?: ReturnType<typeof github>, archive?: ReturnType<typeof zenodo>, now?: () => Date, entries?: Record<string, any>}} [o]
  */
 export async function scheduledRun(workflowId, o = {}) {
   const root = o.root ?? ROOT;
   const now = o.now ?? (() => new Date());
   const host = o.host ?? github();
+  const archive = o.archive ?? zenodo();
   const w = WORKFLOWS.find((x) => x.id === workflowId);
   if (!w) throw new Error(`no workflow ${workflowId}`);
   const started = now().toISOString();
@@ -40,6 +43,12 @@ export async function scheduledRun(workflowId, o = {}) {
     if (host.available) { try { await host.openIssue('Pipeline: the Worker watchdog heartbeat is stale', `The last heartbeat was ${lastBeat}. The Worker's scheduled handler may have stopped; in-host self-heal is still running.`); } catch { /* recorded in notes */ } }
   }
 
+  // A deposit the archive refused earlier is retried on this schedule, before anything new is cut.
+  const dataDir = o.outDir ?? join(root, 'data');
+  for (const retry of await depositPending({ root, archive, dataDir, now })) {
+    if (retry.pending) notes.push(`${retry.dataset} ${retry.version} is still archive pending: ${retry.pending.reason}`);
+  }
+
   const datasets = [];
   for (const id of o.datasets ?? w.datasets) { // tests may limit a run to some datasets
     // Each dataset stands alone: one failing never stops the others.
@@ -55,6 +64,14 @@ export async function scheduledRun(workflowId, o = {}) {
         r.release = url;
       } catch (e) { notes.push(`could not attach the raw ${id} file to a release: ${e.message}`); }
     }
+    // Every permanent version is archived off-site by the run that cut it (trust design D2).
+    if (r.refreshed && r.version) {
+      const dep = await depositVersion({ root, dataset: id, version: r.version, dir: join(dataDir, id, r.version), archive, now });
+      if (dep.pending) {
+        r.archive = { pending: true, reason: dep.pending.reason };
+        notes.push(`${id} ${r.version} is archive pending: ${dep.pending.reason}`);
+      } else r.archive = { doi: dep.doi, recordId: dep.recordId };
+    }
     delete r.raw;
     datasets.push(r);
     // A breaking upstream change pins this dataset only: an issue names the columns and what reads them.
@@ -66,7 +83,7 @@ export async function scheduledRun(workflowId, o = {}) {
     }
   }
   const finished = now().toISOString();
-  const health = recordRun(root, { workflow: workflowId, started, finished, ok: true, datasets, enabledEvents, notes });
+  const health = recordRun(root, { workflow: workflowId, started, finished, ok: true, datasets, enabledEvents, notes, deposits: depositSummary(readDeposits(root)) });
   return { datasets, enabledEvents, notes, health };
 }
 
