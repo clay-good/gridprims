@@ -1,6 +1,6 @@
 # 18. Overhead line design: what the sources allow
 
-Researched 2026-10-31 for `add-overhead-line-checks`; R.24-10-005 rechecked 2026-11-21. **[V]** means checked on the primary page; **[U]** means not yet checked. A [U] fact the site relies on is in the unverified-claim register (`data/curated/claims.mjs`) and in the claims of the manifests that use it.
+Researched 2026-10-31 for `add-overhead-line-checks`; R.24-10-005 rechecked 2026-11-21; RUS 1728F-700 traced through the CFR 2026-12-03. **[V]** means checked on the primary page; **[U]** means not yet checked. A [U] fact the site relies on is in the unverified-claim register (`data/curated/claims.mjs`) and in the claims of the manifests that use it.
 
 ## Codes and their values
 
@@ -25,7 +25,11 @@ Researched 2026-10-31 for `add-overhead-line-checks`; R.24-10-005 rechecked 2026
 | It contains no worked numerical examples and no sag tables, so it cannot supply test fixtures | [V: no "example", "solution", or sag table in the document] | Why the tool's evidence is own-examples |
 | It is a federal work (17 U.S.C. 105), reprints no IEEE or ASCE material, tells readers to buy the NESC, and cites the 2002 edition while saying to use the current one | [V] | Citation |
 | RUS 1724E-150 and 1724E-153 cover pole strength and guys and anchors | [V] | Handoffs; pole loading stays out of scope |
-| RUS Bulletin 1728F-700, incorporated by reference in 7 CFR parts 1728 and 1755, is the strongest public candidate for pole length and class dimensions, but no readable copy could be retrieved | [V, unretrieved] | Task 3.3a: a manual download decides whether pole sizes can ship |
+| 7 CFR 1728.97(a)(21) incorporates "Bulletin 1728F-700, RUS Specification for Wood Poles, Stubs and Anchor Logs (April 18, 2022)" for §§ 1728.98 and 1728.202, and 7 CFR 1755.97(b)(13) incorporates the same April 18, 2022 bulletin for the telephone program | [V, eCFR read 2026-12-03, title 7 current to 2026-12-01] | Task 3.3a: which document to read, and its date |
+| Neither part reprints any of it: § 1728.201 is the crossarm bulletin and § 1728.202 the inspection bulletin, and neither gives a pole length or class | [V, both sections read] | No pole dimensions are available as federal regulation text |
+| § 1728.97(c) incorporates ANSI O5.2-2020 (glued laminated) and ANSI O5.3-2015 (crossarms), and no part of 1728 incorporates ANSI O5.1, the standard that holds wood pole dimensions by length and class | [V, the whole ANSI paragraph read] | ANSI sells O5.1, so its tables stay out, like the NESC's |
+| The bulletin itself is published on USDA's guidance portal (`https://www.usda.gov/guidance-documents/electric/rus/specification-wood-poles-stubs-and-anchor-logs`, issued April 18, 2022), but both USDA hosts answer an automated request with 403 and a browser offers the PDF only as a download, so its text is still unread | [V, tried 2026-12-03] | Task 3.3a: the by-hand download is still a person's step |
+| So nothing public and republishable gives pole lengths and classes today, and pole sizing stays with the user's own rules; what a downloaded copy would settle is only whether the bulletin restates a length-and-class table of its own instead of pointing at ANSI O5.1 | [V, by the three rows above] | `pole.length-step` and the setting-depth rules are read from the user's file, never shipped |
 | The setting depth "10% of the pole's length plus 2 ft" appears only in utility standards, not in any federal or state source found | [V, searched] | Setting depth comes from the user's rules |
 | Utility joint-use specifications (for example Chelan PUD's) give common practice such as 40 in. from supply to communication | [V on the documents captured for the sample file] | Only as cited example values in the sample standards file |
 
