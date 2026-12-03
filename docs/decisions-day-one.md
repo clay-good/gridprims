@@ -151,13 +151,14 @@ The command index is measured the same way because it is fetched whole the first
 
 ## 9. MCP protocol choices
 
-Checked against the published schemas on 2026-10-30 (committed under `verify/reference/mcp/`): `server/discover` returns `supportedVersions`, `capabilities`, `ttlMs`, and `cacheScope`; every result carries `resultType`; server identity goes in `_meta["io.modelcontextprotocol/serverInfo"]`; error `-32022` carries `data.requested` and `data.supported`.
+Checked against the published schemas on 2026-10-30 and again on 2026-12-03, when the 2026-07-28 copy was refreshed (committed under `verify/reference/mcp/`; `2026-07-28` is still the latest published version, and the schema's only changes were three descriptions): `server/discover` returns `supportedVersions`, `capabilities`, `ttlMs`, and `cacheScope`; every result carries `resultType`; server identity goes in `_meta["io.modelcontextprotocol/serverInfo"]`; error `-32022` carries `data.requested` and `data.supported`.
 
 | Case | Answer |
 |---|---|
 | A request whose `_meta` names an unsupported version | `-32022` listing `2026-07-28`, `2025-11-25`, `2025-06-18` |
 | Legacy `initialize` with an unknown version | The newest legacy version we support, as the legacy versions require of servers |
-| A request with no `_meta` version | Served, so legacy clients keep working after `initialize` |
+| A request with no `_meta` version or no `_meta` capabilities | `-32602` naming the missing keys, since the schema's `RequestMetaObject` requires both on every request; a client that completed the legacy `initialize` is still served without them, which is what being dual-era means |
+| `ping` or `logging/setLevel` from a modern client | `-32601`, with `data.removedIn`: 2026-07-28 removed both, and the log level travels in `_meta` instead. A legacy client still gets an answer |
 | Unknown tool or resource | `-32602` |
 
 ## 10. Reproducing a snapshot from the publisher

@@ -16,7 +16,15 @@ The server SHALL run as `node mcp/server.mjs` over stdio, writing only MCP messa
 - **THEN** every structured result is identical
 
 ### Requirement: Protocol versions
-The server SHALL support MCP `2026-07-28` (per-request `_meta` version, `server/discover`, `resultType` on every result, `ttlMs` and `cacheScope` on list results) and SHALL also answer the legacy `initialize` flow for `2025-11-25` and `2025-06-18`. An unsupported version SHALL return error `-32022` with the supported versions listed.
+The server SHALL support MCP `2026-07-28` (per-request `_meta` version, `server/discover`, `resultType` on every result, `ttlMs` and `cacheScope` on list results) and SHALL also answer the legacy `initialize` flow for `2025-11-25` and `2025-06-18`. An unsupported version SHALL return error `-32022` with the supported versions listed. A request from a client that has not completed the legacy handshake SHALL carry both `_meta` keys the published schema requires, `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`, and the server SHALL answer `-32602` naming any that is missing. The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-32601` to a modern client and SHALL still be answered for a client that completed the legacy handshake.
+
+#### Scenario: A modern request without the required meta
+- **WHEN** a client that has not sent `initialize` makes a request whose `_meta` carries no protocol version or no client capabilities
+- **THEN** the server returns `-32602` naming the missing keys and listing the versions it supports
+
+#### Scenario: A method the modern version removed
+- **WHEN** a modern client calls `ping`
+- **THEN** the server returns `-32601` and says it was removed in `2026-07-28`, while a client that completed the legacy handshake still gets an answer
 
 #### Scenario: Legacy client
 - **WHEN** a client sends `initialize` with version `2025-06-18`

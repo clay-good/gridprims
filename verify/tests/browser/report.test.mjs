@@ -12,6 +12,7 @@ import { createServer } from '../../../mcp/protocol.mjs';
 import { DIR } from '../../fixtures/intake/make.mjs';
 import convert from '../../../core/tools/calc.energy-units.convert/manifest.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { modern } from '../mcp/mcp-helpers.mjs';
 
 const out = await sharedSite();
 const preview = `JSON.parse(document.querySelector('[data-report-preview]').textContent)`;
@@ -74,7 +75,7 @@ for (const kind of ['chrome', 'firefox']) {
     const server = await serveWorker(out);
     const browser = await launch(kind);
     try {
-      const prepared = (await createServer().handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'gridprims_prepare_report', arguments: { tool: 'calc.energy-units.convert', message: 'Coal looks low.' } } })).result.structuredContent;
+      const prepared = (await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_prepare_report', arguments: { tool: 'calc.energy-units.convert', message: 'Coal looks low.' } }))).result.structuredContent;
       await browser.goto(`${server.url}/report/#${prepared.link.split('#')[1]}`);
       await waitFor(browser, `document.querySelector('[data-report-dialog]').open`);
       assert.equal(await browser.evaluate(`document.querySelector('[data-report-agent]').hidden`), false);

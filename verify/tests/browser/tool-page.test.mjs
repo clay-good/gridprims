@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { findBrowser, launch, waitFor } from '../../lib/browser.mjs';
 import { serve } from '../../lib/static-server.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { modern } from '../mcp/mcp-helpers.mjs';
 import { LIGHT, NIGHT } from '../../../site/styles/tokens.mjs';
 
 /** A token's hex as the browser reports it, so the themes cannot drift from tokens.mjs. */
@@ -131,7 +132,7 @@ for (const kind of ['chrome', 'firefox']) {
       })()`);
       let id = 0;
       for (const [i, c] of cases.entries()) {
-        const r = await mcp.handle({ jsonrpc: '2.0', id: ++id, method: 'tools/call', params: { name: 'gridprims_run', arguments: c } });
+        const r = await mcp.handle(modern(++id, 'tools/call', { name: 'gridprims_run', arguments: c }));
         const agent = r.result.structuredContent;
         // A lines tool over MCP moves file text (sources, owners, notes) into source_text, so its wording may
         // differ (agent/mcp-server "Lines file text stays in source_text"); its status and numbers may not.

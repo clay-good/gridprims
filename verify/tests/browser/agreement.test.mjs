@@ -11,6 +11,7 @@ import { serve } from '../../lib/static-server.mjs';
 import { createServer } from '../../../mcp/protocol.mjs';
 import { DIR } from '../../fixtures/intake/make.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { modern } from '../mcp/mcp-helpers.mjs';
 
 const out = await sharedSite();
 const FILES = ['smart-meter-texas.csv', 'conflicting-duplicate.csv', 'dst-fall-back.csv'];
@@ -18,7 +19,7 @@ const ZONE = 'America/Chicago';
 
 async function mcpPeak(file, zone) {
   const s = createServer({ allowDirs: [realpathSync(DIR)] });
-  const r = await s.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'gridprims_analyze_file', arguments: { path: file, zone } } });
+  const r = await s.handle(modern(1, 'tools/call', { name: 'gridprims_analyze_file', arguments: { path: file, zone } }));
   const series = r.result.structuredContent.series[0];
   return { kw: series.peakKw, at: Date.parse(series.peakStartUtc) };
 }

@@ -28,6 +28,9 @@ function fitResult(result, id) {
 }
 
 const VERSION_KEY = 'io.modelcontextprotocol/protocolVersion';
+const CAPABILITIES_KEY = 'io.modelcontextprotocol/clientCapabilities';
+/** Methods the modern spec removed; a legacy client may still call them. */
+const LEGACY_ONLY = new Set(['ping', 'logging/setLevel']);
 const CAPABILITIES = { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } };
 
 const RESOURCES = [
@@ -112,6 +115,16 @@ export function createServer(opts = {}) {
     if (requested !== undefined && !SUPPORTED.includes(requested)) {
       return error(id, -32022, `Unsupported protocol version ${requested}`, { requested, supported: SUPPORTED });
     }
+    // The modern schema makes both _meta keys required on every request (RequestMetaObject), and a
+    // request missing either is invalid params. A client that completed the legacy handshake sends
+    // neither, so it keeps being served: that is what being dual-era means.
+    const legacyClient = legacyVersion !== null;
+    if (!legacyClient) {
+      const missing = [VERSION_KEY, CAPABILITIES_KEY].filter((k) => params._meta?.[k] === undefined);
+      if (missing.length) return error(id, -32602, `Every request must carry ${missing.join(' and ')} in _meta`, { missing, supported: SUPPORTED });
+    }
+    // ping and logging/setLevel were removed in 2026-07-28; the log level travels in _meta instead.
+    if (!legacyClient && LEGACY_ONLY.has(method)) return error(id, -32601, `Method not found: ${method}`, { removedIn: MODERN });
 
     const respond = (result) => (cancelled.has(id) ? null : { jsonrpc: '2.0', id, result });
     const started = Date.now();
@@ -119,7 +132,7 @@ export function createServer(opts = {}) {
       switch (method) {
         case 'server/discover':
           return respond(cacheable({ supportedVersions: SUPPORTED, capabilities: CAPABILITIES, instructions: SERVER_INSTRUCTIONS }));
-        case 'ping':
+        case 'ping': // legacy clients only; the check above answers -32601 for a modern one
           return respond({});
         case 'tools/list':
           return respond(cacheable({ tools: TOOL_SURFACE }));

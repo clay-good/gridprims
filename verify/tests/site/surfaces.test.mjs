@@ -15,6 +15,7 @@ import { createServer } from '../../../mcp/protocol.mjs';
 import { TOOLS } from '../../../core/tools/index.mjs';
 import { tempDir } from '../../lib/temp.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { modern } from '../mcp/mcp-helpers.mjs';
 
 const out = await sharedSite();
 const index = JSON.parse(readFileSync(join(out, 'command-index.json'), 'utf8'));
@@ -28,7 +29,7 @@ test('labels, units, and citations are identical on every surface', async () => 
   const mcp = createServer();
   for (const { manifest: m } of TOOLS) {
     const page = unmark(readFileSync(join(out, toolPath(m.id), 'index.html'), 'utf8'));
-    const described = (await mcp.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'gridprims_describe', arguments: { tool: m.id } } })).result.structuredContent;
+    const described = (await mcp.handle(modern(1, 'tools/call', { name: 'gridprims_describe', arguments: { tool: m.id } }))).result.structuredContent;
     const entry = index.find((e) => e.id === m.id);
     assert.equal(entry.title, m.title);
     assert.equal(described.title, m.title);
@@ -63,7 +64,7 @@ test('a manifest input unit change reaches every surface in the same build', asy
     await build({ outDir: out2 });
     assert.ok(readFileSync(join(out2, toolPath(manifest.id), 'index.html'), 'utf8').includes('>Amount (changed)'));
     assert.ok(toolsReference().includes('| Amount (changed) |'));
-    const d = (await createServer().handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'gridprims_describe', arguments: { tool: manifest.id } } })).result.structuredContent;
+    const d = (await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_describe', arguments: { tool: manifest.id } }))).result.structuredContent;
     assert.equal(d.inputs[0].label, 'Amount (changed)');
   } finally {
     manifest.inputs[0].label = before;

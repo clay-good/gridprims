@@ -8,6 +8,7 @@ import { TOOLS } from '../../../core/tools/index.mjs';
 import { runTool } from '../../../core/contract/run.mjs';
 import { checkDef } from '../../lib/json-schema.mjs';
 import { ROOT, modern, startServer } from './mcp-helpers.mjs';
+import { MODERN } from '../../../mcp/protocol.mjs';
 
 const schema = (v) => JSON.parse(readFileSync(join(ROOT, `verify/reference/mcp/schema-${v}.json`), 'utf8'));
 const S = Object.fromEntries(SUPPORTED.map((v) => [v, schema(v)]));
@@ -173,4 +174,37 @@ test('the real process: malformed lines get a parse error and it keeps running; 
   assert.equal(await p.close(), 0);
   assert.match(p.stderr, /^gridprims: gridprims_run \d+ ms\n$/);
   assert.doesNotMatch(p.stderr, /12345|MWh/);
+});
+
+test('a modern request must carry both _meta keys the schema requires, and a legacy client still needs none', async () => {
+  const server = createServer();
+  const bare = await server.handle({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} });
+  assert.equal(bare.error.code, -32602);
+  assert.deepEqual(bare.error.data.missing, ['io.modelcontextprotocol/protocolVersion', 'io.modelcontextprotocol/clientCapabilities']);
+  assert.deepEqual(bare.error.data.supported, SUPPORTED);
+
+  const noCaps = await server.handle({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: { _meta: { 'io.modelcontextprotocol/protocolVersion': MODERN } } });
+  assert.deepEqual(noCaps.error.data.missing, ['io.modelcontextprotocol/clientCapabilities'], 'the capabilities key is required too, even when empty');
+  // The schema says so, not just the prose.
+  assert.deepEqual(JSON.parse(readFileSync(join(ROOT, `verify/reference/mcp/schema-${MODERN}.json`), 'utf8')).$defs.RequestMetaObject.required.toSorted(),
+    ['io.modelcontextprotocol/clientCapabilities', 'io.modelcontextprotocol/protocolVersion']);
+
+  // A client that completed the legacy handshake sends neither key, and is served.
+  const legacyServer = createServer();
+  await legacyServer.handle(legacy(1, 'initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'test', version: '1' } }));
+  assert.equal((await legacyServer.handle(legacy(2, 'tools/list'))).result.tools.length, TOOL_SURFACE.length);
+});
+
+test('ping and logging/setLevel are gone for a modern client and still answered for a legacy one', async () => {
+  const server = createServer();
+  const gone = await server.handle(modern(1, 'ping'));
+  assert.equal(gone.error.code, -32601);
+  assert.equal(gone.error.data.removedIn, MODERN);
+  assert.equal((await server.handle(modern(2, 'logging/setLevel', { level: 'debug' }))).error.code, -32601);
+  // Not in the modern schema at all, which is why.
+  assert.ok(!('PingRequest' in JSON.parse(readFileSync(join(ROOT, `verify/reference/mcp/schema-${MODERN}.json`), 'utf8')).$defs));
+
+  const legacyServer = createServer();
+  await legacyServer.handle(legacy(1, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } }));
+  assert.deepEqual((await legacyServer.handle(legacy(2, 'ping'))).result, {});
 });
