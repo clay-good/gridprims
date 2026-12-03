@@ -93,7 +93,7 @@ export function buildLedger({ datasets, health = null, replies = [], generatedAt
     // version still "archive pending", which is the gap this page is meant to show.
     deposits: {
       last: health?.deposits?.last ?? null, restoreTest: health?.deposits?.restoreTest ?? null,
-      records: health?.deposits?.records ?? 0, pending: health?.deposits?.pending ?? [], canary: health?.deposits?.canary ?? null,
+      records: health?.deposits?.records ?? 0, pending: health?.deposits?.pending ?? [], canary: health?.deposits?.canary ?? null, codeCanary: health?.deposits?.codeCanary ?? null,
     },
     deadLinks: dead, linksChecked: (health?.links ?? []).length,
   };

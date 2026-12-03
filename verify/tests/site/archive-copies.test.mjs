@@ -149,3 +149,14 @@ test('the continuity page states the code archive\u2019s snapshot once a save ha
   // Nothing says it is archived when it is not.
   assert.ok(!refused.includes('its snapshot is'));
 });
+
+test('the data ledger says what the weekly code-archive check found, and reads differently for an outage and a changed interface', () => {
+  const page = (codeCanary) => plain(String(ledgerPage({ ledger: {
+    generatedAt: '2027-01-13T04:29:00Z', license: 'CC BY 4.0', contact: '/report/', graceDays: 30,
+    counts: { tracked: 0, current: 0, due: 0, late: 0, discontinued: 0 }, rows: [], automation: [], deadLinks: [], linksChecked: 0,
+    deposits: { last: '2026-11-04', records: 7, pending: [], canary: null, restoreTest: null, codeCanary },
+  }, i18n })));
+  assert.match(page({ at: '2027-01-13T05:41:00Z', ok: true, requests: 2 }), /The code archive answered on 2027-01-13, with 2 save requests for this repository\./);
+  assert.match(page({ at: '2027-01-13T05:41:00Z', ok: false, reachable: false, reason: 'GET save\/git: HTTP 503' }), /The code archive could not be read on 2027-01-13: GET save\/git: HTTP 503\. The yearly deposit is unaffected until it runs\./);
+  assert.match(page({ at: '2027-01-13T05:41:00Z', ok: false, interfaceChanged: true, reason: 'a save request came back without an id' }), /The code archive\u2019s interface changed on 2027-01-13: a save request came back without an id\./);
+});

@@ -14,8 +14,8 @@ import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import {
   ARCHIVES, FILES_PER_RECORD, SOURCE_ORIGIN, archiveSource, archiveStatus, bundleFiles, canary,
-  depositPending, depositSummary, depositVersion, depositsPath, manualDeposits, readDeposits,
-  softwareHeritage, tarGz, versionFiles, zenodo,
+  codeCanary, depositPending, depositSummary, depositVersion, depositsPath, manualDeposits,
+  readDeposits, softwareHeritage, tarGz, versionFiles, zenodo,
 } from '../../../pipeline/lib/archive.mjs';
 import { fakeZenodo } from '../../fixtures/zenodo.mjs';
 import { fakeSoftwareHeritage } from '../../fixtures/software-heritage.mjs';
@@ -447,4 +447,51 @@ test('the yearly round fails the run when the primary archive has taken nothing 
   const refused = await runAnnualArchive({ root: root2, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ fail: () => 403 }) }), now: at('2027-01-04T05:31:00Z') });
   assert.equal(refused.ok, false);
   assert.deepEqual(readHealth(root2).runs.find((x) => x.workflow === 'archive-annual').notes, ['the code archive did not take the repository: POST save/git: HTTP 403 the archive is unhappy']);
+});
+
+test('the weekly canary reads the code archive without submitting anything, and tells a changed interface from an outage', async () => {
+  const { root } = builtVersion();
+  const swh = fakeSoftwareHeritage();
+  const code = softwareHeritage({ fetch: swh });
+
+  // Nothing has been saved yet: the answer still parsed, which is what the canary checks.
+  const empty = await codeCanary({ root, code, now: at('2027-01-06T05:41:00Z') });
+  assert.deepEqual([empty.ok, empty.requests], [true, 0]);
+  assert.deepEqual(swh.calls.map((c) => c.method), ['GET'], 'read only: the canary never asks for a save');
+
+  await code.save(SOURCE_ORIGIN);
+  swh.finish();
+  const seen = await codeCanary({ root, code, now: at('2027-01-13T05:41:00Z') });
+  assert.deepEqual([seen.ok, seen.requests, seen.latest.taskStatus], [true, 1, 'succeeded']);
+  assert.equal(readDeposits(root).codeCanary.at, '2027-01-13T05:41:00.000Z');
+
+  // An archive that is down is reported, but it is not a changed interface: it wakes nobody.
+  const down = await codeCanary({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ fail: () => 503 }) }), now: at('2027-01-20T05:41:00Z') });
+  assert.deepEqual([down.ok, down.reachable, down.interfaceChanged], [false, false, undefined]);
+  assert.match(down.reason, /HTTP 503/);
+
+  // An answer whose shape the deposit path no longer understands does.
+  const changed = async () => Response.json([{ origin_url: SOURCE_ORIGIN, visit_type: 'git', save_request_date: '2027-01-04T05:31:00+00:00' }]);
+  const broken = await codeCanary({ root, code: softwareHeritage({ fetch: changed }), now: at('2027-01-27T05:41:00Z') });
+  assert.deepEqual([broken.ok, broken.interfaceChanged], [false, true]);
+  assert.match(broken.reason, /without an id/);
+});
+
+test('the weekly canary run publishes both results, and only a changed interface fails it', async () => {
+  const { root } = builtVersion();
+  const client = archiveOf(fakeZenodo(), { sandbox: true });
+  const seed = await client.createDraft({ title: 'canary' });
+  await client.publish(seed.id);
+  const ok = await runCanary({ root, archive: client, recordId: seed.id, code: softwareHeritage({ fetch: fakeSoftwareHeritage() }), now: at('2027-01-06T05:41:00Z') });
+  assert.deepEqual([ok.ok, ok.code.ok], [true, true]);
+  assert.deepEqual(readHealth(root).runs.find((r) => r.workflow === 'canary').notes, []);
+  assert.equal(readHealth(root).deposits.codeCanary.requests, 0);
+
+  const { root: root2 } = builtVersion();
+  const client2 = archiveOf(fakeZenodo(), { sandbox: true });
+  const seed2 = await client2.createDraft({ title: 'canary' });
+  await client2.publish(seed2.id);
+  const outage = await runCanary({ root: root2, archive: client2, recordId: seed2.id, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ fail: () => 503 }) }), now: at('2027-01-06T05:41:00Z') });
+  assert.equal(outage.code.interfaceChanged, undefined, 'an outage is not an interface change');
+  assert.match(readHealth(root2).runs.find((r) => r.workflow === 'canary').notes.join(' '), /the code archive could not be read: .*503/);
 });

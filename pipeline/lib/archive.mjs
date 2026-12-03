@@ -339,6 +339,7 @@ export function depositSummary(deposits) {
     records: versions.length,
     pending: (deposits.pending ?? []).map((p) => ({ dataset: p.dataset, version: p.version, since: p.since.slice(0, 10), reason: p.reason })),
     canary: deposits.canary ?? null,
+    codeCanary: deposits.codeCanary ?? null,
   };
 }
 
@@ -424,4 +425,37 @@ export function manualDeposits(deposits, now = Date.now()) {
     const days = last ? Math.floor((now - Date.parse(last)) / 86_400_000) : null;
     return { id: a.id, title: a.title, url: a.url, holds: a.holds, lastDeposit: last, overdue: last === null || days > ANNUAL_DUE_DAYS };
   });
+}
+
+/**
+ * The weekly read-only check of the code archive's interface (trust/data-continuity, "Deposit
+ * interface exercised regularly"). The yearly round is the only thing that writes to it, which is
+ * far too rare to notice a changed interface, so this reads the save requests our own origin has
+ * and checks the answer still has the fields the deposit path reads. Nothing is submitted.
+ *
+ * An archive that cannot be reached is reported but is not a changed interface: only an answer
+ * whose shape we no longer understand sets interfaceChanged, which is what should wake somebody.
+ * @param {{root: string, code: any, origin?: string, now?: () => Date}} p
+ */
+export async function codeCanary({ root, code, origin = SOURCE_ORIGIN, now = () => new Date() }) {
+  const at = now().toISOString();
+  const save = (row) => {
+    const d = readDeposits(root);
+    d.generatedAt = at;
+    d.codeCanary = { at, origin, ...row };
+    writeDeposits(root, d);
+    return d.codeCanary;
+  };
+  if (!code?.available) return save({ ok: false, reason: 'no code archive is configured' });
+  let requests;
+  try {
+    requests = await code.list(origin);
+  } catch (e) {
+    return save({ ok: false, reachable: false, reason: e.message });
+  }
+  // An origin with no save request yet is fine: the answer parsed, which is what this checks.
+  const bad = requests.find((r) => r.requestId === null || r.requestStatus === null);
+  if (bad) return save({ ok: false, interfaceChanged: true, requests: requests.length, reason: `a save request came back without ${bad.requestId === null ? 'an id' : 'a status'}` });
+  const latest = requests.at(-1) ?? null;
+  return save({ ok: true, requests: requests.length, ...(latest ? { latest } : {}) });
 }
