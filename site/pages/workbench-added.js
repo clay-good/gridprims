@@ -7,8 +7,8 @@ import { fifteenMinute, headroomReport, maxDemand, sufficiency } from '../../cor
 import { intervalBills } from '../../core/lib/interval-bill.mjs';
 import { renderAdded } from '../ui/workbench-added.mjs';
 
-/** @param {{i18n: any, view: () => any, priced: () => any, headroom: {state: () => any, params: () => any}}} p */
-export function setupAdded({ i18n, view, priced, headroom }) {
+/** @param {{i18n: any, view: () => any, priced: () => any, headroom: {state: () => any, params: () => any}, emissions?: Function}} p */
+export function setupAdded({ i18n, view, priced, headroom, emissions }) {
   const panel = document.querySelector('[data-added]');
   const form = panel.querySelector('[data-added-form]');
   const out = panel.querySelector('[data-added-result]');
@@ -47,6 +47,14 @@ export function setupAdded({ i18n, view, priced, headroom }) {
       const q = fifteenMinute(result.series);
       const s = q.status === 'ok' ? sufficiency(q.series, v.zone) : q;
       r.headroom = s.status === 'ok' ? { ...headroomReport({ maxKw: maxDemand(q.series, s.fromMs, s.toMs).kw, period: s.period, ...params }), beforeA: headroom.state().h.headroomA } : s;
+    }
+    // Hourly CO2 before and after, on the region and years the carbon panel already read.
+    const before = emissions?.(v.series, v.zone);
+    if (before) {
+      const after = before.status === 'ok' ? emissions(result.series, v.zone) : before;
+      r.emissions = before.status === 'ok' && after.status === 'ok'
+        ? { before: before.e.t, after: after.e.t, ba: after.e.ba }
+        : { reason: after.reason ?? before.reason };
     }
     show(r);
   });

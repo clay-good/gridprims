@@ -111,7 +111,8 @@ export function setupCarbon({ i18n, view, version }) {
       if (res.ok) for (const r of readShard(await res.arrayBuffer()).rows()) rows.push(r);
     }
     const grid = gridHours(rows);
-    const result = hourlyEmissions({ load: hours.hours, grid, means: yearMeans(grid), zone: v.zone, ba: region.ba, egrid });
+    const means = yearMeans(grid);
+    const result = hourlyEmissions({ load: hours.hours, grid, means, zone: v.zone, ba: region.ba, egrid });
     const steps = [...hours.steps, t('carbon.snapshot', { version: regions.version, years: years.join(', ') || t('carbon.noYears') })];
     let m;
     const notes = [];
@@ -123,7 +124,7 @@ export function setupCarbon({ i18n, view, version }) {
       // EIA's "Other" mixes geothermal, oil, and biomass, so geothermal is not counted as carbon-free.
       if (region.ba === 'CISO' || rows.some((r) => r.gen_geo > 0)) notes.push(t('carbon.geothermal', { ba: region.ba }));
     }
-    last = { e: result, m };
+    last = { e: result, m, grid, means, ba: region.ba, egrid };
     // The published difference between this estimate and EPA's measurements, for this region and year.
     const evm = await evmFor(region.ba, years);
     last.evm = evm;
@@ -142,5 +143,16 @@ export function setupCarbon({ i18n, view, version }) {
     b.textContent = t('answer.copied');
   });
   panel.dataset.ready = 'true';
-  return { preselect, state: () => last };
+  /**
+   * The same region and years this panel read, applied to another series of the same file,
+   * so the added-load panel can price carbon before and after without fetching the shards again.
+   * @returns {null | {status: string, e?: any, reason?: string}} null until this panel has run on hourly data
+   */
+  const emissions = (series, zone) => {
+    if (!last?.grid) return null;
+    const h = toHours(series);
+    if (h.status !== 'ok') return h;
+    return { status: 'ok', e: hourlyEmissions({ load: h.hours, grid: last.grid, means: last.means, zone, ba: last.ba, egrid: last.egrid }) };
+  };
+  return { preselect, state: () => last, emissions };
 }

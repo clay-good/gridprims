@@ -130,7 +130,7 @@ proposal = setupProposal({ i18n, view: () => current?.view ?? null, priced: () =
 cp = setupCp({ i18n, view: () => current?.view ?? null, when });
 const headroom = setupHeadroom({ i18n, view: () => current?.view ?? null, when });
 setupEv({ i18n, view: () => current?.view ?? null, priced: () => bill.state().priced, headroom: headroom.state });
-setupAdded({ i18n, view: () => current?.view ?? null, priced: () => bill.state().priced, headroom });
+setupAdded({ i18n, view: () => current?.view ?? null, priced: () => bill.state().priced, headroom, emissions: (series, zone) => carbon?.emissions(series, zone) ?? null });
 carbon = setupCarbon({ i18n, view: () => current?.view ?? null, version: WORKBENCH_VERSION });
 // The home page opens here at the plan finder; the battery screen sits inside it, shown once a rate is priced.
 // "#plans" and "#battery" scroll to the bill panel, also when a utility rides along (#plans&utility=…&state=…).

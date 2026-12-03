@@ -29,7 +29,7 @@ export function addedPanel({ t }, reviewed = new Set()) {
 }
 
 /**
- * @param {any} r {status, reason?, steps, result, bills?, headroom?}
+ * @param {any} r {status, reason?, steps, result, bills?, headroom?, emissions?}
  * @param {{t: Function}} i18n
  */
 export function renderAdded(r, { t }) {
@@ -38,6 +38,7 @@ export function renderAdded(r, { t }) {
   return html`<p class="sentence">${t('added.sentence', { before: n1(c.before.kw), after: n1(c.after.kw) })}${c.moved ? html` <strong data-added-moved>${c.moved}</strong>` : ''}</p>
   ${r.bills ? html`<p data-added-bills>${t('added.bills', { before: money(r.bills.before), after: money(r.bills.after), diff: money(r.bills.after - r.bills.before) })}</p>` : html`<p class="unit-hint">${t('ev.priceFirst')}</p>`}
   ${r.headroom ? html`<p data-added-headroom>${r.headroom.status === 'ok' ? t('added.headroom', { before: n1(r.headroom.beforeA), after: n1(r.headroom.h.headroomA) }) : r.headroom.reason}</p>` : html`<p class="unit-hint">${t('ev.headroomFirst')}</p>`}
+  ${r.emissions ? html`<p data-added-emissions>${r.emissions.reason ?? t('added.emissions', { before: n1(r.emissions.before), after: n1(r.emissions.after), diff: n1(r.emissions.after - r.emissions.before), ba: r.emissions.ba })}</p>` : html`<p class="unit-hint">${t('added.carbonFirst')}</p>`}
   <h3>${t('added.receipt')}</h3>
   <ol data-added-steps>${r.steps.map((s) => html`<li>${s}</li>`)}</ol>
   <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('added.col.before')}</th><th scope="col" class="num">${t('added.col.after')}</th><th scope="col" class="num">${t('added.col.kwh')}</th></tr></thead>

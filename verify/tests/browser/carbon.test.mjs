@@ -2,7 +2,9 @@
 // the cleanest-hours picker works from a region alone and fills the
 // load-shift calculator, and the workbench's carbon panel computes the
 // sample file's hourly CO2 in ERCOT with the timing and eGRID gaps, matches
-// a flat clean block, and copies a card carrying the caveat and the labels.
+// a flat clean block, copies a card carrying the caveat and the labels, and
+// prices an added load's carbon on the same region and years
+// (add-electrification-tools 1.4, added-load "Combined results").
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -67,6 +69,15 @@ for (const kind of ['chrome', 'firefox']) {
       assert.ok(card.includes(CAVEAT) && card.includes(DRAFT_LABEL), 'the card carries the caveat and the draft-method label');
       assert.ok(!card.includes('4.50'), 'no reading from the file');
       assert.equal(card.includes(PRODUCTION_LABEL), card.includes('Combined score'));
+
+      // An added load is priced for carbon on the region and years the carbon panel already read.
+      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.kind.value = 'schedule'; f.kind.dispatchEvent(new Event('change')); f.schedule.value = Array(24).fill('10').join(','); f.requestSubmit(); })()");
+      await waitFor(browser, "document.querySelector('[data-added]').dataset.ran === '1'");
+      const added = await browser.evaluate("document.querySelector('[data-added-emissions]').textContent");
+      assert.match(added, /^In ERCO, hourly emissions over this file go from [\d.,]+ to [\d.,]+ metric tons of CO₂, a change of [\d.,]+\.$/);
+      const [, before, after] = /go from ([\d.,]+) to ([\d.,]+) metric/.exec(added);
+      assert.ok(Number(after.replace(/,/g, '')) > Number(before.replace(/,/g, '')), `10 kW in every hour must raise the emissions: ${added}`);
+      assert.match(await browser.evaluate("document.querySelector('[data-added-result]').textContent"), /The highest monthly peak goes from/);
     } finally {
       await browser.close();
       await server.close();
