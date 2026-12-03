@@ -1,0 +1,33 @@
+Source: https://mn.gov/puc/assets/Full%20MN%20DIP%20Updated%20by%2010.23.26%20Order_tcm14-623149.pdf
+Publisher: Minnesota Public Utilities Commission, "Minnesota Distributed Energy Resource Interconnection Process (MN DIP)", version 2.5 posted 2026-10-28 per the Commission's 2026-10-23 Order in Docket E999/CI-16-521 (BESS and limited/non-export changes), linked as the in-effect MN DIP from the Commission's interconnection page, 136 pages
+Retrieved: 2026-12-03
+Original: 4897875 bytes, SHA-256 55a8b8bd3d425d0a6823a6bee64e026da8ff759ffecaea7c11aaf64c15b98921
+Capture: the Fast Track initial review screens of Section 3.2.1 and the supplemental review minimum load screen of Section 3.4.4.1 that the gridprims records cite, as pdftotext -layout reads them, whitespace collapsed. PDF pages are the PDF's own page numbers, two ahead of the printed footer (printed - 14 - is PDF page 16).
+Note: Section 3.2.1.3's formula is a two-line fraction of glyph-mangled subscripts in the PDF, so the capture keeps the sentence that states the 3% limit and drops the rendered formula. Section 3.2.1.4's footnote marker 9 and 3.2.1.12's footnote marker 10 sit inside the sentence in the PDF.
+----
+[MN DIP v2.5, Section 3.2.1.2 (100% of line-section minimum load; 15% of annual peak when minimum load is unavailable); PDF page 16]
+3.2.1.2 For interconnection of a proposed DER to a radial distribution circuit, the Export Capacity of the proposed DER and the Export Capacity of any DER not reflected in minimum load, shall not exceed 100% of the line section’s applicable historical minimum load calculated consistent with Section 3.4.4.1. When minimum load data is not available, the Area EPS Operator may consider 15% of the line section annual peak load instead. A line section is that portion of an Area EPS Operator’s electric system connected to a customer bounded by automatic sectionalizing devices or the end of the distribution line.
+
+[MN DIP v2.5, Section 3.2.1.3 (inadvertent export rapid voltage change, over 250 kW); PDF page 16]
+3.2.1.3 For interconnection of a proposed DER that can introduce Inadvertent Export, where the Nameplate Rating minus the Export Capacity is greater than 250 kW, Inadvertent Export does not create unacceptable voltage changes per the following calculation. The difference of the Nameplate Rating current and the Export Capacity current of the proposed DER, at the medium voltage side of the PCC, divided by the feeder available short circuit capacity at the medium voltage (primary) level of the PCC, does not exceed 3%.
+
+[MN DIP v2.5, Section 3.2.1.4 (load side of network protectors); PDF page 16]
+3.2.1.4 For interconnection of a proposed DER to the load side of network protectors, the proposed DER must utilize an inverter-based equipment package and, the Proposed DER’s Nameplate Rating, together with the aggregated Nameplate Rating other inverter-based DERs, shall not exceed the smaller of 5% of a network’s maximum load or 50 kW.
+
+[MN DIP v2.5, Section 3.2.1.5 (fault current contribution); PDF page 16]
+3.2.1.5 The fault current of the proposed DER, in aggregation with the fault current of other DERs on the distribution circuit, shall not contribute more than 10% to the distribution circuit’s maximum fault current at the point on the medium voltage (primary) level nearest the proposed Point of Common Coupling.
+
+[MN DIP v2.5, Section 3.2.1.6 (short-circuit interrupting capability); PDF page 16]
+3.2.1.6 The fault current of the proposed DER in aggregate with the fault current of other Distributed Energy Resources on the distribution circuit, shall not cause any distribution protective devices and equipment (including, but not limited to, substation breakers, fuse cutouts, and line reclosers), or Interconnection Customer equipment on the system to exceed 87.5% of the short circuit interrupting capability; nor shall the interconnection be proposed for a circuit that already exceeds 87.5% of the short circuit interrupting capability.
+
+[MN DIP v2.5, Section 3.2.1.8 (single-phase shared secondary at 0.97pu or lower); PDF page 17]
+3.2.1.8 If the proposed DER is located where existing voltage is 0.97pu or lower and to be interconnected on single-phase shared secondary, the aggregate Nameplate Rating on the shared secondary, including the proposed DER, shall not exceed 20 kW or 65% of the transformer nameplate rating.
+
+[MN DIP v2.5, Section 3.2.1.9 (transformer and secondary conductor ratings); PDF page 17]
+3.2.1.9 The aggregate DER Export Capacity shall not exceed the transformer or secondary conductor ratings.
+
+[MN DIP v2.5, Section 3.2.1.12 (behind a line voltage regulator); PDF page 17]
+3.2.1.12 If the DER’s Point of Common Coupling is behind a line voltage regulator 10, the DER’s Nameplate Rating shall be less than 250 kW.
+
+[MN DIP v2.5, Section 3.4.4.1 and 3.4.4.1.1 (supplemental review minimum load, and the daytime windows); PDF page 19]
+3.4.4.1 Minimum Load Screen: Where 12 months of line section minimum load data (including onsite load but not station service load served by the proposed DER) are available, can be calculated, can be estimated from existing data, or determined from a power flow model, the aggregate DER Export Capacity on the line section is less than 100% of the minimum load for all line sections bounded by automatic sectionalizing devices upstream of the proposed DER. If minimum load data is not available, or cannot be calculated, estimated or determined, the Area EPS Operator shall include the reason(s) that it is unable to calculate, estimate or determine minimum load in its supplemental review results notification under section 3.4.4. 3.4.4.1.1 The type of generation used by the proposed DER will be taken into account when calculating, estimating, or determining circuit or line section minimum load relevant for the application of screen 3.4.4.1. Solar photovoltaic (PV) generation systems with no battery storage use daytime minimum load (i.e., 10 a.m. to 4 p.m. for fixed panel systems and 8 a.m. to 6 p.m. for PV systems utilizing tracking systems), while all other generation uses absolute minimum load.

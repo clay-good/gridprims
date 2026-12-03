@@ -271,7 +271,7 @@ Initial Technical Review completes within **15 business days** of a complete app
 | CIP fee | Assessed on customers with a DG facility **over 25 kW**; CIP fee term **20 years** (M.D.P.U. No. 1619) |
 | ISO-NE system impact study | Required at **≥ 5 MW**; may occur above 1 MW |
 
-**Minnesota (MN DIP v2.4, PUC-posted 2025-04-24, docket E-999/CI-16-521) and Colorado (4 CCR 723-3 Rules 3851–3859, eff. 2026-06-14)** are the most FERC-faithful, and they diverge from each other in instructive ways. **Note a correction: Colorado's supplemental review screens are at Rule 3855(d)(VI); Rule 3856 is the Level 3 study process.**
+**Minnesota (MN DIP v2.5, PUC-posted 2026-10-28 under the 2026-10-23 Order, docket E999/CI-16-521, read in full 2026-12-03; the rows below were first read from v2.4 and the screen numbers and thresholds in them are unchanged in v2.5, whose edits cover storage and limited or non-export service) and Colorado (4 CCR 723-3 Rules 3851–3859, eff. 2026-06-14)** are the most FERC-faithful, and they diverge from each other in instructive ways. **Note a correction: Colorado's supplemental review screens are at Rule 3855(d)(VI); Rule 3856 is the Level 3 study process.**
 
 | Item | Minnesota | Colorado |
 |---|---|---|
@@ -319,7 +319,7 @@ ERCOT Planning Guide § 5 (2026-08-01) applies at **≥ 1 MW**, defines a large 
 
 ### 3.6 Cross-state comparison of the same screens
 
-| Screen | FERC SGIP | CA Rule 21 | NY SIR (2026) | HI 14H | OH Level 2 | MA (NG 1632) | MN DIP | CO 3855 |
+| Screen | FERC SGIP | CA Rule 21 | NY SIR (2026) | HI 14H | OH Level 2 | MA (NG 1632) | MN DIP (v2.5) | CO 3855 |
 |---|---|---|---|---|---|---|---|---|
 | Aggregate generation vs. line section | **15% of annual peak** | **90% of lowest ICA-SG and ICA-OF 576 value**; legacy path 15% of peak + reverse-power check | **< daytime minimum load**, else **< 15% of annual peak** | **15% of peak** | **100% of relevant minimum load** | **15% of annual peak** | 15% of peak, **or 100% of daytime minimum load if available** | 15% of peak |
 | Minimum load (supplemental) | **< 100%** | **100% of ICA-SG 576**, else 100% of minimum load | **< 100%** (Screen G) | **none** | none | **< 100%** (Screen A) | **< 100%** | **< 100%**, export-time qualified |
