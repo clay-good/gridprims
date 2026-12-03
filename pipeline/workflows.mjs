@@ -15,6 +15,8 @@ export const WORKFLOWS = [
   { id: 'canary', file: 'canary.yml', intervalHours: 168, cron: '41 5 * * 3', datasets: [] },
   // Yearly: rebuild a deposited version from the research archive alone (trust/data-continuity).
   { id: 'restore-test', file: 'restore-test.yml', intervalHours: 8_760, cron: '29 4 3 1 *', datasets: [] },
+  // Yearly: ask the code archive to take the repository and report any archive that is overdue.
+  { id: 'archive-annual', file: 'archive-annual.yml', intervalHours: 8_760, cron: '47 4 10 1 *', datasets: [] },
   // Started by the Worker's nightly watchdog, not by a schedule here: its row shows whether the watchdog runs.
   { id: 'heartbeat', file: 'heartbeat.yml', intervalHours: 24, cron: null, datasets: [] },
 ].map((w) => ({ ...w, thresholdHours: threshold(w.intervalHours) }));

@@ -13,7 +13,7 @@ import { ROOT } from '../../../pipeline/run.mjs';
 import { citation, libraryParts } from '../../../site/templates/library.mjs';
 import { continuityPage } from '../../../site/templates/pages.mjs';
 import { ledgerPage } from '../../../site/templates/ledger.mjs';
-import { archiveStatus } from '../../../pipeline/lib/archive.mjs';
+import { archiveStatus, manualDeposits } from '../../../pipeline/lib/archive.mjs';
 import { createI18n } from '../../../site/lib/i18n.mjs';
 import strings from '../../../site/strings/en-US.mjs';
 
@@ -60,7 +60,7 @@ test('a version the archive has not taken yet says the next run retries, and poi
 });
 
 const node = readFileSync(join(ROOT, '.node-version'), 'utf8').trim();
-const page = (deposits, now, datasets = [], restoreTest = null, releaseTag = null) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits, restoreTest, releaseTag }));
+const page = (deposits, now, datasets = [], restoreTest = null, releaseTag = null) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), manual: manualDeposits(deposits, now), deposits, restoreTest, releaseTag }));
 const bare = { archives: {}, series: {}, versions: {} };
 const NOW = Date.parse('2026-12-03T00:00:00Z');
 
@@ -68,10 +68,14 @@ test('the continuity page says which archives are automatic, which are best-effo
   const html = page({ archives: { zenodo: { lastDeposit: '2026-11-04T09:17:00Z' }, datalumos: { lastDeposit: '2026-10-01T00:00:00Z' } }, series: {}, versions: {} }, Date.parse('2026-12-03T00:00:00Z'));
   const row = (id) => plain(html.split(`data-archive="${id}"`)[1].split('</tr>')[0]);
   assert.match(row('zenodo'), /Zenodo every dataset version Automatic Nov 4, 2026/);
-  assert.match(row('datalumos'), /DataLumos \(ICPSR\) .* Best-effort \(no deposit interface\) Oct 1, 2026/);
-  assert.match(row('software-heritage'), /Best-effort \(no deposit interface\) None yet/);
+  assert.match(row('datalumos'), /DataLumos \(ICPSR\) .* By hand \(no deposit interface\) Oct 1, 2026/);
+  assert.match(row('software-heritage'), /Automatic None yet/, 'the code archive has an interface, and has taken nothing yet');
   assert.ok(!row('zenodo').includes('Overdue'), 'the primary archive is deposited to on every version, not annually');
   assert.match(plain(html), /nothing in a release waits on it, and nobody is obliged to do it by hand/);
+  // The one archive with no interface is named with what to deposit and when it is due.
+  const hand = plain(html.split('data-archive-manual')[1].split('</ul>')[0]);
+  assert.match(hand, /DataLumos \(ICPSR\) holds the current snapshot set, annually\. Last deposited Oct 1, 2026\./);
+  assert.ok(!hand.includes('Software Heritage'), 'the code archive is deposited to by the yearly run, not by hand');
 });
 
 test('an annual deposit more than 13 months old is shown as overdue', () => {
@@ -130,4 +134,18 @@ test('the continuity page names the release tag to rebuild from, and each datase
   const html = page(bare, NOW, [raw]);
   assert.match(html, /data-raw-tag="eia-861"/);
   assert.match(plain(html), /The publisher\u2019s own file for this version is a release asset on tag data-eia-861-2026-11\./);
+});
+
+test('the continuity page states the code archive\u2019s snapshot once a save has run, and says so plainly before and after a refusal', () => {
+  const swh = (row) => ({ archives: { 'software-heritage': row }, series: {}, versions: {} });
+  const queued = plain(page(swh({ at: '2027-01-04T05:31:00Z', lastDeposit: '2027-01-04T05:31:00Z', request: { requestStatus: 'accepted', taskStatus: 'pending' }, snapshot: null }), NOW));
+  assert.match(queued, /The code archive accepted the repository on Jan 4, 2027 and its save is pending; the snapshot identifier appears here once the save has run\./);
+
+  const took = plain(page(swh({ at: '2028-01-04T05:31:00Z', lastDeposit: '2028-01-04T05:31:00Z', request: { requestStatus: 'accepted', taskStatus: 'not created' }, snapshot: { snapshot: 'swh:1:snp:9f6c1b2a4e8d7c3b5a0f1e2d3c4b5a6978e9f0a1', visitedAt: '2027-01-04T06:02:00Z' } }), NOW));
+  assert.match(took, /The code archive took the repository on Jan 4, 2027; its snapshot is swh:1:snp:9f6c1b2a4e8d7c3b5a0f1e2d3c4b5a6978e9f0a1\./);
+
+  const refused = plain(page(swh({ at: '2027-01-04T05:31:00Z', reason: 'the code archive answered rejected: origin is blocked', request: { requestStatus: 'rejected' }, snapshot: null }), NOW));
+  assert.match(refused, /did not take the repository on the last try \(Jan 4, 2027\): the code archive answered rejected: origin is blocked\. The yearly run tries again/);
+  // Nothing says it is archived when it is not.
+  assert.ok(!refused.includes('its snapshot is'));
 });

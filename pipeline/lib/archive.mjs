@@ -28,8 +28,11 @@ export const ANNUAL_DUE_DAYS = 396; // 13 months
 export const ARCHIVES = [
   { id: 'zenodo', title: 'Zenodo', role: 'primary', automatic: true, url: 'https://zenodo.org', holds: 'every dataset version' },
   { id: 'datalumos', title: 'DataLumos (ICPSR)', role: 'secondary', automatic: false, url: 'https://www.datalumos.org', holds: 'the current snapshot set, annually' },
-  { id: 'software-heritage', title: 'Software Heritage', role: 'code', automatic: false, url: 'https://archive.softwareheritage.org', holds: 'the source at each release tag' },
+  { id: 'software-heritage', title: 'Software Heritage', role: 'code', automatic: true, url: 'https://archive.softwareheritage.org', holds: 'the whole repository, every branch and tag' },
 ];
+
+/** The repository Software Heritage is asked to archive. */
+export const SOURCE_ORIGIN = 'https://github.com/clay-good/gridprims';
 
 /** @param {string} root */
 export const depositsPath = (root) => join(root, 'data/archive/deposits.json');
@@ -341,3 +344,84 @@ export function depositSummary(deposits) {
 
 /** Months since a time, for the overdue wording. */
 export const monthsSince = (iso, now = Date.now()) => Math.floor((now - Date.parse(iso)) / MONTH);
+
+/**
+ * Software Heritage's Save Code Now interface, verified against its own API
+ * documentation (https://archive.softwareheritage.org/api/1/origin/save/doc/):
+ * a POST asks it to archive a repository, and a GET on the same address lists
+ * the save requests made for it. No token is documented for this endpoint, so
+ * the call is anonymous; a GitHub origin is accepted at once, others may be
+ * left pending for a person to look at, and a blocked one is rejected.
+ * @param {{fetch?: typeof fetch, base?: string}} [o]
+ */
+export function softwareHeritage(o = {}) {
+  const f = o.fetch ?? fetch;
+  const base = o.base ?? 'https://archive.softwareheritage.org';
+  const url = (origin) => `${base}/api/1/origin/save/git/url/${origin.replace(/\/+$/, '')}/`;
+  const call = async (method, origin) => {
+    const res = await f(url(origin), { method, headers: { accept: 'application/json', 'user-agent': UA } });
+    const body = await res.json().catch(() => null);
+    if (!res.ok) throw new Error(`${method} save/git: HTTP ${res.status}${body?.reason ? ` ${body.reason}` : ''}`);
+    return body;
+  };
+  /** One save request, as the deposit record keeps it. */
+  const row = (r) => ({
+    requestId: r.id ?? null, requestedAt: r.save_request_date ?? null, requestStatus: r.save_request_status ?? null,
+    taskStatus: r.save_task_status ?? null, visitStatus: r.visit_status ?? null, visitedAt: r.visit_date ?? null,
+    snapshot: r.snapshot_swhid ?? null, note: r.note ?? null,
+  });
+  return {
+    id: 'software-heritage',
+    available: true,
+    /** Ask for the repository to be archived. */
+    async save(origin) { return row(await call('POST', origin)); },
+    /** Every save request this origin has, oldest first; an origin it has never seen has none. */
+    async list(origin) {
+      const got = await call('GET', origin).catch((e) => { if (/HTTP 404/.test(e.message)) return []; throw e; });
+      return [...(Array.isArray(got) ? got : [got])].map(row).sort((a, b) => String(a.requestedAt).localeCompare(String(b.requestedAt)));
+    },
+    /** The newest save request this origin has, or null when it has none. */
+    async latest(origin) { return (await this.list(origin)).at(-1) ?? null; },
+  };
+}
+
+/**
+ * Ask the code archive to take the current repository, and record what it answered. A rejection
+ * or a failed save is reported, never thrown: the yearly run decides what to do with it.
+ * @param {{root: string, code: any, origin?: string, now?: () => Date}} p
+ * @returns {Promise<{ok: boolean, reason?: string, request?: any}>}
+ */
+export async function archiveSource({ root, code, origin = SOURCE_ORIGIN, now = () => new Date() }) {
+  const at = now().toISOString();
+  const record = (ok, extra) => {
+    const d = readDeposits(root);
+    d.generatedAt = at;
+    d.archives = { ...d.archives, 'software-heritage': { ...(ok ? { lastDeposit: at } : d.archives?.['software-heritage'] ?? {}), origin, at, ...extra } };
+    writeDeposits(root, d);
+    return d.archives['software-heritage'];
+  };
+  if (!code?.available) { record(false, { reason: 'no code archive is configured' }); return { ok: false, reason: 'no code archive is configured' }; }
+  try {
+    const request = await code.save(origin);
+    // "accepted" means it is queued; a save that already failed at their end is not an archived copy.
+    const ok = request.requestStatus === 'accepted' && request.taskStatus !== 'failed';
+    const reason = ok ? undefined : `the code archive answered ${request.requestStatus}${request.taskStatus ? `, task ${request.taskStatus}` : ''}${request.note ? `: ${request.note}` : ''}`;
+    // The snapshot of a save that has already run, which is the copy a reviver can fetch. The save
+    // asked for above is queued, so the newest snapshot is usually the one from the year before.
+    const snapshot = (await code.list(origin).catch(() => [])).filter((r) => r.snapshot).at(-1) ?? null;
+    record(ok, { request, snapshot, ...(reason ? { reason } : {}) });
+    return ok ? { ok, request } : { ok, reason, request };
+  } catch (e) {
+    record(false, { reason: e.message });
+    return { ok: false, reason: e.message };
+  }
+}
+
+/** The archives that need a person, with what to do and when it is due (no deposit interface exists). */
+export function manualDeposits(deposits, now = Date.now()) {
+  return ARCHIVES.filter((a) => !a.automatic).map((a) => {
+    const last = deposits.archives?.[a.id]?.lastDeposit ?? null;
+    const days = last ? Math.floor((now - Date.parse(last)) / 86_400_000) : null;
+    return { id: a.id, title: a.title, url: a.url, holds: a.holds, lastDeposit: last, overdue: last === null || days > ANNUAL_DUE_DAYS };
+  });
+}

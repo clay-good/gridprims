@@ -13,10 +13,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import {
-  ARCHIVES, FILES_PER_RECORD, archiveStatus, bundleFiles, canary, depositPending, depositSummary,
-  depositVersion, depositsPath, readDeposits, tarGz, versionFiles, zenodo,
+  ARCHIVES, FILES_PER_RECORD, SOURCE_ORIGIN, archiveSource, archiveStatus, bundleFiles, canary,
+  depositPending, depositSummary, depositVersion, depositsPath, manualDeposits, readDeposits,
+  softwareHeritage, tarGz, versionFiles, zenodo,
 } from '../../../pipeline/lib/archive.mjs';
 import { fakeZenodo } from '../../fixtures/zenodo.mjs';
+import { fakeSoftwareHeritage } from '../../fixtures/software-heritage.mjs';
+import { runAnnualArchive } from '../../../pipeline/archive-annual.mjs';
 import { tempDir } from '../../lib/temp.mjs';
 import { scheduledRun } from '../../../pipeline/scheduled.mjs';
 import { runCanary } from '../../../pipeline/archive-canary.mjs';
@@ -187,7 +190,7 @@ test('an archive with no deposit interface is best-effort, and an annual deposit
   const dl = status.find((a) => a.id === 'datalumos');
   assert.deepEqual([dl.automatic, dl.overdue], [false, true], 'a best-effort deposit 15 months old shows as overdue');
   const sh = status.find((a) => a.id === 'software-heritage');
-  assert.deepEqual([sh.automatic, sh.lastDeposit, sh.overdue], [false, null, true]);
+  assert.deepEqual([sh.automatic, sh.lastDeposit, sh.overdue], [true, null, true], 'the code archive has an interface now, and has never been deposited to');
   assert.ok(ARCHIVES.filter((a) => a.automatic).length >= 1 && ARCHIVES.some((a) => !a.automatic), 'the list says which are automatic and which are not');
 });
 
@@ -364,4 +367,84 @@ test('a truncated transfer is caught by the archive’s own checksum, before the
   assert.equal(r.ok, false);
   assert.ok(r.problems.some((p) => /the archive's own sha256 does not match what it served/.test(p)));
   assert.ok(r.problems.some((p) => /^bundle-manifest\.json: /.test(p)), 'a damaged file is reported, not thrown');
+});
+
+// --- The yearly round: the code archive, and what still needs a person (task 3.2) ---
+
+test('the code archive is asked for the repository, and what it answered is recorded', async () => {
+  const { root } = builtVersion();
+  const swh = fakeSoftwareHeritage();
+  const code = softwareHeritage({ fetch: swh });
+  const r = await archiveSource({ root, code, now: at('2027-01-04T05:31:00Z') });
+
+  assert.equal(r.ok, true);
+  assert.deepEqual(swh.calls.map((c) => c.method), ['POST', 'GET'], 'ask for the save, then read the snapshot of the save that has already run');
+  assert.match(swh.calls[0].url, /\/api\/1\/origin\/save\/git\/url\/https:\/\/github\.com\/clay-good\/gridprims\/$/);
+  assert.equal(swh.calls[0].accept, 'application/json');
+  const row = readDeposits(root).archives['software-heritage'];
+  assert.equal(row.origin, SOURCE_ORIGIN);
+  assert.equal(row.lastDeposit, '2027-01-04T05:31:00.000Z');
+  assert.deepEqual([row.request.requestStatus, row.request.taskStatus, row.request.requestId], ['accepted', 'not created', 4001]);
+
+  // Once the save has run, the archive reports the snapshot it took.
+  swh.finish();
+  const latest = await code.latest(SOURCE_ORIGIN);
+  assert.deepEqual([latest.taskStatus, latest.visitStatus], ['succeeded', 'full']);
+  assert.match(latest.snapshot, /^swh:1:snp:[0-9a-f]{40}$/);
+});
+
+test('a rejected origin and an unreachable archive are reported, not thrown, and neither counts as a deposit', async () => {
+  const { root } = builtVersion();
+  const rejected = await archiveSource({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ status: 'rejected', note: 'origin is blocked' }) }), now: at('2027-01-04T05:31:00Z') });
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.reason, /rejected.*origin is blocked/);
+  assert.equal(readDeposits(root).archives['software-heritage'].lastDeposit, undefined, 'a rejection is not a deposit');
+
+  const down = await archiveSource({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ fail: () => 502 }) }), now: at('2027-01-04T05:31:00Z') });
+  assert.equal(down.ok, false);
+  assert.match(down.reason, /HTTP 502/);
+  // A later run that succeeds records the deposit, keeping nothing of the failure's wording.
+  const ok = await archiveSource({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage() }), now: at('2027-01-05T05:31:00Z') });
+  assert.equal(ok.ok, true);
+  assert.equal(readDeposits(root).archives['software-heritage'].lastDeposit, '2027-01-05T05:31:00.000Z');
+});
+
+test('an archive with no deposit interface is listed with what to deposit and where, and never blocks', () => {
+  const now = Date.parse('2027-01-04T00:00:00Z');
+  const manual = manualDeposits({ archives: { datalumos: { lastDeposit: '2026-12-01T00:00:00Z' } } }, now);
+  assert.deepEqual(manual.map((m) => m.id), ['datalumos'], 'only the archive with no interface needs a person');
+  assert.deepEqual([manual[0].overdue, manual[0].holds, manual[0].url], [false, 'the current snapshot set, annually', 'https://www.datalumos.org']);
+  assert.equal(manualDeposits({ archives: {} }, now)[0].overdue, true, 'never deposited reads as due');
+});
+
+test('the yearly round archives the source, publishes the result, and names what a person still has to do', async () => {
+  const { root } = builtVersion();
+  // A primary deposit from this month, and a hand deposit from two years ago.
+  mkdirSync(join(root, 'data/archive'), { recursive: true });
+  writeFileSync(depositsPath(root), JSON.stringify({ archives: { zenodo: { lastDeposit: '2026-12-20T00:00:00Z' }, datalumos: { lastDeposit: '2025-01-02T00:00:00Z' } }, series: {}, versions: {}, pending: [] }));
+
+  const r = await runAnnualArchive({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage() }), now: at('2027-01-04T05:31:00Z') });
+  assert.deepEqual([r.ok, r.source.ok, r.overdue], [true, true, []]);
+  const health = readHealth(root);
+  const run = health.runs.find((x) => x.workflow === 'archive-annual');
+  assert.ok(run, 'the run is on the health record');
+  assert.deepEqual(run.notes, ['DataLumos (ICPSR) holds the current snapshot set, annually and has no deposit interface: deposit it by hand at https://www.datalumos.org']);
+  assert.equal(readDeposits(root).archives['software-heritage'].lastDeposit, '2027-01-04T05:31:00.000Z');
+});
+
+test('the yearly round fails the run when the primary archive has taken nothing in a year, or the code archive refuses', async () => {
+  const { root } = builtVersion();
+  mkdirSync(join(root, 'data/archive'), { recursive: true });
+  writeFileSync(depositsPath(root), JSON.stringify({ archives: { zenodo: { lastDeposit: '2025-11-04T00:00:00Z' } }, series: {}, versions: {}, pending: [] }));
+  const r = await runAnnualArchive({ root, code: softwareHeritage({ fetch: fakeSoftwareHeritage() }), now: at('2027-01-04T05:31:00Z') });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.overdue, ['Zenodo has no deposit in the last 396 days']);
+  assert.ok(readHealth(root).runs.find((x) => x.workflow === 'archive-annual').notes.some((n) => /Zenodo has no deposit/.test(n)));
+
+  const { root: root2 } = builtVersion();
+  mkdirSync(join(root2, 'data/archive'), { recursive: true });
+  writeFileSync(depositsPath(root2), JSON.stringify({ archives: { zenodo: { lastDeposit: '2026-12-20T00:00:00Z' }, datalumos: { lastDeposit: '2026-12-20T00:00:00Z' } }, series: {}, versions: {}, pending: [] }));
+  const refused = await runAnnualArchive({ root: root2, code: softwareHeritage({ fetch: fakeSoftwareHeritage({ fail: () => 403 }) }), now: at('2027-01-04T05:31:00Z') });
+  assert.equal(refused.ok, false);
+  assert.deepEqual(readHealth(root2).runs.find((x) => x.workflow === 'archive-annual').notes, ['the code archive did not take the repository: POST save/git: HTTP 403 the archive is unhappy']);
 });

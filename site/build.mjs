@@ -42,7 +42,7 @@ import { serviceWorkerSource } from './sw.mjs';
 import { securityTxt } from './security-txt.mjs';
 import { plantPages } from './entities/plants.mjs';
 import { postureOf } from '../pipeline/lib/registry.mjs';
-import { archiveStatus, readDeposits } from '../pipeline/lib/archive.mjs';
+import { archiveStatus, manualDeposits, readDeposits } from '../pipeline/lib/archive.mjs';
 import { plantPage, plantPath } from './templates/plant.mjs';
 import { utilityPages } from './entities/utilities.mjs';
 import { utilityPage, utilityPath } from './templates/utility.mjs';
@@ -240,7 +240,7 @@ export async function build(opts = {}) {
   write('/terms/', termsPage({ i18n }));
   // What the research archive holds, as the last pipeline run left it (trust/data-continuity).
   const deposits = readDeposits(ROOT);
-  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits, restoreTest: health?.deposits?.restoreTest ?? null, releaseTag }));
+  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), manual: manualDeposits(deposits, Date.parse(buildDate)), deposits, restoreTest: health?.deposits?.restoreTest ?? null, releaseTag }));
   for (const id of existsSync(join(ROOT, 'data')) ? readdirSync(join(ROOT, 'data')) : []) {
     const cur = join(ROOT, 'data', id, 'current.json');
     if (!existsSync(cur)) continue;

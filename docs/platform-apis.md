@@ -43,7 +43,7 @@ None is called by a page or by the MCP server at runtime.
 | Locally installed browsers | End-to-end tests |
 | Cloudflare | Hosting, deploys, the report endpoint, the watchdog handler |
 | Two public research archives | Durable dataset deposits (`trust/data-continuity`) |
-| A public code archive | Source at each release tag |
+| A public code archive (Software Heritage) | The whole repository, once a year through Save Code Now (`trust/data-continuity`) |
 | Public data publishers | Data fetched at build time |
 
 ## Node permission model with the MCP server

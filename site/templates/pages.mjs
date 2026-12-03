@@ -588,13 +588,15 @@ export function termsPage({ i18n }) {
 }
 
 /** @param {{i18n: any, datasets: any[], node: string, archives?: any[], deposits?: any, restoreTest?: any, releaseTag?: string|null}} p */
-export function continuityPage({ i18n, datasets, node, archives = [], deposits = null, restoreTest = null, releaseTag = null }) {
+export function continuityPage({ i18n, datasets, node, archives = [], deposits = null, restoreTest = null, releaseTag = null, manual = [] }) {
   const { t, date } = i18n;
   const doiOf = (id) => {
     const series = deposits?.series?.[id] ?? null;
     const versions = Object.entries(deposits?.versions?.[id] ?? {}).sort();
     return { series, version: versions.at(-1)?.[1] ?? null };
   };
+  // What the code archive last said about the repository (trust/data-continuity, "More than one archive").
+  const code = deposits?.archives?.['software-heritage'] ?? null;
   const body = html`<h1>${t('continuity.title')}</h1><p class="purpose">${t('continuity.intro')}</p>
 <h2>${t('continuity.steps')}</h2><ol><li>${t('continuity.step1', { node })}</li><li data-step-source>${releaseTag ? t('continuity.step2Tag', { tag: releaseTag }) : t('continuity.step2')}</li><li>${t('continuity.step3')}</li><li>${t('continuity.step4')}</li></ol>
 <p>${t('continuity.unreachable')}</p>
@@ -612,7 +614,14 @@ ${archives.length ? html`<div class="table-wrap"><table data-continuity-archives
   <tbody>${archives.map((a) => html`<tr data-archive="${a.id}"><th scope="row"><a href="${a.url}">${a.title}</a></th><td>${a.holds}</td><td>${t(a.automatic ? 'continuity.automatic' : 'continuity.bestEffort')}</td>
     <td>${a.lastDeposit ? date(a.lastDeposit.slice(0, 10)) : t('continuity.noDeposit')}${a.overdue ? html` <span class="warning-chip" data-overdue>${t('continuity.overdue')}</span>` : ''}</td></tr>`)}</tbody>
 </table></div>` : ''}
+${code ? html`<p data-archive-snapshot>${code.snapshot?.snapshot ? t('continuity.snapshot', { date: date(code.snapshot.visitedAt?.slice(0, 10) ?? code.at.slice(0, 10)), snapshot: code.snapshot.snapshot })
+    : code.reason ? t('continuity.snapshotFailed', { date: date(code.at.slice(0, 10)), reason: code.reason })
+    : t('continuity.snapshotQueued', { date: date(code.at.slice(0, 10)), status: code.request?.taskStatus ?? '' })}</p>` : ''}
 <p>${t('continuity.archivesBody')}</p>
+${manual.length ? html`<h3>${t('continuity.byHand')}</h3><p>${t('continuity.byHandIntro')}</p>
+<ul data-archive-manual>${manual.map((m) => html`<li data-archive-by-hand="${m.id}">${m.overdue
+    ? t('continuity.byHandDue', { archive: m.title, holds: m.holds, last: m.lastDeposit ? date(m.lastDeposit.slice(0, 10)) : t('continuity.byHandNever') })
+    : t('continuity.byHandOk', { archive: m.title, holds: m.holds, last: date(m.lastDeposit.slice(0, 10)) })}</li>`)}</ul>` : ''}
 <h2>${t('continuity.restoreTitle')}</h2>
 <p data-restore-test>${restoreTest
     ? t(restoreTest.ok ? 'continuity.restoreOk' : 'continuity.restoreFailed', { date: date(restoreTest.at), datasets: restoreTest.datasets.length, files: restoreTest.datasets.reduce((n, d) => n + (d.checked ?? 0), 0) })
