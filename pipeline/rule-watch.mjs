@@ -4,7 +4,9 @@
 // resolves, whether it moved, and whether its text changed. Each run appends a
 // dated note to the brief and records itself on the health record. It reads,
 // flags, and waits on nobody: a flagged item is one to reread before the next
-// phase gate, and the build never blocks on it.
+// phase gate, and the build never blocks on it. A watched docket changes
+// whenever anyone files a comment, so a page whose words say a rule has been
+// adopted is named apart from the ordinary churn.
 //   node pipeline/rule-watch.mjs
 
 import { createHash } from 'node:crypto';
@@ -50,8 +52,37 @@ export function fingerprint(bytes, type = '') {
 }
 
 /**
+ * Wording that says a proposed rule has been adopted rather than merely changed. A watched docket
+ * changes every time anyone files a comment, so "changed" alone does not say the thing we wait for
+ * has happened; these phrases do. Conditional wording ("if adopted", "upon adoption") does not match.
+ */
+const ADOPTION = [
+  /order adopting(?:[^.;)\n]|\.(?=\d)){0,80}/i,
+  /adoption order(?:[^.;)\n]|\.(?=\d)){0,80}/i,
+  /(?:rule|amendments?|§\s?[\d.]+)\s+(?:is|are|was|were)\s+adopted(?:[^.;)\n]|\.(?=\d)){0,80}/i,
+  /adopt(?:s|ed)\s+(?:new |amended |the )?(?:§\s?[\d.]+|section\s[\d.]+)(?:[^.;)\n]|\.(?=\d)){0,80}/i,
+];
+
+/**
+ * The adoption wording a page now carries, or null. Read from the text, never from the URL.
+ * @param {Uint8Array} bytes @param {string} type the content type
+ * @returns {string | null}
+ */
+export function adoptionIn(bytes, type = '') {
+  if (!/html|xml|text|json/.test(type)) return null;
+  const text = new TextDecoder().decode(bytes)
+    .replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, ' ')
+    .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const re of ADOPTION) {
+    const m = re.exec(text);
+    if (m) return m[0].trim();
+  }
+  return null;
+}
+
+/**
  * Check one source against what the last check saw.
- * @returns {Promise<{url: string, state: 'ok'|'changed'|'moved'|'broken'|'blocked'|'new', status: number, finalUrl?: string, hash: string | null}>}
+ * @returns {Promise<{url: string, state: 'ok'|'changed'|'moved'|'broken'|'blocked'|'new', status: number, finalUrl?: string, hash: string | null, adoption?: string}>}
  */
 async function checkOne(url, before, f) {
   let res;
@@ -65,10 +96,13 @@ async function checkOne(url, before, f) {
   if (status === 403 || status === 429) return { url, state: 'blocked', status, hash: before?.hash ?? null };
   if (!res.ok) return { url, state: 'broken', status, hash: before?.hash ?? null };
   const finalUrl = res.url || url;
-  const hash = fingerprint(new Uint8Array(await res.arrayBuffer()), res.headers?.get?.('content-type') ?? '');
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const type = res.headers?.get?.('content-type') ?? '';
+  const hash = fingerprint(bytes, type);
   const moved = finalUrl.replace(/\/$/, '') !== url.replace(/\/$/, '');
   const state = moved ? 'moved' : !before?.hash ? 'new' : before.hash !== hash ? 'changed' : 'ok';
-  return { url, state, status, ...(moved ? { finalUrl } : {}), hash };
+  const adoption = adoptionIn(bytes, type);
+  return { url, state, status, ...(moved ? { finalUrl } : {}), hash, ...(adoption ? { adoption } : {}) };
 }
 
 /**
@@ -86,7 +120,10 @@ export function noteFor(day, items) {
   }
   const blocked = flagged('blocked');
   if (blocked.length) parts.push(`${blocked.length} refused an automated reader and keep their last reading: ${blocked.join('; ')}`);
-  const reread = new Set([...flagged('moved'), ...flagged('broken'), ...flagged('changed')]);
+  // An adoption is the event the briefs wait for, so it is named apart from any other change.
+  const adopted = items.filter((i) => i.results.some((r) => r.adoption));
+  if (adopted.length) parts.push(`${adopted.length} ${adopted.length === 1 ? 'item names' : 'items name'} an adoption: ${adopted.map((i) => `${i.item} ("${i.results.find((r) => r.adoption).adoption}")`).join('; ')}`);
+  const reread = new Set([...flagged('moved'), ...flagged('broken'), ...flagged('changed'), ...adopted.map((i) => i.item)]);
   return `- **${day}.** ${parts.join('. ')}. ${reread.size ? 'Reread the flagged items before stating them at the next phase gate.' : 'Nothing to reread.'}`;
 }
 
@@ -117,7 +154,7 @@ export async function runRuleWatch(o = {}) {
   }
   const day = started.slice(0, 10);
   const next = { ...seen };
-  for (const r of items.flatMap((i) => i.results)) next[r.url] = { hash: r.hash, status: r.status, state: r.state, checked: day, ...(r.finalUrl ? { finalUrl: r.finalUrl } : {}) };
+  for (const r of items.flatMap((i) => i.results)) next[r.url] = { hash: r.hash, status: r.status, state: r.state, checked: day, ...(r.finalUrl ? { finalUrl: r.finalUrl } : {}), ...(r.adoption ? { adoption: r.adoption } : {}) };
   mkdirSync(dirname(seenPath), { recursive: true });
   writeFileSync(seenPath, JSON.stringify(Object.fromEntries(Object.entries(next).sort()), null, 2) + '\n');
   const note = noteFor(day, items);

@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
-import { BRIEF, NOTES_HEADING, SEEN, fingerprint, ruleSources, runRuleWatch } from '../../../pipeline/rule-watch.mjs';
+import { BRIEF, NOTES_HEADING, SEEN, adoptionIn, fingerprint, ruleSources, runRuleWatch } from '../../../pipeline/rule-watch.mjs';
 import { readHealth } from '../../../pipeline/lib/health.mjs';
 import { WORKFLOWS } from '../../../pipeline/workflows.mjs';
 import { tempDir } from '../../lib/temp.mjs';
@@ -73,7 +73,7 @@ test('the scheduled run seeds, then flags moved, dead, and changed sources, and 
   assert.match(first.note, /Nothing to reread\./);
 
   // A week later: PUCT's proposal text changed, PJM's PDF moved, and one ERCOT link died.
-  pages['https://puct.example/58000.pdf'] = { body: 'proposal v2, adopted', type: 'application/pdf' };
+  pages['https://puct.example/58000.pdf'] = { body: 'proposal v2, more comments filed', type: 'application/pdf' };
   pages['https://pjm.example/5cp.pdf'] = { body: '5CP', type: 'application/pdf', to: 'https://pjm.example/archive/5cp.pdf' };
   delete pages['https://ercot.example/zip'];
   const second = await runRuleWatch({ root, fetch: host(pages), now: () => '2026-11-23T08:19:00.000Z' });
@@ -103,4 +103,31 @@ test('the watch is a declared weekly workflow', () => {
   const w = WORKFLOWS.find((x) => x.id === 'rule-watch');
   assert.deepEqual([w.file, w.intervalHours, w.thresholdHours], ['rule-watch.yml', 168, 504]);
   assert.match(readFileSync(join(ROOT, '.github/workflows/rule-watch.yml'), 'utf8'), /node pipeline\/rule-watch\.mjs/);
+});
+
+test('an adoption is named apart from ordinary churn, and conditional wording is not an adoption', async () => {
+  const root = repo();
+  const pages = {
+    'https://ercot.example/4cp': '<p>4CP intervals</p>', 'https://ercot.example/zip': { body: 'zip', type: 'application/zip' },
+    'https://puct.example/58000.pdf': '<p>Proposal for publication of amendments to 25.192. The rule, if adopted, would apply in 2027.</p>',
+    'https://pjm.example/5cp.pdf': { body: '5CP', type: 'application/pdf' }, 'https://psc.example/ga.pdf': 403,
+  };
+  const first = await runRuleWatch({ root, fetch: host(pages), now: () => '2026-12-07T08:19:00.000Z' });
+  assert.doesNotMatch(first.note, /adoption/, 'a proposal that says "if adopted" is not an adoption');
+
+  pages['https://puct.example/58000.pdf'] = '<p>ORDER ADOPTING AMENDMENTS TO 25.192 AND 25.193 AND NEW 25.252 AS APPROVED AT THE DECEMBER 17, 2026 OPEN MEETING</p>';
+  const second = await runRuleWatch({ root, fetch: host(pages), now: () => '2026-12-14T08:19:00.000Z' });
+  assert.match(second.note, /1 item names an adoption: PUCT 58000 proposal \("ORDER ADOPTING AMENDMENTS TO 25\.192 AND 25\.193 AND NEW 25\.252/);
+  assert.match(second.note, /Reread the flagged items/);
+  // The wording is kept with the reading, so the next run can see it was already named.
+  assert.match(JSON.parse(readFileSync(join(root, SEEN), 'utf8'))['https://puct.example/58000.pdf'].adoption, /^ORDER ADOPTING AMENDMENTS/);
+});
+
+test('adoptionIn reads the words, not the address, and ignores a binary body', () => {
+  const e = (t) => new TextEncoder().encode(t);
+  assert.equal(adoptionIn(e('Adoption Order in Project 58000'), 'text/html'), 'Adoption Order in Project 58000');
+  assert.equal(adoptionIn(e('adopts new \u00a725.252 as published'), 'text/plain'), 'adopts new \u00a725.252 as published');
+  assert.equal(adoptionIn(e('Comments due 2026-08-11'), 'text/html'), null);
+  assert.equal(adoptionIn(e('ORDER ADOPTING'), 'application/pdf'), null, 'a PDF is fingerprinted, not read');
+  assert.equal(adoptionIn(e('https://puct.example/order-adopting-25.192.pdf'), 'application/zip'), null);
 });
