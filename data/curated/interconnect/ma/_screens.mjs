@@ -1,0 +1,34 @@
+// Massachusetts' interconnection screens with a number in them (add-interconnection-screens 1.2), from
+// National Grid's own filed tariff: Standards for Interconnection of Distributed Generation, M.D.P.U. No.
+// 1646, issued 2026-07-30 and effective 2026-11-01, which cancels M.D.P.U. No. 1632. The tariff is the
+// issuer's own document for its own screens, as Hawaii's Rule 14 records are, so the numbers are not
+// disputable and one archived copy is enough. Massachusetts has no statewide interconnection rule, so these
+// are National Grid's thresholds: Eversource's and Unitil's tariffs set their own, and are not recorded here.
+// Figure 1 is drawn as an image, so every number comes from Section 3.1 or the explanatory notes that state
+// it in words. No. 1646 raised the shared single-phase secondary limit to 25 kVA, where No. 1632 said 20 kVA.
+// Files starting with "_" are not records.
+
+const TARIFF = { type: 'tariff', publisher: 'Massachusetts Electric Company and Nantucket Electric Company d/b/a National Grid', url: 'https://d3i1pf1zzeh4ol.cloudfront.net/4a96d0f4-87ab-487b-89d6-679118d959e5.pdf', retrieved: '2026-12-03', capture: 'data/curated/captures/interconnect/ma-ngrid-mdpu-1646-screens.txt', sha256: '76728c61bc667357b32c68bd16bc44c5cc760f9deb1e99f6dc10aaea14bf3919', vintage: 'M.D.P.U. No. 1646, issued 2026-07-30, effective 2026-11-01, canceling No. 1632' };
+
+export const SCREENS = [
+  { id: '3.1', locator: 'Section 3.1', family: 'aggregate-generation', measure: 'peak-load', comparison: 'less than', process: 'Simplified Process', name: 'Simplified Process on a radial circuit', threshold: 'a listed inverter-based facility of 25 kW or less on secondary service, where the aggregate generating facility capacity is less than 15% of the feeder or circuit annual peak load and of the line segment where that is available', testBasis: 'the facility\'s power rating, and the feeder or circuit annual peak load (the line segment\'s too, where the company has it)', whoAnswers: 'you', numbers: ['25 kW or less', 'less than 15% of feeder/circuit annual peak load'] },
+  { id: 'note-5-a', locator: 'Figure 1 Note 5 a)', process: 'Expedited Process initial review', name: 'Fault current contribution', threshold: 'at most 10% of the distribution circuit\'s maximum fault current under normal operating conditions', testBasis: 'the circuit\'s maximum fault current at the point on the high-voltage (primary) level nearest the proposed point of common coupling', whoAnswers: 'utility-model', numbers: ['more than 10%'] },
+  { id: 'note-5-b', locator: 'Figure 1 Note 5 b)', family: 'interrupting-capability', measure: 'interrupting-capability', comparison: 'at most', process: 'Expedited Process initial review', name: 'Short-circuit interrupting capability', threshold: 'no distribution protective device, equipment, or interconnecting customer equipment above 85% of the short-circuit interrupting capability, and no circuit that already exceeds it', testBasis: 'the short-circuit interrupting capability of the circuit\'s protective devices and equipment, substation breakers, fuse cutouts, and line reclosers among them', whoAnswers: 'utility-model', numbers: ['85% of the short-circuit interrupting capability'] },
+  { id: 'note-5-c', locator: 'Figure 1 Note 5 c)', process: 'Expedited Process initial review', name: 'Shared transformer secondary fault contribution', threshold: 'at most 2.5% of the interrupting rating of the company\'s service equipment, measured at the low side of a shared distribution transformer', testBasis: 'the interrupting rating of the company\'s service equipment at the shared transformer\'s secondary', whoAnswers: 'utility-model', numbers: ['2.5% of the interrupting rating'] },
+  { id: 'note-6-secondary', locator: 'Figure 1 Note 6', family: 'transformer-rating', measure: 'transformer-rating', comparison: 'at most', process: 'Expedited Process initial review', name: 'Single-phase shared secondary', threshold: 'at most 25 kVA of aggregate generation on a single-phase transformer shared secondary, the proposed generator included; the company may accept a higher limit if voltage control capabilities are added to the generator', testBasis: 'the aggregate generation capacity on the shared single-phase secondary, including the proposal', whoAnswers: 'you', numbers: ['will not exceed 25 kilovolt-ampere'] },
+  { id: 'note-6-240v', locator: 'Figure 1 Note 6', process: 'Expedited Process initial review', name: 'Imbalance on a 240 volt center tap', threshold: 'a single-phase generator on the center tap neutral of a 240 volt service adds imbalance of at most 20% of the service transformer nameplate rating', testBasis: 'the imbalance between the two sides of the 240 volt service, against the service transformer nameplate rating', whoAnswers: 'you', numbers: ['more than 20% of nameplate rating of the service transformer'] },
+  { id: 'note-7', locator: 'Figure 1 Note 7', process: 'Expedited Process initial review', name: 'Aggregate at the substation low side', threshold: 'at most 10 MW in aggregate on the low-voltage side of the substation transformer, where transient stability limitations are known or posted nearby', testBasis: 'the aggregate of the facilities on the distribution low-voltage side of the substation transformer feeding the circuit', whoAnswers: 'utility', numbers: ['will not exceed 10 MW'] },
+  { id: 'screen-a', locator: 'Figure 1 Note 8, Screen A', family: 'aggregate-generation', measure: 'minimum-load', comparison: 'less than', process: 'Supplemental Review', name: 'Supplemental Review Screen A, penetration test', threshold: 'less than 100% of the minimum load of every line section bounded by automatic sectionalizing devices upstream, daytime minimum load for solar with no battery storage (10 a.m. to 4 p.m. fixed, 8 a.m. to 6 p.m. tracking) and absolute minimum load otherwise', testBasis: '12 months of line-section minimum load data, calculated, estimated from existing data, or taken from a power flow model, against the aggregate generating facility capacity on the line section', whoAnswers: 'utility', numbers: ['less than 100% of the minimum load', '10 am to 4 pm', '8 am to 6 pm'] },
+];
+
+const field = (value, s) => ({ value, disputable: false, sources: [{ ...TARIFF, locator: s.locator }] });
+
+export const record = (id) => {
+  const s = SCREENS.find((x) => x.id === id);
+  return {
+    id: `ma-ngrid-mdpu-1646-${s.id}`, kind: 'interconnect-screen', jurisdiction: 'MA', lastChecked: '2026-12-03',
+    ...(s.family ? { family: s.family, measure: s.measure, comparison: s.comparison } : {}),
+    contributor: { name: 'gridprims', conflict: 'none' },
+    fields: { process: field(s.process, s), screen: field(`${s.locator} ${s.name}`, s), threshold: field(s.threshold, s), testBasis: field(s.testBasis, s), whoAnswers: field(s.whoAnswers, s) },
+  };
+};

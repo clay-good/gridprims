@@ -251,7 +251,7 @@ Initial Technical Review completes within **15 business days** of a complete app
 
 ### 3.4 Massachusetts, Minnesota and Colorado (Verified from tariff and rule text)
 
-**Massachusetts** — National Grid, *Standards for Interconnection of Distributed Generation*, **M.D.P.U. No. 1632**, effective **2026-05-01**, model tariff approved in D.P.U. 25-48. **There is no "67% of minimum load" screen in Massachusetts** — zero hits in the current tariff; MA uses **100%**. Treat any secondary source saying 67% as wrong.
+**Massachusetts** — superseded since this was written: National Grid's **M.D.P.U. No. 1646** (issued 2026-07-30, effective **2026-11-01**) cancels No. 1632, and was read in full 2026-12-03 from National Grid's own document host. Two numbers in the rows below changed with it: the shared single-phase secondary limit is now **25 kVA** (what Unitil and Eversource already said), and short-circuit interrupting capability is **85%**, not the federal 87.5%. Everything else below still reads the same. The rows as first read, from **M.D.P.U. No. 1632**, effective **2026-05-01**, model tariff approved in D.P.U. 25-48: **There is no "67% of minimum load" screen in Massachusetts** — zero hits in the current tariff; MA uses **100%**. Treat any secondary source saying 67% as wrong.
 
 | Screen | Threshold |
 |---|---|
@@ -262,7 +262,7 @@ Initial Technical Review completes within **15 business days** of a complete app
 | Screen 2 | **15% of feeder/circuit annual peak load**, measured at the substation circuit breaker (at the loop tap for loop service) |
 | **Screen 7, starting voltage drop** | In-rush ≤ continuous ampere rating of service equipment, **or** drop **< 2.5% primary / < 5% secondary**. Motoring starts and synchronous generators only |
 | **Screen 8, fault current** | (a) **≤ 10%** of circuit max fault current at the primary point nearest the PCC; (b) must not cause any device to exceed **85%** of interrupting capability, nor be installed on a circuit already above 85% — **Massachusetts is the strictest of the states we verified**; (c) at a **shared** transformer secondary, contribution **≤ 2.5%** of service-equipment interrupting rating |
-| Screen 9 | Configuration table as FERC; **shared single-phase transformer secondary: aggregate generation ≤ 20 kVA** (higher only with added voltage control); 240 V center-tap imbalance **≤ 20% of nameplate** |
+| Screen 9 | Configuration table as FERC; **shared single-phase transformer secondary: aggregate generation ≤ 20 kVA** (higher only with added voltage control; No. 1646 raises this to **25 kVA**); 240 V center-tap imbalance **≤ 20% of nameplate** |
 | Screen 10 | Aggregate on the low-voltage side of the substation transformer **≤ 10 MW** where transient stability limitations are known or posted |
 | **Supplemental Screen A** | Aggregate capacity on the line section **< 100% of minimum load** for all upstream-bounded line sections, with the identical FERC technology note (**10 a.m.–4 p.m. fixed, 8 a.m.–6 p.m. tracking; absolute minimum load otherwise**) |
 | Supplemental B, C | IEEE 1453 fluctuation and IEEE 519 harmonics at the PCC; qualitative safety/reliability citing proximity "< 2.5 electrical line miles" and "600A class cable" |
@@ -319,13 +319,13 @@ ERCOT Planning Guide § 5 (2026-08-01) applies at **≥ 1 MW**, defines a large 
 
 ### 3.6 Cross-state comparison of the same screens
 
-| Screen | FERC SGIP | CA Rule 21 | NY SIR (2026) | HI 14H | OH Level 2 | MA (NG 1632) | MN DIP (v2.5) | CO 3855 |
+| Screen | FERC SGIP | CA Rule 21 | NY SIR (2026) | HI 14H | OH Level 2 | MA (NG 1646) | MN DIP (v2.5) | CO 3855 |
 |---|---|---|---|---|---|---|---|---|
 | Aggregate generation vs. line section | **15% of annual peak** | **90% of lowest ICA-SG and ICA-OF 576 value**; legacy path 15% of peak + reverse-power check | **< daytime minimum load**, else **< 15% of annual peak** | **15% of peak** | **100% of relevant minimum load** | **15% of annual peak** | 15% of peak, **or 100% of daytime minimum load if available** | 15% of peak |
 | Minimum load (supplemental) | **< 100%** | **100% of ICA-SG 576**, else 100% of minimum load | **< 100%** (Screen G) | **none** | none | **< 100%** (Screen A) | **< 100%** | **< 100%**, export-time qualified |
 | Short circuit contribution | **≤ 10%** of max fault current | **SCCR sum ≤ 0.1**, exempt ≤ 30 kVA; **Screen F1 ≤ 1.2 per unit** | **stiffness ratio > 25** at PCC and substation | **≤ 0.1 (10%)** | **≤ 10%** | **≤ 10%** | ≤ 10% | ≤ 10% |
 | Interrupting capability | **87.5%** | **87.5%** | **90%** (supplemental Screen I) | **87.5%** | **90%** | **85%** | 87.5% | 87.5% |
-| Shared secondary | **20 kW** | transformer and conductor rating | EPS ratings | gross vs. transformer | **65% of nameplate** | **20 kVA** | **20 kW or 65% of nameplate** | **25 kW** |
+| Shared secondary | **20 kW** | transformer and conductor rating | EPS ratings | gross vs. transformer | **65% of nameplate** | **25 kVA** (No. 1646; No. 1632 said 20 kVA) | **20 kW or 65% of nameplate** | **25 kW** |
 | 240 V imbalance | **20% of nameplate** | "unacceptable" (undefined) | phase balance per utility | Screen 2 | **20%** | **20%** | **20%** | **20%** |
 | Mixed 3-/4-wire configuration | pass/fail table only | **≤ 10% of line-section peak** (Table G-1) | **≤ 10% of line-section peak** | **≤ 10% of line-section peak** | (B)(1)(h)–(i) | configuration table | configuration table | configuration table |
 | Starting voltage drop | **none** | **< 2.5% primary / < 5% secondary** | none | none | none | **< 2.5% / < 5%** | none | none |
@@ -657,7 +657,7 @@ The framing that keeps us safe and still useful: **we publish the rules and the 
 - California: PG&E Electric Rule No. 21, Advice Letter **7692-E**, effective **2025-08-29**, Cal. P.U.C. Sheets 60053-E et seq. — `pge.com/tariffs/assets/pdf/tariffbook/ELEC_RULES_21.pdf`. Screens at §§ G.1 (A–M), G.2 (N–P), F.3 (Q–R); IEEE settings at § Hh, Sheets 60223-E–60229-E.
 - Hawaii: Hawaiian Electric Rule 14, Appendices I and III — `hawaiianelectric.com/documents/billing_and_payment/rates/hawaiian_electric_rules/14.pdf` (MECO book verified identical on every screen). Order No. 40670, Docket 2019-0323 (2024-03-19); D&O No. 33258, Docket 2014-0192 (2015-10-12).
 - New York: PSC Case 24-E-0621 et al., *Standardized Interconnection Requirements … 5 MW or Less*, effective **2026-10-01**, Appendix G — `dps.ny.gov`. Joint Utilities Standardized Preliminary Screening Template (Jan 2019), superseded. *CESIR Analysis Evaluation — Minimum Daytime Load Application & Assumptions*, ITWG v1 (2024-02-13) — `dps.ny.gov/si-cesir-analysis-minimum-daytime-load-application-assumptions-february-2024`. *SIR CESIR Cost Analysis 2020–2024* (Feb 2025). PSC Order, Cases 24-E-0621 and 24-E-0415 (2026-08-13).
-- Massachusetts: National Grid, *Standards for Interconnection of Distributed Generation*, **M.D.P.U. No. 1632**, effective **2026-05-01** — `mass.gov/doc/iirg-materials-19/download`. M.D.P.U. No. 1619, Provisional System Planning Tariff. D.P.U. 11-75-F (Timeline Enforcement Mechanism); D.P.U. 25-48.
+- Massachusetts: National Grid, *Standards for Interconnection of Distributed Generation*, **M.D.P.U. No. 1646**, issued **2026-07-30**, effective **2026-11-01**, canceling No. 1632 — captured in `data/curated/captures/interconnect/ma-ngrid-mdpu-1646-screens.txt`. The superseded No. 1632, effective **2026-05-01** — `mass.gov/doc/iirg-materials-19/download`. M.D.P.U. No. 1619, Provisional System Planning Tariff. D.P.U. 11-75-F (Timeline Enforcement Mechanism); D.P.U. 25-48.
 - Ohio: OAC **4901:1-22-07** — `codes.ohio.gov/oac/4901:1-22-07`. **R.C. 4928.83** (HB 15, eff. 2025-08-14) — `codes.ohio.gov/ohio-revised-code/section-4928.83`.
 - Texas: 16 TAC **§ 25.211** and **§ 25.212** — PUCT compilations at `ftp.puc.texas.gov`. ERCOT Planning Guide § 5 (2026-08-01). PUCT Project No. 54233.
 - Minnesota: **MN DIP v2.4** (PUC-posted "MN DIP 2025 Clean April 24 2025"), docket E-999/CI-16-521 — `mn.gov/puc`.
