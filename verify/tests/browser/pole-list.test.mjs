@@ -1,7 +1,8 @@
 // The pole list on the attachment height page (add-overhead-line-checks 3.5),
 // in each installed engine: a field file checked in a worker, one line per
-// pole, a CSV export, an unreadable row named, a pole opened above, and a
-// share link that names the file but holds none of its rows.
+// pole, a CSV export, an unreadable row named, a pole opened above, a share
+// link that names the file but holds none of its rows, and the sample pole list
+// opened by default (2.7) so the panel is never an empty form.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -93,6 +94,33 @@ for (const kind of ['chrome', 'firefox']) {
 
       assert.deepEqual(leaks(log, MARK), []);
       assert.deepEqual(leaks(browser.requests.map((url) => ({ url })), MARK), []);
+    } finally {
+      await browser.close();
+      await server.close();
+    }
+  });
+}
+
+// With nothing chosen, the panel opens this site's sample pole list and says so.
+for (const kind of ['chrome', 'firefox']) {
+  test(`${kind}: the sample pole list opens by default, labeled, and a chosen file replaces it`, { skip: !findBrowser(kind) && `${kind} is not installed`, timeout: 90_000 }, async () => {
+    const server = await serve(out);
+    const browser = await launch(kind);
+    try {
+      await browser.goto(server.url + PAGE);
+      await browser.evaluate(ready);
+      await waitFor(browser, 'document.querySelector("[data-pole-list]").dataset.poles === "3"');
+      assert.equal(await browser.evaluate('document.querySelector("[data-pole-list]").dataset.sample'), 'true');
+      const shown = await browser.evaluate('document.querySelector("[data-pole-result]").textContent');
+      assert.match(shown, /No file chosen yet, so this is the sample: three made-up poles/);
+      assert.match(await browser.evaluate('document.querySelector("#in-rules").value'), /^rule_id,.*\nground\.pole\.comm,,18,ft,Sample: Example Electric Co-op \(made-up example value; no public source\)/s);
+      assert.match(shown, /3 poles from 7 rows\. 3 checked\./);
+      assert.match(await browser.evaluate('document.querySelector("[data-pole-result] table").textContent'), /EX-1/);
+      // A chosen file replaces the sample, label and all.
+      await browser.evaluate(load('[data-pole-file]', b64, 'poles.csv', 'text/csv'));
+      await waitFor(browser, 'document.querySelector("[data-pole-list]").dataset.poles === "120"');
+      assert.equal(await browser.evaluate('"sample" in document.querySelector("[data-pole-list]").dataset'), false);
+      assert.doesNotMatch(await browser.evaluate('document.querySelector("[data-pole-result]").textContent'), /No file chosen yet/);
     } finally {
       await browser.close();
       await server.close();

@@ -3,8 +3,10 @@
 // Example Electric Co-op. Every sample rule is an example value copied from one
 // captured public utility document, Clark Public Utilities' Construction
 // Standards Section 1910, with the passage that gives it; the pole heights are
-// made up and say so. No row gives the lowest attachment height on the pole:
-// no public joint-use standard we found states one.
+// made up and say so. One row is made up too: no public joint-use standard we
+// found states a lowest attachment height on the pole, and a sample that
+// refuses to run is no sample, so that row carries an invented value and says
+// on its face that it is invented.
 
 import { COLUMNS } from './standards-template.mjs';
 
@@ -20,10 +22,17 @@ export const SAMPLE_RULES = [
   { id: 'sep.midspan.neutral.comm', value: '30', unit: 'in', locator: 'JU2 §4.2 (PDF p. 7)', quote: 'cannot be less than 30 inches from effectively grounded neutral conductors' },
 ];
 
+/**
+ * The one rule no captured document gives. It is invented, not cited: the checks refuse
+ * without it, so the sample would demonstrate nothing, and a reader replaces this row first.
+ */
+export const SAMPLE_INVENTED = { id: 'ground.pole.comm', value: '18', unit: 'ft' };
+
 /** The sample standards file: the template's columns, a sample label on every value, and the document it cites. */
 export function sampleStandardsCsv() {
   const rows = SAMPLE_RULES.map((r) => [r.id, '', r.value, r.unit, `${SAMPLE_SOURCE} (example value from ${SAMPLE_DOCUMENT.name})`, r.locator, `Example value. Cited: ${SAMPLE_DOCUMENT.url}`]);
-  return [COLUMNS.join(','), ...rows.map((r) => r.join(',')), 'note: no public source gives the lowest attachment height on the pole (ground.pole.comm); add a row from your own standards'].join('\n') + '\n';
+  const invented = [SAMPLE_INVENTED.id, '', SAMPLE_INVENTED.value, SAMPLE_INVENTED.unit, `${SAMPLE_SOURCE} (made-up example value; no public source)`, '', 'Made-up example value: no public source gives the lowest attachment height on the pole. Replace this row with your own standard.'];
+  return [COLUMNS.join(','), ...rows.map((r) => r.join(',')), invented.join(',')].join('\n') + '\n';
 }
 
 /** The sample pole list: three made-up poles, each row marked as example values. */

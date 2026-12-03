@@ -16,11 +16,15 @@ The site SHALL publish a standards template as CSV and Excel from one source, wi
 - **THEN** every `value` cell is blank, and every NESC reference is a rule or table number only
 
 ### Requirement: Sample files open by default
-A filled sample standards file for a fictional "Example Electric Co-op" and a sample pole list SHALL open by default, labeled as samples. Each sample value SHALL be labeled an example value and cite one captured public utility document.
+A filled sample standards file for a fictional "Example Electric Co-op" and a sample pole list SHALL open by default, labeled as samples. Each sample value SHALL be labeled an example value and cite one captured public utility document, except a value no public document states, which SHALL be labeled a made-up example value, cite nothing, and say in its own row that it is to be replaced. The sample SHALL give a worked answer with no row added by hand.
 
 #### Scenario: Sample is labeled
 - **WHEN** a user opens the attachment tool without loading a file
-- **THEN** the rule source reads "Sample: Example Electric Co-op", and each value links to its cited document
+- **THEN** the rule source reads "Sample: Example Electric Co-op", and each value links to its cited document, except the lowest attachment height, which reads "made-up example value; no public source"
+
+#### Scenario: Sample opens on an untouched page only
+- **WHEN** a user opens the attachment tool and has neither kept rules on this device, typed rules, chosen a file, nor been handed one by the workbench
+- **THEN** the sample standards file and the sample pole list are read, every sample pole is checked, and the result says it is the sample; and when any of those is present instead, the sample is not read
 
 ### Requirement: Standards stay on the device
 A loaded standards file SHALL be read in the browser and SHALL stay in memory for the tab unless the user chooses "Keep this file on this device". It SHALL never be sent anywhere or encoded in a URL. Over MCP, the server SHALL read it only from a folder passed with `--allow-dir`.

@@ -17,6 +17,7 @@ const progress = panel.querySelector('[data-pole-progress]');
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 let worker = null;
 let text = '';
+let chosen = false; // a file or a handoff arrived, so the sample must not land on top of it
 
 function stop() { worker?.terminate(); worker = null; progress.hidden = true; }
 
@@ -27,6 +28,8 @@ panel.querySelector('[data-rules-file]').addEventListener('change', async (e) =>
   const file = e.target.files?.[0];
   if (!file) return;
   if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') { rulesOut.replaceChildren(...pdfAnswer()); return; }
+  chosen = true;
+  delete panel.dataset.sample;
   const bytes = new Uint8Array(await file.arrayBuffer());
   let read;
   if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
@@ -73,6 +76,8 @@ panel.querySelector('[data-pole-file]').addEventListener('change', async (e) => 
   const file = e.target.files?.[0];
   if (!file) return;
   stop();
+  chosen = true;
+  delete panel.dataset.sample;
   // A PDF of standards is not read: the template is the way in.
   if (/\.pdf$/i.test(file.name) || file.type === 'application/pdf') {
     out.replaceChildren(...pdfAnswer());
@@ -123,7 +128,9 @@ function show(batch, values, ms) {
   table.append(body);
   const download = el('a', { className: 'button', textContent: t('poles.download'), download: 'gridprims-pole-list.csv', href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })) });
   const notRead = batch.problems.length ? el('p', { className: 'errors', textContent: t('poles.rowsNotRead', { rows: batch.problems.map((x) => t('poles.missing', { row: x.row, field: x.missing.replace('_', ' ') })).join('; ') }) }) : '';
-  out.replaceChildren(el('p', { textContent: t('poles.summary', { poles: batch.poles.length.toLocaleString('en-US'), checked: checked.toLocaleString('en-US'), rows: batch.rowsRead.toLocaleString('en-US') }) }), download, notRead, el('div', { className: 'table-wrap' }, table));
+  const sample = panel.dataset.sample === 'true' ? el('p', { textContent: t('poles.sample') }) : '';
+  if (sample) sample.dataset.sampleNote = 'true';
+  out.replaceChildren(sample, el('p', { textContent: t('poles.summary', { poles: batch.poles.length.toLocaleString('en-US'), checked: checked.toLocaleString('en-US'), rows: batch.rowsRead.toLocaleString('en-US') }) }), download, notRead, el('div', { className: 'table-wrap' }, table));
 }
 
 // Open one pole above: its rows fill the form, and links name the file instead of holding them.
@@ -143,8 +150,27 @@ out.addEventListener('click', (e) => {
 const handoff = window.opener ?? (parent !== window ? parent : null);
 addEventListener('message', (e) => {
   if (e.origin !== location.origin || e.source !== handoff || e.data?.type !== 'gridprims-lines-file') return;
+  chosen = true;
+  delete panel.dataset.sample;
   if (e.data.kind === 'lines-pole-list') checkList(String(e.data.text));
   else if (e.data.kind === 'lines-standards') useRules(rulesText(String(e.data.text)));
 });
 panel.dataset.ready = 'true';
 handoff?.postMessage({ type: 'gridprims-lines-ready' }, location.origin);
+
+// Nothing chosen yet: open this site's own sample files, so the panel shows a worked
+// answer instead of an empty form. They are read exactly as a chosen file is, in the
+// same worker. The rules box is only filled while it still holds the page's own
+// example, so rules kept on this device, rules typed here, a chosen file, and a
+// handoff from the workbench all win over the sample.
+const SAMPLE = { rules: '/lines/sample-standards.csv', poles: '/lines/sample-poles.csv' };
+const untouched = form.elements.namedItem('rules').value;
+(async () => {
+  try {
+    const [rules, poles] = await Promise.all([SAMPLE.rules, SAMPLE.poles].map((u) => fetch(u).then((r) => r.text())));
+    if (chosen || form.elements.namedItem('rules').value !== untouched) return;
+    panel.dataset.sample = 'true';
+    useRules(rulesText(rules));
+    checkList(poles);
+  } catch { /* offline, or the files are not served: the panel still takes a chosen file */ }
+})();
