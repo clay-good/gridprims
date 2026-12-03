@@ -47,7 +47,7 @@ export function ledgerPage({ ledger: L, i18n }) {
     <td data-health-row data-last-success="${w.lastSuccess ?? ''}" data-threshold-hours="${w.thresholdHours}" data-stalled="${t('ledger.stalled')}" data-ok="${t('ledger.running')}"></td></tr>
     ${w.events.map((e) => html`<tr><td colspan="5" class="unit-hint">${e.kind}: ${e.at}</td></tr>`)}`)}</tbody>
 </table></div>
-<p data-ledger-deposits>${L.deposits.last ? t('ledger.deposit', { date: L.deposits.last, records: L.deposits.records }) : t('ledger.noDeposit')} ${L.deposits.restoreTest ? t('ledger.restore', { date: L.deposits.restoreTest }) : t('ledger.noRestore')}${L.deposits.canary ? ` ${t(L.deposits.canary.ok ? 'ledger.canaryOk' : 'ledger.canaryFailed', { date: L.deposits.canary.at.slice(0, 10), reason: L.deposits.canary.reason ?? '' })}` : ''}</p>
+<p data-ledger-deposits>${L.deposits.last ? t('ledger.deposit', { date: L.deposits.last, records: L.deposits.records }) : t('ledger.noDeposit')} ${L.deposits.restoreTest ? t(L.deposits.restoreTest.ok ? 'ledger.restore' : 'ledger.restoreFailed', { date: L.deposits.restoreTest.at }) : t('ledger.noRestore')}${L.deposits.canary ? ` ${t(L.deposits.canary.ok ? 'ledger.canaryOk' : 'ledger.canaryFailed', { date: L.deposits.canary.at.slice(0, 10), reason: L.deposits.canary.reason ?? '' })}` : ''}</p>
 ${L.deposits.pending.length ? html`<ul data-archive-pending>${L.deposits.pending.map((p) => html`<li class="mono">${t('ledger.pending', { dataset: p.dataset, version: p.version, since: p.since, reason: p.reason })}</li>`)}</ul>` : ''}
 </section>
 <section><h2>${t('ledger.links')}</h2>

@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
 import { citation, libraryParts } from '../../../site/templates/library.mjs';
 import { continuityPage } from '../../../site/templates/pages.mjs';
+import { ledgerPage } from '../../../site/templates/ledger.mjs';
 import { archiveStatus } from '../../../pipeline/lib/archive.mjs';
 import { createI18n } from '../../../site/lib/i18n.mjs';
 import strings from '../../../site/strings/en-US.mjs';
@@ -59,7 +60,9 @@ test('a version the archive has not taken yet says the next run retries, and poi
 });
 
 const node = readFileSync(join(ROOT, '.node-version'), 'utf8').trim();
-const page = (deposits, now, datasets = []) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits }));
+const page = (deposits, now, datasets = [], restoreTest = null) => String(continuityPage({ i18n, datasets, node, archives: archiveStatus(deposits, now), deposits, restoreTest }));
+const bare = { archives: {}, series: {}, versions: {} };
+const NOW = Date.parse('2026-12-03T00:00:00Z');
 
 test('the continuity page says which archives are automatic, which are best-effort, and when each last took a deposit', () => {
   const html = page({ archives: { zenodo: { lastDeposit: '2026-11-04T09:17:00Z' }, datalumos: { lastDeposit: '2026-10-01T00:00:00Z' } }, series: {}, versions: {} }, Date.parse('2026-12-03T00:00:00Z'));
@@ -85,4 +88,31 @@ test('the continuity page gives each dataset’s archive identifiers, so a reviv
   }, Date.parse('2026-12-03T00:00:00Z'), [manifest]);
   assert.match(html, /data-archive-doi="eia-861"/);
   assert.match(plain(html), /Archive identifiers: series 10\.5281\/zenodo\.4242, this version 10\.5281\/zenodo\.4243\./);
+});
+
+test('the continuity page publishes the yearly restore test\u2019s result and date, pass or fail', () => {
+  const none = plain(page(bare, NOW));
+  assert.match(none, /No restore test has run yet\. It runs once a year, on a schedule, and its result is published here whether it passes or fails\./);
+
+  const ok = plain(page(bare, NOW, [], { at: '2026-01-03', ok: true, datasets: [{ dataset: 'eia-861', version: '2026-11', ok: true, checked: 40 }, { dataset: 'urdb', version: '2026-11', ok: true, checked: 3 }], problems: [] }));
+  assert.match(ok, /On Jan 3, 2026 a scheduled run rebuilt 2 deposited dataset versions from the archives alone, on a clean machine, and every one of the 43 restored files matched the checksum this site publishes\./);
+
+  const bad = page(bare, NOW, [], { at: '2026-01-03', ok: false, datasets: [{ dataset: 'eia-861', version: '2026-11', ok: false, checked: 40 }], problems: ['eia-861: sales/S0.bin: restored SHA-256 differs from the published digest'] });
+  assert.match(plain(bad), /did not match what this site publishes/);
+  assert.match(bad, /data-restore-problems/);
+  assert.match(plain(bad), /sales\/S0\.bin: restored SHA-256 differs from the published digest/);
+});
+
+test('the data ledger names the archive\u2019s state: the last deposit, the record count, a pending gap, the canary, and the restore test', () => {
+  const html = String(ledgerPage({ ledger: {
+    generatedAt: '2027-01-03T04:29:00Z', license: 'CC BY 4.0', contact: '/report/', graceDays: 30,
+    counts: { tracked: 0, current: 0, due: 0, late: 0, discontinued: 0 }, rows: [], automation: [], deadLinks: [], linksChecked: 0,
+    deposits: { last: '2026-11-04', records: 7, pending: [{ dataset: 'urdb', version: '2026-12', since: '2026-12-02', reason: 'HTTP 503' }], canary: { at: '2026-12-02T05:41:00Z', ok: true }, restoreTest: { at: '2026-01-03', ok: true, datasets: [], problems: [] } },
+  }, i18n }));
+  const said = plain(html);
+  assert.match(said, /Last archive deposit: 2026-11-04, 7 version records in the archive\./);
+  assert.match(said, /Last restore test: 2026-01-03, and it matched\./);
+  assert.match(said, /The sandbox deposit canary last passed on 2026-12-02\./);
+  assert.match(html, /data-archive-pending/);
+  assert.match(said, /Archive pending: urdb 2026-12, since 2026-12-02 \u2014 HTTP 503\./);
 });

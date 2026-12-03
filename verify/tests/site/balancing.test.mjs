@@ -44,6 +44,17 @@ test('a region page\'s record peak names its date and the period searched, and t
   assert.ok(pages.pulse.values.every((v) => v.mw > 300_000), 'the lower 48 total peaks above 300 GW every day');
 });
 
+test('a balancing authority that stopped reporting never becomes a day on the national pulse', { skip: !built && 'eia-930 is not built' }, () => {
+  // The snapshot keeps every retired BA's history, and each ships its own final days.
+  const retired = pages.regions.filter((r) => r.pulse.length && r.pulse.at(-1).date < pages.pulse.asOf);
+  assert.ok(retired.length >= 1, 'the snapshot holds a region whose last day is older than the national pulse');
+  const day = (d) => Date.parse(`${d}T00:00:00Z`);
+  for (const v of pages.pulse.values) {
+    assert.ok((day(pages.pulse.asOf) - day(v.date)) / 86_400_000 <= 28, `the pulse day ${v.date} is inside the window ending ${pages.pulse.asOf}`);
+    assert.ok(v.mw > 300_000, `${v.date} at ${Math.round(v.mw)} MW is a national figure, not one region's`);
+  }
+});
+
 test('the built PJM page states its record peak and links the dataset and its cleanest hours; every page\'s rail carries the dated pulse', { skip: !built && 'eia-930 is not built' }, async () => {
   const out = await sharedSite();
   const html = readFileSync(join(out, 'balancing-authorities/pjm/index.html'), 'utf8');

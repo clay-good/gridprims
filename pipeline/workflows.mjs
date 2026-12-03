@@ -13,6 +13,8 @@ export const WORKFLOWS = [
   { id: 'rule-watch', file: 'rule-watch.yml', intervalHours: 168, cron: '19 8 * * 1', datasets: [] },
   { id: 'value-log', file: 'value-log.yml', intervalHours: 744, cron: '7 6 1 * *', datasets: [] },
   { id: 'canary', file: 'canary.yml', intervalHours: 168, cron: '41 5 * * 3', datasets: [] },
+  // Yearly: rebuild a deposited version from the research archive alone (trust/data-continuity).
+  { id: 'restore-test', file: 'restore-test.yml', intervalHours: 8_760, cron: '29 4 3 1 *', datasets: [] },
   // Started by the Worker's nightly watchdog, not by a schedule here: its row shows whether the watchdog runs.
   { id: 'heartbeat', file: 'heartbeat.yml', intervalHours: 24, cron: null, datasets: [] },
 ].map((w) => ({ ...w, thresholdHours: threshold(w.intervalHours) }));

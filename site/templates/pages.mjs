@@ -587,8 +587,8 @@ export function termsPage({ i18n }) {
   return layout({ i18n, title: `${t('terms.title')} · ${t('site.name')}`, description: t('terms.screening'), path: '/terms/', body });
 }
 
-/** @param {{i18n: any, datasets: any[], node: string, archives?: any[], deposits?: any}} p */
-export function continuityPage({ i18n, datasets, node, archives = [], deposits = null }) {
+/** @param {{i18n: any, datasets: any[], node: string, archives?: any[], deposits?: any, restoreTest?: any}} p */
+export function continuityPage({ i18n, datasets, node, archives = [], deposits = null, restoreTest = null }) {
   const { t, date } = i18n;
   const doiOf = (id) => {
     const series = deposits?.series?.[id] ?? null;
@@ -611,6 +611,11 @@ ${archives.length ? html`<div class="table-wrap"><table data-continuity-archives
   <tbody>${archives.map((a) => html`<tr data-archive="${a.id}"><th scope="row"><a href="${a.url}">${a.title}</a></th><td>${a.holds}</td><td>${t(a.automatic ? 'continuity.automatic' : 'continuity.bestEffort')}</td>
     <td>${a.lastDeposit ? date(a.lastDeposit.slice(0, 10)) : t('continuity.noDeposit')}${a.overdue ? html` <span class="warning-chip" data-overdue>${t('continuity.overdue')}</span>` : ''}</td></tr>`)}</tbody>
 </table></div>` : ''}
-<p>${t('continuity.archivesBody')}</p>`;
+<p>${t('continuity.archivesBody')}</p>
+<h2>${t('continuity.restoreTitle')}</h2>
+<p data-restore-test>${restoreTest
+    ? t(restoreTest.ok ? 'continuity.restoreOk' : 'continuity.restoreFailed', { date: date(restoreTest.at), datasets: restoreTest.datasets.length, files: restoreTest.datasets.reduce((n, d) => n + (d.checked ?? 0), 0) })
+    : t('continuity.restoreNone')}</p>
+${restoreTest && !restoreTest.ok && restoreTest.problems.length ? html`<ul data-restore-problems>${restoreTest.problems.map((x) => html`<li class="mono">${x}</li>`)}</ul>` : ''}`;
   return layout({ i18n, title: `${t('continuity.title')} · ${t('site.name')}`, description: t('continuity.intro'), path: '/continuity/', body });
 }

@@ -13,6 +13,9 @@ import { NAMES, REPORT_ZONES } from '../../pipeline/registry/eia-930.mjs';
 /** The lower 48 total's days are Eastern, as EIA's US48 figures are. */
 export const L48_ZONE = 'America/New_York';
 const DAY_MS = 86_400_000;
+// Hours read for the lower 48 total: enough that the 14 days it shows are still 14 when a
+// publisher leaves a day or two out, which EIA-930 does.
+const L48_HOURS = 28 * 24;
 
 /**
  * @param {string} dataDir
@@ -27,6 +30,8 @@ export function balancingPages(dataDir) {
   const byRegion = Map.groupBy(t.shards, (s) => s.state.split('-')[0]);
   const regions = [];
   const recent = [];
+  // The latest hour any region reports, so the lower 48 total is summed over one window.
+  let latestHour = -Infinity;
   for (const [ba, shards] of [...byRegion].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const rows = shards.flatMap((s) => readShard(readFileSync(join(dataDir, 'eia-930', version, s.path))).rows());
     const zone = REPORT_ZONES[ba] ?? 'America/New_York';
@@ -44,10 +49,14 @@ export function balancingPages(dataDir) {
       pulse: days.slice(-14).map((d) => ({ date: d.date, mw: d.peakMw })),
       firstHour: rows.reduce((n, r) => Math.min(n, r.hour), Infinity), lastHour,
     });
-    // The last 20 days of hours, for the lower 48 total.
-    if (days.length) recent.push(rows.filter((r) => r.hour > lastHour - 20 * 24));
+    // The latest weeks of hours, for the lower 48 total.
+    if (days.length) { recent.push(rows.filter((r) => r.hour > lastHour - L48_HOURS)); latestHour = Math.max(latestHour, lastHour); }
   }
-  const l48 = dailyRollup(sumDemand(recent), L48_ZONE).filter(complete).slice(-14);
+  // Only hours inside the latest window count: a balancing authority that stopped reporting years ago
+  // still ships its final days, and summing those alongside this month's would publish a national
+  // "latest day" that is one retired region's demand (BAs retire; the snapshot keeps their history).
+  const cut = latestHour - L48_HOURS;
+  const l48 = dailyRollup(sumDemand(recent.map((rows) => rows.filter((r) => r.hour > cut))), L48_ZONE).filter(complete).slice(-14);
   return {
     manifest, regions,
     // Dated by its latest day, as a region page's latest daily value is.

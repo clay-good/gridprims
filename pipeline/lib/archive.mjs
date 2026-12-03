@@ -10,7 +10,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const UA = 'gridprims-pipeline';
@@ -114,6 +114,21 @@ export function bundleFiles(files, limit = FILES_PER_RECORD) {
 
 const manifestFile = (m) => ({ name: 'bundle-manifest.json', bytes: new TextEncoder().encode(JSON.stringify(m, null, 2) + '\n') });
 
+/** The files inside a .tar.gz this module wrote. @param {Uint8Array} gz */
+export function unTarGz(gz) {
+  const tar = gunzipSync(gz);
+  const dec = new TextDecoder();
+  const files = [];
+  for (let at = 0; at + 512 <= tar.length; ) {
+    const name = dec.decode(tar.subarray(at, at + 100)).replace(/\0.*$/, '');
+    if (!name) break; // the two empty blocks that end the archive
+    const size = Number.parseInt(dec.decode(tar.subarray(at + 124, at + 136)).replace(/[\0 ]/g, ''), 8);
+    files.push({ name, bytes: tar.subarray(at + 512, at + 512 + size) });
+    at += 512 + Math.ceil(size / 512) * 512;
+  }
+  return files;
+}
+
 /** Every file of a built dataset version, by its path inside the version folder. @param {string} dir */
 export function versionFiles(dir) {
   const out = [];
@@ -167,6 +182,14 @@ export function zenodo(o = {}) {
       return res.json();
     },
     publish: (draftId) => call('POST', `/api/deposit/depositions/${draftId}/actions/publish`),
+    /** A published record and its files, for the restore test. */
+    record: (recordId) => call('GET', `/api/records/${recordId}`),
+    /** One deposited file's bytes. */
+    async getFile(url) {
+      const res = await f(url, { headers: auth() });
+      if (!res.ok) throw new Error(`GET ${url.replace(base, '')}: HTTP ${res.status}`);
+      return new Uint8Array(await res.arrayBuffer());
+    },
   };
 }
 

@@ -237,7 +237,7 @@ export async function build(opts = {}) {
   write('/terms/', termsPage({ i18n }));
   // What the research archive holds, as the last pipeline run left it (trust/data-continuity).
   const deposits = readDeposits(ROOT);
-  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits }));
+  write('/continuity/', continuityPage({ i18n, datasets, node: readFileSync(join(ROOT, '.node-version'), 'utf8').trim(), archives: archiveStatus(deposits, Date.parse(buildDate)), deposits, restoreTest: health?.deposits?.restoreTest ?? null }));
   for (const id of existsSync(join(ROOT, 'data')) ? readdirSync(join(ROOT, 'data')) : []) {
     const cur = join(ROOT, 'data', id, 'current.json');
     if (!existsSync(cur)) continue;

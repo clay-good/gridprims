@@ -8,6 +8,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -19,6 +20,7 @@ import { fakeZenodo } from '../../fixtures/zenodo.mjs';
 import { tempDir } from '../../lib/temp.mjs';
 import { scheduledRun } from '../../../pipeline/scheduled.mjs';
 import { runCanary } from '../../../pipeline/archive-canary.mjs';
+import { restoreVersion, runRestoreTest } from '../../../pipeline/restore-test.mjs';
 import { readHealth } from '../../../pipeline/lib/health.mjs';
 import { buildLedger } from '../../../core/lib/ledger.mjs';
 import entry from '../../../pipeline/registry/eia-861.mjs';
@@ -26,19 +28,27 @@ import { eia861Zip, smallTables } from '../../fixtures/data/eia-861/workbook.mjs
 
 const at = (iso) => () => new Date(iso);
 const bytes = (s) => new TextEncoder().encode(s);
+const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 
 /** A built dataset version on disk: a manifest and some shards. */
 function builtVersion({ dataset = 'eia-861', version = '2026-11', shards = 2 } = {}) {
   const root = tempDir('gridprims-archive-');
   const dir = join(root, 'data', dataset, version);
   mkdirSync(join(dir, 'sales'), { recursive: true });
+  mkdirSync(join(root, 'data/health'), { recursive: true });
+  const written = [];
+  for (let i = 0; i < shards; i += 1) {
+    const b = bytes(`shard ${i}`);
+    writeFileSync(join(dir, 'sales', `S${i}.bin`), b);
+    written.push({ path: `sales/S${i}.bin`, state: `S${i}`, rows: 6, bytes: b.length, sha256: sha256(b) });
+  }
   const manifest = {
     dataset, version, title: 'Annual Electric Power Industry Report', publisher: 'U.S. Energy Information Administration',
     sourceUrl: 'https://www.eia.gov/electricity/data/eia861/', license: 'public-domain', asOf: '2026-10-07', retrieved: '2026-11-04',
-    tables: [{ name: 'sales', dataPeriod: '2025', rows: 12 }],
+    // Shards with the digests the site publishes, which is what a restore is checked against.
+    tables: [{ name: 'sales', dataPeriod: '2025', rows: 6 * shards, shards: written, download: null }],
   };
   writeFileSync(join(dir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-  for (let i = 0; i < shards; i += 1) writeFileSync(join(dir, 'sales', `S${i}.bin`), bytes(`shard ${i}`));
   return { root, dir, dataset, version, manifest };
 }
 
@@ -267,4 +277,91 @@ test('the canary run publishes its result on the health record, and a failure is
   const h = readHealth(r);
   assert.equal(h.deposits.canary.ok, false);
   assert.ok(h.runs[0].notes.some((n) => /sandbox deposit canary failed/.test(n)));
+});
+
+// ---------------------------------------------------------------------------
+// The yearly restore test: the archive alone is enough to rebuild (task 3.5).
+
+test('yearly restore test: a deposited version comes back from the archive alone and every file matches the published digest', async () => {
+  const { root, dir, dataset, version } = builtVersion({ shards: 3 });
+  const fake = fakeZenodo();
+  await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+
+  const r = await runRestoreTest({ root, archive: archiveOf(fake), now: at('2027-01-03T04:29:00Z') });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.problems, []);
+  assert.deepEqual(r.datasets, [{ dataset, version, ok: true, checked: 4 }]);
+  assert.equal(r.at, '2027-01-03');
+  // Published where the continuity page and the ledger read it.
+  assert.equal(readHealth(root).deposits.restoreTest.ok, true);
+  const ledger = buildLedger({ datasets: [], health: readHealth(root), generatedAt: '2027-01-03T04:29:00Z', contact: 'x' });
+  assert.equal(ledger.deposits.restoreTest.at, '2027-01-03');
+});
+
+test('the restored copy can be written out, so a reviver rebuilds from the archive and nothing else', async () => {
+  const { root, dir, dataset, version } = builtVersion({ shards: 2 });
+  const fake = fakeZenodo();
+  const dep = await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+  const into = tempDir('gridprims-restore-');
+  const r = await restoreVersion({ archive: archiveOf(fake), recordId: dep.recordId, into });
+  assert.equal(r.ok, true);
+  assert.equal(r.manifest.dataset, dataset);
+  assert.deepEqual(versionFiles(into).map((f) => f.name), ['manifest.json', 'sales/S0.bin', 'sales/S1.bin'], 'the dataset version itself, not the deposit\u2019s own bundle manifest');
+});
+
+test('a bundled version restores through its bundles, and every file inside is checked', async () => {
+  const { root, dir, dataset, version } = builtVersion({ shards: 2 });
+  // Deposit with a limit of three files per record, so the version is bundled.
+  const fake = fakeZenodo();
+  const archive = archiveOf(fake);
+  const files = bundleFiles(versionFiles(dir), 3);
+  assert.equal(files.manifest.bundled, true);
+  const draft = await archive.createDraft({ title: 'bundled' });
+  for (const f of files.files) await archive.putFile(draft, f.name, f.bytes);
+  const record = await archive.publish(draft.id);
+
+  const r = await restoreVersion({ archive, recordId: record.id });
+  assert.deepEqual(r.problems, []);
+  assert.equal(r.checked, 3, 'the manifest, and both shards, out of their bundles');
+  assert.equal(r.manifest.version, version);
+  void root; void dataset;
+});
+
+test('a file the archive serves changed is reported, not passed', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const fake = fakeZenodo();
+  const dep = await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+  // Bit rot, or a record someone edited: the bytes no longer match the digest.
+  fake.records.get(dep.recordId).files.set('sales/S0.bin', bytes('not the shard we deposited'));
+
+  const r = await runRestoreTest({ root, archive: archiveOf(fake), now: at('2027-01-03T04:29:00Z') });
+  assert.equal(r.ok, false);
+  assert.ok(r.problems.some((p) => /sales\/S0\.bin: restored SHA-256 differs from the deposit manifest's/.test(p)));
+  assert.ok(r.problems.some((p) => /sales\/S0\.bin: restored SHA-256 differs from the published digest/.test(p)));
+  const h = readHealth(root);
+  assert.equal(h.deposits.restoreTest.ok, false, 'a failed restore is published, not hidden');
+  assert.ok(h.runs[0].notes.some((n) => /restore test from the archives alone failed/.test(n)));
+});
+
+test('with nothing deposited the restore test says so rather than passing on an empty set', async () => {
+  const r0 = tempDir('gridprims-root-');
+  mkdirSync(join(r0, 'data/health'), { recursive: true });
+  const r = await runRestoreTest({ root: r0, archive: archiveOf(fakeZenodo()), datasets: ['eia-861'], now: at('2027-01-03T04:29:00Z') });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.problems, ['eia-861: no deposit to restore']);
+});
+
+test('a truncated transfer is caught by the archive’s own checksum, before the digests are compared', async () => {
+  const { root, dir, dataset, version } = builtVersion();
+  const fake = fakeZenodo();
+  const dep = await depositVersion({ root, dataset, version, dir, archive: archiveOf(fake), now: at('2026-11-04T09:17:00Z') });
+  // The record still states the checksum of the whole file; the server serves less than all of it.
+  const client = archiveOf(fake);
+  const whole = await client.record(dep.recordId);
+  const short = { ...client, getFile: async (u) => (await client.getFile(u)).subarray(0, 3), record: async () => whole };
+
+  const r = await restoreVersion({ archive: short, recordId: dep.recordId });
+  assert.equal(r.ok, false);
+  assert.ok(r.problems.some((p) => /the archive's own sha256 does not match what it served/.test(p)));
+  assert.ok(r.problems.some((p) => /^bundle-manifest\.json: /.test(p)), 'a damaged file is reported, not thrown');
 });
