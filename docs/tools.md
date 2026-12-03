@@ -404,7 +404,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 Price your bills from the kWh printed on them, line by line, and see how they compare with what you paid.
 
-Version 0.3.0 · experimental · validation level 1, self-checked
+Version 0.3.1 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -430,7 +430,7 @@ Version 0.3.0 · experimental · validation level 1, self-checked
 **Known limits.**
 
 - Taxes, local fees, and riders that the tariff data leaves out are not included, so a real bill is usually higher.
-- Time-of-use energy comes from the kWh in each period as the bill prints them, or from an estimate on a typical home's hourly pattern for your state, which is not your own use; a tiered time-of-use rate cannot be priced from totals either way.
+- Time-of-use energy comes from the kWh in each period as the bill prints them, or from an estimate on a typical home's hourly pattern for your state, which is not your own use; on three homes with hourly data that estimate came out between -4.9% and +4.2% of the exact bill, and a tiered time-of-use rate cannot be priced from totals either way.
 - Demand charges need meter data and are not priced here.
 - Export credits for net-metered months are not modeled; such a month prices only the charges that do not depend on kWh.
 

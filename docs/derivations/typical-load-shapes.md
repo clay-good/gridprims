@@ -37,3 +37,5 @@ Taking the heating out is not cosmetic. In Minnesota's January weekday, electric
 ## How it is checked
 
 `verify/tests/core/tou-estimate.test.mjs`: every state and both whole-home variants sum to 1.0 in each month of 2018 within 0.0001 on the real calendar; in Minnesota, Colorado and New York more than half the year’s electric space heating falls in the four coldest months; Minnesota's heating share is more than three times Florida's; the overnight and evening shares move in the directions above; and the estimate's error on three ResStock homes with hourly data stays what `verify/reference/tou-estimate-errors.json` records (Colorado +4.2%).
+
+That measured spread is not kept to the methods page. `data/curated/tou-estimate-error.mjs` holds it, `verify/tests/core/tou-from-totals.test.mjs` keeps it equal to the reference file, and the bill check prints it in the receipt of every answer it estimated: between -4.9% and +4.2% of the exact bill on those three homes, which is what it was there and not a bound on yours.

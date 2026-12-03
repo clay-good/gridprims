@@ -4,7 +4,9 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { runTool } from '../../../core/contract/run.mjs';
+import { PERCENTS, TESTED } from '../../../data/curated/tou-estimate-error.mjs';
 import { getTool } from '../../../core/tools/index.mjs';
 import SHAPES from '../../../data/curated/load-shapes/residential-sfd-by-state.json' with { type: 'json' };
 
@@ -62,4 +64,20 @@ test('a bill that prints the kWh in each period is still priced from those, and 
   assert.match(short.errors[0].message, /12 months of 24 whole hours each/);
   const tooMany = runTool(manifest, impl, { periods: PERIOD, tariff: TARIFF, prorate: 'yes', estimate: JSON.stringify({ state: SHAPES.states.MN, weekday: schedule.map(() => hours.map((h) => h + 2)), weekend: schedule }) });
   assert.match(tooMany.errors[0].message, /schedules name 4 time-of-use periods, but this tariff lists 2/);
+});
+
+test('an estimated answer says how far off the estimate has been, in the figures the plan finder publishes', () => {
+  const measured = JSON.parse(readFileSync(new URL('../../reference/tou-estimate-errors.json', import.meta.url), 'utf8'));
+  assert.deepEqual(PERCENTS, measured.homes.map((h) => h.percent).sort((a, b) => a - b), 'the curated range is the measured one');
+  assert.equal(TESTED, measured.tested);
+  for (const h of measured.homes) assert.equal(h.percent, Math.round(((h.estimate - h.exact) / h.exact) * 1000) / 10, `${h.state} percent`);
+
+  const r = runTool(manifest, impl, { periods: PERIOD, tariff: TARIFF, prorate: 'yes', estimate: pattern('MN', 'not-electric') });
+  const receipt = r.work.steps.join('\n');
+  assert.match(receipt, /this estimate came out between -4\.9% and \+4\.2% of the exact bill \(measured 2026-11-21\)/);
+  assert.match(receipt, /That is what it was on those homes, not a bound on yours\./);
+  // A bill with no estimate in it does not carry the line.
+  const exact = runTool(manifest, impl, { periods: '2026-01-01 to 2026-01-31, period 1 700 kWh, period 2 300 kWh', tariff: TARIFF, prorate: 'yes' });
+  assert.equal(exact.status, 'ok');
+  assert.doesNotMatch(exact.work.steps.join('\n'), /came out between/);
 });

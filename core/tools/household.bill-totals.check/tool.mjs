@@ -4,6 +4,7 @@
 import { comparePaid, daysIn, effectivePrice, priceTotals } from '../../lib/bill-totals.mjs';
 import { entryQuestions, kwhText, parsePeriods, parseTariff } from '../../lib/bill-entry.mjs';
 import { estimateTou, shapeBasis, shapeFor } from '../../lib/typical-shape.mjs';
+import { MEASURED } from '../../../data/curated/tou-estimate-error.mjs';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => `${MONTHS[+iso.slice(5, 7) - 1]} ${+iso.slice(8, 10)}`;
@@ -91,6 +92,7 @@ export function compute({ periods: periodText, tariff: tariffText, prorate, esti
   if (cmp && cmp.diffCents !== 0) {
     steps.push(`You paid ${dollars(paidCents)} against ${dollars(paidComputed)} computed: ${cmp.diffCents > 0 ? '+' : ''}${dollars(cmp.diffCents)} (${cmp.pct > 0 ? '+' : ''}${cmp.pct}%). A difference is not a billing error. Likely causes: taxes and fees, riders and fuel adjustments the tariff data leaves out, different period dates, or an estimated meter read.`);
   }
+  if (estimated) steps.push(`How far off that estimate has been: ${MEASURED}`);
   for (const x of excluded) steps.push(`Not included: ${x}.`);
 
   const n = periods.length;
