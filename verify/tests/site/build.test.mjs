@@ -10,6 +10,7 @@ import { TOOLS } from '../../../core/tools/index.mjs';
 import { toolPath } from '../../../site/ui/tool-page.mjs';
 import { decodeState, encodeState, isExampleState } from '../../../site/ui/share-state.mjs';
 import { checkFileCount } from '../../gates/file-count.mjs';
+import { sharedSite } from '../../lib/shared-site.mjs';
 import { tempDir } from '../../lib/temp.mjs';
 
 const out = tempDir('gridprims-dist-');
@@ -65,8 +66,11 @@ test('handoffs carry no inputs', () => {
 test('the deploy manifest lists every file with its checksum, and a rebuild reproduces it', async () => {
   const m = JSON.parse(page('/_manifest.json'));
   for (const { path, sha256 } of m) assert.equal(createHash('sha256').update(readFileSync(join(out, path))).digest('hex'), sha256, path);
-  const again = tempDir('gridprims-dist-');
-  await build({ outDir: again });
+  // The site built for the whole run (verify/prebuild.mjs, via sharedSite) is
+  // the other build: every file it writes is dated by the commit, not the
+  // clock, so the second build costs nothing when the suite has already made
+  // it. A full build takes minutes.
+  const again = await sharedSite();
   assert.equal(readFileSync(join(again, '_manifest.json'), 'utf8'), page('/_manifest.json'));
 });
 

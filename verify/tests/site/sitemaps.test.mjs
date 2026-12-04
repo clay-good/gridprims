@@ -9,11 +9,16 @@ import { join } from 'node:path';
 import { build } from '../../../site/build.mjs';
 import { URLS_PER_FILE, sitemaps } from '../../../site/lib/sitemap.mjs';
 import { pagesOf } from '../../gates/urls.mjs';
+import { sharedSite } from '../../lib/shared-site.mjs';
 import { tempDir } from '../../lib/temp.mjs';
 
-const a = tempDir('gridprims-sitemap-a-');
+// `a` is the site built for the whole run (verify/prebuild.mjs, via
+// sharedSite) where there is one: every file the build writes is dated by the
+// commit, not the clock, so it is the same bytes as a build made here, and a
+// full build takes minutes. `b` is built here, which is what the rebuild test
+// compares against.
+const a = await sharedSite();
 const b = tempDir('gridprims-sitemap-b-');
-await build({ outDir: a });
 await build({ outDir: b });
 const read = (dir, p) => readFileSync(join(dir, p), 'utf8');
 const entries = (xml) => [...xml.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map((m) => [m[1], m[2]]);
