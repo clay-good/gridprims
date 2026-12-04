@@ -65,6 +65,13 @@ Where an entity answer summarises something that a caller may have asked for by 
 - **WHEN** an agent looks up entity "state" with id "VT"
 - **THEN** the answer carries a `seeAlso` entry naming the utilities of that state and the `gridprims_query_data` call, dataset and filter included, that lists them
 
+### Requirement: An entity names its datasets from their own manifests
+Every dataset an entity answer cites SHALL carry the publisher, as-of date, retrieval date, and attribution text read from that dataset's own manifest at the version the answer used. No field of a citation SHALL be asserted in code.
+
+#### Scenario: A scenario lookup is attributed
+- **WHEN** an agent looks up entity "scenario" for a balancing authority
+- **THEN** each dataset in `sources` carries the publisher, as-of date, retrieval date, and attribution text of that dataset's manifest, so a caller can attribute the answer as the licence requires
+
 ### Requirement: A tool is found by what its inputs offer
 The command index SHALL carry, with each tool, every unit and option name its enum inputs accept, so a request that names a unit rather than the tool finds the tool.
 

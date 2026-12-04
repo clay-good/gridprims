@@ -168,7 +168,23 @@ async function scenarioEntity(id, change, dir) {
       reading: 'A fuel\'s change counts as a finding only when it is larger than the backtest\'s mean bias for that fuel over the same hours (finding: true). The unmet modeling residual measures what the model could not place, not whether the grid would have had enough capacity.',
     };
   }
-  return { entity: out, url: `/scenario/${ba.toLowerCase()}/`, sources: {}, versions: r.versions };
+  return { entity: out, url: `/scenario/${ba.toLowerCase()}/`, sources: datasetManifests(r.versions, dir) };
+}
+
+/**
+ * The manifests behind a set of dataset versions, so a scenario's provenance is read from the same files the
+ * model read rather than asserted: the publisher, as-of date, retrieval date, license, and the attribution a
+ * license requires all come from the manifest. A dataset whose folder is not in this clone is left out.
+ * @param {Record<string, string>} versions dataset id to the version the model used
+ * @param {string} dir the clone's data folder
+ */
+function datasetManifests(versions, dir) {
+  const out = {};
+  for (const [id, version] of Object.entries(versions ?? {})) {
+    const f = join(dir, id, version, 'manifest.json');
+    if (existsSync(f)) out[id] = JSON.parse(readFileSync(f, 'utf8'));
+  }
+  return out;
 }
 
 /**
@@ -183,7 +199,7 @@ export async function entity(kind, id, dir = DATA_DIR, change = undefined) {
     const [{ default: glossary }, { askedTerm }] = await Promise.all([import('../data/curated/glossary.mjs'), import('../core/contract/command.mjs')]);
     const key = askedTerm(String(id));
     const found = glossary.find((g) => g.id === key || [g.term, ...g.aliases].some((n) => askedTerm(n) === key));
-    return found ? { entity: found, url: `/learn/glossary/#${found.id}`, sources: {}, versions: null } : { error: `No glossary entry for ${JSON.stringify(String(id))}. Search with gridprims_search, or see https://gridprims.com/learn/glossary/.` };
+    return found ? { entity: found, url: `/learn/glossary/#${found.id}`, sources: {} } : { error: `No glossary entry for ${JSON.stringify(String(id))}. Search with gridprims_search, or see https://gridprims.com/learn/glossary/.` };
   }
   const e = await entities(dir);
   const key = String(id).trim();

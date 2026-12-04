@@ -112,3 +112,37 @@ test('a state answer says where the utilities of that state are listed, and that
   assert.equal(none.isError, true);
   assert.match(none.content[0].text, /two-letter code/);
 });
+
+// A scenario's sources used to be made up out of the three dataset ids the model had loaded: each entry
+// asserted EIA as the publisher and carried no as-of date, no retrieval date, and no attribution, so the one
+// answer a licence most needs attributing was the one that named nothing. Every kind now reads the manifests
+// the model itself read.
+test('every entity names each dataset from that dataset\'s own manifest', { timeout: 180_000 }, async () => {
+  const manifest = (id, version) => JSON.parse(readFileSync(join(dir, id, version, 'manifest.json'), 'utf8'));
+  const asked = [
+    ['plant', String(plants.plants[0].id)],
+    ['utility', String(utilities.utilities.find((u) => u.page).id)],
+    ['state', regions.states[0].code],
+    ['subregion', regions.subregions[0].subregion],
+    ['zip', '78701'],
+    ['scenario', 'PACE'],
+  ];
+  let checked = 0;
+  for (const [kind, id] of asked) {
+    const r = await ask(kind, id);
+    assert.equal(r.isError, false, `${kind} ${id}: ${r.content?.[0]?.text}`);
+    const { sources } = r.structuredContent;
+    assert.ok(sources.length > 0, `${kind} names no source`);
+    for (const s of sources) {
+      const m = manifest(s.id, s.version);
+      assert.equal(s.publisher, m.publisher, `${kind} ${s.id}: publisher`);
+      assert.equal(s.asOf, m.asOf, `${kind} ${s.id}: asOf`);
+      assert.equal(s.retrieved, m.retrieved, `${kind} ${s.id}: retrieved`);
+      assert.equal(s.attribution, m.attribution, `${kind} ${s.id}: attribution`);
+      assert.ok(s.attribution, `${kind} ${s.id} carries no attribution, which its licence may require`);
+      checked += 1;
+    }
+  }
+  // Six kinds, and the scenario's three datasets among them.
+  assert.ok(checked >= 10, `only ${checked} dataset citations were checked`);
+});

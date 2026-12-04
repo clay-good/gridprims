@@ -207,8 +207,9 @@ export function createHandlers(ctx) {
         if (scenario !== undefined && kind !== 'scenario') return fail('A scenario change goes with entity "scenario" and a balancing authority code.');
         const r = await entity(kind, id, ctx.dataDir, scenario);
         if (r.error) return fail(r.error);
-        const sources = kind === 'term' ? [{ id: 'gridprims-glossary', publisher: 'gridprims', citation: r.entity.citation }] : r.versions
-          ? Object.entries(r.versions).map(([dsId, version]) => ({ id: dsId, version, publisher: 'U.S. Energy Information Administration' }))
+        // Every kind but the glossary names its datasets from their own manifests: a scenario used to assert
+        // EIA as the publisher of each of its three and carry no date or attribution at all.
+        const sources = kind === 'term' ? [{ id: 'gridprims-glossary', publisher: 'gridprims', citation: r.entity.citation }]
           : Object.values(r.sources).filter(Boolean).map((m) => ({ id: m.dataset, version: m.version, publisher: m.publisher, asOf: m.asOf, retrieved: m.retrieved, attribution: m.attribution }));
         // seeAlso comes before the entity: the text a client reads is this object as JSON, and an entity is
         // hundreds of fields long, so a pointer at the end is a pointer nothing reaches.
