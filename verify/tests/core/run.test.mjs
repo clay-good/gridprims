@@ -61,3 +61,19 @@ test('every result carries the validation level and its meaning', () => {
   assert.match(r.validationMeaning, /no independent check has been run yet/);
   assert.equal(r.stability, 'experimental');
 });
+
+// A figure that is not a figure never reaches a caller: arithmetic that overflows or divides to nothing is
+// refused by the runner, so no tool can hand back NaN or Infinity however it computes (tool-contract).
+test('an output that is not a finite number is refused, not handed over', () => {
+  const overflows = { compute: ({ rate, demand }) => ({ status: 'ok', outputs: { charge: rate * demand * 1e308 }, sentence: () => 'x' }) };
+  const r = runTool(charge, overflows, { rate: '4.00', demand: 11_100 });
+  assert.equal(r.status, 'refused');
+  assert.match(r.reason, /Charge came out as a number too large to hold/);
+  assert.equal(r.limitsUrl, '/limits/');
+
+  const notANumber = { compute: () => ({ status: 'ok', outputs: { charge: 0 / 0 }, sentence: () => 'x' }) };
+  assert.match(runTool(charge, notANumber, { rate: '4.00', demand: 11_100 }).reason, /Charge came out as not a number/);
+
+  // A figure that is a number still answers, and an output the tool leaves out is still skipped.
+  assert.equal(runTool(charge, impl, { rate: '4.00', demand: 11_100 }).status, 'ok');
+});

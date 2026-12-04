@@ -173,6 +173,11 @@ export function runTool(manifest, impl, raw) {
         notes.push(`A value you entered carries ${measuredSigFigs} significant figure${measuredSigFigs === 1 ? '' : 's'}, which limits ${out.label.toLowerCase()}.`);
       }
     }
+    // Arithmetic that overflows, or divides to nothing, gives a number that is not a number. The contract says
+    // an answer carries figures, so the result is refused here rather than handed over as NaN or Infinity.
+    if (typeof raw === 'number' && !Number.isFinite(raw)) {
+      return { status: 'refused', ...base, reason: `${out.label} came out as ${Number.isNaN(raw) ? 'not a number' : 'a number too large to hold'} for the values entered. Check the sizes you typed: one of them is far outside what this tool can compute with.`, limitsUrl: '/limits/' };
+    }
     const value = applyRounding(raw, rule);
     outputs[out.name] = { value, unit: unitOf(manifest, out, values), display: formatNumber(raw, rule) };
   }

@@ -11,6 +11,9 @@ import { runTool } from '../../../core/contract/run.mjs';
 // What people, other programs, and mistakes actually send: empty, wordy, enormous, and the two numbers that
 // are not numbers. 'NaN' and 'Infinity' are here because Number() accepts them.
 const HOSTILE = ['', '   ', 'abc', 'NaN', 'Infinity', '-Infinity', '1e400', '1e-400', '-0', '0', '-1', '[]', '{}', 'null', 'undefined', '<script>x</script>', 'a'.repeat(5000), '\u0000\u001b[31m', '🙂', '1,2,3', '--', '999999999999999999999'];
+// What a JSON caller can send that is not a string: the MCP surface takes parsed JSON, so an object, a list,
+// a boolean, or a number at the edge of what a double holds all arrive as themselves.
+const TYPED = [{}, [], [[1]], true, false, 0, -1, 1e308, -1e308, 0.1 + 0.2, { kind: 'meter' }, { a: { b: { c: 1 } } }];
 const LEAK = /NaN|Infinity|undefined/;
 /** A message that quotes the caller's own text back is doing its job, not leaking a non-number. */
 const echoes = (text, inputs) => Object.values(inputs).some((v) => typeof v === 'string' && v.length > 1 && text.includes(v.slice(0, 40)));
@@ -23,6 +26,7 @@ function sets(manifest) {
   for (const i of manifest.inputs) {
     if (i.type === 'file') continue;
     for (const h of HOSTILE) out.push([`${i.name} = ${JSON.stringify(h).slice(0, 24)}`, { ...good, [i.name]: h }]);
+    for (const [n, h] of TYPED.entries()) out.push([`${i.name} = the ${n + 1}th value a JSON caller can send`, { ...good, [i.name]: h }]);
     out.push([`${i.name} left out`, Object.fromEntries(Object.entries(good).filter(([k]) => k !== i.name))]);
     if (i.type === 'number' && i.range) {
       for (const [what, n] of [['its lowest', i.range.min], ['its highest', i.range.max], ['below its lowest', i.range.min - 1], ['above its highest', i.range.max + 1]]) out.push([`${i.name} at ${what}`, { ...good, [i.name]: n }]);
@@ -70,6 +74,6 @@ for (const { manifest, impl } of TOOLS) {
 test('the hostile inputs cover every tool, not a handful', () => {
   assert.ok(TOOLS.length >= 23, `only ${TOOLS.length} tools`);
   const runs = TOOLS.reduce((n, { manifest }) => n + sets(manifest).length, 0);
-  assert.ok(runs > 3500, `only ${runs} input sets; they stopped being built for some tool`);
+  assert.ok(runs > 5500, `only ${runs} input sets; they stopped being built for some tool`);
   for (const { manifest } of TOOLS) assert.ok(sets(manifest).length > HOSTILE.length, `${manifest.id}: ${sets(manifest).length} input sets`);
 });
