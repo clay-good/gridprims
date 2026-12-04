@@ -3,6 +3,46 @@
     {
       "agent": "2.1.322 (Claude Code)",
       "date": "2026-12-04",
+      "passed": 26,
+      "total": 30,
+      "calledTheRightTool": 29,
+      "skipped": 5,
+      "note": "After the search surface changed twice: the server's own capabilities became searchable, and the site's pages joined the index while ranking stopped scoring question words and started dividing each word by how common it is.",
+      "misses": [
+        {
+          "id": "calc-find-tool",
+          "tools": [
+            "gridprims_search",
+            "gridprims_describe"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "interconnect-screens",
+          "tools": [
+            "gridprims_search",
+            "gridprims_describe",
+            "gridprims_run"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "data-vermont",
+          "tools": [
+            "gridprims_query_data"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "report-prepare",
+          "tools": [],
+          "calledTheTool": false
+        }
+      ]
+    },
+    {
+      "agent": "2.1.322 (Claude Code)",
+      "date": "2026-12-04",
       "passed": 27,
       "total": 30,
       "calledTheRightTool": 29,
