@@ -8,13 +8,12 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
-import { build } from '../../../site/build.mjs';
 import { plantPages, served } from '../../../site/entities/plants.mjs';
 import { plantPage } from '../../../site/templates/plant.mjs';
 import { createI18n } from '../../../site/lib/i18n.mjs';
 import strings from '../../../site/strings/en-US.mjs';
 import { capacityFactor, hoursInService } from '../../../core/lib/plant-math.mjs';
-import { tempDir } from '../../lib/temp.mjs';
+import { sharedSite } from '../../lib/shared-site.mjs';
 
 const i18n = createI18n(strings, 'en-US');
 const all = plantPages(join(ROOT, 'data'));
@@ -81,8 +80,7 @@ test('20 sampled plants match pyarrow\'s reading of EIA\'s tables within 0.1%', 
 });
 
 test('no plant page carries a coordinate, and every page counted in the build exists', async () => {
-  const out = tempDir('gridprims-plants-');
-  await build({ outDir: out });
+  const out = await sharedSite();
   assert.match(readFileSync(join(out, 'plants/3/index.html'), 'utf8'), /<dd><a href="\/utilities\/195\/">Alabama Power Co<\/a><\/dd>/, 'the operator links to its utility page');
   const ids = readdirSync(join(out, 'plants'));
   assert.equal(ids.length, all.plants.length);

@@ -11,11 +11,11 @@ import { limitsPage } from '../../../site/templates/pages.mjs';
 import { createI18n } from '../../../site/lib/i18n.mjs';
 import strings from '../../../site/strings/en-US.mjs';
 import { TOOLS } from '../../../core/tools/index.mjs';
-import { build } from '../../../site/build.mjs';
 import { createServer } from '../../../mcp/protocol.mjs';
 import { checkClaims } from '../../gates/claims.mjs';
 import { ROOT } from '../../../pipeline/run.mjs';
 import { tempDir } from '../../lib/temp.mjs';
+import { sharedSite } from '../../lib/shared-site.mjs';
 
 const i18n = createI18n(strings, 'en-US');
 const NOW = Date.parse('2026-10-31T00:00:00Z');
@@ -125,8 +125,7 @@ test('the unverified-claim register is listed, and a manifest citing a claim wit
 });
 
 test('the page, its JSON, and the agent resource are one record', async () => {
-  const out = tempDir('gridprims-dist-');
-  await build({ outDir: out });
+  const out = await sharedSite();
   const json = JSON.parse(readFileSync(join(out, 'limits/limits.json'), 'utf8'));
   const res = await createServer().handle({ jsonrpc: '2.0', id: 1, method: 'resources/read', params: { uri: 'gridprims://limits', _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} } } });
   const agent = JSON.parse(res.result.contents[0].text);

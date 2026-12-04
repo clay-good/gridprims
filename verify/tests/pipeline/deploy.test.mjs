@@ -6,7 +6,6 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
-import { build } from '../../../site/build.mjs';
 import { assetHash, assetManifest, deploy, workerModules } from '../../../pipeline/deploy.mjs';
 import { rollback, smoke, smokePages } from '../../../pipeline/smoke.mjs';
 import { SMOKE_ROUTES, stampsIn, thirdPartyRequests } from '../../lib/smoke.mjs';
@@ -14,10 +13,10 @@ import { entitySample } from '../../browser/pages.mjs';
 import { securityHeaders } from '../../../worker/headers.mjs';
 import { importSpecifiers } from '../../lib/walk.mjs';
 import { serveWorker } from '../../lib/worker-server.mjs';
-import { tempDir } from '../../lib/temp.mjs';
+import { sharedSite } from '../../lib/shared-site.mjs';
 
-const dist = tempDir('gridprims-dist-');
-await build({ outDir: dist });
+// Read only: the deploy and smoke paths never write into the site they are given.
+const dist = await sharedSite();
 
 /** A stand-in Cloudflare API that records calls and keeps the hashes it already has. */
 function fakeCloudflare({ have = new Set(), token = { status: 'active' }, rateLimitOnce = false } = {}) {
