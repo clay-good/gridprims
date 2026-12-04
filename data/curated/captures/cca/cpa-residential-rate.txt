@@ -1,0 +1,47 @@
+Source: https://cleanpoweralliance.org/residential-rate/
+Read in a browser on 2026-12-03. The part of the page's main text that lists the member communities, as read.
+
+Residential Rate Schedules
+Click on one of the links below for the current schedule of CPA rates for your community, including residential time-of-use rates and rates for CARE, FERA, and Medical Baseline customers.
+Year Community Joined CPA / Member Communities / Current Rate Schedule
+2019-2020
+Agoura Hills
+Alhambra
+Arcadia
+Beverly Hills
+Calabasas
+Camarillo
+Carson
+Claremont
+Culver City
+Downey
+Hawaiian Gardens
+Hawthorne
+Los Angeles County - unincorporated
+Malibu
+Manhattan Beach
+Moorpark
+Ojai
+Oxnard
+Paramount
+Redondo Beach
+Rolling Hills Estates
+Santa Monica
+Sierra Madre
+Simi Valley
+South Pasadena
+Temple City
+Thousand Oaks
+Ventura City
+Ventura County - unincorporated
+West Hollywood
+Westlake Village
+Whittier
+2024
+Hermosa Beach
+Monrovia
+Santa Paula
+2025
+La Canada Flintridge
+Lynwood
+Port Hueneme

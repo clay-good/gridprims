@@ -2,6 +2,7 @@
 // rates or from a tariff entered by hand. Requests go only for the ZIP
 // prefix table and the state shards a ZIP needs; the ZIP stays here.
 
+import { ccaNotes, ccasForCounties } from '../../core/lib/cca.mjs';
 import { chargesFor } from '../../core/lib/tdu.mjs';
 import TDU_RATES from '../../data/curated/tdu-rates.mjs';
 import { getJson as get, utilitiesForZip, utilityFromFragment } from './zip-utilities.js';
@@ -21,6 +22,7 @@ const note = picker.querySelector('[data-picker-note]');
 const manual = picker.querySelector('[data-picker-manual]');
 const retail = picker.querySelector('[data-picker-retail]');
 const cca = picker.querySelector('[data-picker-cca]');
+const ccaServed = picker.querySelector('[data-cca-served]');
 const heatField = picker.querySelector('[data-picker-heat]');
 const heatSelect = picker.querySelector('[data-picker-heat-select]');
 const estimateInput = document.querySelector('[data-inputs] [name=estimate]');
@@ -132,11 +134,25 @@ zipForm.addEventListener('submit', async (e) => {
   }
   zipError.textContent = '';
   utilities = found.utilities;
+  showCcas(found.counties);
   if (!utilities.length) { note.append(el('p', t('bill.picker.noUtility'))); manual.open = true; return; }
   utilitySelect.replaceChildren(...utilities.map((u, i) => el('option', `${u.name} · ${u.state}`, { value: String(i) })));
   utilityField.hidden = false;
   await showUtility();
 });
+// Whether a California community choice aggregator may be the generation half of the bill. The flag names
+// the CCAs that say they serve a county the ZIP falls in; which city you are in settles it, so the note says
+// so rather than letting a county stand in for an answer.
+function showCcas(counties) {
+  const found = ccasForCounties(counties ?? []);
+  const notes = ccaNotes(found);
+  ccaServed.replaceChildren(...notes.map((n) => el('li', n)));
+  ccaServed.hidden = notes.length === 0;
+  // Opened only when a CCA actually names one of the ZIP's counties; elsewhere the note is there to read,
+  // and a box that opens itself in every California ZIP would be noise.
+  if (found.served.length > 0) cca.open = true;
+}
+
 utilitySelect.addEventListener('change', showUtility);
 rateSelect.addEventListener('change', showRate);
 heatSelect.addEventListener('change', setEstimate);

@@ -62,6 +62,29 @@ for (const kind of ['chrome', 'firefox']) {
     }
   });
 
+  test(`${kind}: a Santa Monica ZIP opens the CCA box and names Clean Power Alliance, and the ZIP is still sent nowhere`, { skip, timeout: 60_000 }, async () => {
+    const log = [];
+    const server = await serve(out, { onRequest: (r) => log.push(r.url) });
+    const browser = await launch(kind);
+    try {
+      await browser.goto(`${server.url}${PAGE}`);
+      await waitFor(browser, "document.documentElement.dataset.ready && document.querySelector('[data-tariff-picker]').dataset.ready");
+      log.length = 0;
+      browser.requests.length = 0;
+      await browser.evaluate("(() => { document.querySelector('#picker-zip').value = '90401'; document.querySelector('[data-picker-zip]').requestSubmit(); })()");
+      await waitFor(browser, "!document.querySelector('[data-cca-served]').hidden");
+      const notes = await browser.evaluate("[...document.querySelectorAll('[data-cca-served] li')].map((li) => li.textContent)");
+      assert.ok(notes.some((n) => n.startsWith('Clean Power Alliance')), notes.join(' | '));
+      assert.ok(notes.at(-1).includes('settled by your city'), notes.at(-1));
+      assert.equal(await browser.evaluate("document.querySelector('[data-picker-cca]').open"), true, 'the CCA box opens itself');
+      const seen = [...log, ...browser.requests];
+      assert.deepEqual(seen.filter((u) => u.includes('90401')), [], 'the ZIP appears in no request');
+    } finally {
+      await browser.close();
+      await server.close();
+    }
+  });
+
   test(`${kind}: a time-of-use rate prices a bill that prints no kWh by period, from the published pattern for the state`, { skip, timeout: 60_000 }, async () => {
     const log = [];
     const server = await serve(out, { onRequest: (r) => log.push(r.url) });

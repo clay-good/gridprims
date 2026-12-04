@@ -121,7 +121,7 @@ import LOAD_SHAPES from '../data/curated/load-shapes/residential-sfd-by-state.js
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** Folders the browser imports from, copied as-is: the same files the tests run. */
-const SHARED = ['core', 'parsers', 'data/curated/go95', 'data/curated/min-load-fallbacks', 'data/curated/interconnect', 'data/curated/pre-application', 'data/curated/regulators.mjs', 'data/curated/cannot-do.mjs', 'data/curated/claims.mjs', 'data/curated/conductors-acsr.json', 'data/curated/discount-programs.mjs', 'data/curated/tdu-rates.mjs', 'data/curated/min-load-assumptions.mjs', 'data/curated/screen-misquotes.mjs', 'data/curated/tou-estimate-error.mjs', 'site/lib', 'site/ui', 'site/pages', 'site/strings', 'site/samples', 'site/cards', 'site/fonts'];
+const SHARED = ['core', 'parsers', 'data/curated/go95', 'data/curated/min-load-fallbacks', 'data/curated/interconnect', 'data/curated/pre-application', 'data/curated/regulators.mjs', 'data/curated/cannot-do.mjs', 'data/curated/claims.mjs', 'data/curated/conductors-acsr.json', 'data/curated/discount-programs.mjs', 'data/curated/tdu-rates.mjs', 'data/curated/min-load-assumptions.mjs', 'data/curated/screen-misquotes.mjs', 'data/curated/tou-estimate-error.mjs', 'data/curated/cca.mjs', 'site/lib', 'site/ui', 'site/pages', 'site/strings', 'site/samples', 'site/cards', 'site/fonts'];
 
 /**
  * The stylesheet ships as one file built from three, in this order: the shell

@@ -47,6 +47,24 @@ In community choice aggregation areas, the tool SHALL price the utility's delive
 - **WHEN** a PG&E customer served by a CCA enters the CCA generation rate and PCIA
 - **THEN** each TOU plan is priced as delivery plus CCA generation plus PCIA, and the bundled PG&E price is not shown as their price
 
+### Requirement: What the CCA registry may record
+The registry of CCA-served areas SHALL record a county only where the aggregator's own published service area names that county, and SHALL record no area inferred from a jurisdiction's name.
+
+#### Scenario: an aggregator that publishes cities only
+- **WHEN** an aggregator's published service area names member cities but no county
+- **THEN** it is listed with those cities and matched to no ZIP
+
+### Requirement: What the CCA flag tells a reader
+When a ZIP falls in a recorded county the tool SHALL name the aggregator, what it publishes about its member jurisdictions, and that membership is settled by the jurisdiction rather than the county. When no recorded county matches, the tool SHALL NOT report that no aggregator serves the reader.
+
+#### Scenario: a ZIP in a recorded county
+- **WHEN** a ZIP in Los Angeles County is entered
+- **THEN** Clean Power Alliance is named, with the county it publishes and its member communities, and the reader is told the city settles it
+
+#### Scenario: a ZIP in a California county no aggregator names
+- **WHEN** a ZIP in a California county that no recorded aggregator names is entered
+- **THEN** the answer says this is not the same as none serving the reader, and counts the aggregators whose service areas are unmapped
+
 ### Requirement: Retail choice supply plus delivery
 In retail-choice areas, the tool SHALL price delivery from the utility's delivery tariff and supply from a plan the user enters. In Texas, the user SHALL be able to enter an Electricity Facts Label's energy charge (cents per kWh), base charge ($ per month), and usage credits; TDU delivery charges SHALL come from each TDU's PUCT-approved tariff (public record), versioned by effective date, using the version in force for each billing period.
 

@@ -48,6 +48,7 @@ export function tariffPicker({ t }) {
   <details data-picker-cca>
     <summary>${t('bill.cca.title')}</summary>
     <p class="unit-hint">${t('bill.cca.intro')}</p>
+    <ul class="unit-hint" data-cca-served aria-live="polite" hidden></ul>
     <div class="picker-row">
       <div class="field"><label for="cca-generation">${t('bill.cca.generation')}</label><input id="cca-generation" name="generation" class="mono" inputmode="decimal" autocomplete="off"></div>
       <div class="field"><label for="cca-pcia">${t('bill.cca.pcia')}</label><input id="cca-pcia" name="pcia" class="mono" inputmode="decimal" autocomplete="off"></div>
