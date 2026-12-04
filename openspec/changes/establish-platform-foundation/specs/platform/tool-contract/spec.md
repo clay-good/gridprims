@@ -80,6 +80,17 @@ Each manifest SHALL declare the rounding of every output, and no output SHALL be
 - **WHEN** a result card is copied
 - **THEN** every number in the text is rounded exactly as shown on the page
 
+### Requirement: A counted input is declared and refused as a whole number
+A number input that counts something, such as a year of a contract term, SHALL be declared as whole in the manifest, together with whole bounds and a whole example. The runner SHALL refuse a fraction of one with a message naming the input, and the declaration SHALL appear in what an agent reads about the input, so the rule is known before a call rather than learned by being refused.
+
+#### Scenario: A fraction of a counted year
+- **WHEN** a caller gives 2.5 as the contract year to leave at the end of
+- **THEN** the call is refused, the message names that input and asks for a whole number, and no result is computed
+
+#### Scenario: An agent reads the rule
+- **WHEN** an agent describes a tool with a counted input
+- **THEN** that input is marked whole beside its range
+
 ### Requirement: Refusals are first-class answers
 A tool asked for a capability on the published cannot-do list SHALL decline, state the reason in one plain sentence, link that list's entry, and SHALL NOT produce an estimate in its place. A refusal SHALL be a normal result on both surfaces, not an error.
 

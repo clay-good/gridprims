@@ -109,6 +109,13 @@ export function validateManifest(m, opts = {}) {
       if (typeof inp.unit !== 'string' && inp.unitless !== true && !isEnumInput(m, inp.unitFrom)) fail(`${at}.unit`, 'is missing (or name an enum input in unitFrom)');
       if (!inp.range || typeof inp.range.min !== 'number' || typeof inp.range.max !== 'number') fail(`${at}.range`, 'needs numeric min and max');
       if (!['exact', 'measured'].includes(inp.precision)) fail(`${at}.precision`, 'must be exact or measured');
+      // A count of something: a year of a contract, a number of months. A fraction of one is not a smaller
+      // amount, it is a value the tool cannot use, so the runner refuses it rather than indexing by 2.5.
+      if (inp.whole !== undefined) {
+        if (inp.whole !== true) fail(`${at}.whole`, 'is true or left out');
+        else if (inp.precision !== 'exact') fail(`${at}.whole`, 'goes with precision "exact": a counted thing is not measured');
+        else if (!Number.isInteger(inp.range?.min) || !Number.isInteger(inp.range?.max) || !Number.isInteger(inp.example)) fail(`${at}.whole`, 'needs a whole min, max, and example');
+      }
     }
     if (inp.type === 'enum') {
       if (!Array.isArray(inp.options) || inp.options.length === 0) fail(`${at}.options`, 'is missing');

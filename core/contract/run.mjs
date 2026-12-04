@@ -133,6 +133,8 @@ export function checkInputs(manifest, raw) {
         errors.push({ field: inp.name, message: `Type a number for ${inSentence(inp.label)}, such as ${inp.example}.` });
       } else if (n < inp.range.min || n > inp.range.max) {
         errors.push({ field: inp.name, message: `Use a value from ${inp.range.min.toLocaleString('en-US')} to ${inp.range.max.toLocaleString('en-US')}.` });
+      } else if (inp.whole && !Number.isInteger(n)) {
+        errors.push({ field: inp.name, message: `Use a whole number for ${inSentence(inp.label)}, such as ${inp.example}.` });
       } else {
         values[inp.name] = n;
         if (inp.precision === 'measured' && n !== 0) measuredSigFigs = Math.min(measuredSigFigs, sigFigsOf(text));

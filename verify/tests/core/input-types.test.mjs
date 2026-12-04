@@ -121,3 +121,43 @@ test('only a text input may be private', async () => {
   const bad = { ...m, inputs: m.inputs.map((i) => (i.name === 'preference' ? { ...i, private: true } : i)) };
   assert.ok(validateManifest(bad).some((e) => /private/.test(e.path ?? e)), 'a private enum is refused');
 });
+
+// A year of a contract is counted, not measured, and the tool indexes its schedule by it. A fraction threw
+// a TypeError out of the tool — "Cannot read properties of undefined (reading 'minimumBill')" — because
+// nothing between the manifest's range of 0 to 40 and the array lookup required a whole number.
+test('a counted input refuses a fraction, and says so where an agent can read it', async () => {
+  const t = getTool('grid.large-load.take-or-pay');
+  const years = t.manifest.inputs.filter((i) => i.whole).map((i) => i.name);
+  assert.deepEqual(years, ['years', 'exitYear', 'reportYear']);
+
+  const inputs = { ...t.manifest.examples.find((e) => e.id === 'aep-exit-36').inputs };
+  const ok = runTool(t.manifest, t.impl, inputs);
+  assert.equal(ok.status, 'ok', JSON.stringify(ok.errors));
+
+  for (const field of years) {
+    const r = runTool(t.manifest, t.impl, { ...inputs, [field]: inputs[field] + 0.5 });
+    assert.equal(r.status, 'invalid', `${field}: ${inputs[field] + 0.5} was accepted`);
+    const e = r.errors.find((x) => x.field === field);
+    assert.ok(e, `${field} was not named: ${JSON.stringify(r.errors)}`);
+    assert.match(e.message, /^Use a whole number for /);
+  }
+
+  // The range still speaks for itself, and a whole value inside it is fine.
+  const outOfRange = checkInputs(t.manifest, { ...inputs, exitYear: 99 });
+  assert.match(outOfRange.errors.find((x) => x.field === 'exitYear').message, /Use a value from 0 to 40\./);
+
+  // An agent reads the rule from the schema rather than learning it by being refused.
+  const d = (await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_describe', arguments: { tool: t.manifest.id } }))).result.structuredContent;
+  for (const field of years) assert.equal(d.inputs.find((i) => i.name === field).whole, true, field);
+  assert.equal(d.inputs.find((i) => i.name === 'contractMw').whole, undefined, 'a measured input is not marked');
+});
+
+test('the manifest holds a counted input to whole bounds', () => {
+  const m = sample();
+  m.inputs[0] = { ...m.inputs[0], type: 'number', unit: 'year', range: { min: 1, max: 40 }, precision: 'exact', example: 2, whole: true };
+  assert.deepEqual(validateManifest(m), []);
+  assert.ok(validateManifest({ ...m, inputs: [{ ...m.inputs[0], whole: false }, ...m.inputs.slice(1)] }).some((e) => /whole is true or left out/.test(e)));
+  assert.ok(validateManifest({ ...m, inputs: [{ ...m.inputs[0], precision: 'measured' }, ...m.inputs.slice(1)] }).some((e) => /whole goes with precision "exact"/.test(e)));
+  assert.ok(validateManifest({ ...m, inputs: [{ ...m.inputs[0], range: { min: 0.5, max: 40 } }, ...m.inputs.slice(1)] }).some((e) => /whole needs a whole min, max, and example/.test(e)));
+  assert.ok(validateManifest({ ...m, inputs: [{ ...m.inputs[0], example: 2.5 }, ...m.inputs.slice(1)] }).some((e) => /whole needs a whole min, max, and example/.test(e)));
+});

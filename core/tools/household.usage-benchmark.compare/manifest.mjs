@@ -11,7 +11,7 @@ export default {
     { name: 'periods', label: 'Billing periods', type: 'text', multiline: true, example: months(2025, Array(12).fill(1200)), hint: 'One period a line: the dates (or a month, as 2026-03) and the kWh. Twelve periods give a year; fewer are scaled to a year by the days they cover.' },
     { name: 'utilityAverage', label: 'Utility average home', type: 'number', unit: 'kWh a year', picker: 'eia-averages', range: { min: 1, max: 1000000 }, precision: 'exact', example: 12000 },
     { name: 'stateAverage', label: 'State average home', type: 'number', unit: 'kWh a year', range: { min: 1, max: 1000000 }, precision: 'exact', example: 12000 },
-    { name: 'dataYear', label: 'Data year of the averages', type: 'number', unit: 'year', range: { min: 1990, max: 2100 }, precision: 'exact', example: 2025 },
+    { name: 'dataYear', label: 'Data year of the averages', type: 'number', unit: 'year', range: { min: 1990, max: 2100 }, whole: true, precision: 'exact', example: 2025 },
     { name: 'weather', label: 'Weather at a nearby station', type: 'text', multiline: true, picker: 'weather-station', optional: true, example: 'none', hint: 'Optional. Pick a station to see how warm or cold the year was against normal; "none" leaves it out.' },
   ],
   outputs: [

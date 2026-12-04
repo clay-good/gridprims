@@ -130,9 +130,11 @@ export function createHandlers(ctx) {
       return ok({
         id: m.id, title: m.title, purpose: m.purpose, version: m.version, stability: m.stability,
         validationLevel: m.validation.level, validationMeaning: VALIDATION_LEVELS[m.validation.level].meaning,
-        inputs: m.inputs.map(({ name, label, type, unit, unitFrom, range, precision, example, options }) => ({
+        // whole travels with the range: an agent that is told the bounds but not that the value is counted
+        // learns the rule only by being refused.
+        inputs: m.inputs.map(({ name, label, type, unit, unitFrom, range, precision, whole, example, options }) => ({
           name, label, type,
-          ...(unit ? { unit } : {}), ...(unitFrom ? { unitFrom } : {}), ...(range ? { range } : {}), ...(precision ? { precision } : {}),
+          ...(unit ? { unit } : {}), ...(unitFrom ? { unitFrom } : {}), ...(range ? { range } : {}), ...(whole ? { whole } : {}), ...(precision ? { precision } : {}),
           example, ...(options ? { options: options.map((o) => ({ value: o.value, label: o.label })) } : {}),
         })),
         outputs: m.outputs.map(({ name, label, unit, unitFrom, rounding }) => ({ name, label, ...(unit ? { unit } : {}), ...(unitFrom ? { unitFrom } : {}), rounding })),
