@@ -1,13 +1,13 @@
 {
   "toolId": "electrify.service-headroom.check",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "results": [
     {
       "example": "spec-480v",
       "result": {
         "status": "ok",
         "toolId": "electrify.service-headroom.check",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.2.1",
         "outputs": {
           "headroomA": {
             "value": 210.1,
@@ -91,7 +91,7 @@
       "result": {
         "status": "ok",
         "toolId": "electrify.service-headroom.check",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.2.1",
         "outputs": {
           "headroomA": {
             "value": 183.6,

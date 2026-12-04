@@ -9,7 +9,7 @@ import { headroomReport } from '../../lib/service-headroom.mjs';
 export function readDemands(text) {
   const parts = String(text).split(/[\n,;]+/).map((p) => p.replace(/kw/i, '').trim()).filter(Boolean);
   const values = parts.map(Number);
-  const bad = parts.filter((p, i) => !(values[i] >= 0) || p === '');
+  const bad = parts.filter((p, i) => !(Number.isFinite(values[i]) && values[i] >= 0) || p === '');
   return bad.length ? { error: `Not a number of kW: ${bad.slice(0, 3).join(', ')}.` } : { values };
 }
 

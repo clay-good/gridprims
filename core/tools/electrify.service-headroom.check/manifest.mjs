@@ -2,7 +2,7 @@ const months = [88, 92, 101, 97, 110, 118, 120, 116, 104, 95, 90, 86].join(', ')
 
 export default {
   id: 'electrify.service-headroom.check',
-  version: '0.2.0',
+  version: '0.2.1',
   title: 'Service headroom',
   purpose: 'How much room is left on an existing electric service, from the demand the meter already measured.',
   archetype: 'calculator',

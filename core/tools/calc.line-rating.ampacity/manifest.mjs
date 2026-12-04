@@ -1,6 +1,6 @@
 export default {
   id: 'calc.line-rating.ampacity',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Overhead conductor ampacity',
   purpose: 'How much current a bare overhead conductor can carry in given weather, by the IEEE 738 heat balance.',
   archetype: 'calculator',

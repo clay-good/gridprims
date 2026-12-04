@@ -47,6 +47,10 @@ The shapes every later phase-0 task generates from (foundation task 3.1). When a
 | `invalid` | `errors [{field, message}]`, where the message says what to type instead |
 | `refused` | `reason` (one plain sentence), `limitsUrl` |
 
+That shape is checked against hostile input, not only against the worked examples. `verify/tests/tools/contract-robustness.test.mjs` builds about 3,900 input sets from the manifests themselves — every input empty, left out, at and beyond each end of its range, and set to the text people and broken programs actually send, `NaN`, `Infinity`, `1e400`, 5,000 characters, a control sequence, an emoji — and asserts of every answer that it did not throw, that its status is one of the three, that an `invalid` names a field and says what to type, and that no figure, sentence or receipt line carries `NaN`, `Infinity` or `undefined`. A message quoting the caller's own text back is allowed, since that is the message doing its job. Because the sets come from the manifests, a new tool or a new input is covered the day it lands, and nothing is random: a failure names the tool, the input and the text that broke it.
+
+It found two: a line rating from two AC resistances that fall as the conductor warms came back as `NaN`, and a demand typed as `Infinity` was read as a number. Both are refused by name now (`calc.line-rating.ampacity` 0.1.1, `electrify.service-headroom.check` 0.2.1).
+
 ## 3. Dataset registry and refresh recipes
 
 One file per dataset: `pipeline/registry/<dataset-id>.mjs` (default export). Registry fields are the ones `platform/data-snapshots` lists. The recipe is an ordered list of steps from a closed vocabulary: `fetch`, `unzip`, `gunzip`, `read-xlsx`, `read-csv`, `normalize` (names a module in `pipeline/normalize/`), `validate` (names validators and bounds), `partition`, `write-shards`, `write-csv-gz`. Quirks are steps with a fixture, never prose.

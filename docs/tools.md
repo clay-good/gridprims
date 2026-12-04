@@ -209,7 +209,7 @@ Version 0.2.0 · experimental · validation level 2, cross-checked
 
 How much current a bare overhead conductor can carry in given weather, by the IEEE 738 heat balance.
 
-Version 0.1.0 · experimental · validation level 2, cross-checked
+Version 0.1.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -298,7 +298,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 How much room is left on an existing electric service, from the demand the meter already measured.
 
-Version 0.2.0 · experimental · validation level 2, cross-checked
+Version 0.2.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|

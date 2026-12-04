@@ -60,7 +60,7 @@ export function heatBalance(c, w, tc, { declinationAmplitude = 23.46 } = {}) {
 export function ampacity(c, w, maxTempC, opts) {
   const h = heatBalance(c, w, maxTempC, opts);
   const net = h.qc + h.qr - h.qs;
-  return { amps: net > 0 ? Math.sqrt(net / h.r) : 0, ...h };
+  return { amps: net > 0 && h.r > 0 ? Math.sqrt(net / h.r) : 0, ...h };
 }
 
 /** Three-phase MVA for amps on a line-to-line kV: √3 × kV × kA. */

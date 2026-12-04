@@ -29,6 +29,12 @@ export function compute(v) {
     r2: us ? v.r2 * US.ohmPerMile : v.r2 / 1000, t2: v.t2,
     emissivity: v.emissivity, absorptivity: v.absorptivity,
   };
+  // A conductor's resistance rises with temperature, and the rating is computed at the maximum temperature, so
+  // two points that fall with warming, or that extrapolate to nothing at that temperature, are not a conductor.
+  const slope = (c.r2 - c.r1) / (c.t2 - c.t1);
+  if (!(slope > 0)) return { status: 'invalid', errors: [{ field: 'r2', message: 'A conductor\'s AC resistance rises with temperature: the resistance at the higher of the two temperatures must be the larger of the two.' }] };
+  if (!(c.r1 + slope * (v.maxTemp - c.t1) > 0)) return { status: 'invalid', errors: [{ field: 'maxTemp', message: `At ${v.maxTemp} °C these two resistances extrapolate to zero or less. Give the two points on either side of the temperature you are rating at.` }] };
+
   const w = {
     ambientC: v.ambient, windMps: us ? v.wind * US.ftPerS : v.wind, windAngleDeg: v.windAngle,
     elevationM: us ? v.elevation * US.ft : v.elevation, latitude: v.latitude, lineAzimuthDeg: v.lineAzimuth, dayOfYear: doy, solarHour: v.solarHour,
