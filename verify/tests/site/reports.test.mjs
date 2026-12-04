@@ -99,6 +99,29 @@ test('missing or wrong proof of work, bad schema, and oversized bodies are refus
   assert.equal(env.DB.rows.length, 0);
 });
 
+// The database and the rate limiter are bindings over the network, and a failure in either threw out of the
+// handler: a 500 with none of the site's headers, the visitor's words gone and nothing said about it.
+test('a report is answered when the database or the limiter is the thing that is down', async () => {
+  const down = { prepare: () => ({ bind: () => ({ async run() { throw new Error('D1_ERROR: network'); } }) }) };
+  const res = await post(signed(base), { DB: down, REPORT_LIMITER: fakeLimiter(1000) });
+  assert.equal(res.status, 503);
+  const body = await res.json();
+  // It says the report was not filed, and where else to send it; it never hands back an id it did not store.
+  assert.match(body.error, /not been filed/);
+  assert.equal(body.corrections, '/corrections/');
+  assert.equal(body.id, undefined);
+  assert.equal(res.headers.get('retry-after'), '60');
+
+  // A limiter that is down does not silence reports: the proof of work is the other cost a flood pays.
+  const env = { DB: fakeD1(), REPORT_LIMITER: { async limit() { throw new Error('limiter down'); } } };
+  const taken = await post(signed(base), env);
+  assert.equal(taken.status, 201);
+  assert.equal(env.DB.rows.length, 1);
+  // And an unsigned report is still refused while it is down.
+  assert.equal((await post({ ...base, website: '' }, env)).status, 400);
+  assert.equal(env.DB.rows.length, 1);
+});
+
 test('the proof of work costs the browser work and the server one hash', () => {
   const ch = challenge(base);
   const t0 = performance.now();

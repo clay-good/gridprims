@@ -29,6 +29,17 @@ The report endpoint SHALL store valid reports and return an id. It SHALL NOT com
 - **WHEN** a user sends a report
 - **THEN** the dialog shows the report id and a link to the public changelog where fixes are listed
 
+### Requirement: A report is answered even when a binding is down
+Where the database or the rate limiter fails, the endpoint SHALL still answer. A failed store SHALL be answered with 503, a statement that the report was not filed, and the corrections page, and SHALL NOT hand back a report id. A failed limiter SHALL NOT silence reports, since the proof of work remains.
+
+#### Scenario: The database rejects the insert
+- **WHEN** a valid report arrives and the insert fails
+- **THEN** the answer is 503 with retry-after, says the report has not been filed, names the corrections page, carries no id, and nothing is stored
+
+#### Scenario: The rate limiter is unreachable
+- **WHEN** the limiter throws for a valid report
+- **THEN** the report is stored and answered 201, and a report without a valid proof of work is still refused
+
 ### Requirement: Retention
 Stored reports SHALL be deleted 180 days after they are closed, and at most 365 days after receipt. Rate-limit counters SHALL NOT be stored with reports. The privacy page SHALL state what a report contains, how long it is kept, and how to ask for deletion by report id.
 

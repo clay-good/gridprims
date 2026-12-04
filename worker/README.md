@@ -5,7 +5,7 @@ The one Cloudflare Worker (foundation design D4, D9, D15).
 | Path | What |
 |---|---|
 | `index.mjs` | Serves `dist/` through the static-asset binding with security headers; missing pages get `404.html` with status 404; `/data/<id>/latest/<file>` redirects to the current version, and answers 404 unless the file part is a plain data-file path and `current.json` reads as a version |
-| `reports.mjs` | `POST /api/reports` (schema, honeypot, proof of work, rate limit, D1 insert) and the nightly retention cleanup |
+| `reports.mjs` | `POST /api/reports` (schema, honeypot, proof of work, rate limit, D1 insert) and the nightly retention cleanup; a failed insert answers 503 saying the report was not filed, and a limiter that is down does not silence reports |
 | `watchdog.mjs` | The nightly watchdog: re-enables workflows GitHub disabled for inactivity, starts any whose published health is stale, and dispatches the heartbeat workflow |
 | `schema.sql` | The D1 table for reports |
 | `headers.mjs` | The Content Security Policy and security headers, shared with the smoke test |

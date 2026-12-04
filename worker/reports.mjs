@@ -27,11 +27,17 @@ export async function handleReport(request, env, now = Date.now) {
   if (!/^application\/json\b/.test(request.headers.get('content-type') ?? '')) return json(415, { error: 'Send the report as JSON.' });
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BYTES) return json(413, { error: 'The report is too large.' });
 
-  // Ten reports per ten minutes per client, counted by the host at each edge location.
+  // Ten reports per ten minutes per client, counted by the host at each edge location. The limiter is a
+  // binding over the network: when it is the thing that is down, a visitor's report is still taken, because
+  // the proof of work below is the other cost a flood would have to pay.
   const key = request.headers.get('cf-connecting-ip') ?? 'unknown';
-  if (env.REPORT_LIMITER && !(await env.REPORT_LIMITER.limit({ key })).success) {
-    return json(429, { error: 'Too many reports from here. Please try again in 10 minutes.' }, { 'retry-after': '600' });
+  let allowed = true;
+  try {
+    if (env.REPORT_LIMITER) allowed = (await env.REPORT_LIMITER.limit({ key })).success !== false;
+  } catch {
+    allowed = true;
   }
+  if (!allowed) return json(429, { error: 'Too many reports from here. Please try again in 10 minutes.' }, { 'retry-after': '600' });
 
   const text = await request.text();
   if (new TextEncoder().encode(text).length > MAX_BYTES) return json(413, { error: 'The report is too large.' });
@@ -46,8 +52,15 @@ export async function handleReport(request, env, now = Date.now) {
 
   const { website, pow, ...stored } = p;
   const id = reportId();
-  await env.DB.prepare('INSERT INTO reports (id, received_at, closed_at, payload) VALUES (?1, ?2, NULL, ?3)')
-    .bind(id, new Date(now()).toISOString(), JSON.stringify(stored)).run();
+  // The database is a binding over the network. When the insert fails, the report is not stored, so the
+  // answer says so and offers the other route rather than ending the request as a server error with the
+  // visitor's words lost and nothing said.
+  try {
+    await env.DB.prepare('INSERT INTO reports (id, received_at, closed_at, payload) VALUES (?1, ?2, NULL, ?3)')
+      .bind(id, new Date(now()).toISOString(), JSON.stringify(stored)).run();
+  } catch {
+    return json(503, { error: 'The report could not be stored just now, so it has not been filed. Please try again in a minute, or open an issue from the corrections page.', corrections: '/corrections/' }, { 'retry-after': '60' });
+  }
   return json(201, { id, changelog: '/changelog/' });
 }
 
