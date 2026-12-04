@@ -1,0 +1,252 @@
+{
+  "client": {
+    "name": "claude-code",
+    "title": "Claude Code",
+    "version": "2.1.322"
+  },
+  "recorded": "2026-12-03",
+  "how": "The Claude Code CLI 2.1.322 was pointed at mcp/server.mjs through a tee that logged every stdio line, and asked to convert 12 MWh to MMBtu and read gridprims://limits. These are the frames it sent, unedited, with what the server answered reduced to the parts that do not move between builds.",
+  "exchanges": [
+    {
+      "request": {
+        "jsonrpc": "2.0",
+        "id": "server-discover-probe-1",
+        "method": "server/discover",
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              },
+              "extensions": {
+                "io.modelcontextprotocol/tasks": {}
+              }
+            }
+          }
+        }
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": false,
+        "supportedVersions": [
+          "2026-07-28",
+          "2025-11-25",
+          "2025-06-18"
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "resources/list",
+        "jsonrpc": "2.0",
+        "id": 0,
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              },
+              "extensions": {
+                "io.modelcontextprotocol/tasks": {}
+              }
+            }
+          }
+        }
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "method": "tools/list",
+        "jsonrpc": "2.0",
+        "id": 1,
+        "params": {
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              },
+              "extensions": {
+                "io.modelcontextprotocol/tasks": {}
+              }
+            }
+          }
+        }
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "gridprims_run",
+          "arguments": {
+            "inputs": {
+              "value": 12,
+              "from_unit": "MWh",
+              "to_unit": "MMBtu"
+            },
+            "tool": "calc.energy-units.convert"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              }
+            },
+            "claudecode/toolUseId": "toolu_014Jc4j4gMP4K7p8FDUZUWHG",
+            "progressToken": 2
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 2
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": true,
+        "status": "invalid",
+        "errorFields": [
+          "from",
+          "to"
+        ]
+      }
+    },
+    {
+      "request": {
+        "method": "resources/read",
+        "params": {
+          "uri": "gridprims://limits",
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              },
+              "extensions": {
+                "io.modelcontextprotocol/tasks": {}
+              }
+            }
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 3
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "method": "tools/call",
+        "params": {
+          "name": "gridprims_run",
+          "arguments": {
+            "inputs": {
+              "value": 12,
+              "from": "MWh",
+              "to": "MMBtu"
+            },
+            "tool": "calc.energy-units.convert"
+          },
+          "_meta": {
+            "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+            "io.modelcontextprotocol/clientInfo": {
+              "name": "claude-code",
+              "title": "Claude Code",
+              "version": "2.1.322",
+              "description": "Anthropic's agentic coding tool",
+              "websiteUrl": "https://claude.com/claude-code"
+            },
+            "io.modelcontextprotocol/clientCapabilities": {
+              "roots": {
+                "listChanged": true
+              },
+              "elicitation": {
+                "form": {},
+                "url": {}
+              }
+            },
+            "claudecode/toolUseId": "toolu_01U1vYi6QLZW1AiiXFMt952R",
+            "progressToken": 4
+          }
+        },
+        "jsonrpc": "2.0",
+        "id": 4
+      },
+      "answered": {
+        "resultType": "complete",
+        "isError": false,
+        "status": "ok",
+        "outputs": {
+          "value": 40.95
+        }
+      }
+    }
+  ]
+}

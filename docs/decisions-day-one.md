@@ -165,6 +165,22 @@ Checked against the published schemas on 2026-10-30 and again on 2026-12-03, whe
 | `ping` or `logging/setLevel` from a modern client | `-32601`, with `data.removedIn`: 2026-07-28 removed both, and the log level travels in `_meta` instead. A legacy client still gets an answer |
 | Unknown tool or resource | `-32602` |
 
+### What a client that is not ours actually sends
+
+Every other conformance fixture here is a script this repository wrote, so on its own it proves only that the
+server agrees with our reading of the protocol. On 2026-12-03 the Claude Code CLI 2.1.322, a client we did not
+write, was pointed at `mcp/server.mjs` through a tee that logged every stdio line and asked to convert 12 MWh
+to MMBtu and read `gridprims://limits`. Its six frames are in `verify/reference/mcp/handshake-claude-code.json`
+and are replayed by `verify/tests/mcp/third-party-client.test.mjs`. What they settled:
+
+- A modern client never sends `initialize`. It opens with `server/discover` under a probe id, as a string.
+- It carries `protocolVersion`, `clientInfo` and `clientCapabilities` in `_meta` on **every** request, not only
+  the first, which is what the `RequestMetaObject` row above now requires.
+- It sends keys we had not scripted: an `elicitation` capability and an `io.modelcontextprotocol/tasks`
+  extension. A server has to carry on past what it does not know, and this one does.
+- It got a tool's inputs wrong on its first call, guessing `from_unit` and `to_unit`, and recovered on the next
+  from the error that named `from` and `to`. The error messages are what a client steers by, not the schema.
+
 ## 10. Reproducing a snapshot from the publisher
 
 `node pipeline/build-data.mjs` rebuilds every served dataset from the publisher's own file and compares checksums with the committed manifest. On 2026-10-31 it rebuilt EIA-861 (version 2026-10) live from `eia.gov`: the raw file's SHA-256 matched the pinned `f59f6c73…a396`, and all 51 shards and the CSV download matched byte for byte. On 2026-10-30, with three EIA-861 tables and EIA-860's plants and generators, both datasets rebuilt from EIA's pinned files (EIA-860 `2b27929d…08ba`) with every shard and download matching; EIA-923 (`1bff7092…84de`) rebuilt the same way the same day, and so did the Form 714 peaks from PUDL v2026.10.0's two Parquet files EIA-860M for September 2026 (`bcef74e1…da17`), eGRID2023 revision 2 with its ZIP lookup, the Census 2020 ZCTA-to-county file, URDB of 2026-10-30 (joined against the committed EIA-861), LBNL's Queued Up 2026 edition, and EIA-861 2021 to 2025 from five pinned zips: ten datasets. The rebuild also compares each table's data period. `node pipeline/get-data.mjs` fetches the same files from gridprims.com and accepts each only if it matches the digest committed in the clone.
