@@ -54,13 +54,28 @@ function callsIn(logPath) {
     .map((m) => m.params);
 }
 
-/** Whether the arguments an agent chose actually produce the values the request expects. */
+/**
+ * Whether the arguments an agent chose actually produce the values the request expects, and when they do
+ * not, what the server said instead. A run that only prints "args" says an agent called the right tool and
+ * got the wrong answer, which is the half of the result worth reading, and it was the half not printed.
+ * @returns {Promise<{answered: boolean, why?: string}>}
+ */
 async function answers(request, args) {
   const server = createServer();
   const res = await server.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: request.tool, arguments: args, _meta: META } });
-  if (res.result?.isError !== false) return false;
-  return Object.entries(request.expect).every(([path, want]) => JSON.stringify(get(res.result.structuredContent, path)) === JSON.stringify(want));
+  if (res.result?.isError !== false) {
+    const said = res.result?.content?.[0]?.text ?? res.error?.message ?? 'no result';
+    return { answered: false, why: `refused: ${one(said)}` };
+  }
+  const wrong = Object.entries(request.expect)
+    .map(([path, want]) => [path, want, get(res.result.structuredContent, path)])
+    .filter(([, want, got]) => JSON.stringify(got) !== JSON.stringify(want));
+  if (wrong.length === 0) return { answered: true };
+  return { answered: false, why: wrong.map(([path, want, got]) => `${path} wanted ${JSON.stringify(want)}, got ${JSON.stringify(got)}`).join('; ') };
 }
+
+/** One line of a message, short enough to read in a run's output. */
+const one = (text) => [...String(text).replace(/\s+/g, ' ')].slice(0, 160).join('');
 
 const META = {
   'io.modelcontextprotocol/protocolVersion': '2026-07-28',
@@ -90,9 +105,16 @@ for (const r of CASES) {
     answered: false,
     error: out.error ? String(out.error.message) : null,
   };
-  for (const c of chosen) if (await answers(r, c.arguments)) { row.answered = true; break; }
+  for (const c of chosen) {
+    const { answered, why } = await answers(r, c.arguments);
+    row.why = why;
+    row.sent = c.arguments;
+    if (answered) { row.answered = true; row.why = undefined; row.sent = undefined; break; }
+  }
   rows.push(row);
   process.stdout.write(`${row.answered ? 'ok  ' : row.calledTheTool ? 'args' : 'miss'} ${r.id}${row.tools.length ? ` (${row.tools.join(', ')})` : ''}${row.error ? ` [${row.error}]` : ''}\n`);
+  // What it sent and what came back, so a miss can be read without re-running the case by hand.
+  if (row.why) process.stdout.write(`       sent ${one(JSON.stringify(row.sent))}\n       ${row.why}\n`);
 }
 
 const passed = rows.filter((r) => r.answered).length;
