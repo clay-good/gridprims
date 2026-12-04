@@ -66,10 +66,13 @@ function render() {
     a.textContent = r.title;
     const hint = document.createElement('span');
     hint.className = 'hint';
+    // A row said nothing but its title, and the results now mix tools, glossary terms, places and pages, so
+    // "interval data" arrived as two bare words with its definition sitting unused in the index.
+    if (r.kind === 'term' && r.definition) hint.textContent = r.definition;
     a.append(' ', hint);
     li.append(a);
     list.append(li);
-    if (i === 0) preview(r).then((p) => { hint.textContent = p; }, () => {});
+    if (i === 0) preview(r).then((p) => { if (p) hint.textContent = p; }, () => {});
   });
   list.hidden = false;
   input.setAttribute('aria-expanded', 'true');

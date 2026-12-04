@@ -37,6 +37,13 @@ The command index SHALL carry an entry for every section, trust page, explainer,
 - **WHEN** a visitor types a page's name, such as "privacy" or "changelog", or what the page is about, such as "how do I get my meter data"
 - **THEN** that page is offered first
 
+### Requirement: A result says what it is
+A glossary result in the command bar SHALL carry its definition beside its title, and a result whose query fills a tool's inputs SHALL carry the answer computed on the device. Neither SHALL displace the other.
+
+#### Scenario: A glossary term among the results
+- **WHEN** a visitor types a glossary term, such as "interval data"
+- **THEN** the row carries the term and its definition, and typing a unit conversion instead shows the computed answer on the first row
+
 ### Requirement: The rail says what the site answers
 The top rail SHALL carry the wordmark, one line of description naming the question the site answers, and the theme toggle pinned right. It SHALL NOT carry section tabs. Below 720 px the description SHALL be hidden and the wordmark SHALL stand alone.
 

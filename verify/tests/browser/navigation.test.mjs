@@ -92,3 +92,29 @@ for (const kind of ['chrome', 'firefox']) {
     }
   });
 }
+
+// A result row said nothing but its title, and the index now holds tools, glossary terms, places and the
+// site's own pages, so "interval data" arrived as two bare words with its definition unused in the index.
+for (const kind of ['chrome', 'firefox']) {
+  test(`${kind}: a glossary result carries its definition, and a tool result still carries its answer`, { skip: !findBrowser(kind) && `${kind} is not installed`, timeout: 60_000 }, async () => {
+    const server = await serve(out);
+    const browser = await launch(kind);
+    const type = (q) => `(() => { const i = document.querySelector('#command-input'); i.focus(); i.value = ${JSON.stringify(q)}; i.dispatchEvent(new Event('input', { bubbles: true })); })()`;
+    try {
+      await browser.goto(server.url + '/limits/');
+      await browser.evaluate('new Promise((r) => { const f = () => document.documentElement.dataset.shellReady ? r() : setTimeout(f, 20); f(); })');
+      await browser.evaluate(type('interval data'));
+      await waitFor(browser, "document.querySelector('#command-option-0 .hint')?.textContent.length > 20");
+      const row = await browser.evaluate("document.querySelector('#command-option-0').textContent");
+      assert.match(row, /interval data/);
+      assert.match(row, /record of use for each short span of time/);
+      // The computed answer is still what a parsed tool query shows, and it is not wiped by this.
+      await browser.evaluate(type('12 MWh to MMBtu'));
+      await waitFor(browser, "document.querySelector('#command-option-0')?.textContent.includes('40.95')");
+      assert.match(await browser.evaluate("document.querySelector('#command-option-0').textContent"), /Energy unit converter = 40\.95 MMBtu/);
+    } finally {
+      await browser.close();
+      await server.close();
+    }
+  });
+}
