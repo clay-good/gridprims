@@ -122,6 +122,20 @@ export function checkInputs(manifest, raw) {
       values[inp.name] = String(given);
     }
   }
+  // A caller that guessed an input's name hears about it. Only when the call is already invalid: a call that
+  // works today with a stray key keeps working, and a caller that is lost gets the one fact it needs to
+  // recover. The Claude Code CLI guessed "from_unit" and "to_unit" on its first call to the unit converter
+  // (verify/reference/mcp/handshake-claude-code.json), and the names it had used were nowhere in the answer.
+  if (errors.length > 0 && raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    const known = new Set(manifest.inputs.map((i) => i.name));
+    const strays = Object.keys(raw).filter((k) => !known.has(k));
+    if (strays.length > 0) {
+      errors.push({
+        field: strays[0],
+        message: `This tool has no input called ${strays.map((k) => `"${k}"`).join(' or ')}. Its inputs are: ${manifest.inputs.map((i) => i.name).join(', ')}.`,
+      });
+    }
+  }
   return { values, errors, measuredSigFigs };
 }
 

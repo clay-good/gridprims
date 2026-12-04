@@ -1,5 +1,8 @@
 // The public changelog (platform/tool-contract, "Stable, versioned results"):
-// one entry per tool version, newest first. A change that alters any result for
+// one entry per tool version, newest first. A tool's version is unique on its
+// own, so it is the entry's feed id; a platform entry, which has no tool and no
+// version of its own, needs a `slug` once a second one exists, or the two share
+// an id for life. verify/tests/site/feeds.test.mjs refuses a repeated id. A change that alters any result for
 // the same input bumps the tool's version and adds an entry here naming the
 // old and new value for a sample input and the reason. Rendered at /changelog/.
 
@@ -12,6 +15,7 @@
  */
 export default [
   { date: '2026-12-03', toolId: 'grid.large-load.take-or-pay', version: '0.1.1', reason: 'The screen is now cross-checked rather than checked on our own examples. The Indiana Commission\'s order in Cause No. 46097 works a 1,000 MW customer\'s minimum bill at three minimum-demand levels, and the screen reproduces the settled case to the dollar on the order\'s own rate ($336,326,400 against the printed $336.3 million). No minimum bill changed; the result now says cross-checked where it said checked on our own examples.' },
+  { date: '2026-12-03', toolId: null, version: 'platform', slug: 'platform-invented-input-names', reason: 'A call that invents an input name is now told so. Where a caller sent a name no tool input has, the answer listed only the inputs it had missed and never the names it had used, so a caller had to guess again from the same information. An invalid run now ends with one more line naming the invented names and listing the tool\'s real ones. A run that is otherwise fine is unaffected, and no answer that was already a number changed. Found by recording a handshake from a client this repository did not write, which guessed "from_unit" and "to_unit" on the unit converter.' },
   { date: '2026-12-03', toolId: null, version: 'platform', reason: 'A figure that is not a figure no longer reaches a caller. Where arithmetic overflowed or divided to nothing, a tool could answer with NaN or Infinity in an output, its sentence, and its receipt; the runner every tool goes through now refuses instead, naming the figure and saying the values entered are far outside what the tool can compute with. Found by running every tool against about 6,100 hostile input sets built from the manifests. No answer that was already a number changed.' },
   { date: '2026-12-03', toolId: 'calc.line-rating.ampacity', version: '0.1.1', reason: 'Two AC resistances that fall as the conductor warms, or that extrapolate to zero or less at the temperature being rated, are now refused by name. Before, the rating came back as NaN: a conductor\'s resistance rises with temperature, and the heat balance divides by it, so those two points are not a conductor. Every rating from two points that rise is unchanged.', sample: { inputs: { r1: 100, r2: 0.1396, t1: 25, t2: 75, maxTemp: 100 }, old: 'NaN A', new: 'refused: the resistance at the higher temperature must be the larger' } },
   { date: '2026-12-03', toolId: 'electrify.service-headroom.check', version: '0.2.1', reason: 'A demand typed as Infinity, or as a number too large to hold such as 1e400, is now refused with the other unreadable demands. Before, it was read as a number and the headroom came back as Infinity. Every demand that is a number is unchanged.', sample: { inputs: { demand: 'Infinity' }, old: 'Infinity A of headroom', new: 'refused: not a number of kW' } },

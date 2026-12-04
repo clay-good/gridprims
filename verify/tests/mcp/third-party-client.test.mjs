@@ -55,11 +55,23 @@ test('the client opens with server/discover and carries its version and capabili
   assert.ok(caps.extensions?.[`${META}tasks`], 'the recorded client declares the tasks extension');
 });
 
-test('replaying the recorded frames gives the answers the client was given', async () => {
+test('replaying the recorded frames gives the answers the client was given, or better', async () => {
   const server = createServer();
   for (const { request, answered: was } of RECORDED.exchanges) {
     const now = answered(await server.handle(request));
-    assert.deepEqual(now, was, `${request.method} (id ${JSON.stringify(request.id)})`);
+    // The fixture is what the client was told on 2026-12-03, and it is left that way. One answer has since
+    // improved, by design and because of this recording: an invalid run now also names the input names the
+    // caller invented. Everything else must still match frame for frame.
+    const { errorFields: nowFields, ...nowRest } = now;
+    const { errorFields: wasFields, ...wasRest } = was;
+    assert.deepEqual(nowRest, wasRest, `${request.method} (id ${JSON.stringify(request.id)})`);
+    if (wasFields) {
+      assert.deepEqual(nowFields.slice(0, wasFields.length), wasFields, 'the fields it was told about are still named');
+      const invented = Object.keys(request.params.arguments.inputs).filter((k) => !['value', 'from', 'to'].includes(k));
+      assert.deepEqual(nowFields.slice(wasFields.length), invented.slice(0, 1), 'and the name it invented is named too');
+    } else {
+      assert.equal(nowFields, undefined, `${request.method} reports fields it did not before`);
+    }
   }
 });
 

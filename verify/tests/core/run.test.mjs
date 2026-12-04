@@ -77,3 +77,25 @@ test('an output that is not a finite number is refused, not handed over', () => 
   // A figure that is a number still answers, and an output the tool leaves out is still skipped.
   assert.equal(runTool(charge, impl, { rate: '4.00', demand: 11_100 }).status, 'ok');
 });
+
+// A caller that guesses an input's name is told the name it used is not one (tool-contract). The Claude Code
+// CLI did exactly this against the MCP server, and the answer it got back named only the inputs it had
+// missed, never the two it had invented: verify/tests/mcp/third-party-client.test.mjs.
+test('an invalid run names the inputs the caller invented, and a valid one is left alone', () => {
+  const r = runTool(charge, impl, { rate: 'nonsense', demand_kw: 1 });
+  assert.equal(r.status, 'invalid');
+  const stray = r.errors.at(-1);
+  assert.equal(stray.field, 'demand_kw');
+  assert.match(stray.message, /no input called "demand_kw"/);
+  assert.match(stray.message, /Its inputs are: rate, demand\./);
+
+  // Two invented names are named together, in one message, not one error each.
+  const two = runTool(charge, impl, { rate: 'nonsense', demand_kw: 1, kW: 2 });
+  assert.equal(two.errors.filter((e) => /no input called/.test(e.message)).length, 1);
+  assert.match(two.errors.at(-1).message, /"demand_kw" or "kW"/);
+
+  // A run that is otherwise fine is not failed by a stray key: a caller sending more than we read still works.
+  assert.equal(runTool(charge, impl, { rate: '4.00', demand: 1, demand_kw: 99 }).status, 'ok');
+  // And an invalid run with no stray keys gains nothing.
+  assert.deepEqual(runTool(charge, impl, { rate: 'nonsense', demand: 1 }).errors.map((e) => e.field), ['rate']);
+});

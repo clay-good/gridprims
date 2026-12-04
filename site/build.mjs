@@ -583,7 +583,7 @@ export async function build(opts = {}) {
   mkdirSync(join(outDir, 'feeds'), { recursive: true });
   const feed = (name, title, page, entries) => writeFileSync(join(outDir, `feeds/${name}.xml`), atomFeed({ id: `${ORIGIN}/feeds/${name}.xml`, title, self: `${ORIGIN}/feeds/${name}.xml`, alternate: `${ORIGIN}${page}`, author: strings['site.name'], entries: entries.length ? entries : [], empty: fallback }));
   feed('changelog', strings['feeds.changelog'], '/changelog/', changelog.map((c) => ({
-    id: `${ORIGIN}/changelog/#${c.toolId ?? 'site'}-${c.version}`, title: `${TOOLS.find((x) => x.manifest.id === c.toolId)?.manifest.title ?? c.toolId ?? strings['site.name']} ${c.version}`, updated: c.date, link: `${ORIGIN}/changelog/`, summary: c.reason,
+    id: `${ORIGIN}/changelog/#${c.toolId ?? 'site'}-${c.slug ?? c.version}`, title: `${TOOLS.find((x) => x.manifest.id === c.toolId)?.manifest.title ?? c.toolId ?? strings['site.name']} ${c.version}`, updated: c.date, link: `${ORIGIN}/changelog/`, summary: c.reason,
   })));
   const releases = [];
   for (const d of datasets) {
