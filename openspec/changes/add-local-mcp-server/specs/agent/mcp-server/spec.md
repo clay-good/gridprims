@@ -51,6 +51,20 @@ The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-
 - **WHEN** an agent searches "12 MWh to MMBtu"
 - **THEN** the unit converter is still first, with the values parsed from the query
 
+### Requirement: Finding the page that answers a question
+`gridprims_search` SHALL rank the site's own pages — its sections, trust pages, explainers and guides — alongside the tools, glossary entries and capabilities, taking the same catalog the site's command bar uses, and each such result SHALL carry the published address of the page so it can be cited.
+
+#### Scenario: A question a page answers
+- **WHEN** an agent searches "how do I cite this", "privacy policy" or "what are the known limits"
+- **THEN** the licence, privacy and limits pages are each returned first, with their published addresses
+
+### Requirement: Ranking on the words a question is about
+`searchCommands` SHALL drop the words a question is built from ("how", "this", "what") when scoring, unless the query is nothing else, and SHALL weight each remaining word by how few entries in the index carry it, so a word most entries share does not decide the match.
+
+#### Scenario: A common word and a rare one in the same question
+- **WHEN** an agent searches "which utilities sold power in Vermont in 2025, according to EIA?"
+- **THEN** the entry that lists "eia" and "utilities" is first, ahead of every entry whose title merely contains "power"
+
 ### Requirement: Meta-tool surface
 By default the server SHALL expose exactly six tools: `gridprims_search` (find tools, entities, datasets, and Learn entries such as glossary terms from plain words), `gridprims_describe` (a tool's inputs, method, and citations), `gridprims_run` (run a tool), `gridprims_analyze_file` (parse an allowed local file into a handle and receipt), `gridprims_query_data` (look up or filter public datasets), and `gridprims_prepare_report` (prepare a problem report for a human).
 

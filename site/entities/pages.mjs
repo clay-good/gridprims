@@ -19,9 +19,9 @@ const ALIASES = {
   data: ['dataset', 'datasets', 'download', 'source', 'sources', 'public'],
   carbon: ['co2', 'emissions', 'intensity', 'clean'],
   grid: ['power', 'engineering', 'calculator', 'calculators'],
-  learn: ['glossary', 'explainer', 'explainers', 'guide', 'guides', 'how'],
+  learn: ['glossary', 'explainer', 'explainers', 'guide', 'guides'],
   about: ['who', 'why', 'maintainer', 'contact'],
-  methods: ['method', 'how', 'works', 'validation', 'checked'],
+  methods: ['method', 'works', 'validation', 'checked'],
   privacy: ['data', 'collect', 'tracking', 'cookies', 'analytics', 'personal'],
   accessibility: ['a11y', 'screen', 'reader', 'keyboard', 'contrast'],
   corrections: ['correction', 'wrong', 'mistake', 'fix', 'report'],
@@ -40,7 +40,7 @@ const ALIASES = {
 
 const GET_YOUR_DATA = {
   id: 'get-your-data', path: '/learn/get-your-data/',
-  words: ['get', 'your', 'my', 'meter', 'data', 'download', 'interval', 'green', 'button', 'export', 'usage', 'utility', 'account', 'how'],
+  words: ['get', 'your', 'my', 'meter', 'data', 'download', 'interval', 'green', 'button', 'export', 'usage', 'utility', 'account'],
 };
 
 /**

@@ -7,6 +7,10 @@ import { buildCommandIndex, searchCommands } from '../core/contract/command.mjs'
 import GLOSSARY from '../data/curated/glossary.mjs';
 import { VALIDATION_LEVELS } from '../core/contract/manifest.mjs';
 import { CAPABILITIES } from './surface.mjs';
+import { pageEntries } from '../site/entities/pages.mjs';
+import { createI18n } from '../site/lib/i18n.mjs';
+import EN_US from '../site/strings/en-US.mjs';
+import EXPLAINERS from '../data/curated/explainers/index.mjs';
 import { checkPath } from './files.mjs';
 import { createHandleStore } from './handles.mjs';
 import { intakeFile } from '../core/intake/index.mjs';
@@ -19,10 +23,14 @@ import { linesKind, linesView, runLines } from './lines.mjs';
 export const SITE = 'https://gridprims.com';
 const toolPath = (id) => `/tools/${id.split('.').join('/')}/`;
 // The tools and the glossary, plus what this server can do that is not a tool (CAPABILITIES): without those
-// a search for a scenario or for a way to report a problem returned whichever calculator shared a word.
+// a search for a scenario or for a way to report a problem returned whichever calculator shared a word. The
+// site's own pages are here for the same reason: "how do I cite this" and "what are the known limits" are
+// answered by a page, and returned a calculator that shared a word. Same catalog the site's command bar
+// uses, so the two never disagree about what a page is called.
 const INDEX = [
   ...buildCommandIndex(TOOLS, toolPath, GLOSSARY),
   ...CAPABILITIES.map((c) => ({ kind: 'capability', id: c.id, title: c.title, url: '/developers/', words: c.words, inputs: [], tool: c.tool, how: c.how })),
+  ...pageEntries({ t: createI18n(EN_US, 'en-US').t, explainers: EXPLAINERS }),
 ];
 
 /** A normal tool result: structured content plus the same JSON as text for older clients. */

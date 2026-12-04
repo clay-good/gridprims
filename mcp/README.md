@@ -28,7 +28,7 @@ The documented client commands add Node's permission model (`--permission` with 
 
 | Tool | State |
 |---|---|
-| `gridprims_search`, `gridprims_describe`, `gridprims_run`, `gridprims_prepare_report` | Working; `gridprims_run` takes lines handles or `rules[]` and `attachments[]` lists, and a pole-list handle gives one answer per pole |
+| `gridprims_search`, `gridprims_describe`, `gridprims_run`, `gridprims_prepare_report` | Working; `gridprims_search` ranks the tools, the glossary, the server's own capabilities that have no tool, and the site's pages, so a question answered by a page ("how do I cite this") returns that page and its address; `gridprims_run` takes lines handles or `rules[]` and `attachments[]` lists, and a pole-list handle gives one answer per pole |
 | `gridprims_analyze_file` | Working: CSV, Excel, and Green Button files inside `--allow-dir` folders, held in memory under handles for 60 idle minutes; receipt choices (zone, stamps, quantity) re-read from memory; intervals paged 1,000 rows at a time; a lines standards file or pole list is told apart by its header row and gets a `lines-standards` or `lines-pole-list` handle; file text only in `source_text` |
 | `gridprims_query_data` | Answers that no datasets are built yet |
 

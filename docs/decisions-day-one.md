@@ -153,6 +153,21 @@ The 1 s parse budget stays as set: the measured figure clears it with about 35% 
 
 The command index is measured the same way because it is fetched whole the first time the search bar is focused. Adding every state, county, utility with a page, balancing authority, and eGRID subregion took it from 43.5 KB raw to 541 KB raw, but only to 57.3 KB compressed: the repeated county and state names compress almost to nothing. ZIP codes stay out of it and are recognized by the ranker instead. `verify/gates/index-size.mjs` holds the budget.
 
+### What the one search bar is allowed to find
+
+The index held tools, glossary terms and places, so neither the site's search bar nor `gridprims_search`
+could find the site: "privacy" and "changelog" matched nothing, and "how do I get my meter data" returned a
+calculator. `site/entities/pages.mjs` derives an entry for every section, trust page, explainer and guide
+from the lists the build already walks, titled by the i18n keys the rail uses, so the bar and the rail never
+disagree about what a page is called. The MCP server imports the same catalog, which is why an agent's
+result carries the published address of the page rather than a tool that shares a word.
+
+Ranking changed with it. Scoring every word of a question let the entry that happened to repeat "how" or
+"this" win, and one generic word in a title ("power") outscored two exact words a curated entry listed
+("eia", "utilities"). `searchCommands` now drops the words a question is built from, unless the query is
+nothing else, and divides each remaining word's points by how many entries carry it. The count is taken in
+the pass that scores, not a second one: 4,859 entries, 2.2 ms a search on the reference machine.
+
 ## 9. MCP protocol choices
 
 Checked against the published schemas on 2026-10-30 and again on 2026-12-03, when the 2026-07-28 copy was refreshed (committed under `verify/reference/mcp/`; `2026-07-28` is still the latest published version, and the schema's only changes were three descriptions): `server/discover` returns `supportedVersions`, `capabilities`, `ttlMs`, and `cacheScope`; every result carries `resultType`; server identity goes in `_meta["io.modelcontextprotocol/serverInfo"]`; error `-32022` carries `data.requested` and `data.supported`.

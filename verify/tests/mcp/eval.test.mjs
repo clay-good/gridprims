@@ -62,6 +62,25 @@ test('a request for something this server does without a tool finds the capabili
   }
 });
 
+// A question a page answers was answered with whichever calculator shared a word: "how do I cite this"
+// returned a large-load screen, and "privacy policy" returned nothing at all. The server now carries the same
+// page catalog the site's command bar does.
+test('a question a page answers finds that page, with the address it is published at', async () => {
+  const wanted = [
+    ['how do I cite this', '/license/'],
+    ['privacy policy', '/privacy/'],
+    ['what are the known limits', '/limits/'],
+    ['how is this checked', '/methods/'],
+    ['how do I get my meter data', '/learn/get-your-data/'],
+  ];
+  for (const [query, path] of wanted) {
+    const res = await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_search', arguments: { query } }));
+    const [top] = res.result.structuredContent.results;
+    assert.equal(top?.kind, 'page', `${query}: ${top?.kind}:${top?.title}`);
+    assert.equal(top.url, `https://gridprims.com${path}`, query);
+  }
+});
+
 test('a capability result says which tool runs it and how, and a tool query is unaffected', async () => {
   const res = await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_search', arguments: { query: 'retire a coal unit' } }));
   const cap = res.result.structuredContent.results.find((r) => r.kind === 'capability');

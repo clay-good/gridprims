@@ -1076,7 +1076,7 @@
         "content": [
           {
             "type": "text",
-            "text": "{\"results\":[{\"kind\":\"tool\",\"id\":\"calc.energy-units.convert\",\"title\":\"Energy unit converter\",\"url\":\"https://gridprims.com/tools/calc/energy-units/convert/\",\"inputs\":{\"value\":\"12\",\"from\":\"MWh\",\"to\":\"MMBtu\"}},{\"kind\":\"tool\",\"id\":\"weather.change.explain\",\"title\":\"Was it the weather?\",\"url\":\"https://gridprims.com/tools/weather/change/explain/\"},{\"kind\":\"tool\",\"id\":\"calc.storage.basics\",\"title\":\"Battery duration and usable energy\",\"url\":\"https://gridprims.com/tools/calc/storage/basics/\"},{\"kind\":\"tool\",\"id\":\"carbon.load-shift.estimate\",\"title\":\"Cleanest hours and load shifting\",\"url\":\"https://gridprims.com/tools/carbon/load-shift/estimate/\"},{\"kind\":\"tool\",\"id\":\"interconnect.inverter.size\",\"title\":\"Inverter sizing and export limits\",\"url\":\"https://gridprims.com/tools/interconnect/inverter/size/\"},{\"kind\":\"tool\",\"id\":\"calc.power-factor.correct\",\"title\":\"Power factor correction\",\"url\":\"https://gridprims.com/tools/calc/power-factor/correct/\"},{\"kind\":\"tool\",\"id\":\"lines.attachment-height.find\",\"title\":\"Where a new line attaches on a pole\",\"url\":\"https://gridprims.com/tools/lines/attachment-height/find/\"},{\"kind\":\"tool\",\"id\":\"interconnect.process.route\",\"title\":\"Which interconnection process applies\",\"url\":\"https://gridprims.com/tools/interconnect/process/route/\"}]}"
+            "text": "{\"results\":[{\"kind\":\"tool\",\"id\":\"calc.energy-units.convert\",\"title\":\"Energy unit converter\",\"url\":\"https://gridprims.com/tools/calc/energy-units/convert/\",\"inputs\":{\"value\":\"12\",\"from\":\"MWh\",\"to\":\"MMBtu\"}},{\"kind\":\"tool\",\"id\":\"weather.change.explain\",\"title\":\"Was it the weather?\",\"url\":\"https://gridprims.com/tools/weather/change/explain/\"}]}"
           }
         ],
         "structuredContent": {
@@ -1097,42 +1097,6 @@
               "id": "weather.change.explain",
               "title": "Was it the weather?",
               "url": "https://gridprims.com/tools/weather/change/explain/"
-            },
-            {
-              "kind": "tool",
-              "id": "calc.storage.basics",
-              "title": "Battery duration and usable energy",
-              "url": "https://gridprims.com/tools/calc/storage/basics/"
-            },
-            {
-              "kind": "tool",
-              "id": "carbon.load-shift.estimate",
-              "title": "Cleanest hours and load shifting",
-              "url": "https://gridprims.com/tools/carbon/load-shift/estimate/"
-            },
-            {
-              "kind": "tool",
-              "id": "interconnect.inverter.size",
-              "title": "Inverter sizing and export limits",
-              "url": "https://gridprims.com/tools/interconnect/inverter/size/"
-            },
-            {
-              "kind": "tool",
-              "id": "calc.power-factor.correct",
-              "title": "Power factor correction",
-              "url": "https://gridprims.com/tools/calc/power-factor/correct/"
-            },
-            {
-              "kind": "tool",
-              "id": "lines.attachment-height.find",
-              "title": "Where a new line attaches on a pole",
-              "url": "https://gridprims.com/tools/lines/attachment-height/find/"
-            },
-            {
-              "kind": "tool",
-              "id": "interconnect.process.route",
-              "title": "Which interconnection process applies",
-              "url": "https://gridprims.com/tools/interconnect/process/route/"
             }
           ]
         },

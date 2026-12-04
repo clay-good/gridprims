@@ -88,3 +88,30 @@ test('a ZIP, a county, a utility, and a balancing authority each match (siting t
   // A place entry carries no inputs and no command form, so it never claims a parsed value.
   assert.equal(searchCommands('texas', withPlaces)[0].values, null);
 });
+
+// Plain-English questions were decided by the words a question is built from rather than the words it is
+// about: "how do I cite this" was won by a large-load calculator whose title repeats "how" and "this", and
+// "which utilities sold power in Vermont, according to EIA" was won by whichever tool had "power" in its
+// title, because one generic word in a title outscored two exact words a curated entry listed.
+test('a question is ranked on the words it is about, not the words it is built from', () => {
+  const entries = [
+    { kind: 'page', id: 'cite', title: 'License and how to cite', words: ['license', 'and', 'how', 'to', 'cite', 'reuse'], inputs: [] },
+    { kind: 'tool', id: 'load.how-big', title: 'How big is this large-load request?', words: ['how', 'big', 'is', 'this', 'large', 'load', 'request'], inputs: [] },
+  ];
+  assert.equal(searchCommands('how do I cite this', entries)[0].id, 'cite');
+  // The question words still carry a query that is nothing else.
+  assert.equal(searchCommands('how is this', entries)[0].id, 'load.how-big');
+});
+
+test('a word few entries carry decides the match ahead of one most of them carry', () => {
+  // "power" is in two titles; "eia" and "utilities" are in one entry, which is the one that is wanted.
+  const entries = [
+    { kind: 'capability', id: 'dataset', title: 'Read rows from a public dataset', words: ['dataset', 'eia', 'utilities', 'sales', 'state'], inputs: [] },
+    { kind: 'tool', id: 'backup.power', title: 'Backup power size', words: ['backup', 'power', 'size'], inputs: [] },
+    { kind: 'tool', id: 'power.factor', title: 'Power factor correction', words: ['power', 'factor'], inputs: [] },
+    { kind: 'term', id: 'power-factor', title: 'power factor', words: ['power', 'factor'], inputs: [] },
+  ];
+  assert.equal(searchCommands('Which utilities sold power in Vermont in 2025, according to EIA?', entries)[0].id, 'dataset');
+  // A query that is only the common word still finds the entries that carry it.
+  assert.deepEqual(searchCommands('power', entries).map((r) => r.id).sort(), ['backup.power', 'power-factor', 'power.factor']);
+});
