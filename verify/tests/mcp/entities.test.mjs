@@ -102,6 +102,11 @@ test('a state answer says where the utilities of that state are listed, and that
   assert.ok(got.matched > 0, 'the call the state answer gives matches no rows');
   for (const column of ['utility_name', 'tot_sales', 'tot_customers']) assert.ok(got.columns.some((c) => c.name === column), `${column} is not in the answer`);
   assert.ok(got.rows.every((r) => r.state === 'VT'));
+  // The text a client reads is this object as JSON, and the entity is hundreds of fields long, so the
+  // pointer has to come before it or an agent scanning the start of the answer never sees it.
+  const text = (await ask('state', 'VT')).content[0].text;
+  assert.ok(text.indexOf('seeAlso') < text.indexOf('"entity"'), 'the pointer comes after the entity');
+  assert.ok(text.indexOf('seeAlso') < 200, `the pointer starts at character ${text.indexOf('seeAlso')}`);
   // A state that does not exist is still refused, and says what a state code looks like.
   const none = await ask('state', 'ZZ');
   assert.equal(none.isError, true);

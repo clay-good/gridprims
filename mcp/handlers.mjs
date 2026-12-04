@@ -210,7 +210,9 @@ export function createHandlers(ctx) {
         const sources = kind === 'term' ? [{ id: 'gridprims-glossary', publisher: 'gridprims', citation: r.entity.citation }] : r.versions
           ? Object.entries(r.versions).map(([dsId, version]) => ({ id: dsId, version, publisher: 'U.S. Energy Information Administration' }))
           : Object.values(r.sources).filter(Boolean).map((m) => ({ id: m.dataset, version: m.version, publisher: m.publisher, asOf: m.asOf, retrieved: m.retrieved, attribution: m.attribution }));
-        return ok({ kind, entity: r.entity, url: SITE + r.url, sources, ...(r.seeAlso ? { seeAlso: r.seeAlso } : {}) });
+        // seeAlso comes before the entity: the text a client reads is this object as JSON, and an entity is
+        // hundreds of fields long, so a pointer at the end is a pointer nothing reaches.
+        return ok({ kind, ...(r.seeAlso ? { seeAlso: r.seeAlso } : {}), entity: r.entity, url: SITE + r.url, sources });
       }
       if (dataset === undefined) return fail('Give a dataset id (the gridprims://datasets resource lists them), or entity and id.');
       const r = query({ dataset: String(dataset), table, filter: filter ?? {}, limit, offset }, ctx.dataDir);
