@@ -23,7 +23,7 @@ const record = (fields) => ({ ...aep, id: 'test', fields });
 
 test('every committed record passes; each field has two archived sources, or one with its blocked second recorded, or reads "Not public"', () => {
   const d = termsData(ROOT, NOW);
-  assert.deepEqual(d.entries.map((e) => e.id), ['aep-ohio-dct', 'dominion-gs5', 'evergy-missouri-west-llps', 'georgia-power-large-load', 'texas-25-194', 'xcel-minnesota-large-load']);
+  assert.deepEqual(d.entries.map((e) => e.id), ['aep-ohio-dct', 'dominion-gs5', 'evergy-missouri-west-llps', 'georgia-power-large-load', 'pge-oregon-large-load', 'texas-25-194', 'xcel-minnesota-large-load']);
   for (const e of d.entries) {
     for (const [k, f] of Object.entries(e.fields)) {
       if (f.value === null) { assert.deepEqual(f.citations, [], `${e.id}.${k}`); continue; }
@@ -84,4 +84,25 @@ test('the page and downloads carry every citation, and every archived copy match
   const csv = readFileSync(join(out, 'large-load/terms/terms.csv'), 'utf8').trim().split('\n');
   assert.equal(csv.length - 1, json.entries.length * 12);
   assert.match(csv[0], /^entry,type,name,state,field,value,label,source,source_url,locator,archive,archive_sha256,last_checked$/);
+});
+
+// Oregon's Order No. 26-154, the first implementation of the POWER Act (large-load-screen 1.2): the terms come
+// from the order itself, which the Commission's own site serves, so no field here is labeled single-source.
+test('PGE\'s Oregon terms publish from the order with no single-source label, and prefill the screen at 90%', () => {
+  const d = termsData(ROOT, NOW);
+  const pge = d.entries.find((e) => e.id === 'pge-oregon-large-load');
+  assert.ok(pge, 'the record is on the page');
+  assert.equal(pge.state ?? pge.utility?.state, 'OR');
+  assert.match(pge.fields.minimum.value, /90% minimum generation demand and 90% minimum transmission demand/);
+  assert.match(pge.fields.term.value, /10 years at 20 MW/);
+  assert.match(pge.fields.docket.value, /UM 2377/);
+  for (const [k, f] of Object.entries(pge.fields)) {
+    // A term the order does not set, such as a ramp schedule, reads "Not public" rather than being invented.
+    if (f.value === null) continue;
+    assert.ok(f.citations.length >= 1, `${k} is cited`);
+    assert.equal(f.label ?? null, null, `${k} needs no single-source label: the order itself is the source`);
+  }
+  // The screen prices Schedule 96's own terms, not an average of the other states'.
+  assert.equal(pge.prefill.years, 10);
+  assert.match(pge.prefill.components, /generation: 90%/);
 });
