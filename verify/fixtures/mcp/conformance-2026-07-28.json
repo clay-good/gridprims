@@ -30,7 +30,7 @@
             "subscribe": false
           }
         },
-        "instructions": "gridprims runs US power grid math and reads public grid data locally and offline. Find a tool with gridprims_search, check its inputs with gridprims_describe, and run it with gridprims_run. Quote the summary sentence with its units, and say the validation level when you report a number. Results are screening estimates with sources and a validation level, never a utility study, a bill, or legal or investment advice.",
+        "instructions": "gridprims runs US power grid math and reads public grid data locally and offline. Find a tool with gridprims_search, check its inputs with gridprims_describe, and run it with gridprims_run. Quote the summary sentence with its units, and say the validation level when you report a number. If a result looks wrong, file it with gridprims_prepare_report rather than only saying so. Results are screening estimates with sources and a validation level, never a utility study, a bill, or legal or investment advice.",
         "ttlMs": 86400000,
         "cacheScope": "public",
         "_meta": {

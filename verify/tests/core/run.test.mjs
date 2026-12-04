@@ -99,3 +99,18 @@ test('an invalid run names the inputs the caller invented, and a valid one is le
   // And an invalid run with no stray keys gains nothing.
   assert.deepEqual(runTool(charge, impl, { rate: 'nonsense', demand: 1 }).errors.map((e) => e.field), ['rate']);
 });
+
+// A caller's own object can run code while its value is read: String(x) calls x.toString(). Found by running
+// the meta-tools against hostile arguments (verify/tests/mcp/robustness.test.mjs), where it crashed the
+// request instead of answering it.
+test('a value that throws as it is read is refused by name, not left to escape', () => {
+  const hostile = { toString() { throw new Error('boom'); }, valueOf() { throw new Error('boom'); } };
+  const r = runTool(charge, impl, { rate: hostile, demand: 1 });
+  assert.equal(r.status, 'invalid');
+  assert.equal(r.errors[0].field, 'rate');
+  assert.match(r.errors[0].message, /could not be read as a value/);
+
+  // A value that reads as text is still read as text, however it is given.
+  assert.equal(runTool(charge, impl, { rate: { toString: () => '4.00' }, demand: 1 }).status, 'ok');
+  assert.equal(runTool(charge, impl, { rate: 4, demand: 1 }).status, 'ok');
+});

@@ -165,6 +165,16 @@ Checked against the published schemas on 2026-10-30 and again on 2026-12-03, whe
 | `ping` or `logging/setLevel` from a modern client | `-32601`, with `data.removedIn`: 2026-07-28 removed both, and the log level travels in `_meta` instead. A legacy client still gets an answer |
 | Unknown tool or resource | `-32602` |
 
+### Hostile arguments at the server's own door
+
+`verify/tests/tools/contract-robustness.test.mjs` runs every tool against hostile input through `runTool`,
+which never reaches the layer above, where a path, a dataset name, a filter or a handle arrives from a model
+that guessed. `verify/tests/mcp/robustness.test.mjs` runs about 900 argument sets at the six meta-tools and
+holds them to the same rule: an answer, never a crash, and never a stack trace or a path from this machine in
+what the caller is handed. It found one fault. Reading a typed value calls the caller's own code, because
+`String(x)` calls `x.toString()`; an object whose `toString` throws made the runner throw, and the request
+died instead of being answered. Such a value is now refused by name.
+
 ### What a client that is not ours actually sends
 
 Every other conformance fixture here is a script this repository wrote, so on its own it proves only that the

@@ -82,6 +82,17 @@ export function checkInputs(manifest, raw) {
       });
       continue;
     }
+    // A caller can hand over an object whose own toString throws, and every branch below would then run the
+    // caller's code while reading the value. Only a handle and a rows input take anything but text, so for
+    // the rest the value becomes text here, once, and one that cannot be is refused by name.
+    if (inp.type !== 'handle' && inp.type !== 'rows' && typeof given !== 'string') {
+      try {
+        given = String(given);
+      } catch {
+        errors.push({ field: inp.name, message: `${inp.label} could not be read as a value. Enter it as text or a number, for example ${inp.example}.` });
+        continue;
+      }
+    }
     if (inp.type === 'handle') {
       // A loaded file, by kind: a meter file is never read as a standards file, or the other way round.
       const kind = typeof given === 'object' ? given.kind : null;
@@ -97,7 +108,9 @@ export function checkInputs(manifest, raw) {
       continue;
     }
     if (inp.type === 'rows') {
-      const r = rowsOf(given, inp);
+      let r;
+      // Same reason: the rows reader walks what it is given, and a value can throw as it is read.
+      try { r = rowsOf(given, inp); } catch { r = { error: `${inp.label} could not be read as rows. Give one row per line, for example ${inp.example}.` }; }
       if (r.error) errors.push({ field: inp.name, message: r.error });
       else values[inp.name] = r.rows;
       continue;

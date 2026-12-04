@@ -203,4 +203,4 @@ export const CAPABILITIES = [
   },
 ];
 
-export const SERVER_INSTRUCTIONS = `gridprims runs US power grid math and reads public grid data locally and offline. Find a tool with gridprims_search, check its inputs with gridprims_describe, and run it with gridprims_run. Quote the summary sentence with its units, and say the validation level when you report a number. ${SCREENING}`;
+export const SERVER_INSTRUCTIONS = `gridprims runs US power grid math and reads public grid data locally and offline. Find a tool with gridprims_search, check its inputs with gridprims_describe, and run it with gridprims_run. Quote the summary sentence with its units, and say the validation level when you report a number. If a result looks wrong, file it with gridprims_prepare_report rather than only saying so. ${SCREENING}`;
