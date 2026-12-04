@@ -6,6 +6,7 @@ import { runTool } from '../core/contract/run.mjs';
 import { buildCommandIndex, searchCommands } from '../core/contract/command.mjs';
 import GLOSSARY from '../data/curated/glossary.mjs';
 import { VALIDATION_LEVELS } from '../core/contract/manifest.mjs';
+import { CAPABILITIES } from './surface.mjs';
 import { checkPath } from './files.mjs';
 import { createHandleStore } from './handles.mjs';
 import { intakeFile } from '../core/intake/index.mjs';
@@ -17,7 +18,12 @@ import { linesKind, linesView, runLines } from './lines.mjs';
 
 export const SITE = 'https://gridprims.com';
 const toolPath = (id) => `/tools/${id.split('.').join('/')}/`;
-const INDEX = buildCommandIndex(TOOLS, toolPath, GLOSSARY);
+// The tools and the glossary, plus what this server can do that is not a tool (CAPABILITIES): without those
+// a search for a scenario or for a way to report a problem returned whichever calculator shared a word.
+const INDEX = [
+  ...buildCommandIndex(TOOLS, toolPath, GLOSSARY),
+  ...CAPABILITIES.map((c) => ({ kind: 'capability', id: c.id, title: c.title, url: '/developers/', words: c.words, inputs: [], tool: c.tool, how: c.how })),
+];
 
 /** A normal tool result: structured content plus the same JSON as text for older clients. */
 export const ok = (structured) => ({ content: [{ type: 'text', text: JSON.stringify(structured) }], structuredContent: structured, isError: false });
@@ -104,6 +110,7 @@ export function createHandlers(ctx) {
       const results = searchCommands(String(query), INDEX, limit).map((r) => ({
         kind: r.kind, id: r.id, title: r.title, url: SITE + r.url, ...(r.values ? { inputs: r.values } : {}),
         ...(r.kind === 'term' ? { definition: r.definition, citation: r.citation } : {}),
+        ...(r.kind === 'capability' ? { tool: r.tool, how: r.how } : {}),
       }));
       return ok({ results });
     },

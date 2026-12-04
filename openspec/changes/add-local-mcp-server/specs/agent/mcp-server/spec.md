@@ -16,15 +16,7 @@ The server SHALL run as `node mcp/server.mjs` over stdio, writing only MCP messa
 - **THEN** every structured result is identical
 
 ### Requirement: Protocol versions
-The server SHALL support MCP `2026-07-28` (per-request `_meta` version, `server/discover`, `resultType` on every result, `ttlMs` and `cacheScope` on list results) and SHALL also answer the legacy `initialize` flow for `2025-11-25` and `2025-06-18`. An unsupported version SHALL return error `-32022` with the supported versions listed. A request from a client that has not completed the legacy handshake SHALL carry both `_meta` keys the published schema requires, `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`, and the server SHALL answer `-32602` naming any that is missing. The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-32601` to a modern client and SHALL still be answered for a client that completed the legacy handshake.
-
-#### Scenario: A modern request without the required meta
-- **WHEN** a client that has not sent `initialize` makes a request whose `_meta` carries no protocol version or no client capabilities
-- **THEN** the server returns `-32602` naming the missing keys and listing the versions it supports
-
-#### Scenario: A method the modern version removed
-- **WHEN** a modern client calls `ping`
-- **THEN** the server returns `-32601` and says it was removed in `2026-07-28`, while a client that completed the legacy handshake still gets an answer
+The server SHALL support MCP `2026-07-28` (per-request `_meta` version, `server/discover`, `resultType` on every result, `ttlMs` and `cacheScope` on list results) and SHALL also answer the legacy `initialize` flow for `2025-11-25` and `2025-06-18`. An unsupported version SHALL return error `-32022` with the supported versions listed.
 
 #### Scenario: Legacy client
 - **WHEN** a client sends `initialize` with version `2025-06-18`
@@ -33,6 +25,31 @@ The server SHALL support MCP `2026-07-28` (per-request `_meta` version, `server/
 #### Scenario: Unknown version
 - **WHEN** a request carries protocol version `2024-01-01`
 - **THEN** the server returns error `-32022` listing `2026-07-28`, `2025-11-25`, and `2025-06-18`
+
+### Requirement: What a modern request must carry
+A request from a client that has not completed the legacy handshake SHALL carry both `_meta` keys the published schema requires, `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities`, and the server SHALL answer `-32602` naming any that is missing.
+
+#### Scenario: A modern request without the required meta
+- **WHEN** a client that has not sent `initialize` makes a request whose `_meta` carries no protocol version or no client capabilities
+- **THEN** the server returns `-32602` naming the missing keys and listing the versions it supports
+
+### Requirement: Methods the modern version removed
+The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-32601` to a modern client and SHALL still be answered for a client that completed the legacy handshake.
+
+#### Scenario: A method the modern version removed
+- **WHEN** a modern client calls `ping`
+- **THEN** the server returns `-32601` and says it was removed in `2026-07-28`, while a client that completed the legacy handshake still gets an answer
+
+### Requirement: Finding what the server does without a tool
+`gridprims_search` SHALL rank the server's own capabilities that have no tool manifest — reading a dataset, looking up an entity, running a scenario, reading a local file, preparing a problem report — alongside the tools and glossary entries, and each such result SHALL name the meta-tool that runs it and how to call it.
+
+#### Scenario: A request for a capability with no tool behind it
+- **WHEN** an agent searches for retiring a generating unit and seeing what replaces it
+- **THEN** the scenario capability is among the first results, naming `gridprims_query_data` and the entity and arguments it takes
+
+#### Scenario: A request that fills a tool's inputs
+- **WHEN** an agent searches "12 MWh to MMBtu"
+- **THEN** the unit converter is still first, with the values parsed from the query
 
 ### Requirement: Meta-tool surface
 By default the server SHALL expose exactly six tools: `gridprims_search` (find tools, entities, datasets, and Learn entries such as glossary terms from plain words), `gridprims_describe` (a tool's inputs, method, and citations), `gridprims_run` (run a tool), `gridprims_analyze_file` (parse an allowed local file into a handle and receipt), `gridprims_query_data` (look up or filter public datasets), and `gridprims_prepare_report` (prepare a problem report for a human).

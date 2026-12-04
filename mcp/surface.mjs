@@ -169,4 +169,38 @@ export const TOOL_SURFACE = [
   },
 ].map((t) => ({ ...t, annotations: ANNOTATIONS }));
 
+/**
+ * What this server can do that is not a tool with a manifest. gridprims_search indexes the tools and the
+ * glossary, so until these were listed an agent asking for a scenario, a dataset or a way to report a problem
+ * was answered with whichever calculator happened to share a word. Found by running the evaluation set
+ * through a real agent (verify/tools/model-eval.mjs): it searched, got calculators, and gave up.
+ */
+export const CAPABILITIES = [
+  {
+    id: 'scenario', tool: 'gridprims_query_data', title: 'Retire or add a generating unit and see what replaces it',
+    how: 'gridprims_query_data with entity "scenario", id set to the region (a balancing authority code such as PACE), and scenario set to { retire: [unit ids] } or { add: [...] }.',
+    words: ['scenario', 'retire', 'retired', 'retirement', 'replace', 'replaced', 'replacement', 'shut', 'close', 'closure', 'unit', 'units', 'plant', 'coal', 'gas', 'dispatch', 'region', 'counterfactual', 'instead', 'would'],
+  },
+  {
+    id: 'dataset', tool: 'gridprims_query_data', title: 'Read rows from a public dataset in this clone',
+    how: 'gridprims_query_data with dataset (such as eia-861, eia-930 or eia-923), an optional filter, and a limit. The answer names the publisher, the licence and the period the data covers.',
+    words: ['dataset', 'datasets', 'data', 'rows', 'table', 'eia', 'epa', 'ferc', 'census', 'published', 'publisher', 'download', 'source', 'sales', 'hourly', 'utilities', 'state', 'year'],
+  },
+  {
+    id: 'entity', tool: 'gridprims_query_data', title: 'Look up a plant, a utility, a ZIP code or a glossary entry',
+    how: 'gridprims_query_data with entity ("plant", "utility", "zip" or "glossary") and id.',
+    words: ['plant', 'utility', 'zip', 'code', 'glossary', 'definition', 'who', 'serves', 'lookup', 'look', 'up', 'entity'],
+  },
+  {
+    id: 'file', tool: 'gridprims_analyze_file', title: 'Read a meter file, a bill, a pole list or a standards file',
+    how: 'gridprims_analyze_file with the path to a file inside a folder the server was started with. It names the kind it found and what it read.',
+    words: ['file', 'csv', 'xlsx', 'spreadsheet', 'meter', 'interval', 'green', 'button', 'bill', 'pole', 'poles', 'standards', 'upload', 'read', 'parse'],
+  },
+  {
+    id: 'report', tool: 'gridprims_prepare_report', title: 'Report a problem with a result, or file a correction',
+    how: 'gridprims_prepare_report with the tool id and the message. It prepares the report and hands back a link; nothing is sent on its own.',
+    words: ['report', 'problem', 'wrong', 'looks', 'low', 'high', 'mistake', 'error', 'correction', 'correct', 'file', 'complain', 'feedback', 'bug', 'dispute'],
+  },
+];
+
 export const SERVER_INSTRUCTIONS = `gridprims runs US power grid math and reads public grid data locally and offline. Find a tool with gridprims_search, check its inputs with gridprims_describe, and run it with gridprims_run. Quote the summary sentence with its units, and say the validation level when you report a number. ${SCREENING}`;

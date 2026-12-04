@@ -1,1 +1,36 @@
-{ "runs": [] }
+{
+  "runs": [
+    {
+      "agent": "2.1.322 (Claude Code)",
+      "date": "2026-12-04",
+      "passed": 27,
+      "total": 30,
+      "calledTheRightTool": 29,
+      "skipped": 5,
+      "note": "Run with verify/tools/model-eval.mjs. Five requests are left to the model-free half: four name a file the words cannot carry, and weather-split carries 13 KB of readings in its arguments. Of the three that did not land, two found the right tool and chose arguments that gave other values, and report-prepare searched, saw the capability ranked second, and answered in words without filing anything. The scenario request landed only after this run's change: until the server's non-tool capabilities were indexed for search, it returned calculators and the agent gave up.",
+      "misses": [
+        {
+          "id": "interconnect-screens",
+          "tools": [
+            "gridprims_search",
+            "gridprims_describe",
+            "gridprims_run"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "data-vermont",
+          "tools": [
+            "gridprims_query_data"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "report-prepare",
+          "tools": [],
+          "calledTheTool": false
+        }
+      ]
+    }
+  ]
+}

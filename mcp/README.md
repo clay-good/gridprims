@@ -23,6 +23,7 @@ The documented client commands add Node's permission model (`--permission` with 
 | `files.mjs` | The `--allow-dir` allowlist: realpath checks, symlink escapes, regular files only, 200,000,000-byte cap |
 | `clients.mjs` | Setup snippets for Claude Code, Claude Desktop, VS Code, and Cursor; the README and the developer page are generated from it, and a smoke test launches each one |
 | `eval/requests.mjs` | The agent evaluation set; CI checks its model-free half |
+| `eval/model-runs.json` | What a real agent actually did with the set, run by run. Advisory: it never gates a release |
 | `golden-surface.json` | The pinned tool surface; any change fails CI until this file changes with it |
 
 | Tool | State |
@@ -32,3 +33,17 @@ The documented client commands add Node's permission model (`--permission` with 
 | `gridprims_query_data` | Answers that no datasets are built yet |
 
 Resources: `gridprims://limits` (every tool's validation level and limits), `gridprims://datasets` (the dataset catalog), `gridprims://ledger` (whether each dataset is current), and `gridprims://conformance` (the latest bill test vector release run through the bill engine on your machine, each result with the bill tools' validation level).
+
+## Running the set through an agent
+
+The half CI checks replays the call each request should produce, which says nothing about whether an agent
+given only the words would find it. `verify/tools/model-eval.mjs` gives the words to a real agent with this
+server and nothing else, reads back what it called from a recorded stdio session, and scores whether those
+arguments produce the values the request expects:
+
+```
+node verify/tools/model-eval.mjs --record --note "what changed since the last run"
+```
+
+Each request costs one agent session, so it is not part of `npm test`. `verify/tools/mcp-tee.mjs` is the
+recorder it uses, and is useful on its own for watching what any client sends.
