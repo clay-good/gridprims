@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T04:37:56.520Z",
+  "generatedAt": "2026-12-04T06:47:42.273Z",
   "workflows": [
     {
       "id": "refresh-data",
@@ -23,8 +23,8 @@
       "id": "go95-watch",
       "intervalHours": 168,
       "thresholdHours": 504,
-      "lastSuccess": "2026-11-26T17:49:10.551Z",
-      "lastRun": "2026-11-26T17:49:10.551Z",
+      "lastSuccess": "2026-12-04T06:47:42.273Z",
+      "lastRun": "2026-12-04T06:47:42.273Z",
       "enabled": true,
       "events": []
     },
@@ -52,6 +52,24 @@
       "thresholdHours": 504,
       "lastSuccess": "2026-10-31T02:15:08.739Z",
       "lastRun": "2026-10-31T02:15:08.739Z",
+      "enabled": true,
+      "events": []
+    },
+    {
+      "id": "restore-test",
+      "intervalHours": 8760,
+      "thresholdHours": 26280,
+      "lastSuccess": null,
+      "lastRun": null,
+      "enabled": true,
+      "events": []
+    },
+    {
+      "id": "archive-annual",
+      "intervalHours": 8760,
+      "thresholdHours": 26280,
+      "lastSuccess": null,
+      "lastRun": null,
       "enabled": true,
       "events": []
     },
@@ -4199,6 +4217,18 @@
   },
   "runs": [
     {
+      "workflow": "go95-watch",
+      "started": "2026-12-04T06:47:37.227Z",
+      "finished": "2026-12-04T06:47:42.273Z",
+      "durationMs": 5046,
+      "ok": true,
+      "datasets": [],
+      "notes": [
+        "GO 95 Table 1: matches its stored capture",
+        "GO 95 Table 2: matches its stored capture"
+      ]
+    },
+    {
       "workflow": "link-check",
       "started": "2026-12-02T04:36:44.515Z",
       "finished": "2026-12-02T04:37:56.520Z",
@@ -4763,7 +4793,7 @@
   "curated": {
     "go95-clearances": {
       "needsReview": [],
-      "checked": "2026-11-26"
+      "checked": "2026-12-04"
     }
   }
 }
