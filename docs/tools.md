@@ -291,7 +291,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 **Known limits.**
 
-- A simplified cost-of-service formula: no deferred taxes, tax credits, or riders.
+- A simplified cost-of-service formula: no deferred taxes, tax credits, or riders. Real orders carry cost-free capital in the rate base's capital structure, so a weighted cost of capital printed in an order is usually lower than the one computed here from an equity share and a cost of debt.
 - Figures from FERC Form 1 are total-company and may cover more than one state or service.
 
 ## Service headroom (`electrify.service-headroom.check`)

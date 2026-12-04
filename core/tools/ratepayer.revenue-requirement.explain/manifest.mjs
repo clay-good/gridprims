@@ -43,10 +43,10 @@ export default {
   handoffs: [{ label: 'FERC Form 1 data in PUDL (Catalyst Cooperative)', url: 'https://catalyst.coop/pudl/' }],
   stability: 'experimental',
   validation: { level: 1, evidence: [{ kind: 'own-examples', summary: 'The spec\'s 7.5% cost of capital, $150,000,000 return, $33,333,333 income tax, and $13,333,333 and $0.89 one-point sensitivity pass.' }] },
-  toRaise: 'Reproducing a public rate case order\'s revenue requirement summary within 0.5% from its own inputs would raise it to cross-checked.',
+  toRaise: 'Reproducing a public rate case order\'s revenue requirement summary within 0.5% from its own inputs would raise it to cross-checked. It needs the order\'s cost-of-capital schedule, not its narrative: Indiana\'s order in Cause No. 45933 (I&M, 2024-05-08), read on 2026-12-03, gives a 9.85% return on equity, a 50/50 investor-supplied capital structure, and a 6.05% after-tax weighted cost of capital, but that 6.05% spans a structure that also holds cost-free capital (accumulated deferred income taxes and a net operating loss carry-forward), so it cannot be rebuilt from an equity share and a cost of debt alone. The schedule that would close the gap is an exhibit, not part of the order.',
   screeningLabel: 'An explainer, not a rate case: a commission\'s order sets the actual figures.',
   limitations: [
-    'A simplified cost-of-service formula: no deferred taxes, tax credits, or riders.',
+    'A simplified cost-of-service formula: no deferred taxes, tax credits, or riders. Real orders carry cost-free capital in the rate base\'s capital structure, so a weighted cost of capital printed in an order is usually lower than the one computed here from an equity share and a cost of debt.',
     'Figures from FERC Form 1 are total-company and may cover more than one state or service.',
   ],
 };
