@@ -115,3 +115,24 @@ test('a word few entries carry decides the match ahead of one most of them carry
   // A query that is only the common word still finds the entries that carry it.
   assert.deepEqual(searchCommands('power', entries).map((r) => r.id).sort(), ['backup.power', 'power-factor', 'power.factor']);
 });
+
+// An agent asked "Is there a tool to turn therms into kilowatt-hours?" and was given the glossary entry for
+// kWh: a tool was indexed by its title, its purpose and its id, so the units its inputs offer — the words a
+// visitor actually types — matched nothing. Found in a recorded run of the evaluation set (mcp/eval).
+test('a tool is found by the units and options its inputs offer', () => {
+  const [top] = searchCommands('turn therms into kilowatt-hours', index);
+  assert.equal(top.id, 'calc.energy-units.convert');
+  // Not only through the phrase a command form parses: this query fills nothing.
+  assert.equal(top.values, null);
+  const entry = index.find((e) => e.id === 'calc.energy-units.convert');
+  for (const w of ['therm', 'mmbtu', 'kilowatt', 'hours']) assert.ok(entry.words.includes(w), `${w} is not indexed`);
+  // Every enum option of every tool is reachable by the words it is named with.
+  for (const { manifest: m } of TOOLS) {
+    const indexed = new Set(index.find((e) => e.id === m.id).words);
+    for (const i of m.inputs) for (const o of i.options ?? []) {
+      const name = (o.unit ?? o.label ?? o.value).toLowerCase();
+      const parts = name.split(/[^a-z0-9³²₂]+/).filter((w) => w.length > 1);
+      if (parts.length > 0) assert.ok(parts.some((w) => indexed.has(w)), `${m.id}: ${name} is not indexed`);
+    }
+  }
+});

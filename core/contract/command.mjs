@@ -87,7 +87,11 @@ export function buildCommandIndex(tools, pathOf, glossary = []) {
       id: m.id,
       title: m.title,
       url: pathOf(m.id),
-      words: [...new Set([...words(m.title), ...words(m.purpose), ...m.id.split(/[.-]/)])],
+      // The options an input offers are words a visitor uses instead of the tool's own: a request to "turn
+      // therms into kilowatt-hours" named neither the title, the purpose nor the id, and was answered with
+      // the glossary entry for kWh. Every unit and option name an enum input accepts is indexed with the tool.
+      words: [...new Set([...words(m.title), ...words(m.purpose), ...m.id.split(/[.-]/),
+        ...m.inputs.flatMap((i) => (i.options ?? []).flatMap(optionAliases)).flatMap(words)])],
       // A tool whose id names the thing asked for outranks one that merely shares a title word.
       idWords: [...new Set(m.id.split(/[.-]/))],
       commandForms: m.commandForms ?? [],

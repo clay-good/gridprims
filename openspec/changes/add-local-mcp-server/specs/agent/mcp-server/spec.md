@@ -58,6 +58,13 @@ The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-
 - **WHEN** an agent searches "how do I cite this", "privacy policy" or "what are the known limits"
 - **THEN** the licence, privacy and limits pages are each returned first, with their published addresses
 
+### Requirement: A tool is found by what its inputs offer
+The command index SHALL carry, with each tool, every unit and option name its enum inputs accept, so a request that names a unit rather than the tool finds the tool.
+
+#### Scenario: A request that names units only
+- **WHEN** an agent searches "turn therms into kilowatt-hours"
+- **THEN** the energy unit converter is first, ahead of the glossary entry for kWh
+
 ### Requirement: Ranking on the words a question is about
 `searchCommands` SHALL drop the words a question is built from ("how", "this", "what") when scoring, unless the query is nothing else, and SHALL weight each remaining word by how few entries in the index carry it, so a word most entries share does not decide the match.
 
