@@ -82,6 +82,10 @@ Where a file's readings are spaced so that no interval length can be inferred, i
 - **WHEN** a file holds readings ten seconds apart
 - **THEN** intake refuses it and says the readings are less than a minute apart
 
+#### Scenario: A declared interval length that is not a span
+- **WHEN** a Green Button channel declares an interval length that is negative, zero, or longer than a day
+- **THEN** that channel is skipped with its reason counted on the receipt, and a file with no other channel is refused
+
 ### Requirement: A file that is not what it claims is refused, not crashed on
 Every parser SHALL refuse bytes that are not the format it reads with its own error type and one sentence the person can act on, and SHALL NOT raise an error out of its byte reading, run unbounded, or allocate without a limit.
 

@@ -105,3 +105,24 @@ test('a Green Button file with an external entity is refused whole, with the fre
   assert.equal(r.ok, false);
   assert.match(r.message, /never need one.*fresh export/);
 });
+
+// The only test on a declared interval length was that the number was not falsy, so a negative one was
+// accepted: a channel declaring -900 seconds read 10 kW as -7.5 kWh and handed the readings back reversed,
+// and nothing on the receipt said so. A zero would have converted every demand reading to zero.
+test('an interval length that is not a positive span of at most a day is refused, not read', async () => {
+  const read = async (seconds) => intakeFile(enc(feed({ channels: [{ flow: 1, uom: 38, values: [10, 20, 30] }], seconds })), { name: 'gb.xml' }, { zone: 'America/New_York' });
+
+  for (const seconds of [-900, 0, 86_401]) {
+    const r = await read(seconds);
+    assert.equal(r.ok, false, `${seconds} seconds was read`);
+    assert.match(r.message, /no electricity interval readings we read \(channels whose interval length is not a positive span of at most a day\)/);
+  }
+
+  // What a Green Button file may legitimately declare still reads, up to a whole day.
+  for (const [seconds, minutes, first] of [[900, 15, 2.5], [3600, 60, 10], [86_400, 1440, 240]]) {
+    const r = await read(seconds);
+    assert.equal(r.ok, true, `${seconds} seconds: ${r.message}`);
+    assert.equal(r.series[0].intervalMinutes, minutes);
+    assert.equal(r.series[0].kwh[0], first);
+  }
+});

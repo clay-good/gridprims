@@ -95,7 +95,11 @@ export function readEspi(text, choices, file = {}) {
       items.push({ ms: start * 1000, value: value * multiplier });
     }
     const seconds = declared ?? durations[0];
-    if (!items.length || !seconds) continue;
+    if (!items.length) continue;
+    // An interval length has to be a positive span of at most a day. A negative one read 10 kW as -7.5 kWh
+    // and gave the readings back in reverse; a zero one converts every demand reading to zero. Both were
+    // accepted silently, because the only test was that the number was not falsy.
+    if (!(seconds > 0 && seconds <= 86_400)) { skip('channels whose interval length is not a positive span of at most a day'); continue; }
     readingCount += items.length;
     const up = usagePoints.find((u) => mr.self?.startsWith(`${u.self}/`));
     const meter = (up?.title || up?.self?.split('/').pop() || '').slice(0, 80);
