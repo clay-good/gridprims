@@ -27,6 +27,27 @@ async function withHeaders(res, status = res.status) {
   return out;
 }
 
+/**
+ * A JSON asset of our own, or null when it is not there or not JSON. The host can answer 200 with an error
+ * page of its own while a deploy is in flight; reading that as JSON threw out of fetch, which is a 500
+ * carrying none of the headers below.
+ */
+async function assetJson(env, url, request, path) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(path, url), request));
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
+}
+
+/** The shape of a data file's path under a version: letters, digits, dots, dashes and folders, no climbing. */
+const DATA_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/;
+
+/** A redirect target of our own: a path on this site, never another origin. */
+const ownPath = (to) => typeof to === 'string' && /^\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(to) && !to.includes('..');
+
 /** Data files are a public API: any origin may read them, and nothing sent with them is personal. */
 function openData(res) {
   res.headers.set('access-control-allow-origin', '*');
@@ -52,10 +73,13 @@ export default {
     // the current version, and every data file can be read from any origin, without credentials.
     const latest = /^\/data\/([a-z0-9-]+)\/latest\/(.+)$/.exec(url.pathname);
     if (latest) {
-      const cur = await env.ASSETS.fetch(new Request(new URL(`/data/${latest[1]}/current.json`, url), request));
-      if (!cur.ok) return openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404.html', url), request)), 404));
-      const { version } = await cur.json();
-      return openData(await withHeaders(new Response(null, { status: 302, headers: { location: `/data/${latest[1]}/${version}/${latest[2]}`, 'cache-control': 'public, max-age=300' } })));
+      const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404.html', url), request)), 404));
+      // The file part goes into a header, so it is checked rather than passed through: a percent-encoded
+      // climb (`..%2f`) is not a file this site has, and a redirect is not the place to find out.
+      if (!DATA_FILE.test(latest[2])) return notFound();
+      const cur = await assetJson(env, url, request, `/data/${latest[1]}/current.json`);
+      if (!/^[0-9]{4}-[0-9]{2}$/.test(cur?.version ?? '')) return notFound();
+      return openData(await withHeaders(new Response(null, { status: 302, headers: { location: `/data/${latest[1]}/${cur.version}/${latest[2]}`, 'cache-control': 'public, max-age=300' } })));
     }
     const res = await env.ASSETS.fetch(request);
     // The data library, the queue summaries, and the project lists are public tables: readable from any origin, without credentials.
@@ -64,9 +88,9 @@ export default {
       // A plant page that fell below the content minimum redirects to its state page (site/build.mjs MOVED_PLANTS).
       const plant = /^\/plants\/(\d+)\/?$/.exec(url.pathname);
       if (plant) {
-        const moved = await env.ASSETS.fetch(new Request(new URL('/moved-plants.json', url), request));
-        const to = moved.ok ? (await moved.json())[plant[1]] : null;
-        if (to) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
+        const moved = await assetJson(env, url, request, '/moved-plants.json');
+        const to = moved?.[plant[1]] ?? null;
+        if (ownPath(to)) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
       }
       const notFound = await env.ASSETS.fetch(new Request(new URL('/404.html', url), request));
       return withHeaders(notFound, 404);

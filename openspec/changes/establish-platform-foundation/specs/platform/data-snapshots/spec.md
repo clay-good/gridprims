@@ -65,6 +65,13 @@ Each dataset version SHALL be stored at a permanent, versioned URL and never edi
 - **WHEN** a researcher downloads the 2026-10 snapshot of EIA-860 a year later
 - **THEN** the file's SHA-256 matches the one published in the registry for that version
 
+### Requirement: The latest redirect checks what it reflects
+The `/data/<id>/latest/<file>` redirect SHALL answer with the 404 page unless the file part is a plain data-file path and the dataset's `current.json` is readable with a version of the usual shape. A JSON asset of this site that is unreadable SHALL leave the request answered, with the site's headers, and SHALL NOT end it as a server error.
+
+#### Scenario: The host answers a JSON asset with something else
+- **WHEN** `current.json` or `moved-plants.json` comes back as a web page, empty, or cut off, or a latest request names a percent-encoded climb
+- **THEN** the request is answered with the 404 page and the site's headers, no redirect carries the request's own text back, and no redirect leaves this origin
+
 ### Requirement: A raw file that is not the release is named, not thrown
 A recipe run SHALL answer with its ok-and-failures result for every raw file it is given, whatever that file contains, and SHALL write nothing when any table fails. A file that is a publisher's error page, empty, truncated, or otherwise not the release SHALL be reported as a named failure of the table that read it.
 
