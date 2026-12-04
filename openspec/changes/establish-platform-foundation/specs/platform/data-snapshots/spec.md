@@ -65,6 +65,13 @@ Each dataset version SHALL be stored at a permanent, versioned URL and never edi
 - **WHEN** a researcher downloads the 2026-10 snapshot of EIA-860 a year later
 - **THEN** the file's SHA-256 matches the one published in the registry for that version
 
+### Requirement: A raw file that is not the release is named, not thrown
+A recipe run SHALL answer with its ok-and-failures result for every raw file it is given, whatever that file contains, and SHALL write nothing when any table fails. A file that is a publisher's error page, empty, truncated, or otherwise not the release SHALL be reported as a named failure of the table that read it.
+
+#### Scenario: A publisher answers 200 with its own web page
+- **WHEN** a recipe is run on a raw file holding a web page, no bytes, random bytes, a zip cut off after its signature, or a JSON document cut in half
+- **THEN** the run returns ok false with a failure naming the table or file, nothing is written to the dataset's folder, and no error escapes the run
+
 ### Requirement: CEII screen
 Before publication, every dataset that describes grid infrastructure SHALL pass a documented screen against FERC's CEII rules (18 CFR 388.113). We SHALL NOT publish non-public facility details, substation point locations, planning models (including FERC Form 715), one-line diagrams, bus-level impedances, or data obtained under a CEII or nondisclosure agreement. Infrastructure locations SHALL come only from publicly released sources recorded on the registry entry.
 

@@ -18,7 +18,7 @@ node --max-old-space-size=12288 pipeline/run.mjs eia-930 --year 2026-10  # 68 ho
 | `lib/github.mjs` | Re-enabling disabled workflows and opening issues through the host's API |
 | `get-data.mjs` | Downloads dataset files from gridprims.com and keeps each only if it matches the digest committed in the clone |
 | `build-data.mjs` | Rebuilds every dataset from the publisher's own file and reports any checksum that differs |
-| `run.mjs` | Runs a dataset's recipe; when a validator fails, nothing is written and the previous version stays live |
+| `run.mjs` | Runs a dataset's recipe; when a validator fails, or the raw file is not the release at all (a publisher's error page, an empty or truncated download), the run answers with named failures, nothing is written, and the previous version stays live |
 | `registry/<id>.mjs` | One entry per dataset: publisher, captured terms, redistribution basis, attribution, cadence, CEII screen, owning change, pinned raw checksums, and the recipe as data |
 | `normalize/` | One normalizer per table |
 | `lib/registry.mjs` | Entry rules, the recipe step vocabulary, the CEII checklist, and the license matcher (mirror, derive, link) |

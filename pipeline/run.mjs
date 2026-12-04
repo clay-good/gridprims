@@ -259,93 +259,108 @@ export async function runRecipe({ dataset, year, input, retrieved, outDir = join
   const previous = existsSync(currentPath) ? JSON.parse(readFileSync(join(datasetDir, JSON.parse(readFileSync(currentPath, 'utf8')).version, 'manifest.json'), 'utf8')) : null;
 
   // Read, normalize, and validate every table before writing any file.
-  const zip = raw && entry.tables.some((t) => t.recipe.some((st) => st.step === 'unzip')) ? readZipDirectory(raw) : [];
+  // A raw file that is not a zip at all (a publisher's web page where a release should be) is a failure of
+  // this run, named, like every other bad file: never a throw out of a function whose contract is
+  // {ok, failures}.
+  let zip = [];
+  try {
+    zip = raw && entry.tables.some((t) => t.recipe.some((st) => st.step === 'unzip')) ? readZipDirectory(raw) : [];
+  } catch (e) {
+    return { ok: false, failures: [`raw file: ${e.message}`] };
+  }
   const failures = [];
   const ready = [];
   const joinedFrom = {};
   for (const tb of entry.tables) {
-    const step = (name) => tb.recipe.find((s) => s.step === name);
-    let input;
-    let read = {};
-    let entryName = null;
-    if (step('read-json')) {
-      // One JSON document, gzipped or not (OpenEI's URDB bulk file).
-      const bytes = step('read-json').file ? raws[step('read-json').file].bytes : raw;
-      input = JSON.parse(new TextDecoder().decode(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes));
-    } else if (step('read-lines')) {
-      // Text files a line at a time: the normalizer gets, for each file, a function returning its lines.
-      input = Object.fromEntries(step('read-lines').files.map((f) => [f, () => linesOf(raws[f])]));
-    } else if (step('read-csv')) {
-      // A delimited text file (Census's pipe-delimited relationship files): rows of strings, the header first.
-      const csv = step('read-csv');
-      let bytes = csv.file ? raws[csv.file].bytes : raw;
-      // A delimited file inside a zip (Census's Gazetteer files).
-      if (step('unzip')) {
-        const found = findEntry(step('unzip').entry.replace('{year}', String(year)), zip);
-        if (found.problem) { failures.push(`${tb.name}: ${found.problem}`); continue; }
-        entryName = found.entry.name;
-        bytes = await readZipEntry(raw, found.entry);
-      }
-      input = parseDelimited(decodeText(bytes).text, { delimiter: csv.delimiter }).rows;
-    } else if (step('read-parquet')) {
-      // Parquet files hand the normalizer a reader per file, so it can aggregate a row group at a time.
-      input = Object.fromEntries(step('read-parquet').files.map((f) => [f, readParquet(raws[f].bytes)]));
-    } else if (step('read-xlsx').files) {
-      // Several large workbooks, one at a time: the normalizer gets, for each file, a function returning its rows.
-      read = step('read-xlsx');
-      input = Object.fromEntries(read.files.map((f) => [f, () => xlsxOf(raws[f], read.sheet)]));
-    } else {
-      read = step('read-xlsx');
-      // A workbook inside a zip (EIA-860, 861, 923), or the raw file is the workbook (EIA-860M), or one
-      // named file of several (eGRID's data workbook and its ZIP lookup).
-      let bytes = read.file ? raws[read.file].bytes : raw;
-      // The same workbook from each of several zips (EIA-861's history: one zip a year), by file name.
-      if (step('unzip')?.files) {
-        input = {};
-        const names = [];
-        for (const f of step('unzip').files) {
-          const found = findEntry(step('unzip').entry.replace('{file}', f).replace('{year}', f), readZipDirectory(raws[f].bytes));
-          if (found.problem) { failures.push(`${tb.name}: ${f}: ${found.problem}`); continue; }
-          names.push(found.entry.name);
-          input[f] = (await readXlsx(await readZipEntry(raws[f].bytes, found.entry), { sheet: read.sheet })).rows;
+    try {
+      const step = (name) => tb.recipe.find((s) => s.step === name);
+      let input;
+      let read = {};
+      let entryName = null;
+      if (step('read-json')) {
+        // One JSON document, gzipped or not (OpenEI's URDB bulk file).
+        const bytes = step('read-json').file ? raws[step('read-json').file].bytes : raw;
+        input = JSON.parse(new TextDecoder().decode(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes));
+      } else if (step('read-lines')) {
+        // Text files a line at a time: the normalizer gets, for each file, a function returning its lines.
+        input = Object.fromEntries(step('read-lines').files.map((f) => [f, () => linesOf(raws[f])]));
+      } else if (step('read-csv')) {
+        // A delimited text file (Census's pipe-delimited relationship files): rows of strings, the header first.
+        const csv = step('read-csv');
+        let bytes = csv.file ? raws[csv.file].bytes : raw;
+        // A delimited file inside a zip (Census's Gazetteer files).
+        if (step('unzip')) {
+          const found = findEntry(step('unzip').entry.replace('{year}', String(year)), zip);
+          if (found.problem) { failures.push(`${tb.name}: ${found.problem}`); continue; }
+          entryName = found.entry.name;
+          bytes = await readZipEntry(raw, found.entry);
         }
-        entryName = names.join(', ');
-        if (names.length !== step('unzip').files.length) continue;
-      } else if (step('unzip')) {
-        const found = findEntry(step('unzip').entry.replace('{year}', String(year)), zip);
-        if (found.problem) { failures.push(`${tb.name}: ${found.problem}`); continue; }
-        entryName = found.entry.name;
-        bytes = await readZipEntry(raw, found.entry);
+        input = parseDelimited(decodeText(bytes).text, { delimiter: csv.delimiter }).rows;
+      } else if (step('read-parquet')) {
+        // Parquet files hand the normalizer a reader per file, so it can aggregate a row group at a time.
+        input = Object.fromEntries(step('read-parquet').files.map((f) => [f, readParquet(raws[f].bytes)]));
+      } else if (step('read-xlsx').files) {
+        // Several large workbooks, one at a time: the normalizer gets, for each file, a function returning its rows.
+        read = step('read-xlsx');
+        input = Object.fromEntries(read.files.map((f) => [f, () => xlsxOf(raws[f], read.sheet)]));
+      } else {
+        read = step('read-xlsx');
+        // A workbook inside a zip (EIA-860, 861, 923), or the raw file is the workbook (EIA-860M), or one
+        // named file of several (eGRID's data workbook and its ZIP lookup).
+        let bytes = read.file ? raws[read.file].bytes : raw;
+        // The same workbook from each of several zips (EIA-861's history: one zip a year), by file name.
+        if (step('unzip')?.files) {
+          input = {};
+          const names = [];
+          for (const f of step('unzip').files) {
+            const found = findEntry(step('unzip').entry.replace('{file}', f).replace('{year}', f), readZipDirectory(raws[f].bytes));
+            if (found.problem) { failures.push(`${tb.name}: ${f}: ${found.problem}`); continue; }
+            names.push(found.entry.name);
+            input[f] = (await readXlsx(await readZipEntry(raws[f].bytes, found.entry), { sheet: read.sheet })).rows;
+          }
+          entryName = names.join(', ');
+          if (names.length !== step('unzip').files.length) continue;
+        } else if (step('unzip')) {
+          const found = findEntry(step('unzip').entry.replace('{year}', String(year)), zip);
+          if (found.problem) { failures.push(`${tb.name}: ${found.problem}`); continue; }
+          entryName = found.entry.name;
+          bytes = await readZipEntry(raw, found.entry);
+        }
+        // One sheet hands the normalizer its rows; a list of sheets hands it rows by sheet name.
+        if (!step('unzip')?.files) input = read.sheets ? Object.fromEntries(await Promise.all(read.sheets.map(async (sheet) => [sheet, (await readXlsx(bytes, { sheet })).rows]))) : (await readXlsx(bytes, { sheet: read.sheet })).rows;
       }
-      // One sheet hands the normalizer its rows; a list of sheets hands it rows by sheet name.
-      if (!step('unzip')?.files) input = read.sheets ? Object.fromEntries(await Promise.all(read.sheets.map(async (sheet) => [sheet, (await readXlsx(bytes, { sheet })).rows]))) : (await readXlsx(bytes, { sheet: read.sheet })).rows;
+      // A join reads named columns of another dataset's served table, and the manifest records which version.
+      const joins = {};
+      for (const j of tb.recipe.filter((s) => s.step === 'join')) {
+        const cur = join(joinDir, j.dataset, 'current.json');
+        if (!existsSync(cur)) { failures.push(`${tb.name}: join needs ${j.dataset}, which is not built in ${joinDir}`); continue; }
+        const { version } = JSON.parse(readFileSync(cur, 'utf8'));
+        const m = JSON.parse(readFileSync(join(joinDir, j.dataset, version, 'manifest.json'), 'utf8'));
+        const t = m.tables.find((x) => x.name === j.table);
+        if (!t) { failures.push(`${tb.name}: join needs table ${j.table} of ${j.dataset}`); continue; }
+        joins[`${j.dataset}/${j.table}`] = t.shards.flatMap((sh) => readShard(readFileSync(join(joinDir, j.dataset, version, sh.path))).rows().map((r) => Object.fromEntries(j.columns.map((c) => [c, r[c]]))));
+        (joinedFrom[tb.name] ??= []).push({ dataset: j.dataset, table: j.table, version });
+      }
+      if (failures.length) continue;
+      const normalizer = await import(pathToFileURL(join(ROOT, 'pipeline/normalize', `${step('normalize').module}.mjs`)).href);
+      const { rows, problems, dataPeriod } = await normalizer.normalize(input, read.headerRows, { joins, retrieved });
+      if (problems.length) { failures.push(...problems.map((p) => `${tb.name}: schema: ${p}`)); continue; }
+      const prevRows = previous?.tables.find((t) => t.name === tb.name && t.dataPeriod === (dataPeriod ?? String(year)))?.rows;
+      const bad = validateRows(rows, step('validate'), prevRows);
+      const by = step('partition').by;
+      const unmatched = step('partition').unmatched ?? null;
+      // partition by null: one national shard, for small tables or ones a later join splits by state.
+      // An `unmatched` shard name keeps rows a join could not place instead of failing on them.
+      const unplaced = by === null || unmatched ? 0 : rows.filter((r) => partOf(r, by) === null).length;
+      if (unplaced) bad.push(`${unplaced} rows have no ${by} to partition by`);
+      if (bad.length) { failures.push(...bad.map((f) => `${tb.name}: ${f}`)); continue; }
+      ready.push({ tb, rows, schema: normalizer.SCHEMA, by, unmatched, entryName, dataPeriod: dataPeriod ?? String(year) });
+    } catch (e) {
+      // Reading, inflating, parsing or normalizing can throw on a file that is not what the publisher
+      // usually serves: an .xlsx that is a web page, a JSON document that is truncated, a zip that is a
+      // few random bytes. Every one of those is this table's failure, by name.
+      failures.push(`${tb.name}: ${e.message}`);
     }
-    // A join reads named columns of another dataset's served table, and the manifest records which version.
-    const joins = {};
-    for (const j of tb.recipe.filter((s) => s.step === 'join')) {
-      const cur = join(joinDir, j.dataset, 'current.json');
-      if (!existsSync(cur)) { failures.push(`${tb.name}: join needs ${j.dataset}, which is not built in ${joinDir}`); continue; }
-      const { version } = JSON.parse(readFileSync(cur, 'utf8'));
-      const m = JSON.parse(readFileSync(join(joinDir, j.dataset, version, 'manifest.json'), 'utf8'));
-      const t = m.tables.find((x) => x.name === j.table);
-      if (!t) { failures.push(`${tb.name}: join needs table ${j.table} of ${j.dataset}`); continue; }
-      joins[`${j.dataset}/${j.table}`] = t.shards.flatMap((sh) => readShard(readFileSync(join(joinDir, j.dataset, version, sh.path))).rows().map((r) => Object.fromEntries(j.columns.map((c) => [c, r[c]]))));
-      (joinedFrom[tb.name] ??= []).push({ dataset: j.dataset, table: j.table, version });
-    }
-    if (failures.length) continue;
-    const normalizer = await import(pathToFileURL(join(ROOT, 'pipeline/normalize', `${step('normalize').module}.mjs`)).href);
-    const { rows, problems, dataPeriod } = await normalizer.normalize(input, read.headerRows, { joins, retrieved });
-    if (problems.length) { failures.push(...problems.map((p) => `${tb.name}: schema: ${p}`)); continue; }
-    const prevRows = previous?.tables.find((t) => t.name === tb.name && t.dataPeriod === (dataPeriod ?? String(year)))?.rows;
-    const bad = validateRows(rows, step('validate'), prevRows);
-    const by = step('partition').by;
-    const unmatched = step('partition').unmatched ?? null;
-    // partition by null: one national shard, for small tables or ones a later join splits by state.
-    // An `unmatched` shard name keeps rows a join could not place instead of failing on them.
-    const unplaced = by === null || unmatched ? 0 : rows.filter((r) => partOf(r, by) === null).length;
-    if (unplaced) bad.push(`${unplaced} rows have no ${by} to partition by`);
-    if (bad.length) { failures.push(...bad.map((f) => `${tb.name}: ${f}`)); continue; }
-    ready.push({ tb, rows, schema: normalizer.SCHEMA, by, unmatched, entryName, dataPeriod: dataPeriod ?? String(year) });
   }
   for (const [name, r] of Object.entries(raws).filter(([, x]) => x.stream)) {
     if (!r.sha256) failures.push(`raw file ${name} was never read to the end, so its SHA-256 is unknown`);
