@@ -42,10 +42,17 @@ export function redactRules(text) {
   return { text: lines.join('\n'), sourceText };
 }
 
-/** One attachment row with its owner and note taken out, its kind and height kept only when they read as such. */
+/**
+ * One attachment row with its owner and note taken out, its kind and height kept only when they read as
+ * such. A kind has to be one the vocabulary knows: KIND alone matches any single run of letters and hyphens,
+ * of any length, so a made-up word passed through to the tool, which refused it by quoting all of it back,
+ * and a file's words reached the caller in a message. The view path has always mapped a kind through
+ * KIND_NAME; this is the same rule on the run path.
+ */
 function cleanRow(r, sourceText) {
   for (const [what, v] of [['owner', r.owner], ['note', r.note]]) if (v) sourceText.push(truncate(`row ${r.row} ${what}: ${v}`));
-  const kind = KIND.test(r.kind) ? r.kind : (sourceText.push(truncate(`row ${r.row} kind: ${r.kind}`)), 'unreadable');
+  const named = KIND.exec(r.kind);
+  const kind = named && named[1].toLowerCase() in KIND_NAME ? r.kind : (sourceText.push(truncate(`row ${r.row} kind: ${r.kind}`)), 'unreadable');
   const height = LENGTH.test(r.height) ? r.height : (sourceText.push(truncate(`row ${r.row} height: ${r.height}`)), '?');
   return { ...r, owner: '', note: '', kind, height };
 }
