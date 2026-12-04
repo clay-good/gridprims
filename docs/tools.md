@@ -541,7 +541,7 @@ Version 0.2.0 · experimental · validation level 2, cross-checked
 
 What a very large customer pays under a minimum-bill tariff if its load arrives late, runs below contract, or leaves early, year by year.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|

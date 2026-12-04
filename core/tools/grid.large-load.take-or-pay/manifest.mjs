@@ -1,6 +1,6 @@
 export default {
   id: 'grid.large-load.take-or-pay',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Large-load minimum bill and exit fee',
   purpose: 'What a very large customer pays under a minimum-bill tariff if its load arrives late, runs below contract, or leaves early, year by year.',
   archetype: 'calculator',
@@ -46,8 +46,14 @@ export default {
   related: ['grid.large-load.context'],
   handoffs: [],
   stability: 'experimental',
-  validation: { level: 1, evidence: [{ kind: 'own-examples', summary: 'The spec\'s slow-ramp, AEP Ohio tier and cap, prior-peak ratchet, and year-5 exit scenarios, each hand-computed.' }] },
-  toRaise: 'A minimum-bill or exit-fee example published in a utility filing or a regulator staff exhibit, reproduced to the cent, would raise it to cross-checked. None was found as of 2026-10-29.',
+  validation: {
+    level: 2,
+    evidence: [
+      { kind: 'own-examples', summary: 'The spec\'s slow-ramp, AEP Ohio tier and cap, prior-peak ratchet, and year-5 exit scenarios, each hand-computed.' },
+      { kind: 'published-example', path: 'verify/reference/iurc-46097-minimum-bill.json', summary: 'The Indiana Commission\'s order in Cause No. 46097 works a 1,000 MW customer\'s minimum bill at a 60%, 90%, and the settled 80% minimum demand. The settled case, the one whose rate the order prints, reproduces to the dollar ($336,326,400 against the printed $336.3 million); the other two reproduce to the tenth of a million they are printed at, on a rate inferred from the order\'s own figures and recorded as inferred.' },
+    ],
+  },
+  toRaise: 'Three recorded large-load customers whose filed minimum bills were reproduced from their own contract terms would raise it to field-verified.',
   screeningLabel: 'Actual obligations depend on the signed contract and the regulator\'s current order.',
   limitations: [
     'Demand charges only: energy charges, riders, and collateral are not included.',

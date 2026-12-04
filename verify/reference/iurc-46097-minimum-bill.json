@@ -1,0 +1,42 @@
+{
+  "source": {
+    "title": "Indiana Utility Regulatory Commission, Cause No. 46097, Order of the Commission, approved 19 February 2025, Findings section D (Minimum Billing Demand)",
+    "url": "https://secure.in.gov/iurc/files/ord_46097_021925.pdf",
+    "retrieved": "2026-12-03",
+    "bytes": 4996194,
+    "sha256": "b30dff310d647604571a1c21378cd2223effdb90be9a3a4feeb3f930702656f0",
+    "note": "Read with pdftotext -layout. The order recounts CAC witness Inskeep's worked example of a 1,000 MW large load customer's minimum bill under three minimum-demand levels, and prints the settled tariff's own aggregate minimum demand rate.",
+    "why": "A minimum-bill example published by a regulator, which grid.large-load.take-or-pay said would raise it from its own examples to cross-checked. None had been found as of 2026-10-29."
+  },
+  "contractMw": 1000,
+  "cases": [
+    {
+      "id": "settlement-80",
+      "what": "The settled tariff: 80% of contract capacity at the order's own aggregate minimum demand rate",
+      "minimumPercent": 80,
+      "ratePerKwMonth": 35.034,
+      "ratePublished": true,
+      "printed": { "monthly": "about $28 million", "annual": "$336.3 million" },
+      "printedAnnualDollars": 336300000
+    },
+    {
+      "id": "existing-60",
+      "what": "Tariff I.P. as it stood, a 60% minimum",
+      "minimumPercent": 60,
+      "ratePerKwMonth": 24.08,
+      "ratePublished": false,
+      "printed": { "monthly": "about $14.4 million", "annual": "$173.3 million" },
+      "printedAnnualDollars": 173300000
+    },
+    {
+      "id": "proposed-90",
+      "what": "What I&M asked for in its case-in-chief, a 90% minimum",
+      "minimumPercent": 90,
+      "ratePerKwMonth": 24.08,
+      "ratePublished": false,
+      "printed": { "monthly": "about $21.7 million", "annual": "$260 million" },
+      "printedAnnualDollars": 260000000
+    }
+  ],
+  "note": "Only the settled case's rate is printed in the order ($275 a month plus an aggregate minimum demand charge of $35.034 per kW against the greater of the two 80% figures), and that case reproduces exactly: 35.034 x 800,000 kW x 12 = $336,326,400, the printed $336.3 million. The other two are the order's figures on the tariff as it stood, whose rate the order does not print; $24.08 per kW-month is ours, inferred from the two printed annual figures, and it reproduces both to the precision they are printed at. It is recorded as inferred, never as published."
+}

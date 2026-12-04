@@ -1,13 +1,13 @@
 {
   "toolId": "grid.large-load.take-or-pay",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "slow-ramp",
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 60000,
@@ -66,8 +66,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     },
@@ -76,7 +76,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 82500,
@@ -134,8 +134,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     },
@@ -144,7 +144,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 170000,
@@ -202,8 +202,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     },
@@ -212,7 +212,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 85000,
@@ -271,8 +271,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     },
@@ -281,7 +281,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 85000,
@@ -353,8 +353,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     },
@@ -363,7 +363,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.take-or-pay",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "minimumKw": {
             "value": 82500,
@@ -433,8 +433,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Actual obligations depend on the signed contract and the regulator's current order."
       }
     }

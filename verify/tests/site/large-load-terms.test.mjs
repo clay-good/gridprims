@@ -23,7 +23,7 @@ const record = (fields) => ({ ...aep, id: 'test', fields });
 
 test('every committed record passes; each field has two archived sources, or one with its blocked second recorded, or reads "Not public"', () => {
   const d = termsData(ROOT, NOW);
-  assert.deepEqual(d.entries.map((e) => e.id), ['aep-ohio-dct', 'dominion-gs5', 'evergy-missouri-west-llps', 'georgia-power-large-load', 'pge-oregon-large-load', 'texas-25-194', 'xcel-minnesota-large-load']);
+  assert.deepEqual(d.entries.map((e) => e.id), ['aep-ohio-dct', 'dominion-gs5', 'evergy-missouri-west-llps', 'georgia-power-large-load', 'im-indiana-tariff-ip', 'pge-oregon-large-load', 'texas-25-194', 'xcel-minnesota-large-load']);
   for (const e of d.entries) {
     for (const [k, f] of Object.entries(e.fields)) {
       if (f.value === null) { assert.deepEqual(f.citations, [], `${e.id}.${k}`); continue; }
