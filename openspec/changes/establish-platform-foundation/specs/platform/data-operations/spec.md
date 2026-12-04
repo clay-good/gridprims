@@ -57,3 +57,14 @@ A weekly job SHALL check every outbound link in manifests, guides, and citations
 #### Scenario: Moved handoff
 - **WHEN** the REopt handoff URL returns a redirect to a new host
 - **THEN** the weekly report lists the link, its new target, and every page that uses it
+
+### Requirement: An edition with no predictable address is watched, not remembered
+Where a publisher posts each edition at an address nothing can predict, so the refresh is a person's, the dataset's registry entry SHALL name the page to read and the edition held, and the weekly link check SHALL read that page and report every edition newer than the one held. It SHALL read the page's words only, and SHALL leave the refresh itself to a person.
+
+#### Scenario: A newer edition appears
+- **WHEN** the publisher's page names an edition newer than the one held
+- **THEN** the weekly run's note and its issue name the dataset, the page, and the edition, and nothing is refreshed on their own
+
+#### Scenario: Nothing new, and nothing from a script
+- **WHEN** the page names only the edition held, or names a newer one inside a script, a stylesheet, or a comment
+- **THEN** the run reports no edition, so a page's own markup never reads as a release

@@ -33,6 +33,9 @@ export default {
   },
   owner: 'add-public-grid-data',
   // EPA posts each edition under an upload-month path no pattern predicts, so a new edition is a hand-made bump.
+  // The weekly link check reads the page below and names anything newer than what we hold, so the recheck is
+  // prompted rather than remembered (pipeline/lib/edition-watch.mjs). Read 2026-12-04: still eGRID2023 and 2022.
+  editionWatch: { url: 'https://www.epa.gov/egrid', pattern: 'eGRID\\s?(20\\d\\d)', have: 2023 },
   vintages: {
     2023: {
       release: EDITION, asOf: '2025-06-16',

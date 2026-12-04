@@ -16,9 +16,21 @@ import REGULATORS from '../data/curated/regulators.mjs';
 import QF from '../data/curated/qf-checklist.mjs';
 import LARGE_LOAD from '../data/curated/large-load-tariffs/_index.mjs';
 import PROGRAM_LINKS from '../data/curated/program-links.mjs';
+import { editionNote, editionWatches, newerEditions } from './lib/edition-watch.mjs';
 import { readHealth, recordRun } from './lib/health.mjs';
 import { github } from './lib/github.mjs';
 import { ROOT } from './run.mjs';
+
+/**
+ * Every registry entry, in file order.
+ * @param {string} [root]
+ */
+export async function registryEntries(root = ROOT) {
+  const reg = join(root, 'pipeline/registry');
+  const out = [];
+  for (const f of existsSync(reg) ? readdirSync(reg) : []) out.push((await import(pathToFileURL(join(reg, f)).href)).default);
+  return out;
+}
 
 /** Every outbound link and the places that use it. */
 export async function outboundLinks(root = ROOT) {
@@ -31,6 +43,7 @@ export async function outboundLinks(root = ROOT) {
   const reg = join(root, 'pipeline/registry');
   for (const f of existsSync(reg) ? readdirSync(reg) : []) {
     const e = (await import(pathToFileURL(join(reg, f)).href)).default;
+    if (e.editionWatch) add(e.editionWatch.url, `${e.id} edition watch`);
     add(e.sourceUrl, `${e.id} source`);
     add(e.terms.url, `${e.id} terms`);
     if (e.releaseCalendar) add(e.releaseCalendar.url, `${e.id} release calendar`);
@@ -86,7 +99,7 @@ export function classify({ url, status, finalUrl }) {
 }
 
 /**
- * @param {{fetch?: typeof fetch, host?: any, root?: string, now?: () => Date}} [o]
+ * @param {{fetch?: typeof fetch, host?: any, root?: string, now?: () => Date, entries?: Array<any>}} [o] entries lets a test name the registry entries to watch
  */
 export async function linkCheck(o = {}) {
   const f = o.fetch ?? fetch;
@@ -96,14 +109,28 @@ export async function linkCheck(o = {}) {
   const started = now().toISOString();
   // What each link answered last time, so this run can tell a lasting change from a blip.
   const previous = new Map((readHealth(root).links ?? []).map((l) => [l.url, l]));
+  // Pages a registry asks to be read for a newer edition, since nothing can predict their next release's address.
+  const watches = editionWatches(o.entries ?? await registryEntries(root));
+  const editions = [];
   const results = [];
-  for (const [url, usedBy] of await outboundLinks(root)) {
+  const links = await outboundLinks(root);
+  // A watched page is checked even if nothing else cites it, so a watch is never silently skipped.
+  for (const [url, w] of watches) if (!links.has(url)) links.set(url, [`${w.id} edition watch`]);
+  for (const [url, usedBy] of links) {
     let status = 0;
     let finalUrl = url;
     try {
       const res = await f(url, { method: 'GET', redirect: 'follow', headers: { 'user-agent': 'gridprims-link-check (+https://gridprims.com)' } });
       status = res.status;
       finalUrl = res.url || url;
+      const watch = watches.get(url);
+      // Only a watched page's body is read; every other link is answered by its status alone.
+      if (watch && res.ok) {
+        try {
+          const found = newerEditions(new Uint8Array(await res.arrayBuffer()), res.headers?.get?.('content-type') ?? '', watch);
+          if (found.length) editions.push({ id: watch.id, url, editions: found });
+        } catch { /* an unreadable body is not a newer edition */ }
+      }
     } catch {
       // Some state servers leave out an intermediate certificate or drop Node's TLS handshake; browsers and curl manage.
       if (!o.fetch) {
@@ -133,10 +160,18 @@ export async function linkCheck(o = {}) {
   if (bad.length && host.available) {
     try { await host.openIssue('Link check: broken or moved links', bad.map((b) => `- ${b.state}: ${b.url}${b.finalUrl ? ` → ${b.finalUrl}` : ''} (HTTP ${b.status}), unchanged since ${b.since}, used by ${b.usedBy.join(', ')}`).join('\n')); } catch { /* recorded below either way */ }
   }
-  recordRun(root, { workflow: 'link-check', started, finished, ok: true, links: results, notes: bad.length ? [`${bad.length} broken or moved links`] : [] });
+  const note = editionNote(editions);
+  if (note && host.available) {
+    try { await host.openIssue('Edition watch: a publisher names a newer edition', note); } catch { /* recorded below either way */ }
+  }
+  recordRun(root, { workflow: 'link-check', started, finished, ok: true, links: results, notes: [...(bad.length ? [`${bad.length} broken or moved links`] : []), ...(note ? [note] : [])] });
+  // The return stays the list of link results it has always been; the editions
+  // reach a reader through the run's note on the health record.
   return results;
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  for (const r of await linkCheck()) console.log(`${r.state.padEnd(6)} ${r.status} ${r.url}${r.finalUrl ? ` → ${r.finalUrl}` : ''}`);
+  const results = await linkCheck();
+  for (const r of results) console.log(`${r.state.padEnd(6)} ${r.status} ${r.url}${r.finalUrl ? ` → ${r.finalUrl}` : ''}`);
+  console.log(readHealth(ROOT).runs[0]?.notes.find((n) => n.includes('newer than the one held')) ?? 'No watched page names a newer edition.');
 }
