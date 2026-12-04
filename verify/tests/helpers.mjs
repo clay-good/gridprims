@@ -39,6 +39,7 @@ export function sample() {
     handoffs: [],
     stability: 'experimental',
     validation: { level: 1, evidence: [{ kind: 'own-examples', summary: 'One example passes.' }] },
+    toRaise: 'A published worked example, reproduced, would raise it to cross-checked.',
     limitations: ['None known.'],
   };
 }

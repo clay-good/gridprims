@@ -194,6 +194,10 @@ export function validateManifest(m, opts = {}) {
   if (m.screeningLabel !== undefined && typeof m.screeningLabel !== 'string') fail('screeningLabel', 'must be a string');
   if (m.sharedRoutines !== undefined && !Array.isArray(m.sharedRoutines)) fail('sharedRoutines', 'must be a list');
   if (m.claims !== undefined && !Array.isArray(m.claims)) fail('claims', 'must be a list of unverified-claim ids');
-  if (m.toRaise !== undefined && typeof m.toRaise !== 'string') fail('toRaise', 'must say what evidence would raise the validation level');
+  // A tool that is not field-verified has to say what would raise it, because the limits page and the
+  // gridprims://limits resource print that line: without it a reader is told only that the tool is short of
+  // the top level, never what the gap is or who could close it.
+  if (m.toRaise !== undefined && (typeof m.toRaise !== 'string' || m.toRaise.trim() === '')) fail('toRaise', 'must say what evidence would raise the validation level');
+  else if (m.toRaise === undefined && Number.isInteger(m.validation?.level) && m.validation.level < 3) fail('toRaise', 'is missing: a tool below field-verified must say what evidence would raise it');
   return errors;
 }

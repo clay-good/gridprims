@@ -48,6 +48,21 @@ test('a claimed level beyond the committed evidence fails', () => {
   assert.deepEqual(validateManifest(m, { fileExists: () => true }), []);
 });
 
+// The limits page and the gridprims://limits resource both print a tool's raise condition, so a tool that is
+// short of field-verified and names none tells a reader there is a gap without saying what would close it.
+test('a tool below field-verified must say what would raise it', () => {
+  const m = sample();
+  delete m.toRaise;
+  assert.ok(validateManifest(m).some((e) => /toRaise is missing: a tool below field-verified/.test(e)), 'a level-1 tool with no raise condition was accepted');
+  m.toRaise = '   ';
+  assert.ok(validateManifest(m).some((e) => /toRaise must say what evidence/.test(e)), 'a blank raise condition was accepted');
+  // Field-verified is the top: there is nothing left to raise it to.
+  const top = sample();
+  delete top.toRaise;
+  top.validation = { level: 3, evidence: [{ kind: 'own-examples', summary: 'x' }, { kind: 'reference-output', summary: 'r', path: 'a' }, ...Array.from({ length: 3 }, (_, i) => ({ kind: 'field-case', summary: `c${i}`, path: `c${i}` }))] };
+  assert.deepEqual(validateManifest(top, { fileExists: () => true }), []);
+});
+
 test('field verification needs three recorded cases', () => {
   const own = { kind: 'own-examples' };
   const ref = { kind: 'reference-output', path: 'a' };

@@ -62,6 +62,13 @@ Each tool SHALL declare one of four validation levels in its manifest and SHALL 
 - **WHEN** a manifest declares level 2 but no third-party reference output or cited published example is committed
 - **THEN** the build fails and names the tool and the missing evidence
 
+### Requirement: A tool short of field-verified says what would raise it
+A tool whose validation level is below 3 SHALL name in its manifest the evidence that would raise it, and the build SHALL fail where that line is missing or blank. The limits page and the `gridprims://limits` resource SHALL print it, so a reader is never told only that a tool is short of the top level.
+
+#### Scenario: A manifest below field-verified names no raise condition
+- **WHEN** a manifest declares level 0, 1, or 2 and carries no raise condition
+- **THEN** the build fails and names the tool and the missing line
+
 ### Requirement: Unvalidated and self-checked tools say so where the answer is
 A tool at level 0 or 1 SHALL carry the work-zone strip beside its answer stating that no independent check has been run yet and inviting a problem report. The strip SHALL NOT be dismissible or hidden behind a tab.
 
