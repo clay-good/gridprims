@@ -71,6 +71,17 @@ Intake SHALL handle and report: header rows and footers, multiple meters in one 
 - **WHEN** a file is missing 96 consecutive 15-minute intervals
 - **THEN** the receipt reports one gap of 24 hours with its dates, and peak and bill results state that the gap is excluded
 
+### Requirement: A file with no interval length is refused, not read as one
+Where a file's readings are spaced so that no interval length can be inferred, intake SHALL refuse it and state how far apart its closest two readings are. It SHALL NOT read the file with an interval of zero, which converts every demand reading to zero. A file with a single reading per meter has no spacing to judge and SHALL keep the hourly default.
+
+#### Scenario: Monthly billing readings
+- **WHEN** a file holds one reading a month and a kW column
+- **THEN** intake refuses it, says the closest two readings are 28 days apart, and returns no series
+
+#### Scenario: Sub-minute telemetry
+- **WHEN** a file holds readings ten seconds apart
+- **THEN** intake refuses it and says the readings are less than a minute apart
+
 ### Requirement: A file that is not what it claims is refused, not crashed on
 Every parser SHALL refuse bytes that are not the format it reads with its own error type and one sentence the person can act on, and SHALL NOT raise an error out of its byte reading, run unbounded, or allocate without a limit.
 

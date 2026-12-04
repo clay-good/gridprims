@@ -206,6 +206,16 @@ export function readTable(rows, choices, file = {}) {
       else if ([4, 9, 14, 29, 59].includes(d)) intervalMinutes = d + 1; // "0:00 - 0:14" style end stamps
     }
   }
+  // No step in a readable range leaves nothing to infer from, and mode() of an empty list is 0. A zero
+  // interval turned every demand reading into 0 kWh and published intervalMinutes: 0 on the series, both
+  // silently, so a file like this is refused with the spacing it actually has.
+  if (steps.length && !(intervalMinutes > 0 && intervalMinutes <= 1440)) {
+    const closest = Math.min(...steps);
+    const spacing = closest < 1 ? 'less than a minute apart'
+      : closest > 1440 ? `${Number((closest / 1440).toFixed(1))} days apart`
+        : `${closest} minutes apart`;
+    return { ok: false, message: `This reads interval data \u2014 readings minutes or an hour apart. The closest two readings here are ${spacing}, so there is no interval length to read.`, receipt: { file: { ...file, rows: rows.length } } };
+  }
   const mixed = new Set(steps.filter((s) => s > 0 && s < intervalMinutes)).size > 0;
 
   // Interval-start or interval-ending stamps.

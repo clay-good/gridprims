@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { detectFormat, intakeFile } from '../../../core/intake/index.mjs';
+import { readTable } from '../../../core/intake/tabular.mjs';
 import { readDate, readDateTime, readNumber, readTime } from '../../../core/intake/values.mjs';
 import { formatLocalIso } from '../../../parsers/time.mjs';
 import { DIR, FIXTURES } from '../../fixtures/intake/make.mjs';
@@ -165,4 +166,38 @@ test('a year of 15-minute rows reads quickly in Node', async () => {
   const r = await intakeFile(bytes, { name: 'year.csv' }, { zone: 'America/Phoenix' });
   assert.equal(r.series[0].startMs.length, 35_040);
   assert.ok(r.receipt.parseMs < 3000, `took ${r.receipt.parseMs} ms`);
+});
+
+// A file whose readings give no interval length used to be read anyway: mode() of an empty list is 0, so the
+// series carried intervalMinutes: 0, and demand readings, which are converted by the interval, all came back
+// as 0 kWh. Nothing said so. Monthly billing readings and sub-minute telemetry both took that path.
+test('a file with no interval to read is refused, naming how far apart its readings are', () => {
+  const sheet = (unit, stamps) => [['timestamp', unit], ...stamps.map((s, i) => [s, String(100 + i)])];
+  const zone = 'America/New_York';
+  const monthly = Array.from({ length: 12 }, (_, i) => `2026-${String(i + 1).padStart(2, '0')}-01 00:00`);
+
+  for (const unit of ['kw', 'kwh']) {
+    const r = readTable(sheet(unit, monthly), { zone, quantity: unit === 'kw' ? 'demand' : 'energy' }, { name: 'monthly.csv' });
+    assert.equal(r.ok, false, `${unit}: a monthly file was read as interval data`);
+    assert.match(r.message, /The closest two readings here are 28 days apart/);
+    assert.match(r.message, /no interval length to read\.$/);
+    assert.equal(r.series, undefined, 'a refusal carries no series');
+  }
+
+  // Sub-minute telemetry: every step rounds to zero minutes, which is the same empty list.
+  const fast = readTable(sheet('kw', ['2026-03-01T00:00:00Z', '2026-03-01T00:00:10Z', '2026-03-01T00:00:20Z', '2026-03-01T00:00:30Z']), { zone, quantity: 'demand' }, { name: 'fast.csv' });
+  assert.equal(fast.ok, false);
+  assert.match(fast.message, /less than a minute apart/);
+
+  // A one-minute file is interval data and still reads, with its demand converted by that minute.
+  const minute = readTable(sheet('kw', ['2026-03-01 00:00', '2026-03-01 00:01', '2026-03-01 00:02']), { zone, quantity: 'demand' }, { name: 'minute.csv' });
+  assert.equal(minute.ok, true, minute.message);
+  assert.equal(minute.series[0].intervalMinutes, 1);
+  assert.ok(minute.series[0].kwh.every((v) => v > 0), 'a readable interval never zeroes the readings');
+
+  // One reading per meter gives no step at all, which is not the same as unreadable spacing: the hourly
+  // default still stands, as it did before.
+  const single = readTable(sheet('kwh', ['2026-03-01 00:00']), { zone }, { name: 'one.csv' });
+  assert.equal(single.ok, true, single.message);
+  assert.equal(single.series[0].intervalMinutes, 60);
 });
