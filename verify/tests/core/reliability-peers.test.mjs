@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
 import { served } from '../../../site/entities/plants.mjs';
-import { MIN_COHORT, OURS, cohortTable, compare, divisionOf, figures, pair, quantile, sizeClassOf } from '../../../core/lib/reliability-peers.mjs';
+import { MIN_COHORT, OURS, cohortTable, cohortsHead, compare, divisionOf, figures, pair, quantile, sizeClassOf } from '../../../core/lib/reliability-peers.mjs';
 
 const rel = served(join(ROOT, 'data'), 'eia-861', 'reliability');
 const sales = served(join(ROOT, 'data'), 'eia-861', 'sales');
@@ -104,4 +104,29 @@ test('size classes, divisions, and quartiles are the stated ones', () => {
   assert.equal(divisionOf('DC'), 'South Atlantic');
   assert.equal(quantile([1, 2, 3, 4], 0.25), 1.75);
   assert.equal(quantile([5], 0.5), 5);
+});
+
+// The published cohorts file used to name "U.S. Energy Information Administration, Form EIA-861" in the build
+// and date itself by the sales schedule, though its figures come only from the reliability schedule. EIA
+// publishes the schedules of Form EIA-861 separately, so a refresh can move one and leave the other, and the
+// file would then have stated a year its own numbers were not from.
+test('the cohorts credit is read from the manifest, and dated by the reliability schedule', () => {
+  const manifest = {
+    publisher: 'U.S. Energy Information Administration',
+    title: 'Annual Electric Power Industry Report (Form EIA-861)',
+    version: '2026-10',
+    retrieved: '2026-10-31T04:05:06Z',
+    tables: [{ name: 'sales', dataPeriod: '2025' }, { name: 'reliability', dataPeriod: '2024' }],
+  };
+  const head = cohortsHead({ manifest, table: manifest.tables.find((t) => t.name === 'reliability') });
+  assert.equal(head.publisher, 'gridprims');
+  assert.equal(head.license, 'CC BY 4.0');
+  assert.equal(head.source, 'U.S. Energy Information Administration, Annual Electric Power Industry Report (Form EIA-861), reliability schedule (served version 2026-10)');
+  // 2024, the reliability schedule's year, where the sales schedule is already at 2025.
+  assert.equal(head.dataYear, 2024);
+  assert.equal(head.derived, '2026-10-31');
+  assert.equal(head.choices, OURS);
+  // A publisher that is not EIA is credited as itself.
+  const other = cohortsHead({ manifest: { ...manifest, publisher: 'Someone else', title: 'Their report' }, table: manifest.tables[1] });
+  assert.equal(other.source, 'Someone else, Their report, reliability schedule (served version 2026-10)');
 });

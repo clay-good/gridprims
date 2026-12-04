@@ -47,6 +47,10 @@ The cohort statistics SHALL be a registered dataset with gridprims as publisher,
 - **WHEN** a reporter wants to check a percentile
 - **THEN** the cohort table is downloadable with its source credit, data year, and derivation date
 
+#### Scenario: The credit is read, not written
+- **WHEN** the cohort table is built
+- **THEN** its credit names the publisher, dataset title, and served version read from that dataset's own manifest, and its data year is the reliability schedule's own data period rather than another schedule's of the same form
+
 ### Requirement: Verification
 Cohort medians and quartiles SHALL be recomputed from the cited federal reliability file and checked against values recomputed independently by a maintainer for at least 3 cohorts, matching to 0.1 minute, with the file version recorded.
 

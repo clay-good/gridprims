@@ -108,6 +108,24 @@ export function cohortName(f, keys, method, basis) {
 }
 
 /**
+ * The provenance a published cohorts file carries. The publisher and the dataset's own name are read from the
+ * manifest rather than written here, and the data year comes from the reliability schedule's own table, not
+ * from the sales table the rest of a utility page is dated by: EIA publishes the schedules of Form EIA-861
+ * separately, so one table can be a year ahead of another, and these figures come only from this one.
+ * @param {{manifest: any, table: {name: string, dataPeriod: string | number}, license?: string}} o
+ */
+export function cohortsHead({ manifest, table, license = 'CC BY 4.0' }) {
+  return {
+    publisher: 'gridprims',
+    license,
+    source: `${manifest.publisher}, ${manifest.title}, ${table.name} schedule (served version ${manifest.version})`,
+    dataYear: Number(table.dataPeriod),
+    derived: manifest.retrieved?.slice(0, 10) ?? null,
+    choices: OURS,
+  };
+}
+
+/**
  * Every cohort's statistics, for every method, basis, and level: the table
  * anyone can download to check a percentile.
  * @param {ReturnType<typeof figures>} figs

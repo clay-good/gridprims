@@ -32,7 +32,7 @@ import * as INVERTER_SETTINGS from '../data/curated/inverter-settings.mjs';
 import HOSTING_CAPACITY, { ATLAS as HC_ATLAS } from '../data/curated/hosting-capacity.mjs';
 import { SCORECARD_PATH, scorecardPage } from './templates/scorecard.mjs';
 import { loadScorecard, ratesCsv, resultsCsv, scorecardJson } from '../pipeline/lib/scorecard-files.mjs';
-import { OURS as COHORT_CHOICES, cohortTable } from '../core/lib/reliability-peers.mjs';
+import { OURS as COHORT_CHOICES, cohortTable, cohortsHead } from '../core/lib/reliability-peers.mjs';
 import { limitsRecord } from '../core/contract/limits.mjs';
 import { cannotDo, claims } from '../core/contract/limits-inputs.mjs';
 import { execFileSync } from 'node:child_process';
@@ -278,7 +278,7 @@ export async function build(opts = {}) {
   if (utilities?.peerFigures.length) {
     mkdirSync(join(outDir, 'reliability'), { recursive: true });
     const cohorts = cohortTable(utilities.peerFigures);
-    const head = { publisher: 'gridprims', license: 'CC BY 4.0', source: `U.S. Energy Information Administration, Form EIA-861, reliability schedule (served version ${utilities.sources.eia861.version})`, dataYear: utilities.year, derived: utilities.sources.eia861.retrieved?.slice(0, 10) ?? null, choices: COHORT_CHOICES };
+    const head = cohortsHead({ manifest: utilities.sources.eia861, table: utilities.reliabilityTable });
     writeFileSync(join(outDir, 'reliability/cohorts.json'), JSON.stringify({ ...head, cohorts }) + '\n');
     const cell = (x) => (x === null || x === undefined ? '' : /[",\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : String(x));
     const cols = ['method', 'basis', 'ownership', 'size', 'division', 'name', 'saidi_n', 'saidi_q1', 'saidi_median', 'saidi_q3', 'saifi_n', 'saifi_q1', 'saifi_median', 'saifi_q3'];

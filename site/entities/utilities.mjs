@@ -140,5 +140,5 @@ export function utilityPages(dataDir) {
     });
   }
   utilities.sort((a, b) => a.id - b.id);
-  return { utilities, year, averages, peerFigures, sources: { eia861: sales.manifest, history: history?.manifest ?? null, eia860: plants?.manifest ?? null, eia923: gen923?.manifest ?? null, ferc714: peaks?.manifest ?? null, urdb: urdb?.manifest ?? null } };
+  return { utilities, year, averages, peerFigures, reliabilityTable: reliability?.table ?? null, sources: { eia861: sales.manifest, history: history?.manifest ?? null, eia860: plants?.manifest ?? null, eia923: gen923?.manifest ?? null, ferc714: peaks?.manifest ?? null, urdb: urdb?.manifest ?? null } };
 }
