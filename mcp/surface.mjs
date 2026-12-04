@@ -148,7 +148,7 @@ export const TOOL_SURFACE = [
         offset: { type: 'integer', minimum: 0, description: 'Matched rows to skip, to page through a large result such as a year of hours (default 0).' },
       },
     },
-    outputSchema: { type: 'object', properties: { entity: OBJ, kind: STR, url: STR, sources: { type: 'array', items: OBJ }, dataset: OBJ, table: STR, columns: { type: 'array', items: OBJ }, rows: { type: 'array', items: OBJ }, matched: { type: 'integer' }, truncated: { type: 'boolean' } } },
+    outputSchema: { type: 'object', properties: { entity: OBJ, kind: STR, url: STR, sources: { type: 'array', items: OBJ }, dataset: OBJ, table: STR, columns: { type: 'array', items: OBJ }, rows: { type: 'array', items: OBJ }, matched: { type: 'integer' }, truncated: { type: 'boolean' }, seeAlso: { type: 'array', items: OBJ } } },
   },
   {
     name: 'gridprims_prepare_report',

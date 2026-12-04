@@ -82,3 +82,28 @@ test('entity answers name their sources and fail with a fix', async () => {
   const neither = (await server.handle(modern(1, 'tools/call', { name: 'gridprims_query_data', arguments: {} }))).result;
   assert.match(neither.content[0].text, /Give a dataset id/);
 });
+
+// An agent asked which utilities sold power in Vermont, called entity "state", and answered from a summary
+// that names no utility — three recorded runs of the evaluation set, the cause invisible until the harness
+// printed the arguments. A state answer now says where the utilities of a state are, and the call it gives
+// has to be one that works.
+test('a state answer says where the utilities of that state are listed, and that call answers', async () => {
+  const state = (await ask('state', 'VT')).structuredContent;
+  assert.equal(state.entity.name, 'Vermont');
+  const [pointer] = state.seeAlso;
+  assert.match(pointer.what, /utilities that sold power in Vermont/);
+  assert.match(pointer.call, /dataset "eia-861".*"state": "VT"/);
+  // The call as written: dataset and filter read back out of the sentence, so the two cannot drift apart.
+  const dataset = /dataset "([^"]+)"/.exec(pointer.call)[1];
+  const [, field, value] = /\{ "(\w+)": "([^"]+)" \}/.exec(pointer.call);
+  const rows = (await server.handle(modern(1, 'tools/call', { name: 'gridprims_query_data', arguments: { dataset, filter: { [field]: value }, limit: 5 } }))).result;
+  assert.equal(rows.isError, false);
+  const got = rows.structuredContent;
+  assert.ok(got.matched > 0, 'the call the state answer gives matches no rows');
+  for (const column of ['utility_name', 'tot_sales', 'tot_customers']) assert.ok(got.columns.some((c) => c.name === column), `${column} is not in the answer`);
+  assert.ok(got.rows.every((r) => r.state === 'VT'));
+  // A state that does not exist is still refused, and says what a state code looks like.
+  const none = await ask('state', 'ZZ');
+  assert.equal(none.isError, true);
+  assert.match(none.content[0].text, /two-letter code/);
+});

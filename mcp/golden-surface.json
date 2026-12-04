@@ -641,6 +641,12 @@
         },
         "truncated": {
           "type": "boolean"
+        },
+        "seeAlso": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
         }
       }
     },

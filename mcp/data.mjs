@@ -195,7 +195,16 @@ export async function entity(kind, id, dir = DATA_DIR, change = undefined) {
   }
   if (kind === 'state') {
     const found = e.regions?.states.find((s) => s.code === key.toUpperCase());
-    return found ? { entity: found, url: `/states/${found.code.toLowerCase()}/`, sources: e.regions.sources } : { error: `No state ${JSON.stringify(key)}. Use a two-letter code such as TX or DC.` };
+    // A state summary counts customers and ownership shares; it names no utility. An agent asked which
+    // utilities sold power in Vermont, got this, and answered from it, because nothing here said where the
+    // utilities of a state are listed (found in a recorded run of the evaluation set).
+    return found ? {
+      entity: found, url: `/states/${found.code.toLowerCase()}/`, sources: e.regions.sources,
+      seeAlso: [{
+        what: `the utilities that sold power in ${found.name}, one row each, with sales and customers`,
+        call: `gridprims_query_data with dataset "eia-861" and filter { "state": "${found.code}" }`,
+      }],
+    } : { error: `No state ${JSON.stringify(key)}. Use a two-letter code such as TX or DC.` };
   }
   if (kind === 'subregion') {
     const found = e.regions?.subregions.find((s) => s.subregion === key.toUpperCase());

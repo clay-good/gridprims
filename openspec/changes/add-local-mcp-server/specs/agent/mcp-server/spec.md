@@ -58,6 +58,13 @@ The methods `2026-07-28` removed, `ping` and `logging/setLevel`, SHALL return `-
 - **WHEN** an agent searches "how do I cite this", "privacy policy" or "what are the known limits"
 - **THEN** the licence, privacy and limits pages are each returned first, with their published addresses
 
+### Requirement: An entity answer says what it does not hold
+Where an entity answer summarises something that a caller may have asked for by name but that the answer does not list, it SHALL carry a `seeAlso` entry naming what is missing and the exact call that returns it.
+
+#### Scenario: A state summary asked for its utilities
+- **WHEN** an agent looks up entity "state" with id "VT"
+- **THEN** the answer carries a `seeAlso` entry naming the utilities of that state and the `gridprims_query_data` call, dataset and filter included, that lists them
+
 ### Requirement: A tool is found by what its inputs offer
 The command index SHALL carry, with each tool, every unit and option name its enum inputs accept, so a request that names a unit rather than the tool finds the tool.
 
