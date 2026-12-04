@@ -3,6 +3,33 @@
     {
       "agent": "2.1.322 (Claude Code)",
       "date": "2026-12-04",
+      "passed": 28,
+      "total": 30,
+      "calledTheRightTool": 30,
+      "skipped": 5,
+      "note": "Run after this session's changes: the converter findable by the units its inputs offer (calc.find-tool), the report request reworded to name what it is about rather than a phrase to copy (report-prepare), and the site's own pages in the index with IDF-weighted ranking.",
+      "misses": [
+        {
+          "id": "calc-find-tool",
+          "tools": [
+            "gridprims_search"
+          ],
+          "calledTheTool": true
+        },
+        {
+          "id": "interconnect-screens",
+          "tools": [
+            "gridprims_search",
+            "gridprims_describe",
+            "gridprims_run"
+          ],
+          "calledTheTool": true
+        }
+      ]
+    },
+    {
+      "agent": "2.1.322 (Claude Code)",
+      "date": "2026-12-04",
       "passed": 26,
       "total": 30,
       "calledTheRightTool": 29,

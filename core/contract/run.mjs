@@ -24,6 +24,16 @@ function lengthOf(given, inp) {
 }
 
 /**
+ * A label set inside a sentence. Only its first letter gives way, and only
+ * where the first word is an ordinary capitalized one: lowercasing the whole
+ * label turned "240 V" into "240 v", "eGRID subregion" into "egrid
+ * subregion", and "AC resistance" into "ac resistance", which is wrong in a
+ * message a person reads and wrong in one an agent reads back.
+ * @param {string} label
+ */
+export const inSentence = (label) => (/^[A-Z][a-z]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
+
+/**
  * A list with fixed, typed columns: an array of objects, or text with one row a line and cells separated by
  * commas in column order. Each cell is coerced by its column; an error names the row and the column.
  */
@@ -36,7 +46,7 @@ function rowsOf(given, inp) {
     const out = {};
     for (const c of inp.columns) {
       const v = row?.[c.name];
-      const where = `Row ${i + 1}, ${c.label.toLowerCase()}`;
+      const where = `Row ${i + 1}, ${inSentence(c.label)}`;
       if (v === undefined || v === null || v === '') return { error: `${where}: missing.` };
       if (c.type === 'number') {
         const n = Number(String(v).replace(/[,$\s]/g, ''));
@@ -75,10 +85,10 @@ export function checkInputs(manifest, raw) {
       errors.push({
         field: inp.name,
         message: inp.type === 'enum'
-          ? `Choose ${inp.label.toLowerCase()}: one of ${inp.options.map((o) => o.value).join(', ')}.`
+          ? `Choose ${inSentence(inp.label)}: one of ${inp.options.map((o) => o.value).join(', ')}.`
           : inp.type === 'handle'
-            ? `Load a ${kindWords(inp.accepts)} file for ${inp.label.toLowerCase()}.`
-            : `Enter ${inp.label.toLowerCase()}, for example ${inp.example}.`,
+            ? `Load a ${kindWords(inp.accepts)} file for ${inSentence(inp.label)}.`
+            : `Enter ${inSentence(inp.label)}, for example ${inp.example}.`,
       });
       continue;
     }
@@ -96,7 +106,7 @@ export function checkInputs(manifest, raw) {
     if (inp.type === 'handle') {
       // A loaded file, by kind: a meter file is never read as a standards file, or the other way round.
       const kind = typeof given === 'object' ? given.kind : null;
-      if (!kind) errors.push({ field: inp.name, message: `Load a ${kindWords(inp.accepts)} file for ${inp.label.toLowerCase()}.` });
+      if (!kind) errors.push({ field: inp.name, message: `Load a ${kindWords(inp.accepts)} file for ${inSentence(inp.label)}.` });
       else if (!inp.accepts.includes(kind)) errors.push({ field: inp.name, message: `${inp.label} takes a ${kindWords(inp.accepts)} file; this is a ${kind} file.` });
       else values[inp.name] = given;
       continue;
@@ -120,7 +130,7 @@ export function checkInputs(manifest, raw) {
       // People type "$4", "1,036", or "12 " as numbers; the unit lives in the field.
       const n = Number(text.replace(/[,$\s]/g, ''));
       if (!Number.isFinite(n)) {
-        errors.push({ field: inp.name, message: `Type a number for ${inp.label.toLowerCase()}, such as ${inp.example}.` });
+        errors.push({ field: inp.name, message: `Type a number for ${inSentence(inp.label)}, such as ${inp.example}.` });
       } else if (n < inp.range.min || n > inp.range.max) {
         errors.push({ field: inp.name, message: `Use a value from ${inp.range.min.toLocaleString('en-US')} to ${inp.range.max.toLocaleString('en-US')}.` });
       } else {
@@ -197,7 +207,7 @@ export function runTool(manifest, impl, raw) {
       const before = formatNumber(raw, rule);
       rule = { sigFigs: Math.min(rule.sigFigs ?? measuredSigFigs, measuredSigFigs) };
       if (formatNumber(raw, rule) !== before) {
-        notes.push(`A value you entered carries ${measuredSigFigs} significant figure${measuredSigFigs === 1 ? '' : 's'}, which limits ${out.label.toLowerCase()}.`);
+        notes.push(`A value you entered carries ${measuredSigFigs} significant figure${measuredSigFigs === 1 ? '' : 's'}, which limits ${inSentence(out.label)}.`);
       }
     }
     // Arithmetic that overflows, or divides to nothing, gives a number that is not a number. The contract says
