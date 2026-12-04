@@ -30,6 +30,13 @@ The home page SHALL carry the command bar centred beneath the read-out, with its
 - **WHEN** a visitor types a county, a utility name, or a 5-digit ZIP code
 - **THEN** the matching place is offered and opens its page or its read-out
 
+### Requirement: The command index includes the site's own pages
+The command index SHALL carry an entry for every section, trust page, explainer, and guide the build writes, each with the title the rail gives it and the words a visitor would type instead of that title. A page entry SHALL NOT outrank a tool whose inputs the query fills, nor a place named outright.
+
+#### Scenario: Asking for a page by name or by subject
+- **WHEN** a visitor types a page's name, such as "privacy" or "changelog", or what the page is about, such as "how do I get my meter data"
+- **THEN** that page is offered first
+
 ### Requirement: The rail says what the site answers
 The top rail SHALL carry the wordmark, one line of description naming the question the site answers, and the theme toggle pinned right. It SHALL NOT carry section tabs. Below 720 px the description SHALL be hidden and the wordmark SHALL stand alone.
 

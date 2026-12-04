@@ -25,3 +25,4 @@
 - [x] 4.1 Replace the home page body with the read-out; verify the first-screen scenarios at 1440 x 900 and 360 x 640 and that the workbench is still reachable from the catalog and the search bar
 - [x] 4.2 Add places to the command index and measure the index size against the performance budget; verify a ZIP, a county, a utility, and a balancing authority each match, and record the measured size in the design's open question
 - [x] 4.3 Update the home and navigation specs and tests that assert the old home page; verify the full suite and the checks pass
+- [x] 4.4 Add the site's own pages to the command index; verify a trust page by name, a page by its subject, and that a tool-filling query and a named place still rank first

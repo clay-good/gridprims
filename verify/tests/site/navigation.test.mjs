@@ -10,6 +10,8 @@ import { redirectFor, redirectsFile } from '../../../site/lib/redirects.mjs';
 import { pseudoLocalize } from '../../../site/lib/i18n.mjs';
 import { suggest } from '../../../site/pages/not-found.js';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { TRUST_PAGES } from '../../../site/templates/layout.mjs';
+import { SECTIONS } from '../../../site/ui/sections.mjs';
 import { searchCommands } from '../../../core/contract/command.mjs';
 import { INDEX_LIMIT, checkIndexSize, indexSize } from '../../gates/index-size.mjs';
 
@@ -81,6 +83,28 @@ test('a removed plant page passes the URL record through the moved map, and a ma
   assert.match(checkUrls({ pages: ['/', '/states/tx/'], published, rules: [] })[0], /\/plants\/1\/ was published and now neither resolves nor redirects/);
   assert.deepEqual(checkUrls({ pages: ['/', '/states/tx/'], published, rules: [], moved: { 1: '/states/tx/' } }), []);
   assert.match(checkUrls({ pages: ['/'], published, rules: [], moved: { 1: '/states/tx/' } }).join('\n'), /\/plants\/1\/ redirects to \/states\/tx\/, which is not a page/);
+});
+
+// The one search bar could not find the site it is on: "privacy", "changelog" and "corrections" each matched
+// nothing, and "how do I get my meter data" found a calculator. The same gap was found on the agent side
+// first, where a request for something the MCP server does without a tool returned whichever calculator
+// shared a word.
+test('the command bar finds the site\'s own pages, and still answers a tool and a place first', () => {
+  const index = JSON.parse(readFileSync(join(out, 'command-index.json'), 'utf8'));
+  const pages = index.filter((e) => e.kind === 'page');
+  assert.ok(pages.length >= 25, `only ${pages.length} page entries`);
+  // Every section and trust page is there, and every one leads somewhere the build actually wrote.
+  for (const [, path] of TRUST_PAGES) assert.ok(pages.some((p) => p.url === path), `nothing in the index leads to ${path}`);
+  for (const s of SECTIONS) assert.ok(pages.some((p) => p.url === s.path), `nothing in the index leads to ${s.path}`);
+  for (const p of pages) assert.ok(existsSync(join(out, p.url, 'index.html')), `${p.title} points at ${p.url}, which was not built`);
+
+  const top = (q) => searchCommands(q, index, 1)[0];
+  for (const [query, url] of [['privacy', '/privacy/'], ['changelog', '/changelog/'], ['corrections', '/corrections/'], ['accessibility', '/accessibility/'], ['how do I get my meter data', '/learn/get-your-data/']]) {
+    assert.equal(top(query)?.url, url, `"${query}" led to ${top(query)?.url ?? 'nothing'}`);
+  }
+  // Pages never displace what the bar was for: a query that fills a tool's inputs, and a place by name.
+  assert.equal(top('12 MWh to MMBtu').id, 'calc.energy-units.convert');
+  assert.equal(top('Austin Energy').url, '/utilities/1015/');
 });
 
 test('the command index carries places and stays inside its size budget (siting task 4.2)', () => {

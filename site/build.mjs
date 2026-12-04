@@ -11,6 +11,7 @@ import { TOOLS } from '../core/tools/index.mjs';
 import { renderFigure } from './ui/tool-figures.mjs';
 import { runTool } from '../core/contract/run.mjs';
 import { buildCommandIndex } from '../core/contract/command.mjs';
+import { pageEntries } from './entities/pages.mjs';
 import { placeEntries } from './entities/places.mjs';
 import PROGRAM_LINKS, { QUESTIONS as LINK_QUESTIONS } from '../data/curated/program-links.mjs';
 import DATA_GUIDES, { FORMATS as GUIDE_FORMATS } from '../data/curated/guides/index.mjs';
@@ -459,7 +460,10 @@ export async function build(opts = {}) {
   // The command bar's index: tools, glossary terms, and every place with a page.
   // Written here because places need the entity data built above (design D7).
   const places = placeEntries({ regions, utilities, balancing, lookup, withPage });
-  writeFileSync(join(outDir, 'command-index.json'), JSON.stringify([...buildCommandIndex(TOOLS, toolPath, GLOSSARY), ...places]) + '\n');
+  // The site's own pages too: "privacy", "changelog" and "corrections" each matched nothing before, and
+  // "how do I get my meter data" found a calculator.
+  const sitePages = pageEntries({ t: i18n.t, explainers: EXPLAINERS });
+  writeFileSync(join(outDir, 'command-index.json'), JSON.stringify([...buildCommandIndex(TOOLS, toolPath, GLOSSARY), ...sitePages, ...places]) + '\n');
 
   // The bill check's tariff picker: each state's URDB residential rates, fetched only for the chosen utility's state.
   const tariffs = tariffData(join(ROOT, 'data'));
