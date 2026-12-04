@@ -8,7 +8,7 @@
 
 - [x] 2.1 Terms table with filters, comparison, and freshness flags; verify the compare and stale-entry scenarios
 - [x] 2.2 Take-or-pay calculator with prefill, capacity ramps, and tiered minimum formulas; verify the slow-ramp, both AEP Ohio tier, prior-peak ratchet, and year-5 exit scenarios, plus one published-arithmetic fixture per tariff (grid.large-load.take-or-pay with the five scenarios and AEP Ohio and GS-5 fixtures; choosing a tariff prefills its minimums, ramp, term, ratchet, and exit rule and asks for the rates, which the cited pages do not give; Georgia Power and Texas publish no minimum formula, so they have no fixture)
-- [x] 2.3 Request context card; verify the 20%-of-peak and household-equivalent scenarios (grid.large-load.context, with a ZIP picker that fills the Form 714 peak and EIA-861 figures, and three utilities recomputed by hand; with the "who pays" explanation, links to the terms that apply, or the regulator's docket search when none is on file)
+- [x] 2.3 Request context card; verify the 20%-of-peak and household-equivalent scenarios (grid.large-load.context, with a ZIP picker that fills the Form 714 peak and EIA-861 figures, and three utilities recomputed independently in Python on 2026-12-04, which closes the toRaise: verify/tools/large-load-context-check.py reads EIA-861's and Form 714's own rows for Alabama Power, Colorado Springs Utilities, and New York State Electric & Gas, every offered figure and all four answers agree, and the tool is now cross-checked; with the "who pays" explanation, links to the terms that apply, or the regulator's docket search when none is on file)
 
 ## 3. Surfaces
 

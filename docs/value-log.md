@@ -8,7 +8,7 @@ Generated 2026-12-04 by `node pipeline/value-log.mjs`.
 
 | Measure | Value | Read from |
 |---|---|---|
-| Tools by validation level | unvalidated 0, self-checked 10, cross-checked 13, field-verified 0 | tool manifests |
+| Tools by validation level | unvalidated 0, self-checked 9, cross-checked 14, field-verified 0 | tool manifests |
 | Datasets tracked, and late | 30 tracked, 1 late | the continuity ledger |
 | Published pages | 18,118 | data/curated/published-urls.json |
 | Agent evaluation | 35 of 35 requests reproduce their recorded values | mcp/eval/requests.mjs, replayed |
@@ -50,7 +50,7 @@ Generated 2026-12-04 by `node pipeline/value-log.mjs`.
 | `carbon.load-shift.estimate` | 3 of 5 | Stable manifest (stability is experimental); An independent worked example passes (own examples only) |
 | `weather.change.explain` | 4 of 5 | Stable manifest (stability is experimental) |
 | `grid.large-load.take-or-pay` | 4 of 5 | Stable manifest (stability is experimental) |
-| `grid.large-load.context` | 3 of 5 | Stable manifest (stability is experimental); An independent worked example passes (own examples only) |
+| `grid.large-load.context` | 4 of 5 | Stable manifest (stability is experimental) |
 | `lines.midspan-clearance.check` | 4 of 5 | Stable manifest (stability is experimental) |
 | `lines.attachment-height.find` | 3 of 5 | Stable manifest (stability is experimental); An independent worked example passes (own examples only) |
 | `interconnect.minimum-load.screen` | 3 of 5 | Stable manifest (stability is experimental); An independent worked example passes (own examples only) |

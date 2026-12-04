@@ -580,7 +580,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 
 A requested load, such as a data center, beside the utility that would serve it: its share of the utility's peak and annual sales, and how many average homes use the same energy.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|

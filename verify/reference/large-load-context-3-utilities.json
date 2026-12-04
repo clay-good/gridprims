@@ -1,0 +1,89 @@
+{
+ "about": "The large-load context tool's inputs and answers for three utilities, computed independently of gridprims with Python's csv module from the published EIA-861 and FERC Form 714 rows in this repository's snapshots. Retail sales are the utility's bundled plus delivery-only sales over every sector and state (energy-only where it has no wires sales); average residential use is residential sales divided by residential customers on that basis; the peak is the utility's own Form 714 planning-area peak in the form's latest year. The request is 300 MW at an 80% load factor.",
+ "source": {
+  "eia861Sales": {
+   "path": "data/eia-861/2026-10/sales.csv.gz",
+   "sha256": "27528c0c491ba2b269fb39aefad8edfae1589bc8cbb248e5bfdfbd243958c709"
+  },
+  "eia861Delivery": {
+   "path": "data/eia-861/2026-10/delivery.csv.gz",
+   "sha256": "1b6649f14700f1dda8d0a0de1fd30e611bc1e021b428d294247a75fd14e021ee"
+  },
+  "ferc714Peaks": {
+   "path": "data/pudl-ferc714/2026-10/annual_peaks.csv.gz",
+   "sha256": "716388d571a8e1fe669093b42ab495d00a37e6831578b4de3808f29731605136"
+  }
+ },
+ "request": {
+  "requestMw": 300.0,
+  "loadFactor": 80.0
+ },
+ "utilities": [
+  {
+   "eiaId": 195,
+   "name": "Alabama Power Co",
+   "states": [
+    "AL"
+   ],
+   "basis": "bundled",
+   "peakYear": 2025,
+   "inputs": {
+    "requestMw": 300.0,
+    "loadFactor": 80.0,
+    "peakMw": 14872.0,
+    "salesMwh": 52177426,
+    "residentialKwh": 13546
+   },
+   "expect": {
+    "peakShare": 2.017214,
+    "energyMwh": 2102400.0,
+    "salesShare": 4.029329,
+    "homes": 155204.48841
+   }
+  },
+  {
+   "eiaId": 3989,
+   "name": "City of Colorado Springs - (CO)",
+   "states": [
+    "CO"
+   ],
+   "basis": "bundled",
+   "peakYear": 2025,
+   "inputs": {
+    "requestMw": 300.0,
+    "loadFactor": 80.0,
+    "peakMw": 975.75,
+    "salesMwh": 4511231,
+    "residentialKwh": 7224
+   },
+   "expect": {
+    "peakShare": 30.74558,
+    "energyMwh": 2102400.0,
+    "salesShare": 46.603688,
+    "homes": 291029.900332
+   }
+  },
+  {
+   "eiaId": 13511,
+   "name": "New York State Elec & Gas Corp",
+   "states": [
+    "NY"
+   ],
+   "basis": "bundled and delivery",
+   "peakYear": 2025,
+   "inputs": {
+    "requestMw": 300.0,
+    "loadFactor": 80.0,
+    "peakMw": 3133.0,
+    "salesMwh": 15642487,
+    "residentialKwh": 8958
+   },
+   "expect": {
+    "peakShare": 9.575487,
+    "energyMwh": 2102400.0,
+    "salesShare": 13.440318,
+    "homes": 234695.244474
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 export default {
   id: 'grid.large-load.context',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'How big is this large-load request?',
   purpose: 'A requested load, such as a data center, beside the utility that would serve it: its share of the utility\'s peak and annual sales, and how many average homes use the same energy.',
   archetype: 'calculator',
@@ -36,8 +36,14 @@ export default {
   related: ['grid.large-load.take-or-pay'],
   handoffs: [],
   stability: 'experimental',
-  validation: { level: 1, evidence: [{ kind: 'own-examples', summary: 'The spec\'s co-op request, household equivalent, and no-Form-714 scenarios, each hand-computed.' }] },
-  toRaise: 'Three utilities recomputed by hand from their cited Form 714 and EIA-861 rows would raise it to cross-checked.',
+  validation: {
+    level: 2,
+    evidence: [
+      { kind: 'own-examples', summary: 'The spec\'s co-op request, household equivalent, and no-Form-714 scenarios, each hand-computed.' },
+      { kind: 'reference-output', path: 'verify/reference/large-load-context-3-utilities.json', summary: 'Alabama Power, Colorado Springs Utilities, and New York State Electric & Gas: the retail sales, average residential use, and Form 714 peak the request card offers, and all four answers for a 300 MW request at an 80% load factor, recomputed from the published EIA-861 and Form 714 rows in Python, independent of this code. Every figure agrees exactly, the one wires-and-delivery utility included.' },
+    ],
+  },
+  toRaise: 'Three recorded cases from a utility or a developer, where the request\'s own share of peak and sales is known, would raise it to field-verified.',
   screeningLabel: 'A size comparison, not a study of whether the grid can serve the load.',
   limitations: [
     'A utility\'s peak and sales come from different forms and may be from different years.',

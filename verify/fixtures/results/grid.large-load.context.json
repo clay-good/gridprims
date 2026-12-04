@@ -1,13 +1,13 @@
 {
   "toolId": "grid.large-load.context",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "co-op",
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.context",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "peakShare": {
             "value": 20,
@@ -69,8 +69,8 @@
           }
         ],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "A size comparison, not a study of whether the grid can serve the load."
       }
     },
@@ -79,7 +79,7 @@
       "result": {
         "status": "ok",
         "toolId": "grid.large-load.context",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "energyMwh": {
             "value": 350400,
@@ -136,8 +136,8 @@
           }
         ],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "A size comparison, not a study of whether the grid can serve the load."
       }
     }
