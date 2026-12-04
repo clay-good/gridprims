@@ -1,13 +1,13 @@
 {
   "toolId": "calc.transformer.size",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "amps-480-3ph",
       "result": {
         "status": "ok",
         "toolId": "calc.transformer.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "kva": {
             "value": 498.8,
@@ -62,8 +62,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Screening estimate: the utility or an engineer sizes the transformer for real."
       }
     },
@@ -72,7 +72,7 @@
       "result": {
         "status": "ok",
         "toolId": "calc.transformer.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "kva": {
             "value": 433.7,
@@ -127,8 +127,8 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Screening estimate: the utility or an engineer sizes the transformer for real."
       }
     },
@@ -137,7 +137,7 @@
       "result": {
         "status": "ok",
         "toolId": "calc.transformer.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "kva": {
             "value": 48,
@@ -192,8 +192,73 @@
         },
         "datasets": [],
         "stability": "experimental",
-        "validationLevel": 1,
-        "validationMeaning": "Our own worked examples and consistency tests pass, but no independent check has been run yet.",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
+        "screeningLabel": "Screening estimate: the utility or an engineer sizes the transformer for real."
+      }
+    },
+    {
+      "example": "tsewg-lighting-panel",
+      "result": {
+        "status": "ok",
+        "toolId": "calc.transformer.size",
+        "toolVersion": "0.1.1",
+        "outputs": {
+          "kva": {
+            "value": 10.8,
+            "unit": "kVA",
+            "display": "10.8"
+          },
+          "loading": {
+            "value": 72.1,
+            "unit": "%",
+            "display": "72.1"
+          },
+          "headroom": {
+            "value": 4.2,
+            "unit": "kVA",
+            "display": "4.2"
+          },
+          "amps": {
+            "value": 30,
+            "unit": "A",
+            "display": "30.0"
+          }
+        },
+        "sentence": "The load needs 10.8 kVA, which is 72.1% of a 15 kVA transformer.",
+        "notes": [],
+        "work": {
+          "method": "Apparent power is √3 × V line-to-line × A ÷ 1,000 for three-phase service and V × A ÷ 1,000 for single-phase, or kW ÷ power factor. Loading is kVA ÷ rating, and headroom is rating − kVA.",
+          "steps": [
+            "Load: √3 × 208 V × 30 A ÷ 1,000 = 10.8 kVA (three-phase).",
+            "Current at 208 V three-phase: 30 A.",
+            "Loading on a 15 kVA transformer: 10.8 ÷ 15 = 72.1%, with 4.2 kVA of headroom.",
+            "This tool names no standard size: the standard distribution transformer ratings are in IEEE C57.12.00, a paid standard we neither buy nor quote, so enter the rating you are considering. It also does not compute overload time, hot-spot or top-oil temperature, or loss of life; those come from the loading guide and the owner's practice."
+          ],
+          "constants": [],
+          "assumptions": [
+            "Three-phase voltage is line-to-line, and the load is balanced across phases.",
+            "A load given in kW uses the power factor entered."
+          ],
+          "citations": [
+            {
+              "source": "NIST Special Publication 811",
+              "edition": "2008",
+              "locator": "Section 8: apparent power (volt ampere) and its relation to voltage and current",
+              "url": "https://www.nist.gov/pml/special-publication-811"
+            },
+            {
+              "source": "IEEE C57.91, Guide for Loading Mineral-Oil-Immersed Transformers, and IEEE C57.96 for dry-type transformers",
+              "edition": "named only; not quoted or applied",
+              "locator": "Overload duration, hot-spot temperature, and loss of life",
+              "paywalled": true
+            }
+          ]
+        },
+        "datasets": [],
+        "stability": "experimental",
+        "validationLevel": 2,
+        "validationMeaning": "Results agree with an independent implementation or a published worked example within a stated tolerance.",
         "screeningLabel": "Screening estimate: the utility or an engineer sizes the transformer for real."
       }
     }

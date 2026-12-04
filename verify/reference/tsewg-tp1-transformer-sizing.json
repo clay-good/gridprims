@@ -1,0 +1,57 @@
+{
+  "source": {
+    "title": "Tri-Service Electrical Working Group (TSEWG), TSEWG TP-1: Electrical Calculation Examples, 07/16/08, sections \"Transformer Rated Current\" (page 4) and \"Transformer Sizing\" (pages 6-7)",
+    "url": "https://www.wbdg.org/FFC/DOD/STC/twewg_tp1.pdf",
+    "retrieved": "2026-12-04",
+    "bytes": 94647,
+    "sha256": "d4f9ace422350cbc09b4e052ea3e07b4996f10c69ebc4ed2ad05b11b59ce2114",
+    "note": "Read with pdftotext -layout. The PDF prints the three-phase factor as \"3 ×\" where √3 is meant: 100 kVA ÷ (3 × 480 V) is 69.4 A, not the 120 A printed, while 100 kVA ÷ (√3 × 480 V) is 120.3 A. Every three-phase figure below is consistent with √3 and with no other factor. The document says of the rated-current examples that they omit losses and \"provide approximate values\", and it prints whole amperes there.",
+    "why": "A freely published worked transformer-sizing example from a government source, reproduced within 0.1 kVA, is what calc.transformer.size said would raise it from its own examples to cross-checked. None had been found when the tool shipped."
+  },
+  "cases": [
+    {
+      "id": "rated-current-single-30kva",
+      "what": "Rated secondary current of a 30 kVA single-phase transformer at 240 V",
+      "printedAs": "Is = 30 kVA × 1000 / 240 V = 125 amperes",
+      "inputs": { "loadAs": "kva", "load": 30, "phases": "single", "volts": 240, "rating": 30, "pf": 1 },
+      "expect": { "amps": 125 },
+      "printedDecimals": 0
+    },
+    {
+      "id": "rated-current-three-100kva",
+      "what": "Rated secondary current of a 100 kVA three-phase transformer at 480 V",
+      "printedAs": "Is = 100 kVA × 1000 / (3 × 480 V) = 120 amperes",
+      "inputs": { "loadAs": "kva", "load": 100, "phases": "three", "volts": 480, "rating": 100, "pf": 1 },
+      "expect": { "amps": 120 },
+      "printedDecimals": 0
+    },
+    {
+      "id": "sizing-lighting-panel",
+      "what": "Required capacity for a 208Y/120 V lighting panel carrying 30 A continuous on each phase",
+      "printedAs": "Required kVA = 3 × 208 × 30 = 10.8 kVA",
+      "inputs": { "loadAs": "amps", "load": 30, "phases": "three", "volts": 208, "rating": 15, "pf": 1 },
+      "expect": { "kva": 10.8 },
+      "printedDecimals": 1
+    },
+    {
+      "id": "primary-ampacity",
+      "what": "Primary current of the chosen 15 kVA transformer, fully loaded, at 480 V three-phase",
+      "printedAs": "Ip = 15 kVA × 1000 / (3 × 480 V) = 18 amperes",
+      "inputs": { "loadAs": "kva", "load": 15, "phases": "three", "volts": 480, "rating": 15, "pf": 1 },
+      "expect": { "amps": 18 },
+      "printedDecimals": 0
+    },
+    {
+      "id": "secondary-ampacity",
+      "what": "Secondary current of the chosen 15 kVA transformer, fully loaded, at 208 V three-phase",
+      "printedAs": "Ip = 15 kVA × 1000 / (3 × 208 V) = 41.6 amperes",
+      "inputs": { "loadAs": "kva", "load": 15, "phases": "three", "volts": 208, "rating": 15, "pf": 1 },
+      "expect": { "amps": 41.6 },
+      "printedDecimals": 1
+    }
+  ],
+  "notReproduced": [
+    "The example's choice of the next standard size above 10.8 kVA (15 kVA) is not computed here: the standard rating list is in a paid IEEE standard, which is why the tool names no standard rating.",
+    "The conductor sizes the example goes on to pick from NEC Table 310.16, and its 125% continuous-load uplift, are not this tool's subject."
+  ]
+}

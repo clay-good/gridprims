@@ -36,7 +36,11 @@ test('launch reality: no tool is field-verified, the page says so, and gives the
   assert.equal(L.counts['field-verified'], 0);
   const html = page(L);
   assert.match(html, /No tool here is field-verified/);
-  assert.match(html, /Tools by how well checked they are: Unvalidated 0, Self-checked 11, Cross-checked 12, Field-verified 0\./);
+  // Counted from the manifests, not written down here: raising one tool's level is a change to that tool,
+  // not to what this page promises.
+  const level = (n) => TOOLS.filter((t) => t.manifest.validation.level === n).length;
+  assert.match(html, new RegExp(`Tools by how well checked they are: Unvalidated ${level(0)}, Self-checked ${level(1)}, Cross-checked ${level(2)}, Field-verified ${level(3)}\\.`));
+  assert.equal(level(0) + level(1) + level(2) + level(3), TOOLS.length, 'every tool is at one of the four levels');
 });
 
 test('the three axes are separate columns, and a cross-checked tool with no sign-off reads "Review pending"', () => {

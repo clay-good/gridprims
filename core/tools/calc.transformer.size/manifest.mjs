@@ -1,6 +1,6 @@
 export default {
   id: 'calc.transformer.size',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Transformer sizing and loading',
   purpose: 'How many kVA a load needs, and how heavily a transformer of the rating you are considering would carry it.',
   archetype: 'calculator',
@@ -34,18 +34,20 @@ export default {
     { id: 'amps-480-3ph', title: '600 A at 480 V three-phase on a 500 kVA transformer', inputs: { loadAs: 'amps', load: 600, phases: 'three', volts: 480, rating: 500, pf: 0.95 }, expect: { kva: { value: 498.8, tolerance: { abs: 0.05 }, display: '498.8' }, loading: { value: 99.8, tolerance: { abs: 0.05 }, display: '99.8' } }, source: 'calc/transformer-sizing spec, scenario "Three-phase from amps": √3 × 480 × 600 ÷ 1,000' },
     { id: 'kw-peak', title: 'A 412 kW peak at 0.95 on a 500 kVA transformer', inputs: { loadAs: 'kw', load: 412, phases: 'three', volts: 480, rating: 500, pf: 0.95 }, expect: { kva: { value: 433.7, tolerance: { abs: 0.05 }, display: '433.7' }, loading: { value: 86.7, tolerance: { abs: 0.05 }, display: '86.7' }, headroom: { value: 66.3, tolerance: { abs: 0.05 }, display: '66.3' } }, source: 'calc/transformer-sizing spec, scenario "Peak loading"' },
     { id: 'single-240', title: '200 A at 240 V single-phase', inputs: { loadAs: 'amps', load: 200, phases: 'single', volts: 240, rating: 50, pf: 0.95 }, expect: { kva: { value: 48, tolerance: { abs: 0.05 }, display: '48.0' } }, source: 'Hand computation: 240 × 200 ÷ 1,000' },
+    { id: 'tsewg-lighting-panel', title: 'A 208Y/120 V lighting panel carrying 30 A on each phase', inputs: { loadAs: 'amps', load: 30, phases: 'three', volts: 208, rating: 15, pf: 1 }, expect: { kva: { value: 10.8, tolerance: { abs: 0.01 }, display: '10.8' } }, source: 'TSEWG TP-1, Electrical Calculation Examples, 07/16/08, "Transformer Sizing": Required kVA = √3 × 208 × 30 = 10.8 kVA (verify/reference/tsewg-tp1-transformer-sizing.json)' },
   ],
   glossary: ['kw', 'power-factor'],
   related: ['calc.power-factor.correct'],
   handoffs: [],
   stability: 'experimental',
   validation: {
-    level: 1,
+    level: 2,
     evidence: [
-      { kind: 'own-examples', summary: 'Hand-computed cases for single-phase, three-phase, and amps from kVA match to 0.1 kVA, and 498.8 kVA converts back to 600 A within 0.1 A. No freely published worked sizing example has been found to register.' },
+      { kind: 'own-examples', summary: 'Hand-computed cases for single-phase, three-phase, and amps from kVA match to 0.1 kVA, and 498.8 kVA converts back to 600 A within 0.1 A.' },
+      { kind: 'published-example', path: 'verify/reference/tsewg-tp1-transformer-sizing.json', summary: 'The Tri-Service Electrical Working Group\'s TSEWG TP-1 (07/16/08) sizes a 208Y/120 V lighting panel carrying 30 A on each phase at 10.8 kVA, and prints the rated current of a 30 kVA single-phase transformer at 240 V (125 A), a 100 kVA three-phase at 480 V (120 A), and the chosen 15 kVA transformer\'s primary at 480 V (18 A) and secondary at 208 V (41.6 A). All five reproduce at the precision the document prints: 10.8 kVA to a hundredth, 125.0 A, 18.0 A and 41.6 A as printed, and 120.3 A against the 120 A the document rounds to whole amperes and calls approximate.' },
     ],
   },
-  toRaise: 'A freely published worked transformer-sizing example from a utility or government source, reproduced within 0.1 kVA, would raise it to cross-checked.',
+  toRaise: 'Three transformers whose measured loading was reproduced from their own nameplate and metered current would raise it to field-verified.',
   screeningLabel: 'Screening estimate: the utility or an engineer sizes the transformer for real.',
   limitations: [
     'Names no standard rating; the standard list is in a paid IEEE standard.',

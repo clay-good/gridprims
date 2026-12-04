@@ -108,7 +108,7 @@ Version 0.1.0 · experimental · validation level 2, cross-checked
 
 How many kVA a load needs, and how heavily a transformer of the rating you are considering would carry it.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
