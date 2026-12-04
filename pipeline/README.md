@@ -13,7 +13,7 @@ node --max-old-space-size=12288 pipeline/run.mjs eia-930 --year 2026-10  # 68 ho
 | `scheduled.mjs` | One scheduled run: self-heal, check each dataset, refresh what changed, open issues for failures, update the health record |
 | `check.mjs` | The release watch for one dataset: a new data year or a revised file, refreshed in the same run |
 | `link-check.mjs` | The weekly outbound link check, which also reads each watched publisher page for a newer edition |
-| `workflows.mjs` | Every scheduled workflow with its interval and staleness threshold |
+| `workflows.mjs` | Every scheduled workflow with its interval and staleness threshold, and the datasets held by hand with the reason for each |
 | `lib/health.mjs` | The health record at `data/health/pipeline.json`, published at `/health/pipeline.json` |
 | `lib/edition-watch.mjs` | Reads a publisher's own page for an edition newer than the one held, for the datasets whose next release has no predictable address and so are bumped by hand |
 | `lib/github.mjs` | Re-enabling disabled workflows and opening issues through the host's API |

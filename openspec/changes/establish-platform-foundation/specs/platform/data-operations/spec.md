@@ -58,6 +58,17 @@ A weekly job SHALL check every outbound link in manifests, guides, and citations
 - **WHEN** the REopt handoff URL returns a redirect to a new host
 - **THEN** the weekly report lists the link, its new target, and every page that uses it
 
+### Requirement: Every dataset is on a schedule or held by hand on purpose
+Each registered dataset SHALL either be named by a scheduled workflow or be listed as held by hand with the reason it is, and SHALL NOT be both. A dataset a workflow names SHALL have a registry entry to run.
+
+#### Scenario: A new dataset arrives unwatched
+- **WHEN** a dataset is registered and no workflow names it, and no reason is recorded
+- **THEN** the repository's own checks fail, so it cannot go unwatched without someone saying so
+
+#### Scenario: A dataset that could be refreshed automatically is not
+- **WHEN** a dataset has a release watch and no schedule
+- **THEN** the recorded reason names that release watch, since the machinery to refresh it exists and the choice not to use it is the thing to explain
+
 ### Requirement: An edition with no predictable address is watched, not remembered
 Where a publisher posts each edition at an address nothing can predict, so the refresh is a person's, the dataset's registry entry SHALL name the page to read and the edition held, and the weekly link check SHALL read that page and report every edition newer than the one held. It SHALL read the page's words only, and SHALL leave the refresh itself to a person.
 
