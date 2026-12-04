@@ -65,7 +65,8 @@ test('the weekly check reports a newer edition, and says nothing when there is n
     });
     // The editions reach a reader through the run's note, not the return value,
     // which stays the list of link results every other caller expects.
-    return { results, seen, issues, notes: readHealth(r).runs[0].notes };
+    const h = readHealth(r);
+    return { results, seen, issues, notes: h.runs[0].notes, editions: h.editions ?? null };
   };
   const quiet = await run(AS_PUBLISHED);
   assert.ok(Array.isArray(quiet.results) && quiet.results.length > 0);
@@ -81,4 +82,40 @@ test('the weekly check reports a newer edition, and says nothing when there is n
   assert.equal(loud.issues.length, 1);
   assert.match(loud.issues[0].title, /Edition watch/);
   assert.equal(editionNote([]), null);
+});
+
+// A quiet watch used to leave no trace at all, so the ledger could say a dataset was late and a reader had no
+// way to tell a publisher who had published nothing from a refresh of ours that had failed.
+test('a reading is kept whether or not the page named something newer', async () => {
+  const page = (body) => new Response(body, { status: 200, headers: { 'content-type': 'text/html' } });
+  const run = async (body) => {
+    const r = root();
+    await linkCheck({
+      root: r,
+      host: { available: false, openIssue: async () => {} },
+      entries: [EGRID],
+      fetch: async (url) => (url === EGRID.editionWatch.url ? page(body) : page('<p>ok</p>')),
+    });
+    return readHealth(r).editions;
+  };
+  const quiet = await run(AS_PUBLISHED);
+  assert.equal(quiet.length, 1);
+  assert.equal(quiet[0].id, 'egrid');
+  assert.equal(quiet[0].url, EGRID.editionWatch.url);
+  assert.equal(quiet[0].have, EGRID.editionWatch.have);
+  assert.equal(quiet[0].newest, null, 'a page that named nothing newer has to be recorded as having been read');
+  assert.ok(Date.parse(quiet[0].checked), 'the reading carries the date it was taken');
+
+  const loud = await run('<h2>eGRID2024</h2>');
+  assert.equal(loud[0].newest, 2024);
+
+  // A page that cannot be read is no reading: nothing is recorded, rather than a false "nothing newer".
+  const r = root();
+  await linkCheck({
+    root: r,
+    host: { available: false, openIssue: async () => {} },
+    entries: [EGRID],
+    fetch: async (url) => (url === EGRID.editionWatch.url ? new Response('x', { status: 503 }) : page('<p>ok</p>')),
+  });
+  assert.deepEqual(readHealth(r).editions, []);
 });

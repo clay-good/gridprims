@@ -112,6 +112,10 @@ export async function linkCheck(o = {}) {
   // Pages a registry asks to be read for a newer edition, since nothing can predict their next release's address.
   const watches = editionWatches(o.entries ?? await registryEntries(root));
   const editions = [];
+  // Every watch's reading, newer edition or not: a dataset the ledger calls late because its publisher has
+  // published nothing is not the same as one we failed to fetch, and only a reading taken while the page named
+  // nothing newer can tell a reader which it is.
+  const readings = [];
   const results = [];
   const links = await outboundLinks(root);
   // A watched page is checked even if nothing else cites it, so a watch is never silently skipped.
@@ -128,6 +132,7 @@ export async function linkCheck(o = {}) {
       if (watch && res.ok) {
         try {
           const found = newerEditions(new Uint8Array(await res.arrayBuffer()), res.headers?.get?.('content-type') ?? '', watch);
+          readings.push({ id: watch.id, url, have: watch.have, newest: found[0] ?? null });
           if (found.length) editions.push({ id: watch.id, url, editions: found });
         } catch { /* an unreadable body is not a newer edition */ }
       }
@@ -164,7 +169,7 @@ export async function linkCheck(o = {}) {
   if (note && host.available) {
     try { await host.openIssue('Edition watch: a publisher names a newer edition', note); } catch { /* recorded below either way */ }
   }
-  recordRun(root, { workflow: 'link-check', started, finished, ok: true, links: results, notes: [...(bad.length ? [`${bad.length} broken or moved links`] : []), ...(note ? [note] : [])] });
+  recordRun(root, { workflow: 'link-check', started, finished, ok: true, links: results, editions: readings, notes: [...(bad.length ? [`${bad.length} broken or moved links`] : []), ...(note ? [note] : [])] });
   // The return stays the list of link results it has always been; the editions
   // reach a reader through the run's note on the health record.
   return results;

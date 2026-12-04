@@ -1672,6 +1672,8 @@ export default {
   'ledger.moved': 'moved from {from} to {to} on {date}',
   'ledger.archive': 'Archived copy',
   'ledger.noArchive': 'Not yet deposited',
+  'ledger.editionHeld': 'Read {date}: {publisher}\u2019s own page still named edition {have}, the one held here, so nothing newer has been published to take.',
+  'ledger.editionNewer': 'Read {date}: {publisher}\u2019s own page named edition {newest}, newer than the {have} held here. A new edition can move columns as well as numbers, so the bump is made by hand.',
   'ledger.promiseChanged': 'The publisher\'s posted release date changed:',
   'ledger.promiseSeen': 'On {date} the page said: {text}',
   'ledger.promiseNone': 'no release date',

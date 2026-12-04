@@ -45,6 +45,9 @@ export function ledgerRow(d, { health, replies = [], now }) {
   const h = (health?.datasets ?? []).find((x) => x.id === d.id) ?? null;
   const next = d.cadence.nextRelease ?? null;
   const promises = h?.releasePromises ?? [];
+  // The last reading of this dataset's edition watch, where it has one. A dataset can be late because the
+  // publisher has published nothing newer, which is not the same as a refresh that failed.
+  const watch = (health?.editions ?? []).find((e) => e.id === d.id) ?? null;
   return {
     id: d.id, title: d.title, publisher: d.publisher, ours: Boolean(d.ours),
     cadence: d.cadence.every, vintage: d.vintage ?? null, asOf: d.asOf,
@@ -61,6 +64,7 @@ export function ledgerRow(d, { health, replies = [], now }) {
     ...(d.moved ? { moved: d.moved } : {}),
     // A posted release date that changed or vanished: every version we saw, with its date, and no cause.
     promiseHistory: promises.length > 1 ? promises : [],
+    editionWatch: watch ? { url: watch.url, have: watch.have, newest: watch.newest ?? null, checked: watch.checked } : null,
     replies: replies.filter((r) => r.dataset === d.id),
     lastRefresh: h?.lastRefresh ?? null, lastCheck: h?.lastCheck ?? null,
     pinned: h?.pinned ?? null,

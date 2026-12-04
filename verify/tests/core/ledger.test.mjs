@@ -37,6 +37,21 @@ test('a removed promise keeps both versions with their dates and states no cause
   assert.ok(!JSON.stringify(r).match(/because|due to|blame/i));
 });
 
+// A dataset can be late because its publisher has published nothing newer, which is not the same as a refresh
+// that failed, and the ledger said neither: it printed a red row and left the cause to a reader's guess.
+test('a late dataset says whether its publisher had named anything newer', () => {
+  const health = { editions: [{ id: 'x', url: 'https://example.gov/x-editions', have: 2023, newest: null, checked: '2026-08-01T04:00:00Z' }] };
+  const held = ledgerRow(base, { health, now: at('2026-08-01') });
+  assert.equal(held.status, 'late');
+  assert.deepEqual(held.editionWatch, { url: 'https://example.gov/x-editions', have: 2023, newest: null, checked: '2026-08-01T04:00:00Z' });
+  // A reading that did find something newer keeps the number it found.
+  const newer = ledgerRow(base, { health: { editions: [{ ...health.editions[0], newest: 2024 }] }, now: at('2026-08-01') });
+  assert.equal(newer.editionWatch.newest, 2024);
+  // A dataset with no watch says nothing rather than implying one was read.
+  assert.equal(ledgerRow({ ...base, id: 'y' }, { health, now: at('2026-08-01') }).editionWatch, null);
+  assert.equal(ledgerRow(base, { now: at('2026-08-01') }).editionWatch, null);
+});
+
 test('a reply is published beside its row, unedited and attributed', () => {
   const replies = [{ dataset: 'x', date: '2026-03-02', from: 'Agency press office', text: 'The release moved to April because of a system change.' }];
   const r = ledgerRow(base, { replies, now: at('2026-03-05') });

@@ -22,6 +22,13 @@ Lateness SHALL follow the single rule in `platform/data-snapshots` rather than a
 - **WHEN** a dataset is 12 days past its posted date
 - **THEN** the row shows it as due rather than late, with the due date and the grace rule
 
+### Requirement: A row says what the publisher's own page last named
+Where a dataset declares an edition watch, every reading of that page SHALL be kept with the date it was taken, whether or not it named a newer edition, and the row SHALL state what the page named when it was last read. A page that could not be read SHALL leave no reading, rather than one saying nothing was newer.
+
+#### Scenario: Late because the publisher has published nothing
+- **WHEN** a dataset is late and its watched page named only the edition already held
+- **THEN** the row says so with the date the page was read, so a reader can tell an unpublished edition from a refresh of ours that failed
+
 ### Requirement: A deleted promise is itself recorded
 When a publisher removes or changes a previously posted release date, the row SHALL record the previous text, the date we last saw it, the archived copy of that page, and the current text, without characterizing why it changed.
 

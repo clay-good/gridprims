@@ -27,6 +27,7 @@ export function ledgerPage({ ledger: L, i18n }) {
     <td>${r.archive ? html`<a href="${r.archive}">${t('ledger.archive')}</a>` : html`<span class="unit-hint">${t('ledger.noArchive')}</span>`}</td>
   </tr>
   ${r.pinned ? html`<tr><td colspan="7" data-ledger-pinned>${t('ledger.pinned', { held: r.pinned.held, attempted: r.pinned.attempted, what: r.pinned.breaking.map((b) => `${b.table}${b.column ? `.${b.column}` : ''} ${b.change}`).join('; ') })}</td></tr>` : ''}
+  ${r.editionWatch ? html`<tr><td colspan="7" data-ledger-edition>${t(r.editionWatch.newest ? 'ledger.editionNewer' : 'ledger.editionHeld', { date: date(r.editionWatch.checked.slice(0, 10)), publisher: r.publisher, have: String(r.editionWatch.have), newest: String(r.editionWatch.newest ?? '') })}</td></tr>` : ''}
   ${r.promiseHistory.length ? html`<tr><td colspan="7" data-ledger-promises><strong>${t('ledger.promiseChanged')}</strong><ul>${r.promiseHistory.map((p) => html`<li>${t('ledger.promiseSeen', { date: date(p.seen), text: p.text ?? t('ledger.promiseNone') })}${p.archive ? html` <a href="${p.archive}">${t('ledger.archive')}</a>` : ''}</li>`)}</ul></td></tr>` : ''}
   ${r.replies.map((x) => html`<tr><td colspan="7" data-ledger-reply><strong>${t('ledger.reply', { from: x.from, date: date(x.date) })}</strong> ${x.text}</td></tr>`)}`;
   const body = html`<h1>${t('ledger.title')}</h1>

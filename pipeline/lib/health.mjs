@@ -67,6 +67,9 @@ export function recordRun(root, run) {
   // Curated datasets a watch checks: which of their parts now read "needs review", for the chip on a result.
   if (run.curated) h.curated = { ...(h.curated ?? {}), ...run.curated };
   // Each link keeps when it was checked and when it last worked, so a dead citation shows how long it has been gone.
+  // Each edition watch's last reading, with the date it was taken, so the ledger can say whether a publisher
+  // had named anything newer the last time its page was read.
+  if (run.editions) h.editions = run.editions.map((e) => ({ ...e, checked: run.finished }));
   if (run.links) h.links = run.links.map((l) => ({ ...l, checked: run.finished, lastOk: l.state === 'ok' ? run.finished : (h.links ?? []).find((x) => x.url === l.url)?.lastOk ?? null }));
   const durationMs = Date.parse(run.finished) - Date.parse(run.started);
   // Runs keep what happened, not the bytes of what was fetched.
