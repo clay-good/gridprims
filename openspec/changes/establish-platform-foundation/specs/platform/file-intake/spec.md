@@ -71,6 +71,21 @@ Intake SHALL handle and report: header rows and footers, multiple meters in one 
 - **WHEN** a file is missing 96 consecutive 15-minute intervals
 - **THEN** the receipt reports one gap of 24 hours with its dates, and peak and bill results state that the gap is excluded
 
+### Requirement: A file that is not what it claims is refused, not crashed on
+Every parser SHALL refuse bytes that are not the format it reads with its own error type and one sentence the person can act on, and SHALL NOT raise an error out of its byte reading, run unbounded, or allocate without a limit.
+
+#### Scenario: A sign-in page named like a workbook
+- **WHEN** a download gives an HTML page where an `.xlsx` was expected
+- **THEN** the workbook reader refuses it as not a workbook, and the message says so without naming anything inside the code
+
+#### Scenario: A download cut off
+- **WHEN** a ZIP stops after its signature, or a Parquet footer is longer than the file
+- **THEN** the reader says the file is damaged or too large to read, and nothing is parsed from it
+
+#### Scenario: Any bytes still decode
+- **WHEN** delimited text is handed bytes that are not valid UTF-8
+- **THEN** they are read as Windows-1252 and the receipt names the encoding, rather than the decode failing
+
 ### Requirement: Green Button fields read by the standard
 The Green Button reader SHALL follow the Apache-2.0 ESPI schema (`espi.xsd` 4.0), citing each handled element's schema type and enumeration, and SHALL scale every value by its ReadingType `uom` and 10^`powerOfTenMultiplier` and SHALL never assume watt-hours; SHALL keep delivered (`flowDirection` 1) and received (`flowDirection` 19) channels as separate series; and SHALL read `intervalLength` and `duration` in seconds.
 
