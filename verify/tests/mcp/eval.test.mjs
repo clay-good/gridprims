@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, realpathSync } from 'node:fs';
 import { join } from 'node:path';
-import requests, { FAMILIES } from '../../../mcp/eval/requests.mjs';
+import requests, { FAMILIES, asked, meets } from '../../../mcp/eval/requests.mjs';
 import { TOOL_SURFACE } from '../../../mcp/surface.mjs';
 import { checkArguments, createServer } from '../../../mcp/protocol.mjs';
 import { TOOLS } from '../../../core/tools/index.mjs';
@@ -32,7 +32,10 @@ for (const r of requests) {
     assert.equal(checkArguments(tool.inputSchema, args), null);
     const res = await createServer({ allowDirs: [realpathSync(DIR), realpathSync(LINES)] }).handle(modern(1, 'tools/call', { name: r.tool, arguments: args }));
     assert.equal(res.result.isError, false, res.result.content[0].text);
-    for (const [path, want] of Object.entries(r.expect)) assert.deepEqual(get(res.result.structuredContent, path), want, path);
+    for (const [path, want] of Object.entries(r.expect)) {
+      const got = get(res.result.structuredContent, path);
+      assert.ok(meets(want, got), `${path}: wanted ${asked(want)}, got ${JSON.stringify(got)}`);
+    }
   });
 }
 
@@ -89,4 +92,22 @@ test('a capability result says which tool runs it and how, and a tool query is u
   // The query that fills a tool's inputs still puts that tool first, with the values it parsed.
   const ids = await searchIds('12 MWh to MMBtu');
   assert.equal(ids[0], 'tool:calc.energy-units.convert');
+});
+
+// A request that asks an agent for a sentence of its own was scored by character equality, so
+// report-prepare could only pass if the agent echoed "The coal conversion looks low." exactly. An
+// expectation may now be a pattern, for prose only; every other expectation is still exact.
+test('an expectation is exact, except for prose, which may be a pattern', () => {
+  assert.equal(meets('40.95', '40.95'), true);
+  assert.equal(meets('40.95', '40.96'), false);
+  assert.equal(meets(2, 2), true);
+  assert.equal(meets(2, '2'), false, 'a string is not the number it looks like');
+  assert.equal(meets({ match: 'coal' }, 'The coal conversion looks low to me.'), true);
+  assert.equal(meets({ match: 'coal' }, 'This gas figure looks low.'), false);
+  assert.equal(meets({ match: 'coal' }, undefined), false, 'a missing value matches nothing');
+  assert.equal(meets({ match: 'coal' }, 42), false, 'a pattern never matches a non-string');
+  // A pattern is only ever asked for where the request asks the agent to write the words.
+  const patterned = requests.filter((r) => Object.values(r.expect).some((w) => w && typeof w === 'object' && 'match' in w));
+  assert.deepEqual(patterned.map((r) => r.id), ['report-prepare']);
+  assert.match(asked({ match: 'coal' }), /something matching/);
 });

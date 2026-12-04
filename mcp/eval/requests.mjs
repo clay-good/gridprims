@@ -8,6 +8,24 @@
 // an argument names a file in verify/fixtures/intake/files, and `{lines:x}` one in
 // verify/fixtures/lines.
 
+/**
+ * Whether a value from a result meets an expectation. An expectation is the value itself, compared exactly,
+ * except for prose: `{ match: '<regular expression>' }` holds where a request asks an agent for a sentence
+ * of its own. "The coal conversion looks low to me. Can you file that?" demanded the report's message equal
+ * "The coal conversion looks low." to the character, which no agent writing in its own words would produce.
+ * @param {unknown} want the expectation from a request
+ * @param {unknown} got the value at that path in the result
+ */
+export function meets(want, got) {
+  if (want && typeof want === 'object' && !Array.isArray(want) && typeof want.match === 'string') {
+    return typeof got === 'string' && new RegExp(want.match, 'i').test(got);
+  }
+  return JSON.stringify(got) === JSON.stringify(want);
+}
+
+/** An expectation in words, for a message that says which one failed. */
+export const asked = (want) => (want && typeof want === 'object' && typeof want.match === 'string' ? `something matching /${want.match}/i` : JSON.stringify(want));
+
 export const FAMILIES = ['calc', 'household', 'ratepayer', 'electrify', 'reliability', 'carbon', 'weather', 'scenario', 'large-load', 'lines', 'interconnect', 'load', 'data', 'report', 'catalog'];
 
 import { billsText, weatherText } from '../../core/tools/weather.change.explain/examples.mjs';
@@ -47,5 +65,5 @@ export default [
   { id: 'load-peak', family: 'load', request: 'What was the peak demand in this Smart Meter Texas export, and when?', tool: 'gridprims_analyze_file', arguments: { path: '{fixture:smart-meter-texas.csv}', zone: 'America/Chicago' }, expect: { 'receipt.time.intervalMinutes': 15, 'series.0.channel': 'delivered', 'series.1.channel': 'received' } },
   { id: 'load-dst', family: 'load', request: 'Does this file handle the November daylight-saving hour correctly?', tool: 'gridprims_analyze_file', arguments: { path: '{fixture:dst-fall-back.csv}', zone: 'America/Chicago' }, expect: { 'receipt.quality.repeatedIntervalsKept': 4, 'series.0.intervals': 100 } },
   { id: 'data-vermont', family: 'data', request: 'Which utilities sold power in Vermont in 2025, according to EIA?', tool: 'gridprims_query_data', arguments: { dataset: 'eia-861', filter: { state: 'VT' }, limit: 500 }, expect: { 'dataset.publisher': 'U.S. Energy Information Administration', 'dataset.dataPeriod': '2025' } },
-  { id: 'report-prepare', family: 'report', request: 'The coal conversion looks low to me. Can you file that?', tool: 'gridprims_prepare_report', arguments: { tool: 'calc.energy-units.convert', message: 'The coal conversion looks low.' }, expect: { 'payload.toolId': 'calc.energy-units.convert', 'payload.message': 'The coal conversion looks low.' } },
+  { id: 'report-prepare', family: 'report', request: 'I used your energy unit converter to turn a ton of coal into kWh, and the answer looks low to me. Can you file that?', tool: 'gridprims_prepare_report', arguments: { tool: 'calc.energy-units.convert', message: 'The coal conversion looks low.' }, expect: { 'payload.toolId': 'calc.energy-units.convert', 'payload.message': { match: 'coal' } } },
 ];

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOOLS } from '../core/tools/index.mjs';
 import { VALIDATION_LEVELS, supportedLevel } from '../core/contract/manifest.mjs';
-import requests from '../mcp/eval/requests.mjs';
+import requests, { meets } from '../mcp/eval/requests.mjs';
 import { createServer } from '../mcp/protocol.mjs';
 import { ledgerRecord } from '../mcp/data.mjs';
 import { ROOT } from './run.mjs';
@@ -38,7 +38,7 @@ export async function evalPassRate(root = ROOT) {
     const args = JSON.parse(JSON.stringify(r.arguments).replace(/\{fixture:([^}]+)\}/g, (_, f) => join(fixtures, f)).replace(/\{lines:([^}]+)\}/g, (_, f) => join(lines, f)));
     const res = await server.handle({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: r.tool, arguments: args, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientCapabilities': {} } } });
     const out = res.result?.structuredContent;
-    if (out && !res.result.isError && Object.entries(r.expect).every(([p, want]) => JSON.stringify(get(out, p)) === JSON.stringify(want))) passed++;
+    if (out && !res.result.isError && Object.entries(r.expect).every(([p, want]) => meets(want, get(out, p)))) passed++;
   }
   return { passed, total: requests.length };
 }

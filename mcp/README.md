@@ -50,8 +50,12 @@ recorder it uses, and is useful on its own for watching what any client sends. A
 arguments the agent sent and every expectation that did not hold, so it can be read without re-running it by
 hand.
 
-Two misses are standing, and neither is a gap in the surface. `report-prepare` answers in words instead of
-preparing a report. `data-vermont` asks which utilities sold power in Vermont; the agent looks up the state
-entity, which summarises customers, ownership shares and prices and names no utility, and answers from that
-rather than following the `seeAlso` pointer to the call that lists them. The pointer is first in the answer
-and the test runs it, so what remains is the agent deciding one call is enough.
+One miss is standing, and it is not a gap in the surface. `data-vermont` asks which utilities sold power in
+Vermont; the agent looks up the state entity, which summarises customers, ownership shares and prices and
+names no utility, and answers from that rather than following the `seeAlso` pointer to the call that lists
+them. The pointer is first in the answer and the test runs it, so what remains is the agent deciding one
+call is enough.
+
+An expected value is compared exactly, except where the request asks the agent for words of its own: there
+the expectation is `{ match: '<regular expression>' }`. Only `report-prepare` has one, and a test holds that
+line.

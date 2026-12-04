@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from '../../mcp/protocol.mjs';
-import requests from '../../mcp/eval/requests.mjs';
+import requests, { asked, meets } from '../../mcp/eval/requests.mjs';
 
 const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 const arg = (name, fallback) => {
@@ -69,9 +69,9 @@ async function answers(request, args) {
   }
   const wrong = Object.entries(request.expect)
     .map(([path, want]) => [path, want, get(res.result.structuredContent, path)])
-    .filter(([, want, got]) => JSON.stringify(got) !== JSON.stringify(want));
+    .filter(([, want, got]) => !meets(want, got));
   if (wrong.length === 0) return { answered: true };
-  return { answered: false, why: wrong.map(([path, want, got]) => `${path} wanted ${JSON.stringify(want)}, got ${JSON.stringify(got)}`).join('; ') };
+  return { answered: false, why: wrong.map(([path, want, got]) => `${path} wanted ${asked(want)}, got ${JSON.stringify(got)}`).join('; ') };
 }
 
 /** One line of a message, short enough to read in a run's output. */

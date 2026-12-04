@@ -196,6 +196,13 @@ The repository SHALL include an evaluation set of realistic developer requests, 
 - **WHEN** the evaluation set is validated
 - **THEN** every tool family that exists appears in at least one request, each request names its expected tool and key values, and the phase 1 count of at least 40 is checked once phase 1 tools ship
 
+### Requirement: An expectation scores the answer, not the wording
+An expected value SHALL be compared exactly, except where the request asks the agent to write words of its own: such an expectation SHALL be a pattern, and the set SHALL hold a pattern only for those.
+
+#### Scenario: A request that asks for a sentence
+- **WHEN** a request asks an agent to file a problem report in its own words
+- **THEN** the message is scored by pattern and the tool id exactly, so an agent that writes the complaint differently still passes
+
 ### Requirement: The model-free parts gate, the model run does not
 The parts of the evaluation that need no model SHALL run automatically in CI: that every request's expected tool exists, that its arguments validate against that tool's schema, and that replaying the expected calls produces the recorded key values. Running the set through an actual model SHALL be optional and advisory, never a release gate; when someone does run it, the agent, date, and pass rate are recorded.
 
