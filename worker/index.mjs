@@ -73,7 +73,7 @@ export default {
     // the current version, and every data file can be read from any origin, without credentials.
     const latest = /^\/data\/([a-z0-9-]+)\/latest\/(.+)$/.exec(url.pathname);
     if (latest) {
-      const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404.html', url), request)), 404));
+      const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404', url), request)), 404));
       // The file part goes into a header, so it is checked rather than passed through: a percent-encoded
       // climb (`..%2f`) is not a file this site has, and a redirect is not the place to find out.
       if (!DATA_FILE.test(latest[2])) return notFound();
@@ -92,7 +92,9 @@ export default {
         const to = moved?.[plant[1]] ?? null;
         if (ownPath(to)) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
       }
-      const notFound = await env.ASSETS.fetch(new Request(new URL('/404.html', url), request));
+      // The clean URL, not /404.html: with html_handling "auto-trailing-slash" the host redirects
+      // /404.html to /404, and wrapping that redirect's body as a 404 threw on some requests.
+      const notFound = await env.ASSETS.fetch(new Request(new URL('/404', url), request));
       return withHeaders(notFound, 404);
     }
     // RFC 9116 asks for plain text in UTF-8, whatever the host would infer.

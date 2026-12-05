@@ -4,17 +4,21 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
 import worker from '../../../worker/index.mjs';
 import { checkHeaders } from '../../lib/smoke.mjs';
 import { TYPES } from '../../lib/static-server.mjs';
 import { sharedSite } from '../../lib/shared-site.mjs';
 
 const out = await sharedSite();
+// Cloudflare's asset binding with html_handling: "auto-trailing-slash": a .html URL redirects to
+// its clean form, and the clean URL serves the file. The Worker relies on this — it fetches the 404
+// page at /404, not /404.html (which redirects) — so the stand-in has to model the redirect too.
 const ASSETS = {
   async fetch(r) {
     const path = new URL(typeof r === 'string' ? r : r.url).pathname;
-    const file = join(out, path.endsWith('/') ? `${path}index.html` : path);
+    if (path.endsWith('.html')) return new Response(null, { status: 308, headers: { location: path.slice(0, -'.html'.length) } });
+    const file = join(out, path.endsWith('/') ? `${path}index.html` : extname(path) ? path : existsSync(join(out, `${path}.html`)) ? `${path}.html` : `${path}/index.html`);
     if (!existsSync(file)) return new Response('nope', { status: 404 });
     return new Response(readFileSync(file), { headers: { 'content-type': TYPES[file.slice(file.lastIndexOf('.'))] ?? 'application/octet-stream', 'set-cookie': 'x=1' } });
   },
@@ -22,7 +26,7 @@ const ASSETS = {
 const get = (path, method = 'GET') => worker.fetch(new Request(`https://gridprims.com${path}`, { method }), { ASSETS });
 
 test('every route template carries the required policy and no cookie', async () => {
-  for (const path of ['/', '/limits/', '/changelog/', '/tools/calc/energy-units/convert/', '/404.html', '/site/styles/site.css', '/core/contract/run.mjs', '/command-index.json']) {
+  for (const path of ['/', '/limits/', '/changelog/', '/tools/calc/energy-units/convert/', '/404', '/site/styles/site.css', '/core/contract/run.mjs', '/command-index.json']) {
     const res = await get(path);
     assert.equal(res.status, 200, path);
     assert.deepEqual(checkHeaders(res), [], path);
