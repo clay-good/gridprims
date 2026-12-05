@@ -1,11 +1,13 @@
 // The deployable file-count gate (platform/data-snapshots, "Version cadence and
-// file budget"): at most 80,000 files in the deploy root, 20% under the host's
-// 100,000-file limit.
+// file budget"): at most 20,000 files in the deploy root, the host's static-asset
+// limit per Worker version on the Workers Free plan. This fails the build before a
+// deploy the host would reject at upload (its assets-upload-session caps the count).
+// The Paid plan raises the limit to 100,000; raise this to match if the plan changes.
 
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-export const FILE_LIMIT = 80_000;
+export const FILE_LIMIT = 20_000;
 
 /** @param {string} dir */
 function count(dir) {

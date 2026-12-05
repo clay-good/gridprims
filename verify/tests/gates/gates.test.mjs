@@ -102,7 +102,7 @@ test('file-count gate: fails on a fixture build over the limit', () => {
   const root = fixtureRepo(files);
   assert.deepEqual(checkFileCount(join(root, 'dist'), { limit: 12 }), []);
   assert.match(checkFileCount(join(root, 'dist'), { limit: 11 })[0], /12 deployable files, over the limit of 11/);
-  assert.equal(FILE_LIMIT, 80_000);
+  assert.equal(FILE_LIMIT, 20_000);
 });
 
 test('manifests gate: fails on an unregistered tool folder and on a drifted example', async () => {

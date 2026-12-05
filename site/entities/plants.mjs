@@ -77,6 +77,10 @@ export function plantPages(dataDir) {
       units: unitsByPlant.get(p.plant_id) ?? [], months: monthsByPlant.get(p.plant_id) ?? [],
       netMwh: net, netYear: year, nameplateMw: nameplateMw || null,
     }) : null;
+    // Content minimum, first: a page needs something measured to show — annual net generation, eGRID
+    // emissions, or EPA's monitored emissions. A plant with only nameplate metadata is a stub, so it
+    // redirects to its state page (site/build.mjs MOVED_PLANTS) rather than carrying a page of its own.
+    if (net === null && e === null && measured === null) continue;
     const facts = [p.plant_name, p.utility_name, p.state, p.county, p.ba_code, operable.length ? 1 : null, net, e].filter((x) => x !== null && x !== undefined).length;
     if (facts < 4) continue;
     plants.push({
