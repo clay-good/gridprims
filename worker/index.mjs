@@ -24,6 +24,10 @@ async function withHeaders(res, status = res.status) {
   const out = new Response(res.body, { status, statusText: res.statusText, headers: res.headers });
   for (const [k, v] of Object.entries(await headers())) out.headers.set(k, v);
   out.headers.delete('set-cookie');
+  // Only our own 3xx carries a redirect target. The host can attach a Location to a response we then
+  // serve under a non-redirect status (as /404.html's redirect once did), so a page or error answer
+  // drops it rather than passing a stray one through.
+  if (out.status < 300 || out.status >= 400) out.headers.delete('location');
   return out;
 }
 
@@ -55,55 +59,73 @@ function openData(res) {
   return res;
 }
 
+/**
+ * Answer one request. fetch() wraps this so a thrown error still carries the site's headers.
+ * @param {Request} request
+ * @param {{ASSETS: {fetch: (r: Request | string) => Promise<Response>}}} env
+ */
+async function serve(request, env) {
+  const url = new URL(request.url);
+  if (url.pathname === '/api/reports') return withHeaders(await handleReport(request, env));
+  if (url.pathname.startsWith('/api/')) {
+    return withHeaders(new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'content-type': 'application/json' } }));
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return withHeaders(new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } }));
+  }
+  // The static data API (add-public-grid-data: data library): /data/<id>/latest/<file> redirects to
+  // the current version, and every data file can be read from any origin, without credentials.
+  const latest = /^\/data\/([a-z0-9-]+)\/latest\/(.+)$/.exec(url.pathname);
+  if (latest) {
+    const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404', url), request)), 404));
+    // The file part goes into a header, so it is checked rather than passed through: a percent-encoded
+    // climb (`..%2f`) is not a file this site has, and a redirect is not the place to find out.
+    if (!DATA_FILE.test(latest[2])) return notFound();
+    const cur = await assetJson(env, url, request, `/data/${latest[1]}/current.json`);
+    if (!/^[0-9]{4}-[0-9]{2}$/.test(cur?.version ?? '')) return notFound();
+    return openData(await withHeaders(new Response(null, { status: 302, headers: { location: `/data/${latest[1]}/${cur.version}/${latest[2]}`, 'cache-control': 'public, max-age=300' } })));
+  }
+  const res = await env.ASSETS.fetch(request);
+  // The data library, the queue summaries, and the project lists are public tables: readable from any origin, without credentials.
+  if ((url.pathname.startsWith('/data/') || /^\/(queue|projects)\/[a-z]{2}\.json$/.test(url.pathname)) && res.ok && !url.pathname.endsWith('/')) return openData(await withHeaders(res));
+  if (res.status === 404) {
+    // A plant page that fell below the content minimum redirects to its state page (site/build.mjs MOVED_PLANTS).
+    const plant = /^\/plants\/(\d+)\/?$/.exec(url.pathname);
+    if (plant) {
+      const moved = await assetJson(env, url, request, '/moved-plants.json');
+      const to = moved?.[plant[1]] ?? null;
+      if (ownPath(to)) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
+    }
+    // The clean URL, not /404.html: with html_handling "auto-trailing-slash" the host redirects
+    // /404.html to /404, and wrapping that redirect's body as a 404 threw on some requests.
+    const notFound = await env.ASSETS.fetch(new Request(new URL('/404', url), request));
+    return withHeaders(notFound, 404);
+  }
+  // RFC 9116 asks for plain text in UTF-8, whatever the host would infer.
+  if (url.pathname === '/.well-known/security.txt') {
+    const out = await withHeaders(res);
+    out.headers.set('content-type', 'text/plain; charset=utf-8');
+    return out;
+  }
+  return withHeaders(res);
+}
+
 export default {
   /**
    * @param {Request} request
    * @param {{ASSETS: {fetch: (r: Request | string) => Promise<Response>}}} env
    */
   async fetch(request, env) {
-    const url = new URL(request.url);
-    if (url.pathname === '/api/reports') return withHeaders(await handleReport(request, env));
-    if (url.pathname.startsWith('/api/')) {
-      return withHeaders(new Response(JSON.stringify({ error: 'Not found' }), { status: 404, headers: { 'content-type': 'application/json' } }));
+    try {
+      return await serve(request, env);
+    } catch (e) {
+      // The invariant the rest of the file keeps: an answer that carries the site's headers, never a
+      // naked 500 the host logs as a thrown exception. A throw here is a pathological request or a host
+      // response we could not re-wrap; it is rare, logged where observability keeps it, and answered
+      // with a retryable 503 that still carries the headers.
+      console.error('worker fetch threw', e);
+      return new Response('Service temporarily unavailable.', { status: 503, headers: { ...(await headers()), 'content-type': 'text/plain; charset=utf-8', 'retry-after': '60' } });
     }
-    if (request.method !== 'GET' && request.method !== 'HEAD') {
-      return withHeaders(new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } }));
-    }
-    // The static data API (add-public-grid-data: data library): /data/<id>/latest/<file> redirects to
-    // the current version, and every data file can be read from any origin, without credentials.
-    const latest = /^\/data\/([a-z0-9-]+)\/latest\/(.+)$/.exec(url.pathname);
-    if (latest) {
-      const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404', url), request)), 404));
-      // The file part goes into a header, so it is checked rather than passed through: a percent-encoded
-      // climb (`..%2f`) is not a file this site has, and a redirect is not the place to find out.
-      if (!DATA_FILE.test(latest[2])) return notFound();
-      const cur = await assetJson(env, url, request, `/data/${latest[1]}/current.json`);
-      if (!/^[0-9]{4}-[0-9]{2}$/.test(cur?.version ?? '')) return notFound();
-      return openData(await withHeaders(new Response(null, { status: 302, headers: { location: `/data/${latest[1]}/${cur.version}/${latest[2]}`, 'cache-control': 'public, max-age=300' } })));
-    }
-    const res = await env.ASSETS.fetch(request);
-    // The data library, the queue summaries, and the project lists are public tables: readable from any origin, without credentials.
-    if ((url.pathname.startsWith('/data/') || /^\/(queue|projects)\/[a-z]{2}\.json$/.test(url.pathname)) && res.ok && !url.pathname.endsWith('/')) return openData(await withHeaders(res));
-    if (res.status === 404) {
-      // A plant page that fell below the content minimum redirects to its state page (site/build.mjs MOVED_PLANTS).
-      const plant = /^\/plants\/(\d+)\/?$/.exec(url.pathname);
-      if (plant) {
-        const moved = await assetJson(env, url, request, '/moved-plants.json');
-        const to = moved?.[plant[1]] ?? null;
-        if (ownPath(to)) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
-      }
-      // The clean URL, not /404.html: with html_handling "auto-trailing-slash" the host redirects
-      // /404.html to /404, and wrapping that redirect's body as a 404 threw on some requests.
-      const notFound = await env.ASSETS.fetch(new Request(new URL('/404', url), request));
-      return withHeaders(notFound, 404);
-    }
-    // RFC 9116 asks for plain text in UTF-8, whatever the host would infer.
-    if (url.pathname === '/.well-known/security.txt') {
-      const out = await withHeaders(res);
-      out.headers.set('content-type', 'text/plain; charset=utf-8');
-      return out;
-    }
-    return withHeaders(res);
   },
 
   /** The nightly schedule: report retention and the watchdog. Neither depends on the other. */

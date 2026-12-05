@@ -98,3 +98,28 @@ test('a latest redirect points at the current version, and only at a file this s
   assert.equal((await get('/data/eia-861/latest/sales/./TX.bin')).headers.get('location'), `/data/eia-861/${version}/sales/TX.bin`);
   assert.equal((await get('/data/eia-861/latest/sales/../sales/TX.bin')).headers.get('location'), `/data/eia-861/${version}/sales/TX.bin`);
 });
+
+test('a handler that throws still answers with the site headers and no naked 500', async () => {
+  const quiet = console.error;
+  console.error = () => {};
+  try {
+    const env = { ASSETS: { fetch() { throw new Error('the asset binding is down'); } } };
+    const res = await worker.fetch(new Request('https://gridprims.com/anything'), env);
+    assert.equal(res.status, 503);
+    assert.equal(res.headers.get('set-cookie'), null);
+    assert.equal(res.headers.get('location'), null);
+    assert.deepEqual(checkHeaders(res), []);
+  } finally {
+    console.error = quiet;
+  }
+});
+
+test('a stray Location on a non-redirect asset is dropped; our own redirect keeps it', async () => {
+  const leaky = () => new Response('<!doctype html>', { status: 200, headers: { location: '/elsewhere', 'content-type': 'text/html' } });
+  const res = await worker.fetch(new Request('https://gridprims.com/leaky/'), { ASSETS: assets({ '/leaky/': leaky }) });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('location'), null);
+  const redirect = await worker.fetch(new Request('https://gridprims.com/data/eia-861/latest/sales/TX.bin'), { ASSETS: assets() });
+  assert.equal(redirect.status, 302);
+  assert.ok(redirect.headers.get('location'));
+});
