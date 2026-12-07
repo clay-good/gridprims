@@ -1,7 +1,8 @@
 // The workbench's added-load panel (add-electrification-tools: added-load):
 // a shape file, an hour-by-hour schedule, or the published typical pattern
-// for electric space heating in a state, added to the loaded file, with
-// the receipt of how it was aligned and the combined load's peaks, bill, and
+// for electric space heating in a state, for a home or for one of ComStock's
+// commercial building types, added to the loaded file, with the receipt of
+// how it was aligned and the combined load's peaks, bill, and
 // headroom beside the file's own.
 
 import { html } from '../lib/html.mjs';
@@ -11,11 +12,12 @@ const n1 = (x) => x.toLocaleString('en-US', { minimumFractionDigits: 1, maximumF
 const money = (x) => `$${x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 /**
- * The panel's form. The state names come from the caller, because this module also runs in the browser and
- * the entity tables do not ship there.
+ * The panel's form. The state and building-type names come from the caller, because this module also runs in
+ * the browser and the entity tables do not ship there.
  * @param {{t: Function}} i18n @param {Set<string>} [reviewed] @param {Record<string, string>} [states]
+ * @param {Record<string, string>} [buildings] ComStock's building types, by the code the shape file uses
  */
-export function addedPanel({ t }, reviewed = new Set(), states = {}) {
+export function addedPanel({ t }, reviewed = new Set(), states = {}, buildings = {}) {
   return html`<section class="panel picker" data-added aria-labelledby="added-title">
   <h2 id="added-title">${t('added.title')} ${reviewChip('electrify.added-load', reviewed, { t })}</h2>
   <p>${t('added.intro')}</p>
@@ -28,6 +30,7 @@ export function addedPanel({ t }, reviewed = new Set(), states = {}) {
     </div>
     <div class="picker-row" data-added-typical hidden>
       <div class="field"><label for="added-state">${t('added.state')}</label><select id="added-state" name="state"><option value="">${t('added.stateHeader')}</option>${Object.entries(states).map(([code, name]) => html`<option value="${code}">${name}</option>`)}</select></div>
+      <div class="field"><label for="added-building">${t('added.building')}</label><select id="added-building" name="building"><option value="home">${t('added.buildingHome')}</option><option value="stock">${t('added.buildingStock')}</option>${Object.entries(buildings).map(([code, name]) => html`<option value="${code}">${name}</option>`)}</select><p class="unit-hint">${t('added.buildingHint')}</p></div>
       <div class="field"><label for="added-annual">${t('added.annual')}</label><input id="added-annual" name="annual" type="number" min="1" step="1" inputmode="numeric"><p class="unit-hint">${t('added.annualHint')}</p></div>
     </div>
     <div class="field wide" data-added-schedule hidden><label for="added-schedule">${t('added.schedule')}</label><textarea id="added-schedule" name="schedule" class="mono" rows="3"></textarea><p class="unit-hint">${t('added.scheduleHint')}</p></div>

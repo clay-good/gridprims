@@ -1,10 +1,11 @@
 // The added-load panel: a shape file, a schedule, or the published typical
-// pattern for a state's electric space heating, on the loaded file, with the
-// combined load priced on the bill panel's rate and checked against the
+// pattern for a state's electric space heating, for a home or for a commercial
+// building type, on the loaded file, with the combined load priced on the
+// bill panel's rate and checked against the
 // headroom panel's inputs when those have run. The shape file stays on this device.
 
 import { alignSchedule, alignShape, combined, readSchedule, readShape } from '../../core/lib/added-load.mjs';
-import { heatSchedule } from '../../core/lib/typical-shape.mjs';
+import { HOME_STOCK, buildingStock, heatSchedule } from '../../core/lib/typical-shape.mjs';
 import { fifteenMinute, headroomReport, maxDemand, sufficiency } from '../../core/lib/service-headroom.mjs';
 import { intervalBills } from '../../core/lib/interval-bill.mjs';
 import { renderAdded } from '../ui/workbench-added.mjs';
@@ -22,9 +23,11 @@ export function setupAdded({ i18n, view, priced, headroom, emissions }) {
     panel.querySelector('[data-added-typical]').hidden = kind !== 'typical';
   });
 
-  // The state's typical electric space heating, fetched once per state; only that state's file is asked for.
+  // The state's typical electric space heating, fetched once per state; only that state's file is asked for, and
+  // the commercial patterns are a separate file, so a household never fetches them.
   const shapes = new Map();
-  const stateShape = (st) => shapes.get(st) ?? shapes.set(st, fetch(`/load-shapes/${st}.json`).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))).get(st);
+  const get = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))));
+  const stateShape = (key, path) => shapes.get(key) ?? shapes.set(key, get(path)).get(key);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -37,16 +40,23 @@ export function setupAdded({ i18n, view, priced, headroom, emissions }) {
       aligned = alignSchedule(v.series, sched, v.zone);
     } else if (form.kind.value === 'typical') {
       const st = form.state.value;
+      const building = form.building.value;
       const annual = Number(form.annual.value);
       if (!st || !(annual > 0)) return show({ status: 'refused', reason: i18n.t('added.noState') });
+      const home = building === 'home';
+      const key = home ? st : `${st}-commercial`;
       let published;
       try {
-        published = await stateShape(st);
+        published = await stateShape(key, `/load-shapes/${key}.json`);
       } catch {
-        shapes.delete(st);
+        shapes.delete(key);
         return show({ status: 'refused', reason: i18n.t('added.noTypical') });
       }
-      const sched = heatSchedule(published.electricHeat, annual, form.state.selectedOptions[0].textContent);
+      // A state publishes no aggregate for a building type it has too few of; that type is absent from its file.
+      const picked = home ? published : (building === 'stock' ? published.stock : published.types[building]);
+      if (!picked) return show({ status: 'refused', reason: i18n.t('added.noBuilding') });
+      const stock = home ? HOME_STOCK : buildingStock(building === 'stock' ? 'commercial' : picked.name.toLowerCase());
+      const sched = heatSchedule(picked.electricHeat, annual, form.state.selectedOptions[0].textContent, stock);
       if (sched.status !== 'ok') return show(sched);
       aligned = alignSchedule(v.series, sched, v.zone);
     } else {

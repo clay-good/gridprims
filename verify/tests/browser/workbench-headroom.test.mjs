@@ -3,7 +3,8 @@
 // four-month 15-minute file qualifies for the 30-day period with every step
 // shown, and a site with solar gets no 30-day figure. It also adds a load by
 // schedule and from the published typical pattern for a state's electric space
-// heating (1.4), which is fetched for that state alone.
+// heating (1.4), for a home and for a ComStock building type (1.5), each
+// fetched for that state alone.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -93,9 +94,24 @@ for (const kind of ['chrome', 'firefox']) {
       const summer = await browser.evaluate("[...document.querySelectorAll('[data-added-month]')].map((tr) => Number(tr.querySelectorAll('td')[2].textContent.replace(/,/g, '')))");
       assert.ok(summer.every((kwh) => kwh > 0), `${summer}`);
       assert.ok(summer.reduce((a, b) => a + b, 0) < 120, `June to September should hold under 1% of the year: ${summer}`);
-      // Asking for the pattern without a state or the kWh is refused, not guessed at.
-      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.state.value = ''; f.requestSubmit(); })()");
+      // The same for a business: a ComStock building type, whose pattern comes from the state's separate
+      // commercial file. A Minnesota primary school puts about 2% of its year's heating into June to September,
+      // twice what the homes do, and September is the largest of the four because the building reopens in it.
+      // The receipt names the school stock rather than letting it read as one building's.
+      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.building.value = 'primaryschool'; f.annual.value = '40000'; f.requestSubmit(); })()");
       await waitFor(browser, "document.querySelector('[data-added]').dataset.ran === '3'");
+      const comSteps = await browser.evaluate("document.querySelector('[data-added-steps]').textContent");
+      assert.match(comSteps, /from the primary school stock of NLR's End-Use Load Profiles \(ComStock AMY2018\)/);
+      assert.match(comSteps, /40,000 kWh a year/);
+      assert.match(comSteps, /not one building's/);
+      const school = await browser.evaluate("[...document.querySelectorAll('[data-added-month]')].map((tr) => Number(tr.querySelectorAll('td')[2].textContent.replace(/,/g, '')))");
+      const schoolSummer = school.reduce((a, b) => a + b, 0);
+      assert.ok(schoolSummer > 400 && schoolSummer < 1_200, `a school's June to September should hold a few percent of the year: ${school}`);
+      assert.equal(Math.max(...school), school[3], `September should be the largest of the four: ${school}`);
+
+      // Asking for the pattern without a state or the kWh is refused, not guessed at.
+      await browser.evaluate("(() => { const f = document.querySelector('[data-added-form]'); f.building.value = 'home'; f.state.value = ''; f.requestSubmit(); })()");
+      await waitFor(browser, "document.querySelector('[data-added]').dataset.ran === '4'");
       assert.match(await browser.evaluate("document.querySelector('[data-added-result]').textContent"), /Choose a state and the kWh a year first\./);
     } finally {
       await browser.close();

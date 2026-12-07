@@ -1,6 +1,6 @@
-# The typical household shape, and what it is not
+# The typical load shapes, and what they are not
 
-Used by `core/lib/typical-shape.mjs`, which spreads a bill's total kWh over its hours when a household has no meter file. The shapes are in `data/curated/load-shapes/residential-sfd-by-state.json`, derived by `verify/tools/state-load-shapes.py`.
+Used by `core/lib/typical-shape.mjs`, which spreads a bill's total kWh over its hours when a household has no meter file, and gives the added-load panel a typical heat pump to add. The household shapes are in `data/curated/load-shapes/residential-sfd-by-state.json`, derived by `verify/tools/state-load-shapes.py`; the commercial heating patterns are in `data/curated/load-shapes/commercial-by-state.json`, derived by `verify/tools/state-commercial-shapes.py` and described at the end of this page.
 
 **What it gives you:** a time-of-use estimate from a paper bill. The bill check uses it when a time-of-use bill prints only the month's total: the tariff picker hands the tool the state's pattern, how the household heats, and the rate's own weekday and weekend schedules, and every such answer says in its receipt and its sentence that the split was estimated. A rate with a 4 p.m. to 9 p.m. peak cannot be priced from a monthly total alone, so the total is spread by a published pattern for single-family homes in your state and the answer is labeled an estimate, never your own usage.
 
@@ -39,3 +39,26 @@ Taking the heating out is not cosmetic. In Minnesota's January weekday, electric
 `verify/tests/core/tou-estimate.test.mjs`: every state and both whole-home variants sum to 1.0 in each month of 2018 within 0.0001 on the real calendar; in Minnesota, Colorado and New York more than half the year’s electric space heating falls in the four coldest months; Minnesota's heating share is more than three times Florida's; the overnight and evening shares move in the directions above; and the estimate's error on three ResStock homes with hourly data stays what `verify/reference/tou-estimate-errors.json` records (Colorado +4.2%).
 
 That measured spread is not kept to the methods page. `data/curated/tou-estimate-error.mjs` holds it, `verify/tests/core/tou-from-totals.test.mjs` keeps it equal to the reference file, and the bill check prints it in the receipt of every answer it estimated: between -4.9% and +4.2% of the exact bill on those three homes, which is what it was there and not a bound on yours.
+
+## The commercial buildings
+
+A business on the workbench can add the same typical heat pump a household can, from the commercial half of the same program: ComStock AMY2018 release 3 (2025), `timeseries_aggregates/by_state`, upgrade 0, CC BY 4.0, all 15 commercial building types a state publishes. The hours, the averaging and the normalizing are the household steps exactly, on the same 2018 calendar, with one difference: space heat here is `out.electricity.heating` alone, because ComStock publishes no heat-pump backup column, and the fans and pumps that distribute heat stay in, as they do in a building heated by gas.
+
+What ships is the heating, at two grains:
+
+| Series | What it is | Who it is for |
+|---|---|---|
+| `stock.electricHeat` | The state's whole commercial stock's electric space heating: each month's share of the year, and the pattern within the month. | A business whose kind is not on the list. |
+| `types[<type>].electricHeat` | The same for one building type, with the share of the state's commercial floor area that type represents. | A business that matches one of the 15 types. |
+
+Keeping the types apart is not tidiness. In Minnesota, electric space heating is 30.1% of a primary school's electricity and 2.8% of a strip mall's, so a single commercial pattern would describe neither. The stock as a whole is 15.2% heating, and warehouses alone are 20.7% of its floor area. The timing differs as much as the level: on a June-to-September meter file, a Minnesota primary school takes about 2% of its year's heating, twice what the homes take, and September is the largest of the four months because the building reopens in it.
+
+How much a stock heats at all runs from Alaska's 32.1% of its commercial electricity down to Hawaii's 0.14%. Hawaii is the one stock with too little electric heat to have a season: 10.1% of its tiny annual total falls in January against 7.7% in July, where every other state puts more than 45% of the year into December, January and February.
+
+A state publishes no aggregate for a type it has too few buildings of: Delaware, Rhode Island and Vermont have no hospital file, and that type is simply absent from their shapes. The panel still lists every type and refuses by name when the state does not publish it, rather than quietly substituting another building's pattern. A type with no electric space heating at all, as Minnesota's hospitals have none, is refused the same way.
+
+The build serves these as their own file a state, `/load-shapes/<ST>-commercial.json`, so a household asking for a home's pattern never fetches them. Nothing estimates a commercial bill from its monthly totals, so the whole-building patterns stay in the archive rather than on the wire; the household series are the ones a bill is spread by.
+
+**What is not here.** No level, no county, and no one building. These are stock aggregates: averaged over every building of that type in the state, and therefore smoother than any single building's load. Scaling one up would need the individual-building files.
+
+`verify/tests/core/commercial-shape.test.mjs` holds the credit (release, publisher, license, citation, the day it was read, and every file pinned by URL, byte count and SHA-256), the normalizing (each year's month shares sum to 1, each month's hours sum to 1 over its own weekdays and weekend days), that the heating is winter load in every state that really heats (Hawaii named as the exception, Alaska as the extreme), that one state's type names stand for all, and that a type with no electric heat is refused by name. `verify/tests/browser/workbench-headroom.test.mjs` runs a Minnesota primary school through the panel and checks the receipt names the school stock, not one building's, and that September leads its summer months.

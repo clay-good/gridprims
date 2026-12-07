@@ -118,6 +118,7 @@ import redirects from '../data/curated/redirects.mjs';
 import { readdirSync, existsSync } from 'node:fs';
 import strings from './strings/en-US.mjs';
 import LOAD_SHAPES from '../data/curated/load-shapes/residential-sfd-by-state.json' with { type: 'json' };
+import COMMERCIAL_SHAPES from '../data/curated/load-shapes/commercial-by-state.json' with { type: 'json' };
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -440,6 +441,12 @@ export async function build(opts = {}) {
   mkdirSync(join(outDir, 'load-shapes'), { recursive: true });
   for (const [st, s] of Object.entries(LOAD_SHAPES.states)) {
     writeFileSync(join(outDir, `load-shapes/${st}.json`), JSON.stringify({ state: st, source: LOAD_SHAPES.source, all: s.all, noElectricHeat: s.noElectricHeat, electricHeat: s.electricHeat, electricHeatShare: s.electricHeatShare }));
+  }
+  // The commercial heating patterns sit in their own file a state (add-electrification-tools 1.5), fetched only
+  // when someone adds heating to a business, so a household never pays for them. Only the heating is served:
+  // nothing here estimates a commercial bill from its totals, so the whole-building patterns stay in the archive.
+  for (const [st, s] of Object.entries(COMMERCIAL_SHAPES.states)) {
+    writeFileSync(join(outDir, `load-shapes/${st}-commercial.json`), JSON.stringify({ state: st, source: COMMERCIAL_SHAPES.source, stock: { electricHeat: s.stock.electricHeat, electricHeatShare: s.stock.electricHeatShare }, types: s.types }));
   }
 
   // The on-device lookup: a prefix table, one shard per state, and which utilities have pages.

@@ -37,7 +37,17 @@ import { headroomPanel } from '../ui/workbench-headroom.mjs';
 import { evPanel } from '../ui/workbench-ev.mjs';
 import { addedPanel } from '../ui/workbench-added.mjs';
 import { STATE_NAMES } from '../entities/regions.mjs';
+import COMMERCIAL_SHAPES from '../../data/curated/load-shapes/commercial-by-state.json' with { type: 'json' };
 import { carbonPanel } from '../ui/workbench-carbon.mjs';
+
+// ComStock's building types, for the added-load panel's "whose pattern" choice. Every state carries the same
+// names for the types it publishes, so one state's names stand for all; a type a state does not publish is
+// absent from its own file and refused there, not hidden from the list.
+const BUILDING_TYPES = Object.fromEntries(
+  Object.values(COMMERCIAL_SHAPES.states)
+    .flatMap((s) => Object.entries(s.types).map(([code, t]) => [code, t.name]))
+    .sort((a, b) => a[1].localeCompare(b[1])),
+);
 
 /** Sections a tool's page adds below its inputs, with the script that runs them. */
 const EXTRAS = { 'calc.line-rating.ampacity': [ratingTablePanel, '/site/pages/line-rating-table.js'], 'lines.attachment-height.find': [poleListPanel, '/site/pages/pole-list.js'], 'interconnect.fast-track.screens': [(i18n) => html`${preApplicationPanel(i18n)}${comparePanel(i18n)}${misquotesPanel(i18n)}${hcLink(i18n)}`, null], 'interconnect.minimum-load.screen': [(i18n) => hcLink(i18n), null], 'interconnect.inverter.size': [({ t }) => html`<p data-settings-link><a href="/interconnect/inverter-settings/">${t('inv.link')}</a></p>`, null] };
@@ -321,7 +331,7 @@ export function filesPage({ i18n, reviewed = new Set() }) {
   <details class="panel more-tools" data-more-electrify><summary>${t('files.more')}</summary>
   ${headroomPanel(i18n, reviewed)}
   ${evPanel(i18n, reviewed)}
-  ${addedPanel(i18n, reviewed, STATE_NAMES)}
+  ${addedPanel(i18n, reviewed, STATE_NAMES, BUILDING_TYPES)}
   </details>
   ${carbonPanel(i18n, reviewed)}
   <section class="panel" data-receipt></section>

@@ -118,7 +118,7 @@ test('a typical heat pump for a state: the year\'s kWh lands month by month as t
 test('the typical pattern refuses rather than guessing: no kWh, and a state with no published heating', () => {
   assert.equal(heatSchedule(SHAPES.states.MN.electricHeat, 0).status, 'refused');
   assert.match(heatSchedule(SHAPES.states.MN.electricHeat, Number.NaN).reason, /kWh the new electric heating would use/);
-  assert.match(heatSchedule({ monthShare: null, hours: [] }, 500, 'Guam').reason, /No typical electric heating pattern is published for Guam/);
+  assert.match(heatSchedule({ monthShare: null, hours: [] }, 500, 'Guam').reason, /No typical electric heating pattern is published for homes in Guam/);
   // A month the stock never heats in adds nothing, instead of spreading the year's kWh into it.
   const quiet = heatSchedule({ monthShare: Array(12).fill(1 / 12), hours: Array.from({ length: 12 }, (_, m) => (m === 6 ? null : SHAPES.states.MN.electricHeat.hours[m])) }, 1200);
   assert.equal(sum(quiet.byMonth[6]), 0);

@@ -3,7 +3,8 @@
 // into each time-of-use period of the rate's own weekday and weekend schedules. The result is labeled as an
 // estimate from a typical home's pattern; a bill that prints kWh by period, or a meter file, prices exactly.
 // The same published shapes give the added-load panel a typical electric space-heating pattern for a state
-// (add-electrification-tools: added-load), so a household with no shape file can still add a heat pump.
+// (add-electrification-tools: added-load), so a household with no shape file can still add a heat pump; the
+// commercial shapes do the same for a business, by ComStock building type (add-electrification-tools 1.5).
 
 export const ESTIMATE_LABEL = 'Estimate from a typical home\'s hourly pattern in your state';
 const DAY = 86_400_000;
@@ -22,20 +23,31 @@ export function shapeFor(state, heat = 'unknown') {
 }
 
 /**
+ * Which published stock a heating pattern came from, for the receipt. The homes come from ResStock, the
+ * commercial buildings from ComStock (add-electrification-tools 1.5); both are stock aggregates, so the
+ * receipt says whose pattern it is rather than letting it read as one building's.
+ */
+export const HOME_STOCK = { subject: 'homes', of: "the single-family stock of NLR's End-Use Load Profiles (ResStock AMY2018)", one: "one home's" };
+
+/** The same for one of ComStock's building types, or for a state's commercial stock as a whole. */
+export const buildingStock = (name) => ({ subject: `${name} buildings`, of: `the ${name} stock of NLR's End-Use Load Profiles (ComStock AMY2018)`, one: "one building's" });
+
+/**
  * A typical electric space-heating load for a state as a schedule of kW by hour of day for each month
  * (add-electrification-tools: added-load), scaled to the annual kWh the user enters: what a heat pump or an
  * electric furnace adds, hour by hour, when they have no shape file of their own. The schedule is the shape of
- * the state's single-family stock's space heating, not of one home, and it has no weekday and weekend split,
+ * a published stock's space heating, not of one building, and it has no weekday and weekend split,
  * because the aligner it feeds applies one set of hours to every day; weekday and weekend hours are averaged by
  * their day counts in 2018, the shape's year.
  * @param {{monthShare: number[] | null, hours: Array<number[][] | null>}} heat one state's electricHeat
  * @param {number} annualKwh the year's added kWh
  * @param {string} [place] the state, named in the receipt
+ * @param {{subject: string, of: string, one: string}} [stock] which published stock the pattern is, named in the receipt
  * @returns {{status: 'ok', byMonth: number[][], steps: string[]} | {status: 'refused', reason: string}}
  */
-export function heatSchedule(heat, annualKwh, place = 'your state') {
+export function heatSchedule(heat, annualKwh, place = 'your state', stock = HOME_STOCK) {
   if (!(Number.isFinite(annualKwh) && annualKwh > 0)) return { status: 'refused', reason: 'Enter the kWh the new electric heating would use in a year.' };
-  if (!heat?.monthShare) return { status: 'refused', reason: `No typical electric heating pattern is published for ${place}.` };
+  if (!heat?.monthShare) return { status: 'refused', reason: `No typical electric heating pattern is published for ${stock.subject} in ${place}.` };
   const byMonth = heat.monthShare.map((share, m) => {
     const hours = heat.hours[m];
     if (!hours) return Array(24).fill(0);
@@ -49,8 +61,8 @@ export function heatSchedule(heat, annualKwh, place = 'your state') {
     status: 'ok',
     byMonth,
     steps: [
-      `A typical pattern for electric space heating in ${place}, from the single-family stock of NLR's End-Use Load Profiles (ResStock AMY2018), scaled to ${annualKwh.toLocaleString('en-US')} kWh a year.`,
-      'Each month holds the share of that year\'s heating the stock has, with weekday and weekend hours averaged by their day counts; this is the stock\'s pattern, not one home\'s.',
+      `A typical pattern for electric space heating in ${place}, from ${stock.of}, scaled to ${annualKwh.toLocaleString('en-US')} kWh a year.`,
+      `Each month holds the share of that year's heating the stock has, with weekday and weekend hours averaged by their day counts; this is the stock's pattern, not ${stock.one}.`,
     ],
   };
 }
