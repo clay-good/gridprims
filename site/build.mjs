@@ -113,6 +113,7 @@ import { tableRows } from '../verify/lib/walk.mjs';
 import changelog from '../data/curated/changelog.mjs';
 import { THEME_SCRIPT } from './templates/layout.mjs';
 import { walk } from '../verify/lib/walk.mjs';
+import { FILE_LIMIT } from '../verify/gates/file-count.mjs';
 import { redirectsFile } from './lib/redirects.mjs';
 import redirects from '../data/curated/redirects.mjs';
 import { readdirSync, existsSync } from 'node:fs';
@@ -641,5 +642,9 @@ export async function build(opts = {}) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const r = await build({ outDir: process.argv[2] });
-  console.log(`built ${r.pages.length} pages, ${r.files} files in ${r.outDir}`);
+  // Say what is left under the host's per-version asset limit. The gate fails a build that passes it, but the
+  // count only ever rises with the data (a new eGRID vintage brings new plant pages), so a scheduled refresh
+  // should be able to read its own headroom off the log before the day it runs out.
+  const left = FILE_LIMIT - r.files;
+  console.log(`built ${r.pages.length.toLocaleString('en-US')} pages, ${r.files.toLocaleString('en-US')} files in ${r.outDir} (${left.toLocaleString('en-US')} under the host's limit of ${FILE_LIMIT.toLocaleString('en-US')})`);
 }
