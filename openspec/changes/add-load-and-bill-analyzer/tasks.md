@@ -40,7 +40,7 @@
 - [x] 6.2 Implement assumption controls and excluded-effects list; verify the upper-bound label appears with every savings figure
 - [x] 6.3 Implement PVWatts export intake with typical-year alignment and net load; verify the evening-peak scenario and a leap-year, DST alignment fixture
 - [x] 6.4 Implement payback and REopt handoff; verify the no-cost scenario
-- [ ] 6.5 Run the demand-only REopt bound check on 5 redistributable profiles × 3 tariffs; verify every case is at least 98% of REopt's demand savings
+- [ ] 6.5 Run the demand-only REopt bound check on 5 redistributable profiles × 3 tariffs; verify every case is at least 98% of REopt's demand savings (left unpursued by the maintainer's decision of 2026-12-07, so this is not waiting on anything and needs no further recheck. The check needs REopt's own demand savings to bound ours against, and neither way of getting them is open here: the REopt API wants an NREL developer credential, which means an account, and running REopt.jl locally would mean Julia and a solver, which the zero-dependency rule forbids. Nothing ships unbounded as a result: core/lib/reopt-export.mjs is a file handoff rather than an API client, so the tool hands REopt a clean load file and never states a saving of REopt's)
 
 ## 7. Handoff and report
 
