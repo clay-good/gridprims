@@ -63,7 +63,13 @@ function field(inp, value, i18n) {
   const id = `in-${inp.name}`;
   const errId = `${id}-error`;
   if (inp.type === 'enum') {
-    return html`<div class="field"><label for="${id}">${inp.label}</label>
+    // A native select cannot wrap, so a choice wider than its field is simply
+    // cut off and the reader cannot tell what is selected. One column of
+    // `.inputs` is about 250 px at 1280 px and the field face runs about 8.5 px
+    // a character, so about 28 characters fit; the whole row holds about 62.
+    // A list with a longer choice than that takes the row.
+    const longest = Math.max(0, ...inp.options.map((o) => String(o.label).length));
+    return html`<div class="field${longest > 28 ? ' wide' : ''}"><label for="${id}">${inp.label}</label>
       <select id="${id}" name="${inp.name}" aria-describedby="${errId}">${inp.options.map((o) => html`<option value="${o.value}"${String(o.value) === String(value) ? raw(' selected') : ''}>${o.label}</option>`)}</select>
       <p class="error" id="${errId}" hidden></p></div>`;
   }
