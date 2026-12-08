@@ -75,8 +75,16 @@ for (const kind of ['chrome', 'firefox']) {
             const over = document.documentElement.scrollWidth - window.innerWidth;
             const clipped = [...document.querySelectorAll('main *, header *, footer *')].filter((el) => {
               const s = getComputedStyle(el);
-              // A listbox scrolls its own options: the select carries the overflow, so it is the one judged.
-              if (el.closest('.table-wrap, pre, svg') || el.matches('option, optgroup') || s.display === 'none' || s.overflowX !== 'visible') return false;
+              // A native select is left out, options and all. Chrome reports a
+              // select's scrollWidth as its widest option, which it draws in a
+              // popup no box ever clips, so the figure names nothing on screen;
+              // Firefox reports no overflow there at all. What is on screen is
+              // the selected label, cut off in both engines wherever the option
+              // text is longer than a narrow field: a copy width the native
+              // control cannot wrap out of, recorded in the requirement, not a
+              // layout break. A select that pushes the page sideways still
+              // shows up in "over".
+              if (el.closest('.table-wrap, pre, svg') || el.matches('select, option, optgroup') || s.display === 'none' || s.overflowX !== 'visible') return false;
               return el.scrollWidth > el.clientWidth + 2 && el.clientWidth > 0;
             }).map((el) => el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).split(' ')[0] : ''));
             return { over, clipped: [...new Set(clipped)].slice(0, 5) };

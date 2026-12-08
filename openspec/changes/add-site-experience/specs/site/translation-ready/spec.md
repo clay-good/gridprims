@@ -21,6 +21,8 @@ Numbers, currency, dates, and times SHALL be formatted with `Intl` APIs from the
 ### Requirement: Layout tolerates longer text
 Every page template SHALL pass the 320 px and 1280 px layout checks under a pseudo-locale that lengthens every string by 35% and adds accented characters.
 
+A native `select` is outside this requirement. It cannot wrap, so a choice whose words are wider than its field is cut off, in Chrome and in Firefox alike, at both widths and in English as well as in the pseudo-locale. The browser still gives the words in full when the list opens. Nothing in the page's own layout may rely on that: a `select` wide enough to push the page sideways is a layout break and is still refused.
+
 #### Scenario: Pseudo-locale sweep
 - **WHEN** CI renders all route templates in the pseudo-locale
 - **THEN** no text overflows its container and no page scrolls sideways

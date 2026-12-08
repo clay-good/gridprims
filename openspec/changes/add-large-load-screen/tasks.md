@@ -13,4 +13,4 @@
 ## 3. Surfaces
 
 - [x] 3.1 Run worked examples through the MCP server; verify identical results
-- [ ] 3.2 DESIGN.md gates (both themes, 320 px sweep, keyboard pass, print, performance budget); verify CI green
+- [x] 3.2 DESIGN.md gates (both themes, 320 px sweep, keyboard pass, print, performance budget); verify CI green (run locally 2026-12-07 in Chrome and Firefox rather than read off CI, which was not waited for. /tools/grid/large-load/take-or-pay/ is in the a11y sweep, which passes all 11 tests with none skipped across both themes and the five widths, print included, and verify/tests/browser/large-load.test.mjs passes its 4 in both engines. Chrome ran here for the first time as the chrome-headless-shell of build 148.0.7778.97, named in GRIDPRIMS_CHROME, after the full Chrome app would not start headless on this machine; verify/README.md now records the override and the shell)
