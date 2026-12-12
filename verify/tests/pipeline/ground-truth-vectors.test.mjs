@@ -112,9 +112,11 @@ test('the coverage table names every charge type with no coverage, and counts th
   const c = release.coverage;
   assert.deepEqual(Object.keys(c.byChargeType), CHARGE_TYPES, 'every type is listed, zeros included');
   assert.deepEqual(c.uncovered, CHARGE_TYPES.filter((t) => c.byChargeType[t] === 0));
-  // Oncor's and FPL's filed sheets give demand, time of use, and the minimum bill their first vectors; seasonal energy has none yet.
+  // Oncor's, FPL's, and Evergy's filed sheets give demand, time of use, the minimum bill, and seasonal energy their
+  // first vectors, so every charge type is covered.
   for (const t of ['tou-demand', 'ratchet', 'power-factor', 'minimum-bill']) assert.equal(c.byChargeType[t], 1, t);
-  assert.deepEqual(c.uncovered, ['seasonal-energy']);
+  assert.equal(c.byChargeType['seasonal-energy'], 2);
+  assert.deepEqual(c.uncovered, []);
   assert.equal(c.vectors, committed.length);
   assert.equal(c.untestable, release.untestable.length);
   for (const u of release.untestable) assert.ok(u.why.length && u.utility && u.schedule, JSON.stringify(u));

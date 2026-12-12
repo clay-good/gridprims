@@ -1,6 +1,6 @@
 // Bill test vectors computed by hand from a filed tariff sheet (add-tariff-conformance-suite 2.3; provenance
 // "tariff-arithmetic"), for the charge types no commission's bill comparison exercises: demand, a power factor
-// adjustment, a ratchet, time of use, and a minimum bill. Each case states the load, the sheet's own rule that sets the billed kW, and every
+// adjustment, a ratchet, time of use, a minimum bill, and seasonal energy. Each case states the load, the sheet's own rule that sets the billed kW, and every
 // line's arithmetic, rounded to the cent as a bill prints it. The expected amounts are typed here from that
 // arithmetic, never from our engine, so the engine is checked against them.
 //
@@ -45,6 +45,28 @@ const fplWeekday = Array.from({ length: 12 }, (_, m) => (m >= 3 && m <= 9 ? hour
 const fplSchedule = { weekday: fplWeekday, weekend: Array.from({ length: 12 }, () => hours([])) };
 const fplSeasons = (energy, demand) => ['November to March|11-01', 'April to October|04-01'].map((s) => ({ name: s.split('|')[0], from: s.split('|')[1], periods: energy, ...(demand ? { demandPeriods: demand } : {}) }));
 const ADJUSTMENTS = 'The Billing Adjustments of Sheet No. 8.030 (fuel and the cost recovery clauses) are not included.';
+// Evergy Missouri Metro's Schedule R, Residential Standard Tier Service, as filed with the Missouri Public Service
+// Commission (EFIS document 861781, SHA-256 below): P.S.C. MO. No. 7, 12th Revised Sheet No. 5A, issued January 5,
+// 2026, effective February 4, 2026, Residential General Use (1RS1A). Summer is the June through September
+// billing periods (5th Revised Sheet No. 5C) and winter October through May; each tier is the sheet's own kWh allowance, the last open. The
+// DSIM rider, the Fuel Adjustment Clause, and the Tax Adjustment are filed apart and not included.
+const EVERGY = {
+  utility: 'Evergy Missouri Metro',
+  schedule: 'R',
+  url: 'https://www.efis.psc.mo.gov/Document/Display/861781',
+  sha256: '24ad6a6af4146f42703526342bf7e561d4291b689e03564dbd1445ccc2fd413a',
+  effective: '2026-02-04',
+  zone: 'America/Chicago',
+  sheet: 'Evergy Missouri Metro, Schedule R Residential Standard Tier Service, P.S.C. MO. No. 7, 12th Revised Sheet No. 5A, issued January 5, 2026, effective February 4, 2026, Residential General Use (1RS1A); seasons from 5th Revised Sheet No. 5C',
+};
+const evergyR = {
+  fixedMonthly: 12,
+  seasons: [
+    { name: 'Summer', from: '06-01', tiers: [{ upTo: 600, rate: 0.14053 }, { upTo: 400, rate: 0.14053 }, { rate: 0.15515 }] },
+    { name: 'Winter', from: '10-01', tiers: [{ upTo: 600, rate: 0.12495 }, { upTo: 400, rate: 0.07693 }, { rate: 0.06824 }] },
+  ],
+};
+const EVERGY_LEFT_OUT = 'The DSIM rider, the Fuel Adjustment Clause (Schedule FAC), and the Tax Adjustment (Schedule TA) are filed apart and not included.';
 const RIDERS = 'Riders NDC, TCRF, EECRF, CMC, DCRF, RCE, and MG bill by sheets of their own and are not included.';
 
 export default [
@@ -132,5 +154,31 @@ export default [
       '$33.71 + $618.80 + $47.40 + $300.95 + $198.12 = $1,198.98',
     ],
     notes: [ADJUSTMENTS, 'The Minimum, the base charge plus the Base Demand charge, does not bind at 52 kW.'],
+  },
+  {
+    id: 'mo-evergy-metro-r-2026-07-1200kwh', source: EVERGY,
+    rateId: 'evergy-mo-metro-r', name: 'Evergy Missouri Metro Schedule R, Residential General Use',
+    tariff: evergyR,
+    load: { kind: 'monthly', periods: [{ start: '2026-07-01', end: '2026-07-31', kwh: 1200 }] },
+    lines: [{ label: 'Customer Charge', type: 'fixed', amount: 12 }, { label: 'Summer, first 600 kWh', type: 'seasonal-energy', amount: 84.32 }, { label: 'Summer, next 400 kWh', type: 'tiered-energy', amount: 56.21 }, { label: 'Summer, over 1000 kWh', type: 'tiered-energy', amount: 31.03 }],
+    arithmetic: [
+      'July is a summer billing period (June through September)',
+      '600 kWh × $0.14053 = $84.318, $84.32; 400 kWh × $0.14053 = $56.212, $56.21; 200 kWh × $0.15515 = $31.03',
+      '$12.00 + $84.32 + $56.21 + $31.03 = $183.56',
+    ],
+    notes: [EVERGY_LEFT_OUT],
+  },
+  {
+    id: 'mo-evergy-metro-r-2026-11-1200kwh', source: EVERGY,
+    rateId: 'evergy-mo-metro-r', name: 'Evergy Missouri Metro Schedule R, Residential General Use',
+    tariff: evergyR,
+    load: { kind: 'monthly', periods: [{ start: '2026-11-01', end: '2026-11-30', kwh: 1200 }] },
+    lines: [{ label: 'Customer Charge', type: 'fixed', amount: 12 }, { label: 'Winter, first 600 kWh', type: 'seasonal-energy', amount: 74.97 }, { label: 'Winter, next 400 kWh', type: 'tiered-energy', amount: 30.77 }, { label: 'Winter, over 1000 kWh', type: 'tiered-energy', amount: 13.65 }],
+    arithmetic: [
+      'November is a winter billing period (October through May): the same 1,200 kWh as the July vector, at the winter prices',
+      '600 kWh × $0.12495 = $74.97; 400 kWh × $0.07693 = $30.772, $30.77; 200 kWh × $0.06824 = $13.648, $13.65',
+      '$12.00 + $74.97 + $30.77 + $13.65 = $131.39',
+    ],
+    notes: [EVERGY_LEFT_OUT],
   },
 ];

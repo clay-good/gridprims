@@ -1,0 +1,488 @@
+{
+  "id": "mo-evergy-metro-r-2026-07-1200kwh",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:evergy-mo-metro-r-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:evergy-mo-metro-r-plan",
+            "urpx:ratePlanUniqueIdentifier": "evergy-mo-metro-r",
+            "urpx:name": "Evergy Missouri Metro Schedule R, Residential General Use",
+            "urpx:initialEffectiveDate": "2026-02-04",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:evergy-mo-metro-r-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:evergy-mo-metro-r-utility",
+            "urpx:legalName": "Evergy Missouri Metro",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-02-04T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:evergy-mo-metro-r-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:evergy-mo-metro-r-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:evergy-mo-metro-r-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://www.efis.psc.mo.gov/Document/Display/861781",
+            "urpx:dateRetrieved": "2026-12-12"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasSeasons": [
+              {
+                "@type": "urpx:Season",
+                "@id": "gp:evergy-mo-metro-r-season-1",
+                "urpx:seasonName": "Summer",
+                "urpx:month": [
+                  "--06",
+                  "--07",
+                  "--08",
+                  "--09"
+                ]
+              },
+              {
+                "@type": "urpx:Season",
+                "@id": "gp:evergy-mo-metro-r-season-2",
+                "urpx:seasonName": "Winter",
+                "urpx:month": [
+                  "--10",
+                  "--11",
+                  "--12",
+                  "--01",
+                  "--02",
+                  "--03",
+                  "--04",
+                  "--05"
+                ]
+              }
+            ],
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:evergy-mo-metro-r-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:evergy-mo-metro-r-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:evergy-mo-metro-r-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:evergy-mo-metro-r-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:evergy-mo-metro-r-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:evergy-mo-metro-r-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:evergy-mo-metro-r-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:evergy-mo-metro-r-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:evergy-mo-metro-r-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:evergy-mo-metro-r-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:evergy-mo-metro-r-ledger-service"
+                  }
+                }
+              ],
+              "urpx:hasServiceTiers": [
+                {
+                  "@type": "urpx:ServiceTiers",
+                  "@id": "gp:evergy-mo-metro-r-tiers",
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:evergy-mo-metro-r-mi-energy"
+                  },
+                  "urpx:hasServiceTier": [
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:evergy-mo-metro-r-tier-1",
+                      "urpx:name": "Tier 1",
+                      "urpx:serviceTierNumber": 1,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s1-t1",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-1"
+                          },
+                          "urpx:lowerBound": "0",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOrEqualOperator"
+                          },
+                          "urpx:upperBound": "600",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        },
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s2-t1",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-2"
+                          },
+                          "urpx:lowerBound": "0",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOrEqualOperator"
+                          },
+                          "urpx:upperBound": "600",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:evergy-mo-metro-r-tier-2",
+                      "urpx:name": "Tier 2",
+                      "urpx:serviceTierNumber": 2,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s1-t2",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-1"
+                          },
+                          "urpx:lowerBound": "600",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          },
+                          "urpx:upperBound": "1000",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        },
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s2-t2",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-2"
+                          },
+                          "urpx:lowerBound": "600",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          },
+                          "urpx:upperBound": "1000",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:evergy-mo-metro-r-tier-3",
+                      "urpx:name": "Tier 3",
+                      "urpx:serviceTierNumber": 3,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s1-t3",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-1"
+                          },
+                          "urpx:lowerBound": "1000",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          }
+                        },
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:evergy-mo-metro-r-bracket-s2-t3",
+                          "urpx:appliesInSeason": {
+                            "@id": "gp:evergy-mo-metro-r-season-2"
+                          },
+                          "urpx:lowerBound": "1000",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "12"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Summer, tier 1",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.14053",
+                "urpx:serviceTierNumber": 1,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s1-t2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Summer, tier 2",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.14053",
+                "urpx:serviceTierNumber": 2,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s1-t3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Summer, tier 3",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.15515",
+                "urpx:serviceTierNumber": 3,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s2-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Winter, tier 1",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.12495",
+                "urpx:serviceTierNumber": 1,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-2"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s2-t2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Winter, tier 2",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.07693",
+                "urpx:serviceTierNumber": 2,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-2"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:evergy-mo-metro-r-price-energy-s2-t3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:evergy-mo-metro-r-pd-energy"
+                },
+                "urpx:name": "Energy, Winter, tier 3",
+                "urpx:startDate": "2026-02-04",
+                "urpx:unitPrice": "0.06824",
+                "urpx:serviceTierNumber": 3,
+                "urpx:appliesInSeason": {
+                  "@id": "gp:evergy-mo-metro-r-season-2"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "kwh": 1200
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 183.56,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Customer Charge",
+        "type": "fixed",
+        "amount": 12,
+        "unit": "USD"
+      },
+      {
+        "label": "Summer, first 600 kWh",
+        "type": "seasonal-energy",
+        "amount": 84.32,
+        "unit": "USD"
+      },
+      {
+        "label": "Summer, next 400 kWh",
+        "type": "tiered-energy",
+        "amount": 56.21,
+        "unit": "USD"
+      },
+      {
+        "label": "Summer, over 1000 kWh",
+        "type": "tiered-energy",
+        "amount": 31.03,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.01,
+    "unit": "USD",
+    "why": "Every line is the sheet's rate times the billed quantity, rounded to the cent as a bill prints it, so the engine must match to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "tiered-energy",
+    "seasonal-energy"
+  ],
+  "provenance": {
+    "kind": "tariff-arithmetic",
+    "tariffSheet": "Evergy Missouri Metro, Schedule R Residential Standard Tier Service, P.S.C. MO. No. 7, 12th Revised Sheet No. 5A, issued January 5, 2026, effective February 4, 2026, Residential General Use (1RS1A); seasons from 5th Revised Sheet No. 5C",
+    "url": "https://www.efis.psc.mo.gov/Document/Display/861781",
+    "sha256": "24ad6a6af4146f42703526342bf7e561d4291b689e03564dbd1445ccc2fd413a",
+    "utility": "Evergy Missouri Metro",
+    "schedule": "R",
+    "arithmetic": [
+      "July is a summer billing period (June through September)",
+      "600 kWh × $0.14053 = $84.318, $84.32; 400 kWh × $0.14053 = $56.212, $56.21; 200 kWh × $0.15515 = $31.03",
+      "$12.00 + $84.32 + $56.21 + $31.03 = $183.56"
+    ]
+  },
+  "notes": [
+    "The DSIM rider, the Fuel Adjustment Clause (Schedule FAC), and the Tax Adjustment (Schedule TA) are filed apart and not included."
+  ]
+}

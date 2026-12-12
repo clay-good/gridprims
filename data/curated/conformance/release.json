@@ -2,13 +2,13 @@
   "license": "CC BY 4.0",
   "format": "https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md",
   "coverage": {
-    "vectors": 54,
-    "schedules": 21,
+    "vectors": 56,
+    "schedules": 22,
     "byChargeType": {
-      "fixed": 54,
+      "fixed": 56,
       "flat-energy": 39,
-      "tiered-energy": 9,
-      "seasonal-energy": 0,
+      "tiered-energy": 11,
+      "seasonal-energy": 2,
       "tou-energy": 3,
       "flat-demand": 2,
       "tou-demand": 1,
@@ -17,12 +17,11 @@
       "minimum-bill": 1,
       "rider": 48
     },
-    "uncovered": [
-      "seasonal-energy"
-    ],
+    "uncovered": [],
     "states": [
       "FL",
       "LA",
+      "MO",
       "TX"
     ],
     "untestable": 3
@@ -81,7 +80,9 @@
     "tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet",
     "fl-fpl-gst1-2026-07-1200kwh",
     "fl-fpl-gst1-2026-07-100kwh-minimum",
-    "fl-fpl-gsdt1-2026-07-60kw"
+    "fl-fpl-gsdt1-2026-07-60kw",
+    "mo-evergy-metro-r-2026-07-1200kwh",
+    "mo-evergy-metro-r-2026-11-1200kwh"
   ],
   "untestable": [
     {

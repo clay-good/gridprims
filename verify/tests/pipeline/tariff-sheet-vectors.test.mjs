@@ -19,15 +19,17 @@ test('each vector is valid, cites its sheet, and the engine reproduces the hand 
     ['fl-fpl-gst1-2026-07-1200kwh', 104.69, ['fixed', 'tou-energy']],
     ['fl-fpl-gst1-2026-07-100kwh-minimum', 30, ['fixed', 'tou-energy', 'minimum-bill']],
     ['fl-fpl-gsdt1-2026-07-60kw', 1198.98, ['fixed', 'tou-energy', 'flat-demand', 'tou-demand']],
+    ['mo-evergy-metro-r-2026-07-1200kwh', 183.56, ['fixed', 'tiered-energy', 'seasonal-energy']],
+    ['mo-evergy-metro-r-2026-11-1200kwh', 131.39, ['fixed', 'tiered-energy', 'seasonal-energy']],
   ]);
   for (const v of vectors) {
     assert.deepEqual(checkVector(v), [], v.id);
     assert.equal(v.provenance.kind, 'tariff-arithmetic');
-    assert.match(v.provenance.tariffSheet, v.id.startsWith('tx-') ? /Sheet 1\.3, 6\.1\.1\.1\.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026/ : /Revised Sheet No\. 8\.10[37], effective January 1, 2026/);
+    assert.match(v.provenance.tariffSheet, v.id.startsWith('tx-') ? /Sheet 1\.3, 6\.1\.1\.1\.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026/ : v.id.startsWith('fl-') ? /Revised Sheet No\. 8\.10[37], effective January 1, 2026/ : /12th Revised Sheet No\. 5A, issued January 5, 2026, effective February 4, 2026/);
     // The last step of the arithmetic states the total the lines sum to.
     assert.match(v.provenance.arithmetic.at(-1), new RegExp(`= \\$${v.expected.total.amount.toLocaleString('en-US', { minimumFractionDigits: 2 }).replace(/[.,]/g, '\\$&')}$`));
     assert.deepEqual(runVector(v), { id: v.id, status: 'pass', expected: v.expected.total.amount, computed: v.expected.total.amount, difference: 0 });
-    assert.ok(v.notes.some((n) => /Riders NDC, TCRF, EECRF|Billing Adjustments of Sheet No\. 8\.030/.test(n)), 'says what is left out');
+    assert.ok(v.notes.some((n) => /Riders NDC, TCRF, EECRF|Billing Adjustments of Sheet No\. 8\.030|Fuel Adjustment Clause \(Schedule FAC\)/.test(n)), 'says what is left out');
   }
 });
 

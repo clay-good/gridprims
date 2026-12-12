@@ -47,5 +47,12 @@
     "summary": "Three more vectors computed by hand from filed tariff sheets, from Florida Power & Light's GST-1 and GSDT-1 base charges effective January 1, 2026: time-of-use energy at 1,200 kWh, a 100 kWh month billed up to the $30.00 minimum, and a 60 kW month with 52 kW on-peak demand. Every charge type now has a vector except seasonal energy. The Billing Adjustments are left out and the vectors say so; like Oncor's, they do not count toward the conformance bar.",
     "vectors": 54,
     "sha256": "8691e51791f62c6c52ae5ae234f5df119422cd240001b4a36f575288278bfd42"
+  },
+  {
+    "version": "2026.12.5",
+    "date": "2026-12-12",
+    "summary": "Two vectors computed by hand from Evergy Missouri Metro's Schedule R as filed with the Missouri commission, effective February 4, 2026: the same 1,200 kWh in July and in November, priced at the summer and the winter tiers. Every charge type the format names now has at least one vector. The DSIM rider, fuel adjustment, and tax adjustment are left out and the vectors say so; like the other tariff-sheet vectors, they do not count toward the conformance bar.",
+    "vectors": 56,
+    "sha256": "e5a0090ddcf7cb9264d5fde9992262a7fd4fcc73ec7bffd4b87e82e6bd425943"
   }
 ]
