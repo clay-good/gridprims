@@ -22,7 +22,7 @@ import { ROOT } from '../../../pipeline/run.mjs';
 
 const i18n = createI18n(strings, 'en-US');
 const docs = loadGroundTruth(ROOT);
-const records = new Map(['LA'].flatMap((st) => readShard(readFileSync(join(ROOT, 'data/urdb', URDB_VERSION, 'rates', `${st}.bin`))).rows()).map((r) => [r.label, r]));
+const records = new Map(['LA', 'FL'].flatMap((st) => readShard(readFileSync(join(ROOT, 'data/urdb', URDB_VERSION, 'rates', `${st}.bin`))).rows()).map((r) => [r.label, r]));
 const card = scorecard(docs, CROSSWALK, records);
 const release = JSON.parse(readFileSync(join(ROOT, 'data/curated/conformance/release.json'), 'utf8'));
 const engine = engineRow(committedVectors(ROOT), runVector, release.untestable);
@@ -35,10 +35,25 @@ test('the margin is 0.5% of the published bill or $1.00, whichever is larger', (
   assert.equal(agrees(400, 402.01), false);
 });
 
-test('every Louisiana schedule is in the crosswalk, matched to a record in the snapshot or untestable with why', () => {
-  const la = docs.find((d) => d.state === 'LA');
-  for (const r of la.rows) assert.ok(CROSSWALK.some((c) => c.state === 'LA' && c.utility === r.utility && c.schedule === r.schedule), `${r.utility} ${r.schedule}`);
+test('every Louisiana schedule and Florida utility is in the crosswalk, matched to a record in the snapshot or untestable with why', () => {
+  for (const st of ['LA', 'FL']) for (const r of docs.find((d) => d.state === st).rows) assert.ok(CROSSWALK.some((c) => c.state === st && c.utility === r.utility && (c.schedule ?? null) === (r.schedule ?? null)), `${st} ${r.utility} ${r.schedule}`);
   for (const c of CROSSWALK) assert.ok(c.untestable ? c.untestable.length > 20 : records.has(c.urdb) && c.why, `${c.utility} ${c.schedule}`);
+});
+
+test('Florida: a record that took effect after the commission\'s date is not matched, and a renamed utility is matched by its EIA utility ID', () => {
+  const fl = CROSSWALK.filter((c) => c.state === 'FL');
+  assert.equal(fl.length, 54);
+  for (const c of fl.filter((x) => x.urdb)) {
+    const eff = /^\d{4}-\d{2}-\d{2}/.exec(String(records.get(c.urdb).effective_date ?? ''))?.[0];
+    assert.ok(!eff || eff <= '2025-12-31', `${c.utility}: ${eff}`);
+  }
+  assert.match(fl.find((c) => c.utility === 'Florida Power & Light Company').untestable, /took effect 2026-01-01, after the commission's figures of 2025-12-31/);
+  assert.equal(records.get(fl.find((c) => c.utility === 'JEA').urdb).utility_name, 'Jacksonville Electric Authority');
+  assert.match(fl.find((c) => c.utility === 'CFTOD').why, /EIA utility 15776/);
+  // Florida's comparisons are now in the scorecard, priced in the commission's month.
+  const tampa = card.entries.find((e) => e.state === 'FL' && e.utility === 'Tampa Electric Company');
+  assert.equal(tampa.month, '2025-12');
+  assert.deepEqual(tampa.levels.map((l) => l.kwh), [100, 250, 500, 750, 1000, 1500]);
 });
 
 test('disagreement reported: Cleco at 1,000 kWh shows both bills, the difference, the arithmetic, and both sources', () => {
@@ -61,7 +76,9 @@ test('untestable rate counted: kept out of every figure, with why', () => {
   assert.ok(!card.entries.some((e) => e.utility === 'DEMCO'));
   assert.equal(card.counts.schedules.untestable, card.untestable.length);
   assert.equal(card.counts.figures.figures, card.entries.reduce((n, e) => n + e.levels.length, 0));
-  assert.ok(card.untestable.filter((u) => u.state === 'FL').every((u) => u.why === 'not yet matched to a URDB record'));
+  // Every Florida utility is matched or untestable for a reason of its own.
+  assert.ok(!card.untestable.some((u) => u.state === 'FL' && u.why === 'not yet matched to a URDB record'));
+  assert.equal(card.untestable.filter((u) => u.state === 'FL').length, 9);
 });
 
 test('no composite: counts and distributions only, entries in alphabetical order, and the page says why', () => {

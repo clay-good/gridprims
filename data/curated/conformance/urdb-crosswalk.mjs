@@ -2,9 +2,12 @@
 // (add-tariff-conformance-suite 3.1). A schedule is matched only when the utility has exactly one current
 // general residential record, or one whose name gives the same schedule; where URDB offers single- and
 // three-phase versions, the single-phase one is taken, as typical residential service. Every other schedule
-// is untestable, with why, and counts in no accuracy figure. Read from the URDB 2026-10 snapshot on 2026-11-21.
+// is untestable, with why, and counts in no accuracy figure. A record that took effect after the commission's
+// figures is not the rate the commission priced, so it is not matched either. Read from the URDB 2026-10
+// snapshot: Louisiana on 2026-11-21, and Florida on 2026-12-12, when the 2026-11 snapshot gave the same matches. Florida's figures name no schedule, so each
+// utility is matched on its one general residential record; a renamed utility is matched by its EIA utility ID.
 
-export const CHECKED = '2026-11-21';
+export const CHECKED = '2026-12-12';
 export const URDB_VERSION = '2026-10';
 
 export default [
@@ -24,4 +27,58 @@ export default [
   { state: 'LA', utility: 'SLEMCO', schedule: 'Schedule 05', urdb: '539f713aec4f024411ece355', why: 'URDB\'s "SLEMCO-Rate 5 All electric residential rate" record' },
   { state: 'LA', utility: 'SWEPCO', schedule: 'Schedule RS', urdb: '693b7078267a6b77a003a27b', why: 'URDB\'s "RS - Residential Service" record for Southwestern Electric Power Co (Louisiana)' },
   { state: 'LA', utility: 'WASHINGTON-ST.TAMMANY', schedule: 'Schedule A-5', urdb: '539f7180ec4f024411ece665', why: 'URDB\'s one residential record for Washington-St. Tammany Electric Coop, "Farm and House"; it does not name Schedule A-5' },
+  { state: 'FL', utility: 'Florida Power & Light Company', untestable: 'URDB\'s one current general residential record for Florida Power & Light Co., "RS-1 Residential Service", took effect 2026-01-01, after the commission\'s figures of 2025-12-31, and URDB keeps no record of the rate before it' },
+  { state: 'FL', utility: 'FPL - NW Division', untestable: 'URDB has no Florida residential record for FPL - NW Division' },
+  { state: 'FL', utility: 'Duke Energy Florida, LLC', untestable: 'URDB\'s one current general residential record for Progress Energy Florida Inc, "RS-1 Residential Service", took effect 2026-02-01, after the commission\'s figures of 2025-12-31, and URDB keeps no record of the rate before it (URDB lists Duke Energy Florida, LLC under that name, EIA utility 6455)' },
+  { state: 'FL', utility: 'Tampa Electric Company', urdb: '687052c2f267e435070f2920', why: 'URDB\'s "RS RESIDENTIAL SERVICE" record, the one for general residential service among its 2 current residential records for Tampa Electric Co, effective 2025-06-01; URDB lists Tampa Electric Company under that name, EIA utility 18454' },
+  { state: 'FL', utility: 'Florida Public Utilities Company', untestable: 'URDB has 2 current general residential records for Florida Public Utilities Co ("Residential-Northeast Florida", effective 2014-01-01; "Residential-Northwest Florida", effective 2014-01-01) and the commission gives one figure, so which one it priced is not settled' },
+  { state: 'FL', utility: 'Alachua', urdb: '5cded98d5457a3887540c5d1', why: 'URDB\'s one current residential record for City of Alachua, Florida (Utility Company), effective 2015-08-10' },
+  { state: 'FL', utility: 'Bartow', urdb: '539f6e6cec4f024411ecc1df', why: 'URDB\'s one current residential record for City of Bartow, Florida (Utility Company), effective 2011-12-01' },
+  { state: 'FL', utility: 'Beaches Energy Services', urdb: '5cdeeb235457a3ff7a40c5d2', why: 'URDB\'s "Residential" record, the one for general residential service among its 2 current residential records for Beaches Energy Services, effective 2018-08-01' },
+  { state: 'FL', utility: 'Blountstown', urdb: '539fc24bec4f024c27d8b003', why: 'URDB\'s one current residential record for City of Blountstown, Florida (Utility Company), with no effective date recorded' },
+  { state: 'FL', utility: 'Bushnell', urdb: '539f701dec4f024411ecd611', why: 'URDB\'s "Residential: Single Phase" record, the one for general residential service among its 2 current residential records for City of Bushnell, Florida (Utility Company), effective 2017-08-01' },
+  { state: 'FL', utility: 'CFTOD', urdb: '541078cc5257a3a27653a92e', why: 'URDB\'s one current residential record for Reedy Creek Improvement Dist, effective 2014-03-30; URDB lists CFTOD under that name, EIA utility 15776' },
+  { state: 'FL', utility: 'Chattahoochee', urdb: '5437ffd85257a3635959604f', why: 'URDB\'s "Residential, Single Phase" record, the one for general residential service among its 2 current residential records for City of Chattahoochee, Florida (Utility Company), effective 2014-10-01' },
+  { state: 'FL', utility: 'Clewiston', urdb: '539f6fcaec4f024411ecd23d', why: 'URDB\'s one current residential record for City of Clewiston, Florida (Utility Company), effective 2001-05-01' },
+  { state: 'FL', utility: 'Fort Meade', urdb: '539fca39ec4f024d2f53f992', why: 'URDB\'s "Residential, Inside City" record, the one for general residential service among its 2 current residential records for City of Fort Meade, Florida (Utility Company), with no effective date recorded' },
+  { state: 'FL', utility: 'Fort Pierce', urdb: '539f6eceec4f024411ecc6fd', why: 'URDB\'s one current residential record for Fort Pierce Utilities Auth, effective 2014-08-01' },
+  { state: 'FL', utility: 'Gainesville', urdb: '5cddc2195457a39f2840c5d2', why: 'URDB\'s one current residential record for Gainesville Regional Utilities, effective 2018-10-01' },
+  { state: 'FL', utility: 'Green Cove Springs', urdb: '5cdee2de5457a3887540c5d2', why: 'URDB\'s one current residential record for City of Green Cove Springs, Florida (Utility Company), effective 2018-11-29' },
+  { state: 'FL', utility: 'Havana', untestable: 'URDB has 2 current general residential records for Havana Power & Light Company ("Residential"; "Residential", effective 2019-01-01) and the commission gives one figure, so which one it priced is not settled' },
+  { state: 'FL', utility: 'Homestead', urdb: '5cdee9885457a3887540c5d4', why: 'URDB\'s one current residential record for City of Homestead, Florida (Utility Company), effective 2016-08-19' },
+  { state: 'FL', utility: 'JEA', urdb: '699f2a5523900752150a30be', why: 'URDB\'s "RS Residential Electric" record, the one for general residential service among its 2 current residential records for Jacksonville Electric Authority, effective 2025-09-30; URDB lists JEA under that name, EIA utility 9617' },
+  { state: 'FL', utility: 'Keys Energy Services', urdb: '5cdeecc95457a3512d40c5d7', why: 'URDB\'s "Residential (R-110)" record, the one for general residential service among its 3 current residential records for City of Key West, Florida (Utility Company), effective 2018-01-01; URDB lists Keys Energy Services under that name, EIA utility 10226' },
+  { state: 'FL', utility: 'Kissimmee', urdb: '5b76e5c85457a36d4baf0aec', why: 'URDB\'s "RESIDENTIAL SERVICE-Single Phase" record, the one for general residential service among its 3 current residential records for Kissimmee Utility Authority, effective 2008-10-01' },
+  { state: 'FL', utility: 'Lake Worth Beach', urdb: '558d7bc45457a33c248b4567', why: 'URDB\'s "Schedule R-S: Regular Residential" record, the one for general residential service among its 2 current residential records for City of Lake Worth, Florida (Utility Company), effective 2014-10-01; URDB lists Lake Worth Beach under that name, EIA utility 10620' },
+  { state: 'FL', utility: 'Lakeland', untestable: 'URDB has 2 current general residential records for City of Lakeland, Florida (Utility Company) ("Residential Service", effective 2014-08-01; "Residential Service", effective 2018-12-01) and the commission gives one figure, so which one it priced is not settled' },
+  { state: 'FL', utility: 'Leesburg', urdb: '5cdeefab5457a3027a40c5d3', why: 'URDB\'s one current residential record for City of Leesburg, Florida (Utility Company), effective 2018-10-01' },
+  { state: 'FL', utility: 'Moore Haven', urdb: '539fc0a4ec4f024c27d89ea7', why: 'URDB\'s one current residential record for City of Moore Haven, Florida (Utility Company), effective 2005-10-04' },
+  { state: 'FL', utility: 'Mount Dora', urdb: '5cdef2c65457a3887540c5d6', why: 'URDB\'s one current residential record for City of Mount Dora, Florida (Utility Company), effective 2018-10-01' },
+  { state: 'FL', utility: 'New Smyrna Beach', urdb: '539fbfc5ec4f024c27d894e3', why: 'URDB\'s "Residential Service Electric Rate Schedule - RS-ERS (Single Phase)" record, the one for general residential service among its 4 current residential records for City of New Smyrna Beach, Florida (Utility Company), effective 2014-04-01' },
+  { state: 'FL', utility: 'Newberry', urdb: '539f6d6dec4f024411ecb5bd', why: 'URDB\'s one current residential record for City of Newberry, Florida (Utility Company), effective 2011-12-01' },
+  { state: 'FL', utility: 'Ocala', urdb: '5cdf06985457a3887540c5d7', why: 'URDB\'s one current residential record for City of Ocala, Florida (Utility Company), effective 2019-01-01' },
+  { state: 'FL', utility: 'Orlando', urdb: '6998d5946f6b18aad80b450f', why: 'URDB\'s "Residential Electric Service" record, the one for general residential service among its 3 current residential records for Orlando Utilities Comm, effective 2025-09-30' },
+  { state: 'FL', utility: 'Quincy', urdb: '539f6fdbec4f024411ecd38f', why: 'URDB\'s one current residential record for City of Quincy, Florida (Utility Company), effective 2010-01-26' },
+  { state: 'FL', utility: 'Starke', urdb: '539fb63eec4f024bc1dbfe31', why: 'URDB\'s one current residential record for City of Starke, Florida (Utility Company), effective 2001-10-01' },
+  { state: 'FL', utility: 'St.Cloud', untestable: 'URDB has no Florida residential record for St.Cloud' },
+  { state: 'FL', utility: 'Tallahassee', urdb: '5cddbfd25457a3552d40c5d6', why: 'URDB\'s "Residential Single Phase Service" record, the one for general residential service among its 4 current residential records for City of Tallahassee, Florida (Utility Company), effective 2019-05-01' },
+  { state: 'FL', utility: 'Wauchula', urdb: '539f703fec4f024411ecd821', why: 'URDB\'s one current residential record for City of Wauchula, Florida (Utility Company), effective 2014-05-01' },
+  { state: 'FL', utility: 'Williston', urdb: '539fc93fec4f024d2f53ef12', why: 'URDB\'s one current residential record for City of Williston, Florida (Utility Company), effective 2011-02-01' },
+  { state: 'FL', utility: 'Winter Park', untestable: 'URDB has no Florida residential record for Winter Park' },
+  { state: 'FL', utility: 'Central Florida', urdb: '539fb91aec4f024bc1dc1e9d', why: 'URDB\'s "Rate Schedule RS Single Phase- Rural and Residential Service" record, the one for general residential service among its 5 current residential records for Central Florida Elec Coop, Inc, effective 2011-11-01' },
+  { state: 'FL', utility: 'Choctawhatchee', urdb: '539fb66fec4f024bc1dc0047', why: 'URDB\'s "Residential: Single Phase" record, the one for general residential service among its 6 current residential records for Choctawhatche Elec Coop, Inc, effective 2012-05-01; URDB lists Choctawhatchee under that name, EIA utility 3502' },
+  { state: 'FL', utility: 'Clay', urdb: '5b1020ae5457a3ae19733305', why: 'URDB\'s "Rate Schedule R" record, the one for general residential service among its 2 current residential records for Clay Electric Cooperative, Inc, effective 2018-01-01' },
+  { state: 'FL', utility: 'Escambia River', urdb: '539f754aec4f024411ed123d', why: 'URDB\'s "Residential Service-RS" record, the one for general residential service among its 2 current residential records for Escambia River Elec Coop, Inc, effective 2012-05-01' },
+  { state: 'FL', utility: 'Florida Keys', urdb: '6877dda872cfb889f409adc8', why: 'URDB\'s one current residential record for Florida Keys El Coop Assn, Inc, effective 2025-07-01' },
+  { state: 'FL', utility: 'Glades', urdb: '539f6a9eec4f024411ec9237', why: 'URDB\'s "Schedule R- Residential" record, the one for general residential service among its 2 current residential records for Glades Electric Coop, Inc, effective 2013-01-01' },
+  { state: 'FL', utility: 'Gulf Coast', urdb: '539f7171ec4f024411ece5c5', why: 'URDB\'s one current residential record for Gulf Coast Electric Coop, Inc, effective 2012-06-30' },
+  { state: 'FL', utility: 'Lee County', urdb: '5ef9f6975457a3e37a8a6604', why: 'URDB\'s "RS - Single Phase" record, the one for general residential service among its 4 current residential records for Lee County Electric Coop, Inc, effective 2019-04-01' },
+  { state: 'FL', utility: 'Okefenoke', urdb: '539fc184ec4f024c27d8a7eb', why: 'URDB\'s one current residential record for Okefenoke Rural El Member Corp (Florida), effective 2012-03-01' },
+  { state: 'FL', utility: 'Peace River', urdb: '539fbe7eec4f024c27d8871d', why: 'URDB\'s "Resedential Service (Rate R-S)" record, the one for general residential service among its 2 current residential records for Peace River Electric Coop, Inc, effective 2013-04-01' },
+  { state: 'FL', utility: 'Sumter', urdb: '5b16ad435457a39827ce813b', why: 'URDB\'s "Residential" record, the one for general residential service among its 5 current residential records for Sumter Electric Coop, Inc, effective 2014-11-01' },
+  { state: 'FL', utility: 'Suwannee Valley', urdb: '539fbcbdec4f024c27d87373', why: 'URDB\'s "Residential" record, the one for general residential service among its 2 current residential records for Suwannee Valley Elec Coop Inc, effective 2013-04-01' },
+  { state: 'FL', utility: 'Talquin', urdb: '5a022c745457a39503be362d', why: 'URDB\'s "Residential Single Phase Service" record, the one for general residential service among its 2 current residential records for Talquin Electric Coop, Inc, effective 2016-08-31' },
+  { state: 'FL', utility: 'Tri-County', urdb: '53e0fbf55257a3d57c2871dd', why: 'URDB\'s "Residential Service Rate 10" record, the one for general residential service among its 6 current residential records for Tri-County Electric Coop, Inc (Florida), effective 2014-04-01' },
+  { state: 'FL', utility: 'West Florida', untestable: 'URDB has no Florida residential record for West Florida' },
+  { state: 'FL', utility: 'Withlacoochee River', urdb: '539fc15dec4f024c27d8a615', why: 'URDB\'s one current residential record for Withlacoochee River Elec Coop, effective 2010-01-01' },
 ];

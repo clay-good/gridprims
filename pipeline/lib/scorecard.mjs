@@ -79,6 +79,9 @@ export function scorecard(docs, crosswalk, records, findings = []) {
       entries.push({ ...e, ...(finding ? { finding } : {}), wording: wording(e, finding) });
     }
   }
+  // Alphabetical by state, utility, and schedule, never by the size of a difference.
+  const key = (e) => `${e.state}|${e.utility}|${e.schedule}`;
+  entries.sort((a, b) => key(a).localeCompare(key(b)));
   return { entries, untestable, counts: counts(entries.map((e) => ({ ...e, levels: e.levels })), untestable.length) };
 }
 
