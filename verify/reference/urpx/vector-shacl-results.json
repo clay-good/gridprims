@@ -88,6 +88,21 @@
       "sha256": "0a84fc83b003b8c10068560c354a1ec21efc0c0e4b53e64ab3522a6d2ee78943",
       "conforms": true,
       "triples": 198
+    },
+    "oncor-secondary-gt10kw-le20kw-pf": {
+      "sha256": "047ea14748065ddc6d5936907468dab50a559757737a852fd22b68dc8ff11b3f",
+      "conforms": true,
+      "triples": 143
+    },
+    "oncor-secondary-gt10kw-le20kw": {
+      "sha256": "b5b8f3c23a3b43cdd035173169e688e058c90b81fce90a24a85deffae2ecc514",
+      "conforms": true,
+      "triples": 120
+    },
+    "oncor-secondary-gt10kw-lf26-ratchet": {
+      "sha256": "c7b50464625e2a6a7d96f9153c37f977ee76e2630a74ae1c01d4219cb026978e",
+      "conforms": true,
+      "triples": 135
     }
   }
 }

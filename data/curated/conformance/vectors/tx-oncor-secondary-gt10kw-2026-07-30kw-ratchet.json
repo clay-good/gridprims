@@ -1,0 +1,371 @@
+{
+  "id": "tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-plan",
+            "urpx:ratePlanUniqueIdentifier": "oncor-secondary-gt10kw-lf26-ratchet",
+            "urpx:name": "Oncor Secondary Service Greater Than 10 kW, base rate charges, above 20 kW at an Annual Load Factor of 26% and above",
+            "urpx:initialEffectiveDate": "2026-06-01",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-utility",
+            "urpx:legalName": "Oncor",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-06-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, a demand charge a kW with its ratchet, and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf",
+            "urpx:dateRetrieved": "2026-12-12"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-demand",
+                "urpx:name": "kW Billed Demand",
+                "urpx:description": "The billed demand as the bill states it; the demand window and any ratchet are the utility's.",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ms-demand",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:demand"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kW"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-billed-demand",
+                "urpx:name": "kW Billed Demand with Ratchet",
+                "urpx:description": "The month's measured demand, but not less than 80% of the highest measured demand in the 11 months before.",
+                "urpx:metricInputType": {
+                  "@id": "urpx:calculatedMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ms-billed-demand",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:demand"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kW"
+                  }
+                },
+                "urpx:hasCalculationMethod": {
+                  "@type": "urpx:CalculationMethod",
+                  "urpx:calculatedBasedOn": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-demand"
+                  },
+                  "urpx:aggregationMethod": {
+                    "@id": "urpx:maximum"
+                  },
+                  "urpx:intervalDuration": "P12M",
+                  "urpx:calculationFormula": "max(kW, 0.8 × max(kW over the prior 11 months))"
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-demand",
+                  "urpx:name": "Demand Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-mi-billed-demand"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M",
+                    "urpx:aggregationMethod": {
+                      "@id": "urpx:maximum"
+                    }
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-demand",
+                  "urpx:name": "Demand Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:demandDirect"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:infrastructure"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-ledger-demand"
+                  }
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "44.99"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-price-demand",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-demand"
+                },
+                "urpx:name": "Demand Charge",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "6.931363"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-lf26-ratchet-pd-energy"
+                },
+                "urpx:name": "Energy, all year",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "priorKw": [
+      42,
+      45,
+      50,
+      48,
+      40,
+      35,
+      30,
+      28,
+      31,
+      33,
+      36
+    ],
+    "periods": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "kwh": 11000,
+        "kw": 30
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 322.24,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Customer Charge",
+        "type": "fixed",
+        "amount": 24,
+        "unit": "USD"
+      },
+      {
+        "label": "Metering Charge",
+        "type": "fixed",
+        "amount": 20.99,
+        "unit": "USD"
+      },
+      {
+        "label": "Distribution System Charge",
+        "type": "ratchet",
+        "amount": 277.25,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.01,
+    "unit": "USD",
+    "why": "Every line is the sheet's rate times the billed quantity, rounded to the cent as a bill prints it, so the engine must match to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "ratchet"
+  ],
+  "provenance": {
+    "kind": "tariff-arithmetic",
+    "tariffSheet": "Oncor Electric Delivery Company LLC, Tariff for Retail Delivery Service, Sheet 1.3, 6.1.1.1.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026, Monthly Rate section I, Base Rate Charges (pages 72 to 74)",
+    "url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf",
+    "sha256": "404c87f71e57dbb4e2f88e2cc08f027270b60232f7d12aa6dfa4749c1972322e",
+    "utility": "Oncor",
+    "schedule": "Secondary Service Greater Than 10 kW",
+    "arithmetic": [
+      "The highest NCP kW in the 11 months before was 50 kW, above 20 kW, and the Annual Load Factor is 40%, so the rate is $6.931363 (26% and above) and the 80% ratchet applies (page 74)",
+      "Distribution Billing kW is the higher of the month's 30 kW and 80% × 50 kW = 40 kW: 40 kW",
+      "40 kW × $6.931363 = $277.25452, $277.25",
+      "$24.00 + $20.99 + $277.25 = $322.24"
+    ]
+  },
+  "notes": [
+    "Riders NDC, TCRF, EECRF, CMC, DCRF, RCE, and MG bill by sheets of their own and are not included."
+  ]
+}

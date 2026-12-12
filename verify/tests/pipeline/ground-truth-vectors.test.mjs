@@ -86,12 +86,12 @@ test('the committed vectors and release are exactly what the ground truth gives'
   assert.deepEqual(release, built.release);
 });
 
-test('every vector is valid, cites its commission page, and our engine reproduces it within its tolerance', () => {
+test('every vector is valid, cites its commission page or tariff sheet, and our engine reproduces it within its tolerance', () => {
   assert.ok(committed.length >= 20);
   for (const v of committed) {
     assert.deepEqual(checkVector(v), [], v.id);
-    assert.equal(v.provenance.kind, 'commission-publication');
-    assert.ok(v.provenance.page && v.provenance.url && v.provenance.sha256, v.id);
+    assert.ok(['commission-publication', 'tariff-arithmetic'].includes(v.provenance.kind), v.id);
+    assert.ok((v.provenance.page || v.provenance.arithmetic?.length) && v.provenance.url && v.provenance.sha256, v.id);
     const r = runVector(v);
     assert.equal(r.status, 'pass', `${v.id}: ${JSON.stringify(r)}`);
   }
@@ -112,7 +112,9 @@ test('the coverage table names every charge type with no coverage, and counts th
   const c = release.coverage;
   assert.deepEqual(Object.keys(c.byChargeType), CHARGE_TYPES, 'every type is listed, zeros included');
   assert.deepEqual(c.uncovered, CHARGE_TYPES.filter((t) => c.byChargeType[t] === 0));
-  for (const t of ['ratchet', 'power-factor', 'tou-demand']) assert.ok(c.uncovered.includes(t), t);
+  // Oncor's filed sheet gives the demand types their first vectors; demand by time-of-use period has none yet.
+  for (const t of ['flat-demand', 'ratchet', 'power-factor']) assert.equal(c.byChargeType[t], 1, t);
+  assert.ok(c.uncovered.includes('tou-demand'));
   assert.equal(c.vectors, committed.length);
   assert.equal(c.untestable, release.untestable.length);
   for (const u of release.untestable) assert.ok(u.why.length && u.utility && u.schedule, JSON.stringify(u));

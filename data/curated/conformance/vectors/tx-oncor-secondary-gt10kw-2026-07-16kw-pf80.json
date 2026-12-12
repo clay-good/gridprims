@@ -1,0 +1,380 @@
+{
+  "id": "tx-oncor-secondary-gt10kw-2026-07-16kw-pf80",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-plan",
+            "urpx:ratePlanUniqueIdentifier": "oncor-secondary-gt10kw-le20kw-pf",
+            "urpx:name": "Oncor Secondary Service Greater Than 10 kW, base rate charges, at 20 kW or less, demand adjusted for power factor",
+            "urpx:initialEffectiveDate": "2026-06-01",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-utility",
+            "urpx:legalName": "Oncor",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-06-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, a demand charge a kW adjusted for power factor, and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf",
+            "urpx:dateRetrieved": "2026-12-12"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-demand",
+                "urpx:name": "kW Billed Demand",
+                "urpx:description": "The billed demand as the bill states it; the demand window and any ratchet are the utility's.",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ms-demand",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:demand"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kW"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-power-factor",
+                "urpx:name": "Power Factor",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ms-power-factor",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:powerFactor"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:ratio"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-billed-demand",
+                "urpx:name": "kW Billed Demand Adjusted for Power Factor",
+                "urpx:description": "The month's measured demand times 0.95 over the month's power factor, when the power factor is below 0.95.",
+                "urpx:metricInputType": {
+                  "@id": "urpx:calculatedMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ms-billed-demand",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:demand"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kW"
+                  }
+                },
+                "urpx:hasCalculationMethod": {
+                  "@type": "urpx:CalculationMethod",
+                  "urpx:calculatedBasedOn": [
+                    {
+                      "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-demand"
+                    },
+                    {
+                      "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-power-factor"
+                    }
+                  ],
+                  "urpx:intervalDuration": "P1M",
+                  "urpx:calculationFormula": "kW × max(1, 0.95 ÷ PF)"
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-demand",
+                  "urpx:name": "Demand Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-mi-billed-demand"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M",
+                    "urpx:aggregationMethod": {
+                      "@id": "urpx:maximum"
+                    }
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-demand",
+                  "urpx:name": "Demand Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:demandDirect"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:infrastructure"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-ledger-demand"
+                  }
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "44.99"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-price-demand",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-demand"
+                },
+                "urpx:name": "Demand Charge",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "6.931363"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:oncor-secondary-gt10kw-le20kw-pf-pd-energy"
+                },
+                "urpx:name": "Energy, all year",
+                "urpx:startDate": "2026-06-01",
+                "urpx:unitPrice": "0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "kwh": 4800,
+        "kw": 16,
+        "pf": 0.8
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 176.69,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Customer Charge",
+        "type": "fixed",
+        "amount": 24,
+        "unit": "USD"
+      },
+      {
+        "label": "Metering Charge",
+        "type": "fixed",
+        "amount": 20.99,
+        "unit": "USD"
+      },
+      {
+        "label": "Distribution System Charge",
+        "type": "power-factor",
+        "amount": 131.7,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.01,
+    "unit": "USD",
+    "why": "Every line is the sheet's rate times the billed quantity, rounded to the cent as a bill prints it, so the engine must match to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "power-factor"
+  ],
+  "provenance": {
+    "kind": "tariff-arithmetic",
+    "tariffSheet": "Oncor Electric Delivery Company LLC, Tariff for Retail Delivery Service, Sheet 1.3, 6.1.1.1.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026, Monthly Rate section I, Base Rate Charges (pages 72 to 74)",
+    "url": "https://www.oncor.com/content/dam/oncorwww/documents/about-us/regulatory/tariff-and-rate-schedules/Tariff%20for%20Retail%20Delivery%20Service.pdf.coredownload.pdf",
+    "sha256": "404c87f71e57dbb4e2f88e2cc08f027270b60232f7d12aa6dfa4749c1972322e",
+    "utility": "Oncor",
+    "schedule": "Secondary Service Greater Than 10 kW",
+    "arithmetic": [
+      "The month's power factor is 80%, below 95%, so the NCP kW is adjusted: 16 kW × 0.95 ÷ 0.80 = 19 kW (section 5.5.5, page 58), and the adjusted kW sets the Billing kW (5.5.5 (3))",
+      "The highest adjusted NCP kW in the 11 months before was 17 kW, so the Distribution Billing kW is the month's, 19 kW, at $6.931363",
+      "19 kW × $6.931363 = $131.695897, $131.70",
+      "$24.00 + $20.99 + $131.70 = $176.69"
+    ]
+  },
+  "notes": [
+    "Riders NDC, TCRF, EECRF, CMC, DCRF, RCE, and MG bill by sheets of their own and are not included.",
+    "Section 5.5.5 lets Oncor apply the adjustment when a customer does not correct a power factor below 95%; this vector is a month in which it applies."
+  ]
+}

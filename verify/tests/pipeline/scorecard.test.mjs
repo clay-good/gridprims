@@ -116,7 +116,8 @@ test('confirmed, then reported later: the finding names the reader and date, and
 test('our result shown: our engine\'s counts sit beside URDB\'s, with the same breakdowns', () => {
   assert.deepEqual(Object.keys(engine), Object.keys(card.counts));
   assert.deepEqual(Object.keys(engine.byChargeType), Object.keys(card.counts.byChargeType));
-  assert.equal(engine.figures.figures, committedVectors(ROOT).length);
+  // Against the commission's bills only: vectors computed from a tariff sheet have no commission figure.
+  assert.equal(engine.figures.figures, committedVectors(ROOT).filter((v) => v.provenance.kind === 'commission-publication').length);
   assert.equal(engine.figures.disagree, 0);
   const html = page();
   assert.match(html, /<th scope="col" class="num">URDB records<\/th><th scope="col" class="num">Our engine<\/th>/);

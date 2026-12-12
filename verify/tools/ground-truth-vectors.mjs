@@ -1,5 +1,6 @@
 // Cuts the bill test vector release from the regulator ground truth (add-tariff-conformance-suite 2.3): every
-// vector pipeline/lib/ground-truth-vectors.mjs builds from an itemized document goes to
+// vector pipeline/lib/ground-truth-vectors.mjs builds from an itemized document, and every one
+// pipeline/lib/tariff-sheet-vectors.mjs computes from a filed tariff sheet, goes to
 // data/curated/conformance/vectors, one per file, and the release's coverage and untestable schedules to
 // data/curated/conformance/release.json. With a directory argument it also writes each distinct tariff as
 // URPX JSON-LD there, for verify/tools/urpx-shacl.py:
@@ -13,12 +14,14 @@ import { join } from 'node:path';
 import { LIMITS, loadGroundTruth } from '../../site/entities/ground-truth.mjs';
 import { RELEASES_DIR, changelog, changelogEntry, committedVectors, releaseBundle, releaseBytes, releaseFile } from '../../pipeline/lib/vector-releases.mjs';
 import { releaseCoverage, vectorsFrom } from '../../pipeline/lib/ground-truth-vectors.mjs';
+import { tariffSheetVectors } from '../../pipeline/lib/tariff-sheet-vectors.mjs';
 import { ROOT } from '../../pipeline/run.mjs';
 
 /** The release as the committed files hold it. */
 export function buildRelease(root = ROOT) {
   const built = loadGroundTruth(root).map(vectorsFrom);
-  const vectors = built.flatMap((b) => b.vectors);
+  // The regulators' vectors, then those computed by hand from a filed tariff sheet.
+  const vectors = [...built.flatMap((b) => b.vectors), ...tariffSheetVectors()];
   const untestable = built.flatMap((b) => b.untestable);
   return { vectors, release: { license: 'CC BY 4.0', format: 'https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md', coverage: releaseCoverage(vectors, untestable), vectors: vectors.map((v) => v.id), untestable } };
 }

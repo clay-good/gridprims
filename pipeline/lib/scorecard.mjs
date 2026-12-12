@@ -113,7 +113,8 @@ export function counts(entries, untestable) {
  * @param {any[]} vectors @param {(v: any) => any} run runVector @param {any[]} untestable the release's untestable schedules
  */
 export function engineRow(vectors, run, untestable) {
-  const bySchedule = Map.groupBy(vectors, (v) => `${v.provenance.utility}|${v.provenance.schedule}`);
+  // Against the commission's bill: vectors computed from a tariff sheet have none, so they are not in this row.
+  const bySchedule = Map.groupBy(vectors.filter((v) => v.provenance.kind === 'commission-publication'), (v) => `${v.provenance.utility}|${v.provenance.schedule}`);
   const entries = [...bySchedule.values()].map((vs) => ({
     state: vs[0].id.slice(0, 2).toUpperCase(), utility: vs[0].provenance.utility, chargeTypes: vs[0].chargeTypes,
     levels: vs.map((v) => { const r = run(v); return { agree: r.status === 'pass' && agrees(r.expected, r.computed), difference: round2((r.computed ?? 0) - r.expected), percent: Math.round((((r.computed ?? 0) - r.expected) / r.expected) * 1000) / 10 }; }),

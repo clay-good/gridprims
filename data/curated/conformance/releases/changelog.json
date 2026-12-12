@@ -33,5 +33,12 @@
     "summary": "Riders billed in tiers are now written, each tier rounded on its own line as the commission prints it: CLECO's Schedule RS adds 3 vectors, for 48 from all 16 Louisiana schedules, so every Louisiana schedule in the November 2026 report is now tested. The 45 earlier vectors are unchanged. The 3 schedules still untestable are Kansas's, whose publication gives one consumption level and no rates.",
     "vectors": 48,
     "sha256": "a821547f8570e5fc943733f60c10e97bd6a99f814e2c2710aa53d936401bbdb2"
+  },
+  {
+    "version": "2026.12.3",
+    "date": "2026-12-12",
+    "summary": "The first vectors for demand charges, computed by hand from a filed tariff sheet: Oncor's Secondary Service Greater Than 10 kW, base rate charges effective June 1, 2026, at 18 kW (a flat demand charge), at 16 kW and an 80% power factor (adjusted to 19 kW), and at 30 kW after a 50 kW peak (billed at the 80% ratchet, 40 kW). Each states its arithmetic; the riders Oncor bills by other sheets are left out and say so. They are not a commission's figures, so they do not count toward the conformance bar. The 48 Louisiana vectors are unchanged.",
+    "vectors": 51,
+    "sha256": "c5a79e0e9224d2ab0814e4a742b374886d5b4af323a06d92618311856eb51e57"
   }
 ]

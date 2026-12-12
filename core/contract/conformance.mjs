@@ -20,8 +20,9 @@ const within = (published, computed) => Math.abs(computed - published) <= Math.m
  */
 export function conformanceStatus(release, vectors, coverage = {}) {
   if (!release) return null;
-  // A rate counts when every vector cut from it is reproduced within the margin.
-  const byRate = Map.groupBy(vectors, (v) => `${v.provenance.utility}|${v.provenance.schedule ?? ''}|${v.id.slice(0, 2)}`);
+  // A rate counts when every vector cut from it is reproduced within the margin. Only a commission's own bills
+  // count: a vector computed by hand from a tariff sheet tests the engine, but it is not a regulator's figure.
+  const byRate = Map.groupBy(vectors.filter((v) => v.provenance.kind === 'commission-publication'), (v) => `${v.provenance.utility}|${v.provenance.schedule ?? ''}|${v.id.slice(0, 2)}`);
   const matched = [...byRate.values()].filter((vs) => vs.every((v) => { const r = runVector(v); return r.status !== 'skipped' && within(r.expected, r.computed); }));
   const states = [...new Set(matched.map((vs) => vs[0].id.slice(0, 2).toUpperCase()))].sort();
   return { release: release.version, date: release.date, rates: matched.length, states, missed: byRate.size - matched.length, bar: BAR,

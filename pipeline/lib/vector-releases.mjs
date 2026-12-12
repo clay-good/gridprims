@@ -39,7 +39,7 @@ export const releaseFile = (version) => `bill-test-vectors-${version}.json`;
 export function releaseBundle({ version, date, summary, vectors, release, format, limits }) {
   return {
     name: 'gridprims bill test vectors', version, date, summary,
-    license: 'CC BY 4.0', credit: 'Expected bills are the state commissions\' own, each cited to its document and page; credit the commission and gridprims.',
+    license: 'CC BY 4.0', credit: 'Expected bills are the state commissions\' own, or computed by hand from a filed tariff sheet with every step shown, each cited to its document and page; credit the commission or utility and gridprims.',
     limits, coverage: release.coverage, untestable: release.untestable, formatDocumentation: format, vectors,
   };
 }
