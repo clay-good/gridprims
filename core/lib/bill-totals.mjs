@@ -67,12 +67,14 @@ function seasonOn(day, seasons) {
 
 /**
  * Price one billing period from its total kWh.
- * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>, kw?: number, kwTou?: Record<string, number>}} period
+ * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>, kw?: number, kwTou?: Record<string, number>, priorKw?: number[]}} period
  *   tou is the kWh in each time-of-use period, as the bill prints them, for a tariff whose seasons list periods
  *   kw is the billed demand, for a tariff with a demand charge; kwTou the billed kW in each time-of-use demand period,
- *   for a tariff whose seasons list demandPeriods, priced at the season the period ends in
- * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>, demandPeriods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, tiers?: Array<{rate: number, upTo?: number}>, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
- *   fixedDaily is a fixed charge billed per day, for the days in the period; demandRate is $ a kW of billed demand a month
+ *   for a tariff whose seasons list demandPeriods, priced at the season the period ends in; priorKw the measured kW of the
+ *   months before, oldest first, for a tariff with a ratchet
+ * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, ratchet?: {percent: number, months: number}, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>, demandPeriods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, tiers?: Array<{rate: number, upTo?: number}>, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
+ *   fixedDaily is a fixed charge billed per day, for the days in the period; demandRate is $ a kW of billed demand a month,
+ *   and ratchet bills at least percent of the highest kW in the months before (months of them)
  *   charges are other named charges, per kWh or per month (a Texas TDU's delivery charges, a CCA's generation rate, the PCIA),
  *   or per kWh in tiers (each tier's own monthly allowance, the last open), or a percent of other charges: of names them, 'fixed' for the fixed charge, 'demand' for the demand charge, 'energy' for every energy line, or another
  *   charge's label, and the percent applies to their sum before rounding, as Louisiana's formula rate plan riders do
@@ -115,10 +117,21 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
   // A flat demand charge: the billed kW of the period, as the bill prints it, at one rate a kW a month.
   if (tariff.demandRate) {
     if (!(Number.isFinite(period.kw) && period.kw >= 0)) throw new Error('this tariff has a demand charge: enter the billed kW');
-    const m = (nano(tariff.demandRate) * BigInt(Math.round(period.kw * 1000))) / 1000n;
-    lines.push({ label: 'demand', kw: period.kw, rate: tariff.demandRate, cents: Number(cents(m)) });
+    // A ratchet bills at least a percent of the highest kW of the months before: period.kw is then the month's
+    // measured peak, and priorKw the peaks of the months before it, oldest first.
+    let kw = period.kw;
+    let ratchet = null;
+    if (tariff.ratchet) {
+      if (!Array.isArray(period.priorKw)) throw new Error(`this tariff has a demand ratchet: enter the measured kW of up to ${tariff.ratchet.months} months before`);
+      const prior = period.priorKw.slice(-tariff.ratchet.months);
+      if (prior.some((k) => !(Number.isFinite(k) && k >= 0))) throw new Error('each prior month\'s kW must be a number, zero or more');
+      ratchet = Math.round(Math.max(0, ...prior) * tariff.ratchet.percent * 1000) / 100_000;
+      kw = Math.max(kw, ratchet);
+    }
+    const m = (nano(tariff.demandRate) * BigInt(Math.round(kw * 1000))) / 1000n;
+    lines.push({ label: 'demand', kw, rate: tariff.demandRate, cents: Number(cents(m)), ...(ratchet !== null ? { measuredKw: period.kw, ratchetKw: ratchet } : {}) });
     total += m; keep('demand', m);
-  }
+  } else if (tariff.ratchet) throw new Error('a demand ratchet needs a demand charge a kW');
   // Demand by time-of-use period: each period's billed kW, as the bill prints it, at the rate of the season the
   // period ends in, since a billed maximum is not split by days.
   const last = parts.at(-1).season;

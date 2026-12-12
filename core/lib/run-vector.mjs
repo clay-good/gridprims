@@ -18,7 +18,12 @@ export function runVector(v) {
   if (v.load.kind !== 'monthly') return { id: v.id, status: 'skipped', expected, reason: 'interval loads are not run yet' };
   let cents = 0;
   try {
-    for (const p of v.load.periods) cents += priceTotals({ start: p.start, end: p.end, kwh: p.kwh, ...(p.tou ? { tou: p.tou } : {}), ...(p.kw !== undefined ? { kw: p.kw } : {}), ...(p.kwTou ? { kwTou: p.kwTou } : {}) }, read.tariff).totalCents;
+    // A ratchet looks back at the measured kW of the months before: those the load states, then its own periods'.
+    const priorKw = [...(v.load.priorKw ?? [])];
+    for (const p of v.load.periods) {
+      cents += priceTotals({ start: p.start, end: p.end, kwh: p.kwh, ...(p.tou ? { tou: p.tou } : {}), ...(p.kw !== undefined ? { kw: p.kw, priorKw: [...priorKw] } : {}), ...(p.kwTou ? { kwTou: p.kwTou } : {}) }, read.tariff).totalCents;
+      if (p.kw !== undefined) priorKw.push(p.kw);
+    }
   } catch (err) {
     return { id: v.id, status: 'skipped', expected, reason: err.message };
   }

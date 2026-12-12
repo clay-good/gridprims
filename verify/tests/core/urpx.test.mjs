@@ -235,3 +235,40 @@ test('demand by time-of-use period is its own schedule over the kW metric, and r
   assert.match(toUrpx(c.tariff, c.meta).error, /demand hour schedules/);
   assert.match(nodes(document, 'urpx:Evaluation')[0]['urpx:description'], /a demand charge a kW and demand charges a kW by time-of-use period/);
 });
+
+test('a demand ratchet bills at least its percent of the highest kW before, is written as a calculated kW metric, and reads back', () => {
+  const c = URPX_CASES.ratchet;
+  const { document } = toUrpx(c.tariff, c.meta);
+  const billed = nodes(document, 'urpx:MetricInput').find((m) => m['@id'] === 'gp:ratchet-mi-billed-demand');
+  assert.equal(billed['urpx:metricInputType']['@id'], 'urpx:calculatedMetricInput');
+  assert.equal(billed['urpx:hasCalculationMethod']['urpx:calculatedBasedOn']['@id'], 'gp:ratchet-mi-demand');
+  assert.equal(billed['urpx:hasCalculationMethod']['urpx:calculationFormula'], 'max(kW, 0.8 × max(kW over the prior 11 months))');
+  assert.equal(nodes(document, 'urpx:Ledger').find((l) => l['urpx:name'] === 'Demand Price')['urpx:referencesMetricInput']['@id'], billed['@id']);
+  assert.deepEqual(chargeTypesOf(c.tariff), ['fixed', 'flat-demand', 'ratchet', 'flat-energy']);
+  const back = fromUrpx(document).tariff;
+  assert.deepEqual(back.ratchet, { percent: 80, months: 11 });
+  // January at 120 kW after a 250 kW July: billed 80% of 250 = 200 kW, $2,250.00.
+  const jan = { start: '2026-01-01', end: '2026-01-31', kwh: 30000, kw: 120, priorKw: [180, 250] };
+  assert.deepEqual(priceTotals(jan, back).lines.find((l) => l.label === 'demand'), { label: 'demand', kw: 200, rate: 11.25, cents: 225000, measuredKw: 120, ratchetKw: 200 });
+  // A peak more than 11 months back no longer counts; a month above the ratchet bills its own kW.
+  assert.equal(priceTotals({ ...jan, priorKw: [400, ...Array(11).fill(100)] }, back).lines.find((l) => l.label === 'demand').kw, 120);
+  assert.equal(priceTotals({ ...jan, kw: 210 }, back).lines.find((l) => l.label === 'demand').kw, 210);
+  assert.throws(() => priceTotals({ ...jan, priorKw: undefined }, back), /enter the measured kW of up to 11 months before/);
+  assert.throws(() => priceTotals(jan, { ...back, demandRate: undefined }), /a demand ratchet needs a demand charge a kW/);
+  assert.match(toUrpx({ ...c.tariff, demandRate: undefined }, c.meta).error, /a ratchet is written only on a flat demand charge/);
+  // A formula the engine does not read is named, not priced as no ratchet.
+  const odd = JSON.parse(JSON.stringify(document).replace('0.8 × max', 'the greater of 0.8 × max'));
+  assert.match(fromUrpx(odd).error, /billed demand calculated by a formula the engine does not read/);
+  // Through a vector: the load's earlier peaks, then each period's own, feed the next period's ratchet.
+  const v = {
+    id: 'ratchet-two-months', tariff: { format: 'URPX', version: 'v0.5.1', document },
+    load: { kind: 'monthly', priorKw: [180, 250], periods: [{ start: '2026-01-01', end: '2026-01-31', kwh: 30000, kw: 120 }, { start: '2026-02-01', end: '2026-02-28', kwh: 28000, kw: 210 }] },
+    expected: { total: { amount: 8410.3, unit: 'USD' }, lines: [{ label: 'Customer charges', type: 'fixed', amount: 80, unit: 'USD' }, { label: 'Demand', type: 'ratchet', amount: 4612.5, unit: 'USD' }, { label: 'Energy', type: 'flat-energy', amount: 3717.8, unit: 'USD' }] },
+    tolerance: { amount: 0.01, unit: 'USD' },
+    provenance: { kind: 'tariff-arithmetic', tariffSheet: 'Example Electric general service with a ratchet (a test tariff)', arithmetic: ['January: 80% of 250 kW = 200 kW × $11.25 = $2,250.00', 'February: 210 kW × $11.25 = $2,362.50', '58,000 kWh × $0.0641 = $3,717.80', '2 × $40.00'] },
+    chargeTypes: ['fixed', 'ratchet', 'flat-energy'],
+  };
+  assert.deepEqual(checkVector(v), []);
+  assert.deepEqual(runVector(v), { id: 'ratchet-two-months', status: 'pass', expected: 8410.3, computed: 8410.3, difference: 0 });
+  assert.match(checkVector({ ...v, load: { ...v.load, priorKw: [-1] } }).join('\n'), /priorKw, must be a list of kW/);
+});

@@ -26,12 +26,13 @@ function seasonMonths(seasons) {
 
 /**
  * The charge types a tariff exercises, in the conformance suite's words.
- * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, seasons: any[]}} t
+ * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, ratchet?: {percent: number, months: number}, seasons: any[]}} t
  */
 export function chargeTypesOf(t) {
   const types = [];
   if (t.fixedMonthly || t.fixedDaily) types.push('fixed');
   if (t.demandRate) types.push('flat-demand');
+  if (t.ratchet) types.push('ratchet');
   if (t.seasons.some((s) => s.demandPeriods)) types.push('tou-demand');
   if (t.seasons.some((s) => s.periods)) types.push('tou-energy');
   if (t.seasons.some((s) => (s.tiers?.length ?? 0) > 1)) types.push('tiered-energy');
@@ -42,6 +43,10 @@ export function chargeTypesOf(t) {
   if (!types.some((x) => x.endsWith('-energy')) && t.seasons.length && t.seasons.every((s) => s.tiers?.length === 1)) types.push('flat-energy');
   return types;
 }
+
+/** A ratchet's formula as written and read back: max(kW, 0.8 × max(kW over the prior 11 months)). */
+const ratchetFormula = (r) => `max(kW, ${Number((r.percent / 100).toFixed(6))} × max(kW over the prior ${r.months} months))`;
+const RATCHET = /^max\(kW, (\d+(?:\.\d+)?) × max\(kW over the prior (\d+) months\)\)$/;
 
 const hh = (h) => `${String(h % 24).padStart(2, '0')}:00:00`;
 
@@ -69,6 +74,7 @@ export function toUrpx(t, meta, { schedule, demandSchedule } = {}) {
   const touDemand = t.seasons.some((s) => s.demandPeriods);
   if (touDemand && !(demandSchedule?.weekday?.length === 12 && demandSchedule?.weekend?.length === 12)) return { error: 'time-of-use demand periods need the weekday and weekend demand hour schedules to be written as URPX' };
   const demand = Boolean(t.demandRate || touDemand);
+  if (t.ratchet && (!t.demandRate || touDemand)) return { error: 'a ratchet is written only on a flat demand charge, without demand by time-of-use period' };
   // A tier allowance per day of the billing period is stated on a daily kWh metric (its interval P1D), the way
   // URPX's own PG&E baseline case states its per-day bounds; mixing daily and monthly allowances is refused.
   const allowances = t.seasons.flatMap((s) => (s.tiers ?? []).slice(0, -1)).map((x) => (x.upToDaily !== undefined ? 'daily' : 'monthly'));
@@ -100,7 +106,7 @@ export function toUrpx(t, meta, { schedule, demandSchedule } = {}) {
     prices.push({ '@type': 'urpx:Price', '@id': id('price-minimum'), 'urpx:referencesPriceDefinition': ref(id('pd-minimum')), 'urpx:name': 'Minimum Bill', 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(t.minimumMonthly) });
   }
   // A flat demand charge: a price a kW on a ledger over the month's maximum demand, the billed kW.
-  if (demand) ledgers.push({ '@type': 'urpx:Ledger', '@id': id('ledger-demand'), 'urpx:name': 'Demand Price', 'urpx:ledgerType': ref('urpx:bundledLedger'), 'urpx:referencesMetricInput': ref(id('mi-demand')), 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M', 'urpx:aggregationMethod': ref('urpx:maximum') } });
+  if (demand) ledgers.push({ '@type': 'urpx:Ledger', '@id': id('ledger-demand'), 'urpx:name': 'Demand Price', 'urpx:ledgerType': ref('urpx:bundledLedger'), 'urpx:referencesMetricInput': ref(id(t.ratchet ? 'mi-billed-demand' : 'mi-demand')), 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M', 'urpx:aggregationMethod': ref('urpx:maximum') } });
   if (t.demandRate) {
     definitions.push({ '@type': 'urpx:PriceDefinition', '@id': id('pd-demand'), 'urpx:name': 'Demand Charge', 'urpx:chargeType': ref('urpx:demandDirect'), 'urpx:chargeCategory': ref('urpx:infrastructure'), 'urpx:billPortion': ref('urpx:bundledPortion'), 'urpx:referencesLedger': ref(id('ledger-demand')) });
     prices.push({ '@type': 'urpx:Price', '@id': id('price-demand'), 'urpx:referencesPriceDefinition': ref(id('pd-demand')), 'urpx:name': 'Demand Charge', 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(t.demandRate) });
@@ -214,7 +220,7 @@ export function toUrpx(t, meta, { schedule, demandSchedule } = {}) {
     })),
   }] : []), ...riderTiers];
 
-  const demandWords = [t.demandRate ? ', a demand charge a kW' : '', touDemand ? `${t.demandRate ? ' and' : ','} demand charges a kW by time-of-use period` : ''].join('');
+  const demandWords = [t.demandRate ? `, a demand charge a kW${t.ratchet ? ' with its ratchet' : ''}` : '', touDemand ? `${t.demandRate ? ' and' : ','} demand charges a kW by time-of-use period` : ''].join('');
   const version = {
     '@type': 'urpx:RatePlanVersion', '@id': id('version'),
     'urpx:offeredBy': { '@type': 'urpx:UtilityOperator', '@id': id('utility'), 'urpx:legalName': meta.utility, 'urpx:organizationType': ref('urpx:utilityOrganization') },
@@ -230,6 +236,8 @@ export function toUrpx(t, meta, { schedule, demandSchedule } = {}) {
       'urpx:hasMetricInput': [
         { '@type': 'urpx:MetricInput', '@id': id('mi-energy'), 'urpx:name': 'kWh Energy Consumption', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh') } },
         ...(demand ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-demand'), 'urpx:name': 'kW Billed Demand', 'urpx:description': 'The billed demand as the bill states it; the demand window and any ratchet are the utility\'s.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-demand'), 'urpx:measurementKind': ref('urpx:demand'), 'urpx:unitOfMeasure': ref('urpx:kW') } }] : []),
+        // A ratchet: billed kW calculated from the measured kW, the formula in the words fromUrpx reads back (see urpx-gaps.md).
+        ...(t.ratchet ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-billed-demand'), 'urpx:name': 'kW Billed Demand with Ratchet', 'urpx:description': `The month's measured demand, but not less than ${t.ratchet.percent}% of the highest measured demand in the ${t.ratchet.months} months before.`, 'urpx:metricInputType': ref('urpx:calculatedMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-billed-demand'), 'urpx:measurementKind': ref('urpx:demand'), 'urpx:unitOfMeasure': ref('urpx:kW') }, 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:calculatedBasedOn': ref(id('mi-demand')), 'urpx:aggregationMethod': ref('urpx:maximum'), 'urpx:intervalDuration': `P${t.ratchet.months + 1}M`, 'urpx:calculationFormula': ratchetFormula(t.ratchet) } }] : []),
         ...(daily && tierCount > 1 ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-energy-daily'), 'urpx:name': 'kWh Energy Consumption per Day', 'urpx:description': 'The tier allowances are kWh per day of the billing period: a tier\'s allowance for a bill is its daily bound times the days billed.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy-daily'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh'), 'urpx:intervalDuration': 'P1D' } }] : []),
         ...(fixed || t.minimumMonthly || t.charges?.some((c) => c.perKwh === undefined) ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-meter-count'), 'urpx:name': 'Per Meter', 'urpx:metricInputType': ref('urpx:profileMetricInput'), 'urpx:profileMetricProperty': ref('urpx:meterCount') }] : []),
       ],
@@ -267,6 +275,7 @@ export function fromUrpx(doc) {
     : [{ id: null, name: 'all year', from: '01-01' }];
   const touPeriods = new Map(all(doc, 'urpx:TOUTier').flatMap((t) => (t['urpx:hasTOUPeriod'] ?? []).map((p) => [p['urpx:touPeriodNumber'], t['urpx:touTierNumber']])));
   // Brackets on a metric whose interval is a day are allowances per day of the billing period.
+  const metricInputs = new Map(all(doc, 'urpx:MetricInput').map((m) => [m['@id'], m]));
   const dailyInputs = new Set(all(doc, 'urpx:MetricInput').filter((m) => m['urpx:hasMetricSpecification']?.['urpx:intervalDuration'] === 'P1D').map((m) => m['@id']));
   // A tier a price names by referencesServiceTier is that price's own; the energy prices take the rest.
   const named = new Set(all(doc, 'urpx:Price').map((p) => idOf(p['urpx:referencesServiceTier'])).filter(Boolean));
@@ -289,7 +298,16 @@ export function fromUrpx(doc) {
       if (i === null) { unsupported.push(`${p['urpx:name']}: a season that is not defined`); continue; }
       (tariff.seasons[i].demandPeriods ??= []).push({ name: `period ${touPeriods.get(d['urpx:touPeriodNumber'])}`, rate });
     }
-    else if (type === 'urpx:demandDirect') tariff.demandRate = rate;
+    else if (type === 'urpx:demandDirect') {
+      tariff.demandRate = rate;
+      // The ledger's metric is the measured kW, or the billed kW a ratchet calculates from it.
+      const mi = metricInputs.get(idOf(ledgers.get(idOf(d['urpx:referencesLedger']))?.['urpx:referencesMetricInput']));
+      if (idOf(mi?.['urpx:metricInputType']) === 'urpx:calculatedMetricInput') {
+        const r = RATCHET.exec(mi['urpx:hasCalculationMethod']?.['urpx:calculationFormula'] ?? '');
+        if (!r) { unsupported.push(`${p['urpx:name']}: billed demand calculated by a formula the engine does not read`); continue; }
+        tariff.ratchet = { percent: Number((Number(r[1]) * 100).toFixed(6)), months: Number(r[2]) };
+      }
+    }
     else if (idOf(d?.['urpx:chargeCategory']) === 'urpx:adjustment' && p['urpx:basedOnPrice']) {
       const based = p['urpx:basedOnPrice'];
       const ids = based['@type'] === 'urpx:PriceSummary' ? based['urpx:includesPrice'].map(idOf) : [idOf(based)];

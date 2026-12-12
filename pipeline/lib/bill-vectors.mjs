@@ -42,6 +42,7 @@ export function checkVector(v) {
   if (v.load?.kind === 'monthly') {
     need(present(v.load.periods) && v.load.periods.every((x) => ISO_DATE.test(x.start) && ISO_DATE.test(x.end) && Number.isFinite(x.kwh)), 'each monthly period needs its start and end dates and its kWh');
     need(!present(v.load.periods) || v.load.periods.every((x) => (x.kw === undefined || (Number.isFinite(x.kw) && x.kw >= 0)) && Object.values(x.kwTou ?? {}).every((k) => Number.isFinite(k) && k >= 0)), 'a monthly period\'s billed demand, kw or each period\'s in kwTou, must be a number of kW, zero or more');
+    need(v.load.priorKw === undefined || (Array.isArray(v.load.priorKw) && v.load.priorKw.every((k) => Number.isFinite(k) && k >= 0)), 'the measured kW of the months before, priorKw, must be a list of kW, oldest first');
   } else if (v.load?.kind === 'interval') {
     need(Number.isFinite(v.load.intervalMinutes) && present(v.load.zone) && present(v.load.start) && present(v.load.kwh), 'an interval load needs its interval minutes, time zone, start, and kWh values');
   } else p.push(`${id}: the load must be "monthly" or "interval"`);
