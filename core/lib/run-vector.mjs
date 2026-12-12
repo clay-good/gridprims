@@ -18,7 +18,7 @@ export function runVector(v) {
   if (v.load.kind !== 'monthly') return { id: v.id, status: 'skipped', expected, reason: 'interval loads are not run yet' };
   let cents = 0;
   try {
-    for (const p of v.load.periods) cents += priceTotals({ start: p.start, end: p.end, kwh: p.kwh, ...(p.tou ? { tou: p.tou } : {}), ...(p.kw !== undefined ? { kw: p.kw } : {}) }, read.tariff).totalCents;
+    for (const p of v.load.periods) cents += priceTotals({ start: p.start, end: p.end, kwh: p.kwh, ...(p.tou ? { tou: p.tou } : {}), ...(p.kw !== undefined ? { kw: p.kw } : {}), ...(p.kwTou ? { kwTou: p.kwTou } : {}) }, read.tariff).totalCents;
   } catch (err) {
     return { id: v.id, status: 'skipped', expected, reason: err.message };
   }

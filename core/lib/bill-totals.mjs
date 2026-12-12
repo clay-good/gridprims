@@ -67,10 +67,11 @@ function seasonOn(day, seasons) {
 
 /**
  * Price one billing period from its total kWh.
- * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>, kw?: number}} period
+ * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>, kw?: number, kwTou?: Record<string, number>}} period
  *   tou is the kWh in each time-of-use period, as the bill prints them, for a tariff whose seasons list periods
- *   kw is the billed demand, for a tariff with a demand charge
- * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, tiers?: Array<{rate: number, upTo?: number}>, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
+ *   kw is the billed demand, for a tariff with a demand charge; kwTou the billed kW in each time-of-use demand period,
+ *   for a tariff whose seasons list demandPeriods, priced at the season the period ends in
+ * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, demandRate?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>, demandPeriods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, tiers?: Array<{rate: number, upTo?: number}>, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
  *   fixedDaily is a fixed charge billed per day, for the days in the period; demandRate is $ a kW of billed demand a month
  *   charges are other named charges, per kWh or per month (a Texas TDU's delivery charges, a CCA's generation rate, the PCIA),
  *   or per kWh in tiers (each tier's own monthly allowance, the last open), or a percent of other charges: of names them, 'fixed' for the fixed charge, 'demand' for the demand charge, 'energy' for every energy line, or another
@@ -117,6 +118,20 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
     const m = (nano(tariff.demandRate) * BigInt(Math.round(period.kw * 1000))) / 1000n;
     lines.push({ label: 'demand', kw: period.kw, rate: tariff.demandRate, cents: Number(cents(m)) });
     total += m; keep('demand', m);
+  }
+  // Demand by time-of-use period: each period's billed kW, as the bill prints it, at the rate of the season the
+  // period ends in, since a billed maximum is not split by days.
+  const last = parts.at(-1).season;
+  if (tariff.seasons.some((s) => s.demandPeriods)) {
+    if (!period.kwTou) throw new Error('this tariff charges demand by time-of-use period: enter the billed kW in each period');
+    for (const [name, kw] of Object.entries(period.kwTou)) {
+      const p = last.demandPeriods?.find((x) => x.name === name);
+      if (!p) throw new Error(`${last.name} has no demand ${name}`);
+      if (!(Number.isFinite(kw) && kw >= 0)) throw new Error(`the billed kW in ${name} must be a number, zero or more`);
+      const m = (nano(p.rate) * BigInt(Math.round(kw * 1000))) / 1000n;
+      lines.push({ label: `${last.name} demand ${name}`, kw, rate: p.rate, cents: Number(cents(m)) });
+      total += m; keep('demand', m);
+    }
   }
   // Time-of-use kWh as printed: each period's kWh split by days across seasons, priced at that season's rate.
   if (tariff.seasons.some((s) => s.periods)) {
@@ -174,7 +189,7 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
   }
   // Percentage riders, on the unrounded sum of the charges they name; never on one another.
   for (const c of charges.filter((x) => x.percent !== undefined)) {
-    const named = new Set(['fixed', ...(tariff.demandRate ? ['demand'] : []), 'energy', ...charges.filter((x) => x.percent === undefined).map((x) => x.label)]);
+    const named = new Set(['fixed', ...(tariff.demandRate || tariff.seasons.some((s) => s.demandPeriods) ? ['demand'] : []), 'energy', ...charges.filter((x) => x.percent === undefined).map((x) => x.label)]);
     const missing = (c.of ?? []).filter((k) => !named.has(k));
     if (!c.of?.length || missing.length) throw new Error(`${c.label}: a percentage rider must name the charges it applies to${missing.length ? `, and ${missing.join(', ')} is not one` : ''}`);
     const of = c.of.reduce((n, k) => n + (base.get(k) ?? 0n), 0n);

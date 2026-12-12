@@ -205,5 +205,33 @@ test('a demand charge needs the billed kW, and a vector states it on each period
   };
   assert.deepEqual(checkVector(v), []);
   assert.deepEqual(runVector(v), { id: 'demand-12000-kwh', status: 'pass', expected: 1286.01, computed: 1286.01, difference: 0 });
-  assert.match(checkVector({ ...v, load: { kind: 'monthly', periods: [{ ...v.load.periods[0], kw: -1 }] } }).join('\n'), /billed demand, kw, must be a number of kW/);
+  assert.match(checkVector({ ...v, load: { kind: 'monthly', periods: [{ ...v.load.periods[0], kw: -1 }] } }).join('\n'), /billed demand, kw or each period's in kwTou, must be a number of kW/);
+});
+
+test('demand by time-of-use period is its own schedule over the kW metric, and reads back as the season\'s demand periods', () => {
+  const c = URPX_CASES['tou-demand'];
+  const { document } = toUrpx(c.tariff, c.meta, c.opts);
+  const schedules = nodes(document, 'urpx:TOUSchedule');
+  assert.deepEqual(schedules.map((s) => s['urpx:referencesMetricInput']['@id']), ['gp:tou-demand-mi-demand']);
+  // Summer weekdays 2 pm to 8 pm are period 2, a time bracket the summer demand price's period holds.
+  const peak = nodes(document, 'urpx:TOUPeriod').find((p) => p['urpx:name'] === 'June to September, period 2');
+  assert.deepEqual(peak['urpx:hasTimeBracket'].filter((b) => b['urpx:dayType']['@id'] === 'urpx:weekdayDays').map((b) => [b['urpx:startTime'], b['urpx:endTime']]), [['14:00:00', '20:00:00']]);
+  const defs = nodes(document, 'urpx:PriceDefinition').filter((d) => d['urpx:chargeType']['@id'] === 'urpx:demandDirect');
+  assert.equal(defs.length, 5);
+  assert.deepEqual(chargeTypesOf(c.tariff), ['fixed', 'flat-demand', 'tou-demand', 'seasonal-energy']);
+  const back = fromUrpx(document).tariff;
+  assert.deepEqual(back.seasons.map((s) => s.demandPeriods), c.tariff.seasons.map((s) => s.demandPeriods));
+  assert.equal(back.demandRate, 2);
+  // July: $30 + 80 kW × $2 facilities + 80 kW × $4 + 65 kW × $12 on peak + 20,000 kWh × $0.06 = $2,490.00.
+  const p = { start: '2026-07-01', end: '2026-07-31', kwh: 20000, kw: 80, kwTou: { 'period 1': 80, 'period 2': 65 } };
+  const bill = priceTotals(p, back);
+  assert.deepEqual(bill.lines.filter((l) => l.label.includes('demand')).map((l) => [l.label, l.cents]), [['demand', 16000], ['June to September demand period 1', 32000], ['June to September demand period 2', 78000]]);
+  assert.equal(bill.totalCents, 249000);
+  // A billed maximum is not split by days: a period ending in October takes the October to May rates.
+  const cross = priceTotals({ start: '2026-09-15', end: '2026-10-14', kwh: 20000, kw: 80, kwTou: { 'period 1': 80, 'period 3': 50 } }, back);
+  assert.deepEqual(cross.lines.filter((l) => l.label.includes('demand period')).map((l) => [l.label, l.cents]), [['October to May demand period 1', 32000], ['October to May demand period 3', 35000]]);
+  assert.throws(() => priceTotals({ ...p, kwTou: undefined }, back), /enter the billed kW in each period/);
+  assert.throws(() => priceTotals({ ...p, kwTou: { 'period 3': 10 } }, back), /June to September has no demand period 3/);
+  assert.match(toUrpx(c.tariff, c.meta).error, /demand hour schedules/);
+  assert.match(nodes(document, 'urpx:Evaluation')[0]['urpx:description'], /a demand charge a kW and demand charges a kW by time-of-use period/);
 });

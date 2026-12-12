@@ -32,6 +32,7 @@ export function chargeTypesOf(t) {
   const types = [];
   if (t.fixedMonthly || t.fixedDaily) types.push('fixed');
   if (t.demandRate) types.push('flat-demand');
+  if (t.seasons.some((s) => s.demandPeriods)) types.push('tou-demand');
   if (t.seasons.some((s) => s.periods)) types.push('tou-energy');
   if (t.seasons.some((s) => (s.tiers?.length ?? 0) > 1)) types.push('tiered-energy');
   const rates = new Set(t.seasons.map((s) => JSON.stringify(s.tiers ?? s.periods)));
@@ -59,12 +60,15 @@ function runs(day, p) {
  * A tariff as a URPX package, or the reason it cannot be written yet.
  * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: Array<{name: string, from?: string, tiers?: Array<{rate: number, upTo?: number, upToDaily?: number}>, periods?: any[]}>}} t
  * @param {{id: string, name: string, utility: string, effective: string, zone?: string, source?: {url: string, retrieved: string}}} meta
- * @param {{schedule?: {weekday: number[][], weekend: number[][]}}} [opts] URDB's 12 × 24 period indices, for time-of-use
+ * @param {{schedule?: {weekday: number[][], weekend: number[][]}, demandSchedule?: {weekday: number[][], weekend: number[][]}}} [opts] URDB's 12 × 24 period indices, for time-of-use energy and demand
  * @returns {{document: any} | {error: string}}
  */
-export function toUrpx(t, meta, { schedule } = {}) {
+export function toUrpx(t, meta, { schedule, demandSchedule } = {}) {
   const tou = t.seasons.some((s) => s.periods);
   if (tou && !(schedule?.weekday?.length === 12 && schedule?.weekend?.length === 12)) return { error: 'time-of-use periods need the weekday and weekend hour schedules to be written as URPX' };
+  const touDemand = t.seasons.some((s) => s.demandPeriods);
+  if (touDemand && !(demandSchedule?.weekday?.length === 12 && demandSchedule?.weekend?.length === 12)) return { error: 'time-of-use demand periods need the weekday and weekend demand hour schedules to be written as URPX' };
+  const demand = Boolean(t.demandRate || touDemand);
   // A tier allowance per day of the billing period is stated on a daily kWh metric (its interval P1D), the way
   // URPX's own PG&E baseline case states its per-day bounds; mixing daily and monthly allowances is refused.
   const allowances = t.seasons.flatMap((s) => (s.tiers ?? []).slice(0, -1)).map((x) => (x.upToDaily !== undefined ? 'daily' : 'monthly'));
@@ -96,8 +100,8 @@ export function toUrpx(t, meta, { schedule } = {}) {
     prices.push({ '@type': 'urpx:Price', '@id': id('price-minimum'), 'urpx:referencesPriceDefinition': ref(id('pd-minimum')), 'urpx:name': 'Minimum Bill', 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(t.minimumMonthly) });
   }
   // A flat demand charge: a price a kW on a ledger over the month's maximum demand, the billed kW.
+  if (demand) ledgers.push({ '@type': 'urpx:Ledger', '@id': id('ledger-demand'), 'urpx:name': 'Demand Price', 'urpx:ledgerType': ref('urpx:bundledLedger'), 'urpx:referencesMetricInput': ref(id('mi-demand')), 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M', 'urpx:aggregationMethod': ref('urpx:maximum') } });
   if (t.demandRate) {
-    ledgers.push({ '@type': 'urpx:Ledger', '@id': id('ledger-demand'), 'urpx:name': 'Demand Price', 'urpx:ledgerType': ref('urpx:bundledLedger'), 'urpx:referencesMetricInput': ref(id('mi-demand')), 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M', 'urpx:aggregationMethod': ref('urpx:maximum') } });
     definitions.push({ '@type': 'urpx:PriceDefinition', '@id': id('pd-demand'), 'urpx:name': 'Demand Charge', 'urpx:chargeType': ref('urpx:demandDirect'), 'urpx:chargeCategory': ref('urpx:infrastructure'), 'urpx:billPortion': ref('urpx:bundledPortion'), 'urpx:referencesLedger': ref(id('ledger-demand')) });
     prices.push({ '@type': 'urpx:Price', '@id': id('price-demand'), 'urpx:referencesPriceDefinition': ref(id('pd-demand')), 'urpx:name': 'Demand Charge', 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(t.demandRate) });
   }
@@ -136,7 +140,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
     ledgers.push({ '@type': 'urpx:Ledger', '@id': id('ledger-rider-percent'), 'urpx:name': 'Riders on Other Charges', 'urpx:ledgerType': ref('urpx:bundledLedger'), 'urpx:referencesMetricInput': ref(id('mi-meter-count')), 'urpx:hasCalculationMethod': { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M' } });
     const pricesOf = (key) => {
       if (key === 'fixed') return prices.filter((p) => p['@id'] === id('price-customer'));
-      if (key === 'demand') return prices.filter((p) => p['@id'] === id('price-demand'));
+      if (key === 'demand') return prices.filter((p) => p['@id'].startsWith(id('price-demand')));
       if (key === 'energy') return prices.filter((p) => p['@id'].startsWith(id('price-energy')));
       const k = (t.charges ?? []).findIndex((c) => c.label === key && c.percent === undefined);
       return prices.filter((p) => p['@id'] === id(`price-rider-${k + 1}`) || p['@id'].startsWith(id(`price-rider-${k + 1}-t`)));
@@ -153,29 +157,35 @@ export function toUrpx(t, meta, { schedule } = {}) {
   } : null;
   // Time-of-use: one URPX tier per period of the schedule, and in it one URPX period per season that uses it,
   // with the hours as time brackets (all days when weekdays and weekends match, else each on its own).
-  let touSchedule = null;
-  if (tou) {
+  // Demand by time-of-use period is written the same way on its own schedule over the kW metric, its period
+  // numbers following the energy ones so each price names one period.
+  let n = 0;
+  const touOf = (key, sched, pre, what) => {
     const tiers = new Map();
-    let n = 0;
     t.seasons.forEach((s, i) => {
       const m = Number(String(s.from ?? '01-01').slice(0, 2)) - 1;
-      const wd = schedule.weekday[m]; const we = schedule.weekend[m];
+      const wd = sched.weekday[m]; const we = sched.weekend[m];
       const same = JSON.stringify(wd) === JSON.stringify(we);
-      for (const period of s.periods) {
+      for (const period of s[key] ?? []) {
         const p = Number(/(\d+)$/.exec(period.name)?.[1]) - 1;
         const number = ++n;
         const brackets = [];
-        const add = (day, dayType) => runs(day, p).forEach(([a, b], k) => brackets.push({ '@type': 'urpx:TimeBracket', '@id': id(`bracket-s${i + 1}-p${p + 1}-${dayType}-${k + 1}`), 'urpx:startTime': hh(a), 'urpx:endTime': hh(b), ...(many ? { 'urpx:appliesInSeason': ref(seasonId(i)) } : {}), 'urpx:dayType': ref(`urpx:${dayType}`) }));
+        const add = (day, dayType) => runs(day, p).forEach(([a, b], k) => brackets.push({ '@type': 'urpx:TimeBracket', '@id': id(`${pre}bracket-s${i + 1}-p${p + 1}-${dayType}-${k + 1}`), 'urpx:startTime': hh(a), 'urpx:endTime': hh(b), ...(many ? { 'urpx:appliesInSeason': ref(seasonId(i)) } : {}), 'urpx:dayType': ref(`urpx:${dayType}`) }));
         if (same) add(wd, 'allDays'); else { add(wd, 'weekdayDays'); add(we, 'weekendDays'); }
-        const tier = tiers.get(p) ?? tiers.set(p, { '@type': 'urpx:TOUTier', '@id': id(`tou-tier-${p + 1}`), 'urpx:tierSourceName': `Period ${p + 1}`, 'urpx:touTierNumber': p + 1, 'urpx:hasTOUPeriod': [] }).get(p);
-        tier['urpx:hasTOUPeriod'].push({ '@type': 'urpx:TOUPeriod', '@id': id(`tou-period-${number}`), 'urpx:name': `${s.name}, period ${p + 1}`, 'urpx:touPeriodNumber': number, 'urpx:hasTimeBracket': brackets });
-        definitions.push({ '@type': 'urpx:PriceDefinition', '@id': id(`pd-energy-${number}`), 'urpx:name': `Energy, ${s.name}, period ${p + 1}`, 'urpx:chargeType': ref('urpx:usageCharge'), 'urpx:chargeCategory': ref('urpx:auxiliaryCharge'), 'urpx:billPortion': ref('urpx:bundledPortion'), 'urpx:touPeriodNumber': number, 'urpx:referencesLedger': ref(id('ledger-energy')) });
-        prices.push({ '@type': 'urpx:Price', '@id': id(`price-energy-${number}`), 'urpx:referencesPriceDefinition': ref(id(`pd-energy-${number}`)), 'urpx:name': `Energy, ${s.name}, period ${p + 1}`, 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(period.rate), ...(many ? { 'urpx:appliesInSeason': ref(seasonId(i)) } : {}) });
+        const tier = tiers.get(p) ?? tiers.set(p, { '@type': 'urpx:TOUTier', '@id': id(`${pre}tou-tier-${p + 1}`), 'urpx:tierSourceName': `Period ${p + 1}`, 'urpx:touTierNumber': p + 1, 'urpx:hasTOUPeriod': [] }).get(p);
+        tier['urpx:hasTOUPeriod'].push({ '@type': 'urpx:TOUPeriod', '@id': id(`${pre}tou-period-${number}`), 'urpx:name': `${s.name}, period ${p + 1}`, 'urpx:touPeriodNumber': number, 'urpx:hasTimeBracket': brackets });
+        definitions.push({ '@type': 'urpx:PriceDefinition', '@id': id(`pd-${what.key}-${number}`), 'urpx:name': `${what.name}, ${s.name}, period ${p + 1}`, 'urpx:chargeType': ref(what.type), 'urpx:chargeCategory': ref(what.category), 'urpx:billPortion': ref('urpx:bundledPortion'), 'urpx:touPeriodNumber': number, 'urpx:referencesLedger': ref(id(`ledger-${what.key}`)) });
+        prices.push({ '@type': 'urpx:Price', '@id': id(`price-${what.key}-${number}`), 'urpx:referencesPriceDefinition': ref(id(`pd-${what.key}-${number}`)), 'urpx:name': `${what.name}, ${s.name}, period ${p + 1}`, 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(period.rate), ...(many ? { 'urpx:appliesInSeason': ref(seasonId(i)) } : {}) });
       }
     });
-    touSchedule = { '@type': 'urpx:TOUSchedule', '@id': id('tou'), 'urpx:referencesMetricInput': ref(id('mi-energy')), 'urpx:hasTOUTier': [...tiers.values()].sort((a, b) => a['urpx:touTierNumber'] - b['urpx:touTierNumber']) };
+    return { '@type': 'urpx:TOUSchedule', '@id': id(`${pre}tou`), 'urpx:referencesMetricInput': ref(id(what.metric)), 'urpx:hasTOUTier': [...tiers.values()].sort((a, b) => a['urpx:touTierNumber'] - b['urpx:touTierNumber']) };
+  };
+  const touSchedules = [];
+  if (tou) {
+    touSchedules.push(touOf('periods', schedule, '', { key: 'energy', name: 'Energy', type: 'urpx:usageCharge', category: 'urpx:auxiliaryCharge', metric: 'mi-energy' }));
     definitions.splice(definitions.findIndex((d) => d['@id'] === id('pd-energy')), 1);
   }
+  if (touDemand) touSchedules.push(touOf('demandPeriods', demandSchedule, 'demand-', { key: 'demand', name: 'Demand', type: 'urpx:demandDirect', category: 'urpx:infrastructure', metric: 'mi-demand' }));
   if (!tou) t.seasons.forEach((s, i) => s.tiers.forEach((tier, k) => {
     prices.push({
       '@type': 'urpx:Price', '@id': id(`price-energy-s${i + 1}-t${k + 1}`), 'urpx:referencesPriceDefinition': ref(id('pd-energy')),
@@ -204,6 +214,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
     })),
   }] : []), ...riderTiers];
 
+  const demandWords = [t.demandRate ? ', a demand charge a kW' : '', touDemand ? `${t.demandRate ? ' and' : ','} demand charges a kW by time-of-use period` : ''].join('');
   const version = {
     '@type': 'urpx:RatePlanVersion', '@id': id('version'),
     'urpx:offeredBy': { '@type': 'urpx:UtilityOperator', '@id': id('utility'), 'urpx:legalName': meta.utility, 'urpx:organizationType': ref('urpx:utilityOrganization') },
@@ -211,18 +222,18 @@ export function toUrpx(t, meta, { schedule } = {}) {
     'urpx:serviceRole': ref('urpx:bundledServiceRole'), 'urpx:forRatePlan': ref(id('plan')),
     // We write what our engine's record holds, not the whole tariff sheet, so completeness is not claimed.
     'urpx:changeReason': ref('urpx:changeReasonOther'),
-    'urpx:hasCoverageClaim': { '@type': 'urpx:CoverageClaim', '@id': id('coverage'), 'urpx:completenessResult': ref('urpx:unknown'), 'urpx:selfContained': true, 'urpx:explainedBy': { '@type': 'urpx:Evaluation', '@id': id('evaluation'), 'urpx:description': t.charges?.length ? `Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum${t.demandRate ? ', a demand charge a kW' : ''}, energy by season, tier, and time-of-use period, and the riders the record names, per kWh or per month${percentRiders.length ? ', or as a percent of the unrounded sum of the prices each is based on' : ''}. Taxes and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed.` : `Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum${t.demandRate ? ', a demand charge a kW,' : ','} and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed.` } },
+    'urpx:hasCoverageClaim': { '@type': 'urpx:CoverageClaim', '@id': id('coverage'), 'urpx:completenessResult': ref('urpx:unknown'), 'urpx:selfContained': true, 'urpx:explainedBy': { '@type': 'urpx:Evaluation', '@id': id('evaluation'), 'urpx:description': t.charges?.length ? `Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum${demandWords}, energy by season, tier, and time-of-use period, and the riders the record names, per kWh or per month${percentRiders.length ? ', or as a percent of the unrounded sum of the prices each is based on' : ''}. Taxes and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed.` : `Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum${demandWords}, and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed.` } },
     ...(meta.source ? { 'urpx:hasDataSourceReference': { '@type': 'urpx:DataSourceReference', 'urpx:url': meta.source.url, 'urpx:dateRetrieved': meta.source.retrieved } } : {}),
     'urpx:hasPlanElements': {
       '@type': 'urpx:PlanElements',
       ...(many ? { 'urpx:hasSeasons': t.seasons.map((s, i) => ({ '@type': 'urpx:Season', '@id': seasonId(i), 'urpx:seasonName': s.name, 'urpx:month': months[i] })) } : {}),
       'urpx:hasMetricInput': [
         { '@type': 'urpx:MetricInput', '@id': id('mi-energy'), 'urpx:name': 'kWh Energy Consumption', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh') } },
-        ...(t.demandRate ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-demand'), 'urpx:name': 'kW Billed Demand', 'urpx:description': 'The billed demand as the bill states it; the demand window and any ratchet are the utility\'s.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-demand'), 'urpx:measurementKind': ref('urpx:demand'), 'urpx:unitOfMeasure': ref('urpx:kW') } }] : []),
+        ...(demand ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-demand'), 'urpx:name': 'kW Billed Demand', 'urpx:description': 'The billed demand as the bill states it; the demand window and any ratchet are the utility\'s.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-demand'), 'urpx:measurementKind': ref('urpx:demand'), 'urpx:unitOfMeasure': ref('urpx:kW') } }] : []),
         ...(daily && tierCount > 1 ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-energy-daily'), 'urpx:name': 'kWh Energy Consumption per Day', 'urpx:description': 'The tier allowances are kWh per day of the billing period: a tier\'s allowance for a bill is its daily bound times the days billed.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy-daily'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh'), 'urpx:intervalDuration': 'P1D' } }] : []),
         ...(fixed || t.minimumMonthly || t.charges?.some((c) => c.perKwh === undefined) ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-meter-count'), 'urpx:name': 'Per Meter', 'urpx:metricInputType': ref('urpx:profileMetricInput'), 'urpx:profileMetricProperty': ref('urpx:meterCount') }] : []),
       ],
-      'urpx:hasBillingModel': { '@type': 'urpx:BillingModel', ...(touSchedule ? { 'urpx:hasTOUSchedule': touSchedule } : {}), 'urpx:hasLedger': ledgers, 'urpx:hasPriceDefinition': definitions, ...(serviceTiers.length ? { 'urpx:hasServiceTiers': serviceTiers } : {}) },
+      'urpx:hasBillingModel': { '@type': 'urpx:BillingModel', ...(touSchedules.length ? { 'urpx:hasTOUSchedule': touSchedules.length === 1 ? touSchedules[0] : touSchedules } : {}), 'urpx:hasLedger': ledgers, 'urpx:hasPriceDefinition': definitions, ...(serviceTiers.length ? { 'urpx:hasServiceTiers': serviceTiers } : {}) },
     },
     'urpx:hasPrices': { '@type': 'urpx:Prices', 'urpx:hasPrice': prices },
   };
@@ -273,6 +284,11 @@ export function fromUrpx(doc) {
       const daily = ledgers.get(idOf(d['urpx:referencesLedger']))?.['urpx:hasCalculationMethod']?.['urpx:intervalDuration'] === 'P1D';
       tariff[daily ? 'fixedDaily' : 'fixedMonthly'] = rate;
     } else if (type === 'urpx:minimumBill') tariff.minimumMonthly = rate;
+    else if (type === 'urpx:demandDirect' && d['urpx:touPeriodNumber'] !== undefined) {
+      const i = seasonFor(p);
+      if (i === null) { unsupported.push(`${p['urpx:name']}: a season that is not defined`); continue; }
+      (tariff.seasons[i].demandPeriods ??= []).push({ name: `period ${touPeriods.get(d['urpx:touPeriodNumber'])}`, rate });
+    }
     else if (type === 'urpx:demandDirect') tariff.demandRate = rate;
     else if (idOf(d?.['urpx:chargeCategory']) === 'urpx:adjustment' && p['urpx:basedOnPrice']) {
       const based = p['urpx:basedOnPrice'];

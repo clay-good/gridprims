@@ -5,7 +5,8 @@
 // time-of-use with weekday peaks that differ by season, riders per kWh
 // and per month in URPX's adjustment category, riders that are a percent of
 // other charges, riders in tiers beside energy tiers, tier allowances per
-// day of the billing period, and a flat demand charge with a rider on it.
+// day of the billing period, a flat demand charge with a rider on it, and
+// demand by time-of-use period beside a flat facilities charge.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +29,7 @@ export const URPX_CASES = {
   'tiered-rider': { tariff: { fixedMonthly: 12, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.0823, upTo: 1000 }, { rate: 0.09875 }] }], charges: [{ label: 'TCJA Bill Credit', tiers: [{ rate: -0.000824, upTo: 1000 }, { rate: -0.000686 }] }, { label: 'SRCA', monthly: 2 }, { label: 'Storm Rider', percent: 5, of: ['TCJA Bill Credit', 'energy'] }] }, meta: { id: 'tiered-rider', name: 'Residential with a rider in tiers', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
   daily: { tariff: { fixedDaily: 0.3, seasons: [{ name: 'October to March', from: '10-01', tiers: [{ rate: 0.09, upToDaily: 16 }, { rate: 0.12 }] }, { name: 'April to September', from: '04-01', tiers: [{ rate: 0.08, upToDaily: 10 }, { rate: 0.11 }] }] }, meta: { id: 'daily', name: 'Residential daily allowance', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Los_Angeles' } },
   demand: { tariff: { fixedMonthly: 25, demandRate: 8.5, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.072 }] }], charges: [{ label: 'Franchise Fee', percent: 3, of: ['fixed', 'demand', 'energy'] }] }, meta: { id: 'demand', name: 'Small general service with demand', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago' } },
+  'tou-demand': { tariff: { fixedMonthly: 30, demandRate: 2, seasons: [{ name: 'June to September', from: '06-01', tiers: [{ rate: 0.06 }], demandPeriods: [{ name: 'period 1', rate: 4 }, { name: 'period 2', rate: 12 }] }, { name: 'October to May', from: '10-01', tiers: [{ rate: 0.055 }], demandPeriods: [{ name: 'period 1', rate: 4 }, { name: 'period 3', rate: 7 }] }] }, meta: { id: 'tou-demand', name: 'General service with time-of-use demand', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago' }, opts: { demandSchedule: { weekday, weekend } } },
   ...urdbCases(),
 };
 

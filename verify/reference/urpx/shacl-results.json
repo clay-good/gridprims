@@ -49,6 +49,11 @@
       "conforms": true,
       "triples": 128
     },
+    "tou-demand": {
+      "sha256": "a60f9235c7a1b93af578278eceab678a422352ba24f455c80669a0bd29b28fc0",
+      "conforms": true,
+      "triples": 281
+    },
     "tou": {
       "sha256": "ceb5e5ef36ec4695250d1a5d96325cd0bf433722d16c54bc99a103ba4625fb67",
       "conforms": true,
