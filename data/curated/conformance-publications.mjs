@@ -18,7 +18,7 @@ export default [
     url: 'https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Reports/General/Comparative/December%2031,%202025.pdf', checked: '2026-11-16',
     terms: { url: null, says: 'A public record under Chapter 119, Florida Statutes; the report states no restriction on reuse.' },
     status: 'used', file: 'fl-psc-2025-12-31.json',
-    reason: 'Typical residential bills for all 54 Florida electric utilities at six consumption levels, read twice by independent methods. (The older address, comprate/rate-electric.pdf, serves a scanned 2001 report and is not used.)',
+    reason: 'Typical residential bills for all 54 Florida electric utilities at six consumption levels, and commercial and industrial bills at seven, five of them at a stated kW demand, all read twice by independent methods. (The older address, comprate/rate-electric.pdf, serves a scanned 2001 report and is not used.)',
   },
   {
     state: 'TX', publisher: 'Public Utility Commission of Texas', title: 'Residential rate reports',

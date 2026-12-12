@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readByLines, readByPositions, readRanking, reconcile } from '../../../pipeline/lib/fl-psc-bills.mjs';
+import { COMMERCIAL_LEVELS, COMMERCIAL_SERVICE, readByLines, readByPositions, readRanking, reconcile, reconcileCommercial } from '../../../pipeline/lib/fl-psc-bills.mjs';
 import DATA from '../../../data/curated/conformance/ground-truth/fl-psc-2025-12-31.json' with { type: 'json' };
 
 const layout = [
@@ -56,14 +56,33 @@ test('the stored Florida dataset: every figure from both readings, with its prov
   assert.equal(DATA.document.asOf, '2025-12-31');
   assert.match(DATA.document.sha256, /^[0-9a-f]{64}$/);
   assert.match(DATA.document.assumptions, /Excludes local taxes, franchise fees, and gross receipts taxes/);
-  assert.deepEqual([DATA.extraction.figures, DATA.extraction.agreed, DATA.extraction.disagreed], [324, 324, 0]);
+  // 324 residential figures and 378 commercial and industrial ones.
+  assert.deepEqual([DATA.extraction.figures, DATA.extraction.agreed, DATA.extraction.disagreed], [702, 702, 0]);
   assert.equal(new Set(DATA.rows.map((r) => r.utility)).size, 54);
   for (const r of DATA.rows) assert.ok(r.page && r.utility && r.kwh && r.bill > 0 && r.ownership, JSON.stringify(r));
   assert.equal(DATA.rows.filter((r) => r.checkedAgainst === 'A-10').length, 54);
-  // Bills rise with use for every utility.
-  for (const u of new Set(DATA.rows.map((r) => r.utility))) {
-    const bills = DATA.rows.filter((r) => r.utility === u).sort((a, b) => a.kwh - b.kwh).map((r) => r.bill);
+  // Bills rise with use for every utility, in each table.
+  for (const u of new Set(DATA.rows.map((r) => `${r.utility}|${r.service ?? ''}`))) {
+    const bills = DATA.rows.filter((r) => `${r.utility}|${r.service ?? ''}` === u).sort((a, b) => a.kwh - b.kwh).map((r) => r.bill);
     assert.ok(bills.every((x, i) => i === 0 || x >= bills[i - 1]), u);
   }
   assert.equal(DATA.rows.find((r) => r.utility === 'Duke Energy Florida, LLC' && r.kwh === 1000).bill, 184.96);
+});
+
+test('Florida commercial and industrial: seven levels for every utility, by kW demand from 15,000 kWh up, read the same both ways', () => {
+  const rows = DATA.rows.filter((r) => r.service === COMMERCIAL_SERVICE);
+  assert.equal(rows.length, 54 * 7);
+  assert.deepEqual([...new Set(rows.map((r) => `${r.kw ?? ''}|${r.kwh}`))], COMMERCIAL_LEVELS.map((l) => `${l.kw ?? ''}|${l.kwh}`));
+  assert.deepEqual(['A-4', 'A-5', 'A-6'].map((p) => new Set(rows.filter((r) => r.page === p).map((r) => r.utility)).size), [5, 33, 16]);
+  const fpl = (kw) => rows.find((r) => r.utility === 'Florida Power & Light Company' && r.kw === kw).bill;
+  assert.deepEqual([fpl(75), fpl(2000)], [1870, 68983]);
+  // Two names are printed differently than in the residential table; each row keeps what was printed.
+  const nw = rows.find((r) => r.utility === 'FPL - NW Division');
+  assert.equal(nw.utilityAsPrinted, 'FPL - NW Divison');
+  assert.equal(rows.find((r) => r.utility === 'St.Cloud').utilityAsPrinted, 'St. Cloud');
+  // A disagreement is excluded, never guessed.
+  const a = [{ page: 'A-4', utility: 'X', websiteSourced: false, bills: { '|750': 1, '|1500': 2, '75|15000': 3, '150|45000': 4, '500|150000': 5, '1000|400000': 6, '2000|800000': 7 } }];
+  const b = [{ ...a[0], bills: { ...a[0].bills, '75|15000': 4 } }];
+  const r = reconcileCommercial(a, b);
+  assert.deepEqual([r.rows.length, r.excluded.length, r.excluded[0].kw], [6, 1, 75]);
 });

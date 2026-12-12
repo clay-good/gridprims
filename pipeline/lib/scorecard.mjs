@@ -38,7 +38,7 @@ export function wording(entry, finding) {
  * @param {any} record the URDB row
  */
 export function compareSchedule(doc, match, record) {
-  const rows = doc.rows.filter((r) => r.utility === match.utility && (r.schedule ?? null) === (match.schedule ?? null)).sort((a, b) => a.kwh - b.kwh);
+  const rows = doc.rows.filter((r) => r.utility === match.utility && (r.schedule ?? null) === (match.schedule ?? null) && !r.service).sort((a, b) => a.kwh - b.kwh);
   const read = toTariff(record);
   const base = { state: doc.state, publisher: doc.document.publisher, document: doc.document.title, documentUrl: doc.document.url, utility: match.utility, schedule: match.schedule ?? null, why: match.why,
     urdb: { label: record.label, name: record.rate_name, utility: record.utility_name, effective: /^\d{4}-\d{2}-\d{2}/.exec(String(record.effective_date ?? ''))?.[0] ?? null, url: `https://apps.openei.org/USURDB/rate/view/${record.label}` } };
@@ -65,8 +65,10 @@ export function compareSchedule(doc, match, record) {
 export function scorecard(docs, crosswalk, records, findings = []) {
   const entries = []; const untestable = [];
   for (const doc of docs) {
-    const schedules = [...new Map(doc.rows.map((r) => [`${r.utility}|${r.schedule ?? ''}`, r])).values()];
+    const schedules = [...new Map(doc.rows.map((r) => [`${r.utility}|${r.schedule ?? ''}|${r.service ?? ''}`, r])).values()];
     for (const s of schedules) {
+      // A row for another service than the document's (Florida's commercial and industrial bills) is counted, not compared.
+      if (s.service) { untestable.push({ state: doc.state, utility: s.utility, schedule: s.service, why: 'the commission prices these bills at a stated kW demand, and the URDB comparison prices residential records from monthly kWh only' }); continue; }
       const match = crosswalk.find((c) => c.state === doc.state && c.utility === s.utility && (c.schedule ?? null) === (s.schedule ?? null));
       const id = { state: doc.state, utility: s.utility, schedule: s.schedule ?? null };
       if (!match) { untestable.push({ ...id, why: 'not yet matched to a URDB record' }); continue; }

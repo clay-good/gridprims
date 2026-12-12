@@ -8,7 +8,7 @@
     "asOf": "2025-12-31",
     "service": "Residential Service",
     "taxes": "excluded",
-    "assumptions": "Excludes local taxes, franchise fees, and gross receipts taxes billed as a separate line item; includes cost recovery clause factors effective December 2025 (the tables' own footnote). Bills marked ** were sourced by the PSC from the utility's website.",
+    "assumptions": "Excludes local taxes, franchise fees, and gross receipts taxes billed as a separate line item; includes cost recovery clause factors effective December 2025 (the tables' own footnote). The commercial and industrial bills (rows marked Commercial/Industrial) are printed in whole dollars, at the kW demand and kWh each level states. Bills marked ** were sourced by the PSC from the utility's website.",
     "terms": "A Florida public record (Chapter 119, Florida Statutes); the report states no restriction on reuse. Only the figures are kept here, each with its page."
   },
   "extraction": {
@@ -16,8 +16,8 @@
       "layout text, line by line",
       "word positions under the column headers"
     ],
-    "figures": 324,
-    "agreed": 324,
+    "figures": 702,
+    "agreed": 702,
     "disagreed": 0,
     "disagreementRate": 0
   },
@@ -2991,6 +2991,3692 @@
       "kwh": 1500,
       "bill": 194.11,
       "customerCharge": 39.16,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 97,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 181,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1870,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4545,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15392,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 35649,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Power & Light Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 68983,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 105,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 196,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2043,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5103,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17157,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 39689,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "FPL - NW Division",
+      "utilityAsPrinted": "FPL - NW Divison",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 77783,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 140,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 262,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2313,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6030,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20057,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 49572,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Duke Energy Florida, LLC",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 99126,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 108,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 196,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2310,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5177,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17183,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 36355,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Tampa Electric Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 72083,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 149,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 258,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2482,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6283,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20777,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 50270,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-4",
+      "utility": "Florida Public Utilities Company",
+      "ownership": "investor-owned",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 100314,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 87,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 162,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1679,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4394,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 14541,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 36246,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Alachua",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 72446,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 106,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 202,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2031,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5293,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17590,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 43523,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bartow",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 87023,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 92,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 179,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2149,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5777,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 19218,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 48388,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Beaches Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 96760,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 133,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 256,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2467,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 7382,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 24582,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 65534,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Blountstown",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 131058,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 109,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 208,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2105,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5710,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18980,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 48093,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Bushnell",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 96163,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 123,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 244,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1739,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4586,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15240,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 37984,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "CFTOD",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 75948,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 104,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 196,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1852,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5106,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 16962,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 43349,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Chattahoochee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 86673,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 78,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 148,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1428,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 3928,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 13008,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 33370,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Clewiston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 66703,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 124,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 230,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2147,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6042,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20042,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 50542,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Meade",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 101042,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 103,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 198,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2001,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5292,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 19942,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 47790,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Fort Pierce",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 95532,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 145,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 255,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2615,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6758,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 22266,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 53855,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Gainesville",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 107315,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 124,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 230,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2465,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6414,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 21206,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 49194,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Green Cove Springs",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 98080,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 116,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 218,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2043,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6098,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20292,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 54087,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Havana",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 108159,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 93,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 171,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1739,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4650,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15395,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 38855,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Homestead",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 77665,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 108,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 191,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1980,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4863,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15688,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 41573,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "JEA",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 82221,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 143,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 246,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2618,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 7009,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 23469,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 58494,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Keys Energy Services",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 117034,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 93,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 175,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1867,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4823,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15947,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 39470,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Kissimmee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 78884,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 126,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 232,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2726,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6758,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 22157,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 53919,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lake Worth Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 107679,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 92,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 168,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1777,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4502,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15476,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 36620,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Lakeland",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 72684,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 102,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 191,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2048,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5080,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17290,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 40853,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Leesburg",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 84653,
+      "websiteSourced": true
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 98,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 186,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1894,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4880,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 16184,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 39854,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Moore Haven",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 79672,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 91,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 170,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1404,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 3661,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 12141,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 30123,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Mount Dora",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 60219,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 85,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 159,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1873,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4953,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15711,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 39153,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "New Smyrna Beach",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 78261,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 117,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 223,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2309,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5975,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 19800,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 41245,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Newberry",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 82445,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 121,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 220,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2117,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5623,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18900,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 47137,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Ocala",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 94217,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 107,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 191,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1907,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4752,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15760,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 37446,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Orlando",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 74774,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 105,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 194,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1974,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5185,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17142,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 42873,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Quincy",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 80226,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 112,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 216,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2075,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6207,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20669,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 55101,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Starke",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 110193,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 111,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 199,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1684,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4043,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 13391,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 38944,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "St.Cloud",
+      "utilityAsPrinted": "St. Cloud",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 77768,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 95,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 176,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2350,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5605,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18357,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 43187,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Tallahassee",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 86283,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 125,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 219,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1783,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4700,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15585,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 38935,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Wauchula",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 77835,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 80,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 145,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1412,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 3811,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 12425,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 31050,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Williston",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 62050,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 104,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 191,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1674,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4605,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15308,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 39108,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-5",
+      "utility": "Winter Park",
+      "ownership": "municipal",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 78198,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 123,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 207,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2120,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4944,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 16249,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 32999,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Central Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 65899,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 121,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 203,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2561,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6875,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 16790,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 41666,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Choctawhatchee",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 83257,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 122,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 207,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1481,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 3957,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 13003,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 33090,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Clay",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 79125,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 143,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 240,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2305,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6152,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20362,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 51362,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Escambia River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 102662,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 132,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 221,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2216,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6497,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 21485,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 57154,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Florida Keys",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 114234,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 92,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 129,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2600,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 7100,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 20865,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 51155,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Glades",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 102135,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 131,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 225,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2345,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5949,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 19725,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 49097,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Gulf Coast",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 98097,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 121,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 216,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2118,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5449,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18071,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 44456,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Lee County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 88872,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 109,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 186,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 3293,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4799,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15531,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 37516,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Okefenoke",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 74832,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 114,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 201,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1915,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4874,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 15600,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 38400,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Peace River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 76600,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 125,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 208,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1924,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4980,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 16355,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 40855,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Sumter",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 81605,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 150,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 251,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2119,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5663,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18593,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 46293,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Suwannee Valley",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 92293,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 120,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 212,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1900,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5290,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 17830,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 41422,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Talquin",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 82494,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 147,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 271,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2610,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 6855,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 22500,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 56750,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Tri-County",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 113350,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 135,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 236,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 2183,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 5601,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 18525,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 45542,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "West Florida",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 90984,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 750,
+      "bill": 116,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kwh": 1500,
+      "bill": 194,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 75,
+      "kwh": 15000,
+      "bill": 1666,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 150,
+      "kwh": 45000,
+      "bill": 4412,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 500,
+      "kwh": 150000,
+      "bill": 14604,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 1000,
+      "kwh": 400000,
+      "bill": 36654,
+      "websiteSourced": false
+    },
+    {
+      "page": "A-6",
+      "utility": "Withlacoochee River",
+      "ownership": "cooperative",
+      "service": "Commercial/Industrial",
+      "kw": 2000,
+      "kwh": 800000,
+      "bill": 73264,
       "websiteSourced": false
     }
   ]

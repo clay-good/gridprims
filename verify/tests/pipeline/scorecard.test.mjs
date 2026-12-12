@@ -36,7 +36,7 @@ test('the margin is 0.5% of the published bill or $1.00, whichever is larger', (
 });
 
 test('every Louisiana schedule and Florida utility is in the crosswalk, matched to a record in the snapshot or untestable with why', () => {
-  for (const st of ['LA', 'FL']) for (const r of docs.find((d) => d.state === st).rows) assert.ok(CROSSWALK.some((c) => c.state === st && c.utility === r.utility && (c.schedule ?? null) === (r.schedule ?? null)), `${st} ${r.utility} ${r.schedule}`);
+  for (const st of ['LA', 'FL']) for (const r of docs.find((d) => d.state === st).rows.filter((x) => !x.service)) assert.ok(CROSSWALK.some((c) => c.state === st && c.utility === r.utility && (c.schedule ?? null) === (r.schedule ?? null)), `${st} ${r.utility} ${r.schedule}`);
   for (const c of CROSSWALK) assert.ok(c.untestable ? c.untestable.length > 20 : records.has(c.urdb) && c.why, `${c.utility} ${c.schedule}`);
 });
 
@@ -78,7 +78,10 @@ test('untestable rate counted: kept out of every figure, with why', () => {
   assert.equal(card.counts.figures.figures, card.entries.reduce((n, e) => n + e.levels.length, 0));
   // Every schedule a commission prices is matched or untestable for a reason of its own.
   assert.ok(!card.untestable.some((u) => u.why === 'not yet matched to a URDB record'));
-  assert.equal(card.untestable.filter((u) => u.state === 'FL').length, 9);
+  // Florida: 9 residential, and the 54 utilities' commercial and industrial bills, which are priced at a stated kW.
+  assert.equal(card.untestable.filter((u) => u.state === 'FL' && u.schedule !== 'Commercial/Industrial').length, 9);
+  assert.equal(card.untestable.filter((u) => u.schedule === 'Commercial/Industrial').length, 54);
+  assert.match(card.untestable.find((u) => u.schedule === 'Commercial/Industrial').why, /stated kW demand/);
 });
 
 test('no composite: counts and distributions only, entries in alphabetical order, and the page says why', () => {

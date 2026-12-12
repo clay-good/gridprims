@@ -2203,6 +2203,8 @@ export default {
   'gt.utility': 'Utility',
   'gt.page': 'Page',
   'gt.kwh': '{kwh} kWh',
+  'gt.kwLevel': '{kw} kW, {kwh} kWh',
+  'gt.captionService': 'Typical {service} monthly bill in whole dollars as printed, {publisher}, as of {date}',
   'gt.websiteSourced': '(the commission took it from the utility\'s website)',
   'gt.coverage': 'Coverage by state',
   'gt.coverageCaption': 'Every state and DC: the commission, whether its bill comparison is used, and if not, why ({absent} without figures)',
