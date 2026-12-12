@@ -510,11 +510,11 @@
       "status": 200,
       "state": "ok"
     },
-    "https://www.puc.nv.gov/consumers/consumer-participation-in-pucn-proceedings/": {
+    "https://www.puc.nv.gov/proceedings-agendas/consumer-sessions-comments/public-comment/": {
       "status": 200,
       "state": "ok"
     },
-    "https://www.puc.nv.gov/dockets/": {
+    "https://www.puc.nv.gov/proceedings-agendas/find-docket/": {
       "status": 200,
       "state": "ok"
     },

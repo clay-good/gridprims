@@ -24,7 +24,7 @@ export default {
     'The peak comparison is to the utility\'s own annual peak, not its balancing authority\'s.',
   ],
   citations: [
-    { source: 'FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL', edition: 'PUDL v2026.10.0', locator: 'planning area annual peak demand', url: 'https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc714.html' },
+    { source: 'FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL', edition: 'PUDL v2026.10.0', locator: 'planning area annual peak demand', url: 'https://docs.catalyst.coop/pudl/en/latest/data_sources/ferc714.html' },
     { source: 'U.S. Energy Information Administration, Form EIA-861', edition: '2025 data', locator: 'Sales to Ultimate Customers: total and residential sales and customers', url: 'https://www.eia.gov/electricity/data/eia861/' },
   ],
   datasets: ['pudl-ferc714', 'eia-861'],

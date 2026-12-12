@@ -16,6 +16,7 @@ import REGULATORS from '../data/curated/regulators.mjs';
 import QF from '../data/curated/qf-checklist.mjs';
 import LARGE_LOAD from '../data/curated/large-load-tariffs/_index.mjs';
 import PROGRAM_LINKS from '../data/curated/program-links.mjs';
+import HAND_CHECKS, { HAND_CHECK_DAYS } from '../data/curated/link-hand-checks.mjs';
 import { editionNote, editionWatches, newerEditions } from './lib/edition-watch.mjs';
 import { readHealth, recordRun } from './lib/health.mjs';
 import { github } from './lib/github.mjs';
@@ -81,8 +82,13 @@ const INTERSTITIALS = new Set(['unblock.federalregister.gov', 'validate.perfdriv
 const RESOLVERS = new Set(['doi.org', 'dx.doi.org']);
 
 const hostOf = (u) => { try { return new URL(u).host; } catch { return ''; } };
-/** Two addresses for comparison: the fragment is ours, not the server's, and `fetch` drops it. */
-const same = (a, b) => a.replace(/#.*$/, '').replace(/\/$/, '') === b.replace(/#.*$/, '').replace(/\/$/, '');
+const pathOf = (u) => { try { return new URL(u).pathname; } catch { return ''; } };
+/**
+ * Two addresses for comparison: the fragment is ours, not the server's, and `fetch` drops it;
+ * an ASP.NET cookieless session segment, `/(S(…))`, is the visit's, not the page's (Wyoming's docket).
+ */
+const bare = (u) => u.replace(/#.*$/, '').replace(/\/\(S\([^)]*\)\)/, '').replace(/\/$/, '');
+const same = (a, b) => bare(a) === bare(b);
 
 /**
  * What one answer means. A 403 or 429 is "blocked": some state sites refuse
@@ -95,11 +101,14 @@ export function classify({ url, status, finalUrl }) {
   if (status === 0 || status >= 400) return 'broken';
   if (INTERSTITIALS.has(hostOf(finalUrl)) && hostOf(finalUrl) !== hostOf(url)) return 'blocked';
   if (RESOLVERS.has(hostOf(url))) return 'ok';
+  // A site's front door that sends a visitor somewhere inside the same site is the
+  // site working: DSIRE's opens its program search, Montana's REDDI a session page.
+  if (pathOf(url) === '/' && hostOf(finalUrl) === hostOf(url)) return 'ok';
   return same(finalUrl, url) ? 'ok' : 'moved';
 }
 
 /**
- * @param {{fetch?: typeof fetch, host?: any, root?: string, now?: () => Date, entries?: Array<any>}} [o] entries lets a test name the registry entries to watch
+ * @param {{fetch?: typeof fetch, host?: any, root?: string, now?: () => Date, entries?: Array<any>, handChecks?: Array<{url: string, answer: number, checked: string}>}} [o] entries lets a test name the registry entries to watch
  */
 export async function linkCheck(o = {}) {
   const f = o.fetch ?? fetch;
@@ -156,14 +165,22 @@ export async function linkCheck(o = {}) {
     results.push({ url, state, status, ...(state === 'moved' ? { finalUrl } : {}), held: sameAnswer && was.since ? was.since : null, usedBy });
   }
   const finished = now().toISOString();
+  // A link a person opened in a browser lately, still giving the script the answer they
+  // saw it give, is reachable: it stays in the record as what the script saw, and out of
+  // the issue. Any other answer, or a check gone stale, is reported as usual.
+  const fresh = Date.parse(finished) - HAND_CHECK_DAYS * 86_400_000;
+  const hand = new Map((o.handChecks ?? HAND_CHECKS).filter((h) => Date.parse(h.checked) >= fresh).map((h) => [h.url, h]));
   for (const r of results) {
     r.since = r.state === 'ok' ? null : r.held ?? finished;
     r.confirmed = r.state !== 'ok' && r.since !== finished;
+    const h = hand.get(r.url);
+    if (h && r.state !== 'ok' && r.state !== 'moved' && h.answer === r.status) r.checkedByHand = h.checked;
     delete r.held;
   }
-  const bad = results.filter((r) => r.confirmed);
-  if (bad.length && host.available) {
-    try { await host.openIssue('Link check: broken or moved links', bad.map((b) => `- ${b.state}: ${b.url}${b.finalUrl ? ` → ${b.finalUrl}` : ''} (HTTP ${b.status}), unchanged since ${b.since}, used by ${b.usedBy.join(', ')}`).join('\n')); } catch { /* recorded below either way */ }
+  const bad = results.filter((r) => r.confirmed && !r.checkedByHand);
+  // One issue, kept current: its body is this week's list, and it closes once nothing is left.
+  if (host.available) {
+    try { await host.syncIssue('Link check: broken or moved links', bad.length ? bad.map((b) => `- ${b.state}: ${b.url}${b.finalUrl ? ` → ${b.finalUrl}` : ''} (HTTP ${b.status}), unchanged since ${b.since}, used by ${b.usedBy.join(', ')}`).join('\n') : null); } catch { /* recorded below either way */ }
   }
   const note = editionNote(editions);
   if (note && host.available) {

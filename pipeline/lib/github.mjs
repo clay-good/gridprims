@@ -47,6 +47,16 @@ export function github(o = {}) {
       if (!res.ok) throw new Error(`upload ${name}: HTTP ${res.status}`);
       return (await res.json()).browser_download_url;
     },
+    /**
+     * Keep one open issue per title current: open it, or replace the body of the one
+     * still open, or with no body close it, since what it reported is gone.
+     */
+    async syncIssue(title, body) {
+      const open = (await call('GET', `/issues?state=open&labels=pipeline&per_page=100`)).find((i) => i.title === title);
+      if (body == null) return open ? call('PATCH', `/issues/${open.number}`, { state: 'closed', state_reason: 'completed' }) : null;
+      if (open) return open.body === body ? null : call('PATCH', `/issues/${open.number}`, { body });
+      return call('POST', '/issues', { title, body, labels: ['pipeline'] });
+    },
     /** Open an issue unless one with the same title is still open. */
     async openIssue(title, body) {
       const open = await call('GET', `/issues?state=open&labels=pipeline&per_page=100`);

@@ -7,6 +7,8 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { scheduledRun } from '../../../pipeline/scheduled.mjs';
 import { classify, linkCheck, outboundLinks } from '../../../pipeline/link-check.mjs';
+import HAND_CHECKS from '../../../data/curated/link-hand-checks.mjs';
+import { github } from '../../../pipeline/lib/github.mjs';
 import { readHealth } from '../../../pipeline/lib/health.mjs';
 import { buildLedger } from '../../../core/lib/ledger.mjs';
 import { stalled, WORKFLOWS } from '../../../pipeline/workflows.mjs';
@@ -32,7 +34,11 @@ function fakeEia(files) {
 /** A stand-in GitHub that records what the pipeline asked of it. */
 function fakeHost(disabled = []) {
   const issues = [];
-  return { available: true, issues, async reenableInactive() { return disabled.splice(0); }, async openIssue(title, body) { issues.push({ title, body }); return { number: issues.length }; } };
+  const closed = [];
+  return {
+    available: true, issues, closed, async reenableInactive() { return disabled.splice(0); }, async openIssue(title, body) { issues.push({ title, body }); return { number: issues.length }; },
+    async syncIssue(title, body) { if (body == null) { closed.push(title); return null; } issues.push({ title, body }); return { number: issues.length }; },
+  };
 }
 /** A throwaway root holding data/ and the health record. */
 function root() {
@@ -209,9 +215,52 @@ test('link check: a docket that hands out a fresh session URL every visit has no
   await linkCheck({ fetch: f, host, root: r, now: at('2026-11-03T07:23:00Z') });
   const two = await linkCheck({ fetch: f, host, root: r, now: at('2026-11-10T07:23:00Z') });
   const w = two.find((x) => x.url === docket);
-  assert.equal(w.state, 'moved', 'this check really was redirected');
-  assert.equal(w.confirmed, false, 'but to somewhere new each time, so there is nothing to update');
+  assert.equal(w.state, 'ok', 'the session segment belongs to the visit, not the page');
   assert.equal(host.issues.length, 0);
+});
+
+test('link check: a link a person opened lately is kept out of the issue and off the dead list, while its answer holds', async () => {
+  const r = root();
+  const ohio = 'https://puco.ohio.gov/';
+  const ri = 'https://ripuc.ri.gov/';
+  const status = { [ohio]: 404, [ri]: 403 };
+  const f = async (url) => {
+    const res = new Response('ok', { status: status[url] ?? 200 });
+    Object.defineProperty(res, 'url', { value: url });
+    return res;
+  };
+  const handChecks = [{ url: ohio, answer: 404, checked: '2026-11-01' }, { url: ri, answer: 404, checked: '2026-11-01' }];
+  const host = fakeHost();
+  await linkCheck({ fetch: f, host, root: r, now: at('2026-11-03T07:23:00Z'), handChecks });
+  const two = await linkCheck({ fetch: f, host, root: r, now: at('2026-11-10T07:23:00Z'), handChecks });
+  const oh = two.find((x) => x.url === ohio);
+  assert.equal(oh.state, 'broken', 'the record still says what the script was told');
+  assert.equal(oh.checkedByHand, '2026-11-01');
+  assert.equal(two.find((x) => x.url === ri).checkedByHand, undefined, 'a different answer than the one a person saw is reported');
+  assert.equal(host.issues.length, 1);
+  assert.doesNotMatch(host.issues[0].body, /puco\.ohio\.gov/);
+  assert.match(host.issues[0].body, /ripuc\.ri\.gov/);
+  assert.deepEqual(buildLedger({ datasets: [], health: readHealth(r), generatedAt: '2026-11-10T08:00:00Z', contact: 'x@y' }).deadLinks, []);
+
+  // Ninety days on, the check is stale and the link is back in the issue to be opened again.
+  const later = await linkCheck({ fetch: f, host, root: r, now: at('2027-02-15T07:23:00Z'), handChecks });
+  assert.equal(later.find((x) => x.url === ohio).checkedByHand, undefined);
+  assert.match(host.issues.at(-1).body, /puco\.ohio\.gov/);
+});
+
+test('link check: the issue closes once nothing is left to report', async () => {
+  const r = root();
+  const f = async (url) => { const res = new Response('ok', { status: 200 }); Object.defineProperty(res, 'url', { value: url }); return res; };
+  const host = fakeHost();
+  await linkCheck({ fetch: f, host, root: r, now: at('2026-11-03T07:23:00Z') });
+  assert.deepEqual(host.closed, ['Link check: broken or moved links']);
+  assert.equal(host.issues.length, 0);
+});
+
+test('link hand checks: every one names a link the check fetches', async () => {
+  const links = await outboundLinks();
+  for (const h of HAND_CHECKS) assert.ok(links.has(h.url), `${h.url} is no longer linked; drop its hand check`);
+  assert.equal(new Set(HAND_CHECKS.map((h) => h.url)).size, HAND_CHECKS.length);
 });
 
 test('classify: an interstitial is the refusal of an automated check, not a move', () => {
@@ -236,6 +285,14 @@ test('classify: the fragment is ours, not the server\'s, so dropping it is not a
   assert.equal(classify({ url: readme, status: 200, finalUrl: 'https://github.com/catalyst-cooperative/pudl/blob/main/README.rst' }), 'ok');
   assert.equal(classify({ url: 'https://example.gov/a', status: 200, finalUrl: 'https://example.gov/a/' }), 'ok', 'nor is a trailing slash');
   assert.equal(classify({ url: readme, status: 200, finalUrl: 'https://github.com/catalyst-cooperative/pudl/blob/main/docs.rst' }), 'moved');
+});
+
+test('classify: a front door that opens a page on its own site is working, and a session segment is not a move', () => {
+  assert.equal(classify({ url: 'https://programs.dsireusa.org/', status: 200, finalUrl: 'https://programs.dsireusa.org/system/program' }), 'ok');
+  assert.equal(classify({ url: 'https://reddi.mt.gov/', status: 200, finalUrl: 'https://reddi.mt.gov/prweb/app/default/abc*/!STANDARD' }), 'ok');
+  assert.equal(classify({ url: 'https://www.rienergy.com/', status: 200, finalUrl: 'https://experience.arcgis.com/x' }), 'moved', 'leaving the site is still a move');
+  assert.equal(classify({ url: 'https://example.gov/a/', status: 200, finalUrl: 'https://example.gov/b/' }), 'moved', 'only the front door');
+  assert.equal(classify({ url: 'https://dms.wyo.gov/external/publicusers.aspx', status: 200, finalUrl: 'https://dms.wyo.gov/(S(wjjd))/external/publicusers.aspx' }), 'ok');
 });
 
 test('CI policy: a marketplace action, an unpinned action, pull_request_target, event text in a shell line, and a floating runner all fail', () => {
@@ -285,4 +342,28 @@ test('secret scan: credential-shaped strings are found; ordinary text is not', a
   assert.deepEqual(findSecrets(`EPA_CAMD_API_KEY=${'c'.repeat(40)}`), ['api.data.gov key variable']);
   assert.deepEqual(findSecrets('GITHUB_TOKEN: ${{ github.token }} and sha256 f59f6c732bf685fe0a1591b32227f5ce572dc0dfd26bb5caaeed128ac4e3a396'), []);
   assert.deepEqual(checkSecrets(join(import.meta.dirname, '../../..')), []);
+});
+
+test('syncIssue: opens, rewrites the open one, leaves an unchanged one alone, and closes it when given nothing', async () => {
+  const calls = [];
+  let open = [];
+  const f = async (url, init) => {
+    calls.push(`${init.method} ${url.replace('https://api.github.com/repos/o/r', '')}${init.body ? ` ${init.body}` : ''}`);
+    return new Response(JSON.stringify(init.method === 'GET' ? open : {}), { status: 200 });
+  };
+  const gh = github({ repo: 'o/r', token: 't', fetch: f });
+  await gh.syncIssue('T', 'a');
+  assert.match(calls.at(-1), /^POST \/issues .*"body":"a"/);
+  open = [{ number: 7, title: 'T', body: 'a' }];
+  calls.length = 0;
+  await gh.syncIssue('T', 'a');
+  assert.deepEqual(calls.map((c) => c.split(' ')[0]), ['GET'], 'the same list is not rewritten');
+  await gh.syncIssue('T', 'b');
+  assert.equal(calls.at(-1), 'PATCH /issues/7 {"body":"b"}');
+  await gh.syncIssue('T', null);
+  assert.equal(calls.at(-1), 'PATCH /issues/7 {"state":"closed","state_reason":"completed"}');
+  open = [];
+  calls.length = 0;
+  await gh.syncIssue('T', null);
+  assert.deepEqual(calls.map((c) => c.split(' ')[0]), ['GET'], 'nothing open, nothing to close');
 });

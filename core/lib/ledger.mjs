@@ -85,8 +85,9 @@ export function buildLedger({ datasets, health = null, replies = [], generatedAt
   }));
   // Only a link that answered the same way twice running: one bad check is usually the
   // network, and naming a live citation dead on this page is the worse mistake. A record
-  // written before the check recorded `confirmed` is taken as it stands.
-  const dead = (health?.links ?? []).filter((l) => l.state === 'broken' && l.confirmed !== false)
+  // written before the check recorded `confirmed` is taken as it stands. A link a person
+  // opened in a browser lately is not dead, whatever the script was told.
+  const dead = (health?.links ?? []).filter((l) => l.state === 'broken' && l.confirmed !== false && !l.checkedByHand)
     .map((l) => ({ url: l.url, status: l.status, lastOk: l.lastOk ?? null, usedBy: l.usedBy ?? [], archive: l.archive ?? null }));
   return {
     generatedAt, license: 'CC BY 4.0', contact,

@@ -33,7 +33,7 @@ export default [
   { state: 'MO', stateName: 'Missouri', name: 'Missouri Public Service Commission', home: 'https://psc.mo.gov/', docket: 'https://www.efis.psc.mo.gov/', comment: 'https://psc.mo.gov/General/Submit_Comments' },
   { state: 'MT', stateName: 'Montana', name: 'Montana Public Service Commission', home: 'https://psc.mt.gov/', docket: 'https://reddi.mt.gov/', comment: 'https://psc.mt.gov/Documents-Proceedings/Public-Participation' },
   { state: 'NE', stateName: 'Nebraska', name: 'Nebraska Public Service Commission', home: 'https://psc.nebraska.gov/' },
-  { state: 'NV', stateName: 'Nevada', name: 'Public Utilities Commission of Nevada', home: 'https://www.puc.nv.gov/', docket: 'https://www.puc.nv.gov/dockets/', comment: 'https://www.puc.nv.gov/consumers/consumer-participation-in-pucn-proceedings/' },
+  { state: 'NV', stateName: 'Nevada', name: 'Public Utilities Commission of Nevada', home: 'https://www.puc.nv.gov/', docket: 'https://www.puc.nv.gov/proceedings-agendas/find-docket/', comment: 'https://www.puc.nv.gov/proceedings-agendas/consumer-sessions-comments/public-comment/' },
   { state: 'NH', stateName: 'New Hampshire', name: 'New Hampshire Public Utilities Commission', home: 'https://www.puc.nh.gov/', docket: 'https://www.puc.nh.gov/VirtualFileRoom/', comment: 'https://www.puc.nh.gov/public-participation/filing-public-comments' },
   { state: 'NJ', stateName: 'New Jersey', name: 'New Jersey Board of Public Utilities', home: 'https://www.nj.gov/bpu/', docket: 'https://publicaccess.bpu.state.nj.us/' },
   { state: 'NM', stateName: 'New Mexico', name: 'New Mexico Public Regulation Commission', home: 'https://www.prc.nm.gov/', docket: 'https://e360.prc.nm.gov/portal/public/', comment: 'https://www.prc.nm.gov/get-involved/' },

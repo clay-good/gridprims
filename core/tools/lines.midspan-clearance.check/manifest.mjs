@@ -41,7 +41,7 @@ export default {
     'Both lines run between the same two poles.',
   ],
   citations: [
-    { source: 'USDA Rural Utilities Service, Bulletin 1724E-152, The Mechanics of Overhead Distribution Line Conductors', edition: 'July 30, 2003', locator: '§2.3.1, Sag Equations: D = WS²/8Th and Dx = D(1 − (2x/S)²)', url: 'https://www.rd.usda.gov/files/UEP_Bulletin_1724E-152.pdf' },
+    { source: 'USDA Rural Utilities Service, Bulletin 1724E-152, The Mechanics of Overhead Distribution Line Conductors', edition: 'July 30, 2003', locator: '§2.3.1, Sag Equations: D = WS²/8Th and Dx = D(1 − (2x/S)²)', url: 'https://www.rd.usda.gov/sites/default/files/UEP_Bulletin_1724E-152.pdf' },
     { source: 'California Public Utilities Commission, General Order 95', edition: 'Table 1 last revised by D.17-12-024; Table 2 by D.09-08-029; checked 2026-11-01', locator: 'Rule 37, Table 1, Cases 1, 3, 4, and 5, Column B; Rule 38, Table 2, Case 8, Columns C to E', url: 'https://ia.cpuc.ca.gov/gos/go95/go_95_table_1.html' },
     { source: 'IEEE C2, National Electrical Safety Code', edition: 'the edition your rules adopt', locator: 'Rules 232 and 235 (cited by number; the values come from your copy)', paywalled: true },
   ],
