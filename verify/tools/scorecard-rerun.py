@@ -4,7 +4,7 @@
 # period from the weekday schedule), in Decimal with each line rounded half up to the cent. It shares no code
 # with gridprims' engine. Dev-time only, Python 3 standard library:
 #   node verify/tools/scorecard-rates.mjs > /tmp/rates.json
-#   python3 -I verify/tools/scorecard-rerun.py data/urdb/2026-10/rates.csv.gz /tmp/rates.json > verify/reference/scorecard/urdb-rerun.json
+#   python3 -I verify/tools/scorecard-rerun.py data/urdb/2026-11/rates.csv.gz /tmp/rates.json > verify/reference/scorecard/urdb-rerun.json
 import csv, gzip, hashlib, json, sys, calendar
 from decimal import Decimal, ROUND_HALF_UP
 
@@ -57,6 +57,6 @@ for r in wanted:
     if row is None:
         out['bills'].append({'label': r['label'], 'missing': True})
         continue
-    out['bills'].append({'label': r['label'], 'month': r['month'], 'levels': [{'kwh': k, 'bill': bill(row, r['month'], k)} for k in r['kwh']]})
+    out['bills'].append({'label': r['label'], 'month': r['month'], 'levels': [{'kwh': k, 'bill': bill(row, m, k)} for k, m in zip(r['kwh'], r.get('months', [r['month']] * len(r['kwh'])))]})
 json.dump(out, sys.stdout, indent=2)
 sys.stdout.write('\n')

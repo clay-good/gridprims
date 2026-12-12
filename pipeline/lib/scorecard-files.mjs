@@ -38,8 +38,9 @@ export function versions(root, urdbVersion) {
   };
 }
 
-/** The exact rate list: each URDB record, the month, and the levels it is priced at. */
-export const rateList = (card) => card.entries.map((e) => ({ label: e.urdb.label, state: e.state, utility: e.utility, schedule: e.schedule, month: e.month, kwh: e.levels.map((l) => l.kwh) }));
+/** The exact rate list: each URDB record, the month, and the levels it is priced at; a monthly series also lists each level's own month. */
+export const rateList = (card) => card.entries.map((e) => ({ label: e.urdb.label, state: e.state, utility: e.utility, schedule: e.schedule, month: e.month, kwh: e.levels.map((l) => l.kwh),
+  ...(e.levels.some((l) => l.month) ? { months: e.levels.map((l) => l.month ?? e.month) } : {}) }));
 
 /** One row per compared bill. */
 export const resultsCsv = (card) => csv(

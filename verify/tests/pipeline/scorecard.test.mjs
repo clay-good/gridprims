@@ -22,7 +22,7 @@ import { ROOT } from '../../../pipeline/run.mjs';
 
 const i18n = createI18n(strings, 'en-US');
 const docs = loadGroundTruth(ROOT);
-const records = new Map(['LA', 'FL'].flatMap((st) => readShard(readFileSync(join(ROOT, 'data/urdb', URDB_VERSION, 'rates', `${st}.bin`))).rows()).map((r) => [r.label, r]));
+const records = new Map(['LA', 'FL', 'KS', 'MT', 'NJ'].flatMap((st) => readShard(readFileSync(join(ROOT, 'data/urdb', JSON.parse(readFileSync(join(ROOT, 'data/urdb/current.json'), 'utf8')).version, 'rates', `${st}.bin`))).rows()).map((r) => [r.label, r]));
 const card = scorecard(docs, CROSSWALK, records);
 const release = JSON.parse(readFileSync(join(ROOT, 'data/curated/conformance/release.json'), 'utf8'));
 const engine = engineRow(committedVectors(ROOT), runVector, release.untestable);
@@ -76,8 +76,8 @@ test('untestable rate counted: kept out of every figure, with why', () => {
   assert.ok(!card.entries.some((e) => e.utility === 'DEMCO'));
   assert.equal(card.counts.schedules.untestable, card.untestable.length);
   assert.equal(card.counts.figures.figures, card.entries.reduce((n, e) => n + e.levels.length, 0));
-  // Every Florida utility is matched or untestable for a reason of its own.
-  assert.ok(!card.untestable.some((u) => u.state === 'FL' && u.why === 'not yet matched to a URDB record'));
+  // Every schedule a commission prices is matched or untestable for a reason of its own.
+  assert.ok(!card.untestable.some((u) => u.why === 'not yet matched to a URDB record'));
   assert.equal(card.untestable.filter((u) => u.state === 'FL').length, 9);
 });
 

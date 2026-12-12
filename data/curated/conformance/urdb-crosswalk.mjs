@@ -4,7 +4,8 @@
 // three-phase versions, the single-phase one is taken, as typical residential service. Every other schedule
 // is untestable, with why, and counts in no accuracy figure. A record that took effect after the commission's
 // figures is not the rate the commission priced, so it is not matched either. Read from the URDB 2026-10
-// snapshot: Louisiana on 2026-11-21, and Florida on 2026-12-12, when the 2026-11 snapshot gave the same matches. Florida's figures name no schedule, so each
+// snapshot: Louisiana on 2026-11-21, and Florida on 2026-12-12, when the 2026-11 snapshot gave the same matches;
+// Kansas, Montana, and New Jersey were read from the 2026-11 snapshot on 2026-12-12. Florida's figures name no schedule, so each
 // utility is matched on its one general residential record; a renamed utility is matched by its EIA utility ID.
 
 export const CHECKED = '2026-12-12';
@@ -81,4 +82,13 @@ export default [
   { state: 'FL', utility: 'Tri-County', urdb: '53e0fbf55257a3d57c2871dd', why: 'URDB\'s "Residential Service Rate 10" record, the one for general residential service among its 6 current residential records for Tri-County Electric Coop, Inc (Florida), effective 2014-04-01' },
   { state: 'FL', utility: 'West Florida', untestable: 'URDB has no Florida residential record for West Florida' },
   { state: 'FL', utility: 'Withlacoochee River', urdb: '539fc15dec4f024c27d8a615', why: 'URDB\'s one current residential record for Withlacoochee River Elec Coop, effective 2010-01-01' },
+  { state: 'KS', utility: 'Empire', schedule: 'Residential', untestable: 'URDB has 2 current general residential records for Empire District Electric that may serve Kansas, "RS Schedule RG" under its Kansas name and "Residential General Service" under a name that gives no state, both effective 2014-05-01, and the commission gives one figure, so which one it priced is not settled' },
+  { state: 'KS', utility: 'Evergy Metro', schedule: 'Residential', untestable: 'URDB has 2 current general residential records for Kansas City Power & Light Co, the name it gives Evergy Metro (EIA utility 10000): "Residential General Use and Space Heat - One Meter", effective 2017-04-01, and "Residential Standard Service (Schedule R)", effective 2026-02-01, after the commission\'s July 2024 to June 2025 figures; neither is settled as the rate it priced' },
+  { state: 'KS', utility: 'Evergy Central', schedule: 'Residential', untestable: 'URDB has 2 current general residential records for Westar Energy Inc, the name it gives Evergy Central (EIA utility 22500): "Residential", effective 2023-01-01, and "RS (Residential Standard Service)", effective 2025-05-01, neither closed, and the commission\'s July 2024 to June 2025 average spans both' },
+  { state: 'MT', utility: 'NorthWestern Energy', schedule: 'Residential', untestable: 'URDB has 2 current records for NorthWestern Corporation named "REDS-1 Residential Customer", both effective 2023-04-01, and the commission gives one figure a month, so which one it priced is not settled' },
+  { state: 'MT', utility: 'Montana-Dakota Utilities', schedule: 'Residential', untestable: 'URDB has 2 current records for Montana-Dakota Utilities Co named "Residential Electric Service (Rate 10)", both effective 2017-09-01, and the commission gives one figure a month, so which one it priced is not settled' },
+  { state: 'NJ', utility: 'Atlantic City Electric', schedule: 'Residential (Basic Generation Service)', urdb: '68a0502918cc45e4980c6e91', why: 'URDB\'s "RS" record for Atlantic City Electric Co, effective 2025-07-01, its one current general residential record with supply; the other, "RS Delivery Service", leaves out the Basic Generation Service the Board\'s figure includes' },
+  { state: 'NJ', utility: 'Jersey Central Power & Light', schedule: 'Residential (Basic Generation Service)', untestable: 'URDB has 2 current records for Jersey Central Power & Lt Co named "Residential Service", both effective 2025-07-01, and the Board gives one figure a month, so which one it priced is not settled' },
+  { state: 'NJ', utility: 'Public Service Electric and Gas', schedule: 'Residential (Basic Generation Service)', untestable: 'URDB has 2 current records for Public Service Elec & Gas Co named "RS - Residential Service", both effective 2026-04-01, after the Board\'s February 2026 figure, and URDB keeps no record of the rate before them' },
+  { state: 'NJ', utility: 'Rockland Electric', schedule: 'Residential (Basic Generation Service)', untestable: 'URDB has 2 current records for Rockland Electric Co named "Residential Service", both effective 2018-08-01, and the Board gives one figure a month, so which one it priced is not settled' },
 ];

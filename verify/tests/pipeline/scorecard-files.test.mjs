@@ -20,10 +20,10 @@ test('independent rerun: every published URDB bill equals the Python recomputati
   for (const e of sc.card.entries) {
     const r = rerun.bills.find((b) => b.label === e.urdb.label && b.month === e.month);
     assert.ok(r, `${e.urdb.label} is not in the rerun: run verify/tools/scorecard-rates.mjs and scorecard-rerun.py again`);
-    for (const l of e.levels) {
+    e.levels.forEach((l, i) => {
       n++;
-      assert.equal(Math.round(l.database * 100), Math.round(r.levels.find((x) => x.kwh === l.kwh).bill * 100), `${e.utility} ${e.schedule} at ${l.kwh} kWh`);
-    }
+      assert.equal(Math.round(l.database * 100), Math.round(r.levels[i].bill * 100), `${e.utility} ${e.schedule} at ${l.kwh} kWh${l.month ? ` in ${l.month}` : ''}`);
+    });
   }
   assert.equal(n, sc.card.counts.figures.figures);
   // The rate URDB gives to seven decimals is priced at seven: SLEMCO Rate 01 at 3,000 kWh is $219.53, not $219.52.
