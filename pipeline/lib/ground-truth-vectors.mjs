@@ -6,7 +6,9 @@
 // of its other lines whose unrounded sum gives every printed amount to the cent at every level, and exactly one
 // set may. A schedule with any other line (a formula in a footnote, tiers the rate column does not give, a
 // percentage no set of lines or more than one set explains) cannot be written as a tariff our engine reads, and
-// is listed as untestable with the reason rather than approximated.
+// is listed as untestable with the reason rather than approximated. A rate printed as asterisks is read from
+// the footnote with the same asterisks, when that footnote is tiers per kWh or a charge per month plus one per
+// kWh, applies this month, and gives every printed amount within a cent.
 
 import { toUrpx, URPX_VERSION } from '../../core/lib/urpx.mjs';
 import { CHARGE_TYPES } from './bill-vectors.mjs';
@@ -18,6 +20,50 @@ const SERVICE = /(Service|Customer|Grid Access) Charge$/i;
 const cents = (n) => Math.round(n * 100);
 /** The last day of a YYYY-MM month. */
 const lastDay = (ym) => `${ym}-${String(new Date(Date.UTC(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)), 0)).getUTCDate()).padStart(2, '0')}`;
+
+const MONTH = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const money = (s) => Number(s.replace(/[$,]/g, '').replace(/^(-?)\./, '$10.'));
+
+/**
+ * A footnote's arithmetic: tiers per kWh, each with its own allowance and the last open; or a charge per month
+ * plus one per kWh; or why it cannot be priced in the billing month (YYYY-MM).
+ * @param {string} text the footnote as printed, after its asterisks
+ * @param {string} billingMonth
+ * @returns {{tiers: Array<{rate: number, upTo?: number}>} | {monthly: number, perKwh: number} | {why: string}}
+ */
+export function parseFootnote(text, billingMonth) {
+  let body = text.replace(/^[^:]*:\s*/, '');
+  const season = /-\s*([A-Za-z]+) through ([A-Za-z]+)$/.exec(body);
+  if (season) {
+    const [from, to] = [MONTH.indexOf(season[1].toLowerCase()), MONTH.indexOf(season[2].toLowerCase())];
+    const m = Number(billingMonth.slice(5, 7)) - 1;
+    if (from < 0 || to < 0) return { why: `its season, ${season[0].slice(1).trim()}, is not months` };
+    if (!(from <= to ? m >= from && m <= to : m >= from || m <= to)) return { why: `it applies ${season[1]} through ${season[2]}, not in this month` };
+    body = body.slice(0, season.index).trim();
+  }
+  const split = /^(-?\$?[\d,]*\.?\d+) per month \+ (-?\$?[\d,]*\.?\d+)\/kwh$/i.exec(body);
+  if (split) return { monthly: money(split[1]), perKwh: money(split[2]) };
+  const tiers = [];
+  let below = 0;
+  for (const part of body.split(/,\s+/)) {
+    const m = /^(First ([\d,]+) kwh|([\d,]+)\s*-\s*([\d,]+) kwh|Above [\d,]+(?: kwh)?|All Additional kwh|[\d,]+ kwh and above):\s*(-?\$?-?[\d,]*\.?\d+)\/kwh$/i.exec(part.trim());
+    if (!m || (tiers.length && tiers.at(-1).upTo === undefined)) return { why: 'its arithmetic is not tiers per kWh or a charge per month plus one per kWh' };
+    const upper = m[2] ? Number(m[2].replace(/,/g, '')) : m[4] ? Number(m[4].replace(/,/g, '')) : undefined;
+    if (m[3] && Number(m[3].replace(/,/g, '')) !== below + 1) return { why: `its tier from ${m[3]} kWh does not follow the one before` };
+    tiers.push({ rate: money(m[5].replace('$-', '-$').replace('-$', '-')), ...(upper !== undefined ? { upTo: upper - below } : {}) });
+    if (upper !== undefined) below = upper;
+  }
+  if (tiers.length < 2 || tiers.at(-1).upTo !== undefined) return { why: 'its arithmetic is not tiers per kWh or a charge per month plus one per kWh' };
+  return { tiers };
+}
+
+/** A footnote's charge at a level, in dollars, unrounded. */
+export function footnoteAmount(f, kwh) {
+  if ('monthly' in f) return f.monthly + f.perKwh * kwh;
+  let rest = kwh; let sum = 0;
+  for (const t of f.tiers) { const used = Math.min(rest, t.upTo ?? Infinity); sum += used * t.rate; rest -= used; }
+  return sum;
+}
 
 /** The URPX charge type a rider's label names. */
 export function riderType(label) {
@@ -44,7 +90,7 @@ export function classifyLine(label, rate, at) {
  * The tariff a schedule's lines describe, or why it cannot be written.
  * @param {any[]} rows one ground-truth document's rows for one schedule, every level
  */
-export function scheduleTariff(rows) {
+export function scheduleTariff(rows, footnotes = []) {
   // From one consumption level, a charge billed per month and one billed per kWh look the same.
   if (new Set(rows.map((r) => r.kwh)).size < 2 && rows[0].lines.some((l) => l.rate === null)) return { why: ['the publication gives one consumption level and no rates, so charges per month and per kWh cannot be told apart'] };
   const at = (j) => rows.map((r) => ({ kwh: r.kwh, amount: r.lines[j].amount }));
@@ -54,6 +100,23 @@ export function scheduleTariff(rows) {
   const keyed = [];
   rows[0].lines.forEach((l, j) => {
     if (l.label === 'Subtotal') return;
+    const note = /^\*+$/.test(l.rate ?? '') ? footnotes.find((f) => f.mark === l.rate) : null;
+    if (note) {
+      const f = parseFootnote(note.text, billingMonthOf(rows));
+      if (f.why) return why.push(`${l.label}: its rate is in a footnote, and ${f.why}`);
+      if (!at(j).every((x) => Math.abs(cents(x.amount) - Math.round(Number((footnoteAmount(f, x.kwh) * 100).toFixed(6)))) <= 1)) return why.push(`${l.label}: its footnote's arithmetic does not give the printed amounts at every level`);
+      const amount = (kwh) => footnoteAmount(f, kwh);
+      if (f.tiers && ENERGY.test(l.label) && !tariff.seasons.length) {
+        tariff.seasons.push({ name: 'November 2026', from: '01-01', tiers: f.tiers });
+        lines.push({ j, type: 'tiered-energy' }); keyed.push({ key: 'energy', amount });
+      } else if (f.tiers) why.push(`${l.label}: its footnote gives tiers for a charge other than energy, which the engine's riders do not take`);
+      else {
+        const type = riderType(l.label) !== 'urpx:tariffRider' ? { urpxType: riderType(l.label) } : {};
+        tariff.charges.push({ label: `${l.label}, per month`, monthly: f.monthly, ...type }, { label: `${l.label}, per kWh`, perKwh: f.perKwh, ...type });
+        lines.push({ j, type: 'rider' }); keyed.push({ key: `${l.label}, per month`, amount: () => f.monthly }, { key: `${l.label}, per kWh`, amount: (kwh) => f.perKwh * kwh });
+      }
+      return;
+    }
     const c = classifyLine(l.label, l.rate, at(j));
     if (c.kind === 'untestable') return why.push(c.why);
     if (c.kind === 'zero') return zero.push(l.label);
@@ -107,6 +170,9 @@ export function percentBase(percents, keyed, rows) {
   return { keys: fits[0] };
 }
 
+/** The billing month a schedule's rows were printed for (YYYY-MM), which the rows carry from their document. */
+const billingMonthOf = (rows) => rows[0].billingMonth;
+
 /** Whether a row's printed lines miss its printed total. */
 const roundedApart = (row, built) => cents(built.lines.reduce((t, { j }) => t + row.lines[j].amount, 0)) !== cents(row.bill);
 
@@ -121,7 +187,7 @@ export function vectorsFrom(doc) {
   for (const rows of bySchedule.values()) {
     const { utility, schedule } = rows[0];
     const slug = `${utility}-${schedule}`.toLowerCase().replace(/schedule/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const built = scheduleTariff(rows);
+    const built = scheduleTariff(rows.map((r) => ({ ...r, billingMonth: d.billingMonth })), (doc.footnotes ?? []).filter((f) => f.utility === utility && f.schedule === schedule));
     if (built.why) { untestable.push({ state: doc.state, utility, schedule, why: built.why }); continue; }
     const meta = { id: `${doc.state.toLowerCase()}-${slug}`, name: `${utility}, ${schedule}`, utility, effective: `${d.billingMonth}-01`, zone: 'America/Chicago', source: { url: d.url, retrieved: d.retrieved } };
     const urpx = toUrpx(built.tariff, meta);

@@ -8662,5 +8662,63 @@
         }
       ]
     }
+  ],
+  "footnotes": [
+    {
+      "page": 1,
+      "utility": "CLECO",
+      "schedule": "Schedule RS",
+      "mark": "*",
+      "text": "Energy Charge varies with kwh usage: First 1,000 kwh: $.08230/kwh, 1001-1500 kwh: .09875/kwh, Above 1501: $0.11851/kwh- May through October"
+    },
+    {
+      "page": 1,
+      "utility": "CLECO",
+      "schedule": "Schedule RS",
+      "mark": "**",
+      "text": "SRCA: $2.00 per month + $0.00316/kwh"
+    },
+    {
+      "page": 1,
+      "utility": "CLECO",
+      "schedule": "Schedule RS",
+      "mark": "***",
+      "text": "TJCA Bill Credit: First 1,000 kwh: -$0.000824/kwh, 1001 kwh and above: -$0.000686/kwh"
+    },
+    {
+      "page": 1,
+      "utility": "CLECO",
+      "schedule": "Schedule RS",
+      "mark": "****",
+      "text": "ETCA: $2.00 per month + $0.00189/kwh"
+    },
+    {
+      "page": 2,
+      "utility": "DEMCO",
+      "schedule": "Schedule R",
+      "mark": "*",
+      "text": "Energy Charge varies with kwh usage: First 1,000 kwh: $.03985/kwh, All Additional kwh: $.04635/kwh"
+    },
+    {
+      "page": 3,
+      "utility": "NORTHEAST",
+      "schedule": "Schedule A",
+      "mark": "*",
+      "text": "Energy Charge varies with kwh usage: First 800 kwh: $.05218/kwh, Above 800 kwh: $.040310/kwh- December through April"
+    },
+    {
+      "page": 5,
+      "utility": "SWEPCO",
+      "schedule": "Schedule RS",
+      "mark": "*",
+      "text": "Energy Charge varies with kwh usage: First 500 kwh: $.0673/kwh, Above 500 kwh: $.0584/kwh- November through April"
+    },
+    {
+      "page": 5,
+      "utility": "WASHINGTON-ST.TAMMANY",
+      "schedule": "Schedule A-5",
+      "mark": "*",
+      "text": "Energy Charge varies with kwh usage: First 1,200 kwh: $.05123/kwh, Above 1,200 kwh: $.04444/kwh"
+    }
   ]
 }

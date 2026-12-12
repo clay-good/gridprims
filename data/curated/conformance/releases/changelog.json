@@ -19,5 +19,12 @@
     "summary": "Riders billed as a percent of other charges are now written: 12 vectors from Claiborne, SLECA, and Entergy Louisiana's two legacy schedules join the 24, for 36 from 12 Louisiana schedules. Each percentage applies to the one set of other lines whose unrounded sum gives every printed amount to the cent at all eleven levels; for Entergy that set is the lines the commission itself sums as its subtotal. The 24 earlier vectors are unchanged. 7 schedules still cannot be written, each listed with why.",
     "vectors": 36,
     "sha256": "c809fc5542c31e4e619c94c52aa09ff949f1bf26aea9b1589bbf0bee5b66c460"
+  },
+  {
+    "version": "2026.12.1",
+    "date": "2026-12-12",
+    "summary": "Rates printed only in a footnote are now read from it: tiered energy charges for DEMCO, SWEPCO, and Washington-St. Tammany add 9 vectors, for 45 from 15 Louisiana schedules. A footnote is used only when its arithmetic gives every printed amount within a cent at all eleven levels and its season includes the billing month. The 36 earlier vectors are unchanged. CLECO stays untestable because its TCJA credit is a rider with tiers, which the engine's riders do not take; 4 schedules in all still cannot be written, each listed with why.",
+    "vectors": 45,
+    "sha256": "3c38e41aa811d0619c7a276fcf9ef311d7c9b173e2214e53698ab740b431742f"
   }
 ]

@@ -2,12 +2,12 @@
   "license": "CC BY 4.0",
   "format": "https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md",
   "coverage": {
-    "vectors": 36,
-    "schedules": 12,
+    "vectors": 45,
+    "schedules": 15,
     "byChargeType": {
-      "fixed": 36,
+      "fixed": 45,
       "flat-energy": 36,
-      "tiered-energy": 0,
+      "tiered-energy": 9,
       "seasonal-energy": 0,
       "tou-energy": 0,
       "flat-demand": 0,
@@ -15,10 +15,9 @@
       "ratchet": 0,
       "power-factor": 0,
       "minimum-bill": 0,
-      "rider": 36
+      "rider": 45
     },
     "uncovered": [
-      "tiered-energy",
       "seasonal-energy",
       "tou-energy",
       "flat-demand",
@@ -30,7 +29,7 @@
     "states": [
       "LA"
     ],
-    "untestable": 7
+    "untestable": 4
   },
   "vectors": [
     "la-beauregard-rs-2026-11-250kwh",
@@ -42,6 +41,9 @@
     "la-concordia-a-2026-11-250kwh",
     "la-concordia-a-2026-11-1000kwh",
     "la-concordia-a-2026-11-5000kwh",
+    "la-demco-r-2026-11-250kwh",
+    "la-demco-r-2026-11-1000kwh",
+    "la-demco-r-2026-11-5000kwh",
     "la-entergy-louisiana-rs-g-legacy-egsl-2026-11-250kwh",
     "la-entergy-louisiana-rs-g-legacy-egsl-2026-11-1000kwh",
     "la-entergy-louisiana-rs-g-legacy-egsl-2026-11-5000kwh",
@@ -68,7 +70,13 @@
     "la-slemco-01-2026-11-5000kwh",
     "la-slemco-05-2026-11-250kwh",
     "la-slemco-05-2026-11-1000kwh",
-    "la-slemco-05-2026-11-5000kwh"
+    "la-slemco-05-2026-11-5000kwh",
+    "la-swepco-rs-2026-11-250kwh",
+    "la-swepco-rs-2026-11-1000kwh",
+    "la-swepco-rs-2026-11-5000kwh",
+    "la-washington-st-tammany-a-5-2026-11-250kwh",
+    "la-washington-st-tammany-a-5-2026-11-1000kwh",
+    "la-washington-st-tammany-a-5-2026-11-5000kwh"
   ],
   "untestable": [
     {
@@ -100,33 +108,7 @@
       "utility": "CLECO",
       "schedule": "Schedule RS",
       "why": [
-        "Rate Schedule SRCA: its rate is printed as \"**\", with the arithmetic in a footnote",
-        "TCJA Bill Credit: its rate is printed as \"***\", with the arithmetic in a footnote",
-        "Energy Transition Charge Adjustment: its rate is printed as \"****\", with the arithmetic in a footnote"
-      ]
-    },
-    {
-      "state": "LA",
-      "utility": "DEMCO",
-      "schedule": "Schedule R",
-      "why": [
-        "Delivery Charge: its rate is printed as \"*\", with the arithmetic in a footnote"
-      ]
-    },
-    {
-      "state": "LA",
-      "utility": "SWEPCO",
-      "schedule": "Schedule RS",
-      "why": [
-        "Energy Charge: its rate is printed as \"*\", with the arithmetic in a footnote"
-      ]
-    },
-    {
-      "state": "LA",
-      "utility": "WASHINGTON-ST.TAMMANY",
-      "schedule": "Schedule A-5",
-      "why": [
-        "Energy Charge: its rate is printed as \"*\", with the arithmetic in a footnote"
+        "TCJA Bill Credit: its footnote gives tiers for a charge other than energy, which the engine's riders do not take"
       ]
     }
   ]

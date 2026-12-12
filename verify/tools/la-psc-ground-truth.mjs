@@ -5,7 +5,7 @@
 //   node verify/tools/la-psc-ground-truth.mjs report.pdf report.txt report-bbox.html > data/curated/conformance/ground-truth/la-psc-2026-11.json
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { readByLines, readByPositions, readSummary, reconcile } from '../../pipeline/lib/la-psc-bills.mjs';
+import { readByLines, readByPositions, readFootnotes, readSummary, reconcile } from '../../pipeline/lib/la-psc-bills.mjs';
 
 const [pdf, text, bbox] = process.argv.slice(2);
 const layout = readFileSync(text, 'utf8');
@@ -23,4 +23,4 @@ const document = {
   terms: 'The Commission\'s disclaimer limits its liability and states no restriction on reuse. The figures and line items are kept here, each with its page.',
 };
 const r = reconcile(readByLines(layout), readByPositions(readFileSync(bbox, 'utf8')), readSummary(layout));
-console.log(JSON.stringify({ document, extraction: r.extraction, notes: r.notes, excluded: r.excluded, rows: r.rows }, null, 2));
+console.log(JSON.stringify({ document, extraction: r.extraction, notes: r.notes, excluded: r.excluded, rows: r.rows, footnotes: readFootnotes(layout) }, null, 2));

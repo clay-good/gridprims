@@ -1,0 +1,514 @@
+{
+  "id": "la-washington-st-tammany-a-5-2026-11-5000kwh",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:la-washington-st-tammany-a-5-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:la-washington-st-tammany-a-5-plan",
+            "urpx:ratePlanUniqueIdentifier": "la-washington-st-tammany-a-5",
+            "urpx:name": "WASHINGTON-ST.TAMMANY, Schedule A-5",
+            "urpx:initialEffectiveDate": "2026-11-01",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:la-washington-st-tammany-a-5-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:la-washington-st-tammany-a-5-utility",
+            "urpx:legalName": "WASHINGTON-ST.TAMMANY",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-11-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:la-washington-st-tammany-a-5-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:la-washington-st-tammany-a-5-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:la-washington-st-tammany-a-5-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, energy by season, tier, and time-of-use period, and the riders the record names, per kWh or per month, or as a percent of the unrounded sum of the prices each is based on. Taxes and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://lpsc.louisiana.gov/docs/utilities/Comparisons/Electric/Residential-Electric-Bill-Comparison-November-2026.pdf",
+            "urpx:dateRetrieved": "2026-11-21"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:la-washington-st-tammany-a-5-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:la-washington-st-tammany-a-5-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:la-washington-st-tammany-a-5-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-washington-st-tammany-a-5-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-washington-st-tammany-a-5-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-washington-st-tammany-a-5-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-washington-st-tammany-a-5-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-washington-st-tammany-a-5-ledger-rider-percent",
+                  "urpx:name": "Riders on Other Charges",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-washington-st-tammany-a-5-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-1",
+                  "urpx:name": "Franchise Fee Credit Adjustment Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-2",
+                  "urpx:name": "Right of Way Pilot Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-3",
+                  "urpx:name": "Interest Refund Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-4",
+                  "urpx:name": "Power Cost Adjustment",
+                  "urpx:chargeType": {
+                    "@id": "urpx:adjustmentPowerCost"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-5",
+                  "urpx:name": "Formula Rate Plan Adjustment",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-washington-st-tammany-a-5-ledger-rider-percent"
+                  }
+                }
+              ],
+              "urpx:hasServiceTiers": [
+                {
+                  "@type": "urpx:ServiceTiers",
+                  "@id": "gp:la-washington-st-tammany-a-5-tiers",
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-washington-st-tammany-a-5-mi-energy"
+                  },
+                  "urpx:hasServiceTier": [
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:la-washington-st-tammany-a-5-tier-1",
+                      "urpx:name": "Tier 1",
+                      "urpx:serviceTierNumber": 1,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:la-washington-st-tammany-a-5-bracket-s1-t1",
+                          "urpx:lowerBound": "0",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOrEqualOperator"
+                          },
+                          "urpx:upperBound": "1200",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:la-washington-st-tammany-a-5-tier-2",
+                      "urpx:name": "Tier 2",
+                      "urpx:serviceTierNumber": 2,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:la-washington-st-tammany-a-5-bracket-s1-t2",
+                          "urpx:lowerBound": "1200",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "12"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-rider-1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-1"
+                },
+                "urpx:name": "Franchise Fee Credit Adjustment Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "-0.00018"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-rider-2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-2"
+                },
+                "urpx:name": "Right of Way Pilot Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.001205"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-rider-3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-3"
+                },
+                "urpx:name": "Interest Refund Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "-0.00254"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-rider-4",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-4"
+                },
+                "urpx:name": "Power Cost Adjustment",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.05248"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-energy"
+                },
+                "urpx:name": "Energy, November 2026, tier 1",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.05123",
+                "urpx:serviceTierNumber": 1
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-energy-s1-t2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-energy"
+                },
+                "urpx:name": "Energy, November 2026, tier 2",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.04444",
+                "urpx:serviceTierNumber": 2
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-washington-st-tammany-a-5-price-rider-5",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-washington-st-tammany-a-5-pd-rider-5"
+                },
+                "urpx:name": "Formula Rate Plan Adjustment",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-washington-st-tammany-a-5-summary-rider-5",
+                  "urpx:name": "What Formula Rate Plan Adjustment applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-washington-st-tammany-a-5-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-washington-st-tammany-a-5-price-energy-s1-t2"
+                    },
+                    {
+                      "@id": "gp:la-washington-st-tammany-a-5-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-washington-st-tammany-a-5-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "0.0877"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "kwh": 5000
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 518.35,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Energy Charge",
+        "type": "tiered-energy",
+        "amount": 230.35,
+        "unit": "USD"
+      },
+      {
+        "label": "Monthly Service Charge",
+        "type": "fixed",
+        "amount": 12,
+        "unit": "USD"
+      },
+      {
+        "label": "Franchise Fee Credit Adjustment Rider",
+        "type": "rider",
+        "amount": -0.9,
+        "unit": "USD"
+      },
+      {
+        "label": "Right of Way Pilot Rider",
+        "type": "rider",
+        "amount": 6.03,
+        "unit": "USD"
+      },
+      {
+        "label": "Interest Refund Rider",
+        "type": "rider",
+        "amount": -12.7,
+        "unit": "USD"
+      },
+      {
+        "label": "Power Cost Adjustment",
+        "type": "rider",
+        "amount": 262.4,
+        "unit": "USD"
+      },
+      {
+        "label": "Formula Rate Plan Adjustment",
+        "type": "rider",
+        "amount": 21.17,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.05,
+    "unit": "USD",
+    "why": "The commission itemizes every charge with no tax line, so the figure is the listed charges alone; five cents covers rounding each line to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "tiered-energy",
+    "rider"
+  ],
+  "provenance": {
+    "kind": "commission-publication",
+    "publisher": "Louisiana Public Service Commission",
+    "document": "Louisiana Public Service Commission Jurisdictional Electric Utilities Residential Bill Comparison, November 2026",
+    "url": "https://lpsc.louisiana.gov/docs/utilities/Comparisons/Electric/Residential-Electric-Bill-Comparison-November-2026.pdf",
+    "sha256": "44b6f7f5978f6df04bb72bc875d345c199d39c69cb24083b796bdf0486a017ea",
+    "date": "2026-11-13",
+    "page": 5,
+    "utility": "WASHINGTON-ST.TAMMANY",
+    "schedule": "Schedule A-5",
+    "consumptionLevel": "5,000 kWh"
+  },
+  "notes": [
+    "The tariff holds the rates and riders the commission's report applies in the 2026-11 billing month, read from the report's own rate column; other months' rates are not included."
+  ]
+}

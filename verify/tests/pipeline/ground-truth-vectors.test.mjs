@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { classifyLine, percentBase, releaseCoverage, riderType, scheduleTariff } from '../../../pipeline/lib/ground-truth-vectors.mjs';
+import { classifyLine, footnoteAmount, parseFootnote, percentBase, releaseCoverage, riderType, scheduleTariff } from '../../../pipeline/lib/ground-truth-vectors.mjs';
 import { CHARGE_TYPES, checkVector } from '../../../pipeline/lib/bill-vectors.mjs';
 import { runVector } from '../../../pipeline/lib/run-vectors.mjs';
 import { buildRelease } from '../../tools/ground-truth-vectors.mjs';
@@ -52,6 +52,30 @@ test('percentage riders apply to the one set of other lines that gives every pri
   assert.equal(printed.slice(0, sub).reduce((n, l) => n + l.amount, 0).toFixed(2), printed[sub].amount.toFixed(2));
   assert.deepEqual(new Set(scheduleTariff(doc.rows.filter((r) => r.utility === 'Entergy Louisiana' && /RS-L/.test(r.schedule))).tariff.charges.find((c) => c.label === 'FRP Rider').of), new Set(['energy', 'fixed', 'Schedule AMS']));
   assert.deepEqual(printed.slice(0, sub).map((l) => l.label), ['Energy Charge', 'Monthly Service Charge', 'Schedule AMS']);
+});
+
+test('a footnoted rate is read as tiers or as a charge per month plus one per kWh, in its season only', () => {
+  assert.deepEqual(parseFootnote('Energy Charge varies with kwh usage: First 1,000 kwh: $.03985/kwh, All Additional kwh: $.04635/kwh', '2026-11'), { tiers: [{ rate: 0.03985, upTo: 1000 }, { rate: 0.04635 }] });
+  assert.deepEqual(parseFootnote('Energy Charge varies with kwh usage: First 1,000 kwh: $.08230/kwh, 1001-1500 kwh: .09875/kwh, Above 1501: $0.11851/kwh', '2026-11'), { tiers: [{ rate: 0.0823, upTo: 1000 }, { rate: 0.09875, upTo: 500 }, { rate: 0.11851 }] });
+  assert.deepEqual(parseFootnote('TJCA Bill Credit: First 1,000 kwh: -$0.000824/kwh, 1001 kwh and above: -$0.000686/kwh', '2026-11'), { tiers: [{ rate: -0.000824, upTo: 1000 }, { rate: -0.000686 }] });
+  assert.deepEqual(parseFootnote('SRCA: $2.00 per month + $0.00316/kwh', '2026-11'), { monthly: 2, perKwh: 0.00316 });
+  // A season wrapping the year applies in November; one that does not is refused for the month, not guessed.
+  assert.deepEqual(parseFootnote('Energy Charge varies with kwh usage: First 500 kwh: $.0673/kwh, Above 500 kwh: $.0584/kwh- November through April', '2026-11').tiers.length, 2);
+  assert.match(parseFootnote('Energy Charge varies with kwh usage: First 800 kwh: $.05218/kwh, Above 800 kwh: $.040310/kwh- December through April', '2026-11').why, /December through April, not in this month/);
+  assert.match(parseFootnote('Delivery: see the tariff sheet', '2026-11').why, /not tiers per kWh/);
+  assert.match(parseFootnote('Energy: First 500 kwh: $.10/kwh, 600-900 kwh: $.09/kwh, Above 900 kwh: $.08/kwh', '2026-11').why, /from 600 kWh does not follow/);
+  // SWEPCO at 1,000 kWh: 500 × $0.0673 + 500 × $0.0584 = $62.85.
+  assert.equal(footnoteAmount({ tiers: [{ rate: 0.0673, upTo: 500 }, { rate: 0.0584 }] }, 1000).toFixed(2), '62.85');
+  const doc = JSON.parse(readFileSync(join(ROOT, 'data/curated/conformance/ground-truth/la-psc-2026-11.json'), 'utf8'));
+  const swepco = scheduleTariff(doc.rows.filter((r) => r.utility === 'SWEPCO').map((r) => ({ ...r, billingMonth: '2026-11' })), doc.footnotes.filter((f) => f.utility === 'SWEPCO'));
+  assert.deepEqual(swepco.tariff.seasons[0].tiers, [{ rate: 0.0673, upTo: 500 }, { rate: 0.0584 }]);
+  // Its formula rate plan and storm riders are percentages of the subtotal, which holds the tiered energy charge.
+  assert.deepEqual(new Set(swepco.tariff.charges.find((c) => c.label === 'Formula Rate Plan Rider').of), new Set(['energy', 'fixed']));
+  const cleco = scheduleTariff(doc.rows.filter((r) => r.utility === 'CLECO').map((r) => ({ ...r, billingMonth: '2026-11' })), doc.footnotes.filter((f) => f.utility === 'CLECO'));
+  assert.deepEqual(cleco.why, ['TCJA Bill Credit: its footnote gives tiers for a charge other than energy, which the engine\'s riders do not take']);
+  // A footnote whose arithmetic misses a printed amount is refused.
+  const off = doc.rows.filter((r) => r.utility === 'SWEPCO').map((r) => ({ ...r, billingMonth: '2026-11', lines: r.lines.map((l) => (l.label === 'Energy Charge' && r.kwh === 5000 ? { ...l, amount: l.amount + 1 } : l)) }));
+  assert.match(scheduleTariff(off, doc.footnotes.filter((f) => f.utility === 'SWEPCO')).why[0], /does not give the printed amounts/);
 });
 
 test('the committed vectors and release are exactly what the ground truth gives', () => {

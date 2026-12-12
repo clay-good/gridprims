@@ -45,6 +45,28 @@ export function readByLines(text) {
 }
 
 /**
+ * The footnotes printed under each block: a line opening with asterisks gives the arithmetic of the charge
+ * whose rate column holds the same asterisks. Read from the layout text; each is kept as printed, with the
+ * block it follows, and a later reader decides whether it can be priced.
+ * @param {string} text pdftotext -layout output
+ * @returns {Array<{page: number, utility: string, schedule: string | null, mark: string, text: string}>}
+ */
+export function readFootnotes(text) {
+  const out = [];
+  text.split('\f').forEach((pg, i) => {
+    let name = null; let closed = false;
+    for (const raw of pg.split('\n')) {
+      const head = /^(\S.*?)\s{2,}Kwh(?:\s+Kwh){10}\s*$/.exec(raw);
+      if (head) { name = head[1].trim(); closed = false; continue; }
+      if (name && /^Total\s{2,}/.test(raw.trim())) { closed = true; continue; }
+      const note = /^(\*+)\s*-\s*(.+?)\s*$/.exec(raw.trim());
+      if (name && closed && note) out.push({ page: i + 1, ...splitName(name), mark: note[1], text: note[2] });
+    }
+  });
+  return out;
+}
+
+/**
  * Method B: word positions. On each page, words sharing a baseline form a row; a row with eleven "Kwh" words
  * opens a block and gives the column centers; every amount below is placed in the column whose center is
  * nearest, and a word left of the first column is the rate or part of the label. Independent of the line

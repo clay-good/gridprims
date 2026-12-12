@@ -24,6 +24,11 @@
       "conforms": true,
       "triples": 129
     },
+    "la-demco-r": {
+      "sha256": "89316f5f6ca58cd52fe40d1ed371a6dae662ae41298a6b14261117810259288a",
+      "conforms": true,
+      "triples": 157
+    },
     "la-entergy-louisiana-rs-g-legacy-egsl": {
       "sha256": "23480182cee8637925326b4ed6e84c0e6fce837afaf8fb8f65528ccb5203ca82",
       "conforms": true,
@@ -68,6 +73,16 @@
       "sha256": "99bae51361f7df7da79fa2e528e100426efd8a72643d917140b542fc838956f3",
       "conforms": true,
       "triples": 128
+    },
+    "la-swepco-rs": {
+      "sha256": "ba5c00fd6db99abf673562446b5fd1ff4e893f1deebeeab9f40b42b470f3d934",
+      "conforms": true,
+      "triples": 243
+    },
+    "la-washington-st-tammany-a-5": {
+      "sha256": "0a84fc83b003b8c10068560c354a1ec21efc0c0e4b53e64ab3522a6d2ee78943",
+      "conforms": true,
+      "triples": 198
     }
   }
 }

@@ -4,7 +4,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { LEVELS, readByLines, readByPositions, readSummary, reconcile, splitName } from '../../../pipeline/lib/la-psc-bills.mjs';
+import { LEVELS, readByLines, readByPositions, readFootnotes, readSummary, reconcile, splitName } from '../../../pipeline/lib/la-psc-bills.mjs';
 import DATA from '../../../data/curated/conformance/ground-truth/la-psc-2026-11.json' with { type: 'json' };
 
 const KWH = LEVELS.map((k) => k.toLocaleString('en-US'));
@@ -105,4 +105,22 @@ test('a block only the word positions found is counted as excluded at every leve
   const r = reconcile([], readByPositions(bbox), readSummary(layout));
   assert.equal(r.extraction.figures, LEVELS.length);
   assert.ok(r.excluded.every((x) => x.why === 'not read from the layout text'));
+});
+
+test('footnotes are kept with the block they follow, by their asterisks, and nothing before a block\'s total counts', () => {
+  const text = [
+    `EXAMPLE-Schedule RS${' '.repeat(41)}${pad(LEVELS.map(() => 'Kwh'))}`,
+    `Energy Charge${' '.repeat(30)}*     ${pad(energy)}`,
+    '*-not a footnote yet: the block is still open',
+    `Total${' '.repeat(55)}${pad(total)}`,
+    'Energy Charge $.10/kwh - all year',
+    '*-Energy Charge varies with kwh usage: First 500 kwh: $.10/kwh, Above 500 kwh: $.09/kwh',
+    '**- SRCA: $2.00 per month + $0.00316/kwh',
+  ].join('\n');
+  assert.deepEqual(readFootnotes(text), [
+    { page: 1, utility: 'EXAMPLE', schedule: 'Schedule RS', mark: '*', text: 'Energy Charge varies with kwh usage: First 500 kwh: $.10/kwh, Above 500 kwh: $.09/kwh' },
+    { page: 1, utility: 'EXAMPLE', schedule: 'Schedule RS', mark: '**', text: 'SRCA: $2.00 per month + $0.00316/kwh' },
+  ]);
+  // The stored report's footnotes: every schedule printing a rate as asterisks has the footnote that explains it.
+  for (const r of DATA.rows) for (const l of r.lines) if (/^\*+$/.test(l.rate ?? '')) assert.ok(DATA.footnotes.some((f) => f.utility === r.utility && f.schedule === r.schedule && f.mark === l.rate), `${r.utility} ${l.label}`);
 });
