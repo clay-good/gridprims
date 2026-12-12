@@ -50,7 +50,7 @@
               "source": "FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL",
               "edition": "PUDL v2026.10.0",
               "locator": "planning area annual peak demand",
-              "url": "https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc714.html"
+              "url": "https://docs.catalyst.coop/pudl/en/latest/data_sources/ferc714.html"
             },
             {
               "source": "U.S. Energy Information Administration, Form EIA-861",
@@ -117,7 +117,7 @@
               "source": "FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL",
               "edition": "PUDL v2026.10.0",
               "locator": "planning area annual peak demand",
-              "url": "https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc714.html"
+              "url": "https://docs.catalyst.coop/pudl/en/latest/data_sources/ferc714.html"
             },
             {
               "source": "U.S. Energy Information Administration, Form EIA-861",

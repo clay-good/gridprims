@@ -601,7 +601,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 
 **Sources.**
 
-- FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL, PUDL v2026.10.0, planning area annual peak demand (https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc714.html)
+- FERC Form 714, Annual Electric Balancing Authority Area and Planning Area Report, via PUDL, PUDL v2026.10.0, planning area annual peak demand (https://docs.catalyst.coop/pudl/en/latest/data_sources/ferc714.html)
 - U.S. Energy Information Administration, Form EIA-861, 2025 data, Sales to Ultimate Customers: total and residential sales and customers (https://www.eia.gov/electricity/data/eia861/)
 
 **Known limits.**
@@ -648,7 +648,7 @@ Version 0.4.0 · experimental · validation level 2, cross-checked
 
 **Sources.**
 
-- USDA Rural Utilities Service, Bulletin 1724E-152, The Mechanics of Overhead Distribution Line Conductors, July 30, 2003, §2.3.1, Sag Equations: D = WS²/8Th and Dx = D(1 − (2x/S)²) (https://www.rd.usda.gov/files/UEP_Bulletin_1724E-152.pdf)
+- USDA Rural Utilities Service, Bulletin 1724E-152, The Mechanics of Overhead Distribution Line Conductors, July 30, 2003, §2.3.1, Sag Equations: D = WS²/8Th and Dx = D(1 − (2x/S)²) (https://www.rd.usda.gov/sites/default/files/UEP_Bulletin_1724E-152.pdf)
 - California Public Utilities Commission, General Order 95, Table 1 last revised by D.17-12-024; Table 2 by D.09-08-029; checked 2026-11-01, Rule 37, Table 1, Cases 1, 3, 4, and 5, Column B; Rule 38, Table 2, Case 8, Columns C to E (https://ia.cpuc.ca.gov/gos/go95/go_95_table_1.html)
 - IEEE C2, National Electrical Safety Code, the edition your rules adopt, Rules 232 and 235 (cited by number; the values come from your copy)
 
