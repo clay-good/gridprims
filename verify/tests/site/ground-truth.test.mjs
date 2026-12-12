@@ -104,7 +104,7 @@ test('the vector section lists every charge type with its count, names the uncov
   const section = /<section data-vectors>(.*?)<\/section>/s.exec(html)[1];
   assert.ok(section.indexOf('data-limits') < section.indexOf('<table'));
   for (const [type, n] of Object.entries(release.coverage.byChargeType)) assert.match(section, new RegExp(`data-charge-type="${type}"><th scope="row">[^<]+</th><td class="num mono">${n}</td>`));
-  assert.match(section, /No vector exercises: [^<]*Time-of-use demand charge[^<]*\. The suite proves nothing about these\./);
+  assert.match(section, /No vector exercises: [^<]*Seasonal energy[^<]*\. The suite proves nothing about these\./);
   assert.equal([...section.matchAll(/data-untestable/g)].length, release.untestable.length);
 });
 

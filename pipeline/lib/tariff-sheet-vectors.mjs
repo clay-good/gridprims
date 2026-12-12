@@ -11,7 +11,7 @@ const cents = (n) => Math.round(n * 100);
 /** @returns {any[]} the vectors, one per case */
 export function tariffSheetVectors(cases = CASES) {
   return cases.map((c) => {
-    const urpx = toUrpx(c.tariff, { id: c.rateId, name: c.name, utility: c.source.utility, effective: c.source.effective, zone: c.source.zone, source: { url: c.source.url, retrieved: '2026-12-12' } });
+    const urpx = toUrpx(c.tariff, { id: c.rateId, name: c.name, utility: c.source.utility, effective: c.source.effective, zone: c.source.zone, source: { url: c.source.url, retrieved: '2026-12-12' } }, c.opts);
     if (urpx.error) throw new Error(`${c.id}: ${urpx.error}`);
     const lines = c.lines.map((l) => ({ ...l, unit: 'USD' }));
     const total = lines.reduce((n, l) => n + cents(l.amount), 0) / 100;

@@ -11,20 +11,23 @@ import CASES from '../../../data/curated/conformance/tariff-sheets.mjs';
 
 const vectors = tariffSheetVectors();
 
-test('each Oncor vector is valid, cites the sheet, and the engine reproduces the hand arithmetic to the cent', () => {
+test('each vector is valid, cites its sheet, and the engine reproduces the hand arithmetic to the cent', () => {
   assert.deepEqual(vectors.map((v) => [v.id, v.expected.total.amount, v.chargeTypes]), [
     ['tx-oncor-secondary-gt10kw-2026-07-18kw', 169.75, ['fixed', 'flat-demand']],
     ['tx-oncor-secondary-gt10kw-2026-07-16kw-pf80', 176.69, ['fixed', 'power-factor']],
     ['tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet', 322.24, ['fixed', 'ratchet']],
+    ['fl-fpl-gst1-2026-07-1200kwh', 104.69, ['fixed', 'tou-energy']],
+    ['fl-fpl-gst1-2026-07-100kwh-minimum', 30, ['fixed', 'tou-energy', 'minimum-bill']],
+    ['fl-fpl-gsdt1-2026-07-60kw', 1198.98, ['fixed', 'tou-energy', 'flat-demand', 'tou-demand']],
   ]);
   for (const v of vectors) {
     assert.deepEqual(checkVector(v), [], v.id);
     assert.equal(v.provenance.kind, 'tariff-arithmetic');
-    assert.match(v.provenance.tariffSheet, /Sheet 1\.3, 6\.1\.1\.1\.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026/);
+    assert.match(v.provenance.tariffSheet, v.id.startsWith('tx-') ? /Sheet 1\.3, 6\.1\.1\.1\.3 Secondary Service Greater Than 10 kW, Revision Twelve, effective June 1, 2026/ : /Revised Sheet No\. 8\.10[37], effective January 1, 2026/);
     // The last step of the arithmetic states the total the lines sum to.
-    assert.match(v.provenance.arithmetic.at(-1), new RegExp(`= \\$${v.expected.total.amount.toFixed(2).replace('.', '\\.')}$`));
+    assert.match(v.provenance.arithmetic.at(-1), new RegExp(`= \\$${v.expected.total.amount.toLocaleString('en-US', { minimumFractionDigits: 2 }).replace(/[.,]/g, '\\$&')}$`));
     assert.deepEqual(runVector(v), { id: v.id, status: 'pass', expected: v.expected.total.amount, computed: v.expected.total.amount, difference: 0 });
-    assert.ok(v.notes.some((n) => /Riders NDC, TCRF, EECRF/.test(n)), 'says the riders are left out');
+    assert.ok(v.notes.some((n) => /Riders NDC, TCRF, EECRF|Billing Adjustments of Sheet No\. 8\.030/.test(n)), 'says what is left out');
   }
 });
 
@@ -37,4 +40,15 @@ test('the expected amounts are typed, never computed: a case whose line is wrong
 
 test('tariff-sheet vectors do not count toward the regulator bar', () => {
   assert.deepEqual(conformanceStatus({ version: 'x', date: '2026-12-12' }, vectors), { release: 'x', date: '2026-12-12', rates: 0, states: [], missed: 0, bar: { rates: 20, states: 5 }, met: false, uncovered: [], scorecard: '/data/ground-truth/scorecard/' });
+});
+
+test('FPL time-of-use: the on-peak hours change with the season, and the URPX schedule says so', () => {
+  const v = vectors.find((x) => x.id === 'fl-fpl-gsdt1-2026-07-60kw');
+  const periods = JSON.stringify(v.tariff.document);
+  // April to October on-peak is noon to 9 p.m. on weekdays; November to March, 6 to 10 a.m. and 6 to 10 p.m.
+  assert.match(periods, /"urpx:startTime":"12:00:00","urpx:endTime":"21:00:00"/);
+  assert.match(periods, /"urpx:startTime":"06:00:00","urpx:endTime":"10:00:00"/);
+  assert.match(periods, /"urpx:startTime":"18:00:00","urpx:endTime":"22:00:00"/);
+  // Energy and demand each have their own schedule.
+  assert.equal((periods.match(/"@type":"urpx:TOUSchedule"/g) ?? []).length, 2);
 });

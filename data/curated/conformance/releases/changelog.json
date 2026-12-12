@@ -40,5 +40,12 @@
     "summary": "The first vectors for demand charges, computed by hand from a filed tariff sheet: Oncor's Secondary Service Greater Than 10 kW, base rate charges effective June 1, 2026, at 18 kW (a flat demand charge), at 16 kW and an 80% power factor (adjusted to 19 kW), and at 30 kW after a 50 kW peak (billed at the 80% ratchet, 40 kW). Each states its arithmetic; the riders Oncor bills by other sheets are left out and say so. They are not a commission's figures, so they do not count toward the conformance bar. The 48 Louisiana vectors are unchanged.",
     "vectors": 51,
     "sha256": "c5a79e0e9224d2ab0814e4a742b374886d5b4af323a06d92618311856eb51e57"
+  },
+  {
+    "version": "2026.12.4",
+    "date": "2026-12-12",
+    "summary": "Three more vectors computed by hand from filed tariff sheets, from Florida Power & Light's GST-1 and GSDT-1 base charges effective January 1, 2026: time-of-use energy at 1,200 kWh, a 100 kWh month billed up to the $30.00 minimum, and a 60 kW month with 52 kW on-peak demand. Every charge type now has a vector except seasonal energy. The Billing Adjustments are left out and the vectors say so; like Oncor's, they do not count toward the conformance bar.",
+    "vectors": 54,
+    "sha256": "8691e51791f62c6c52ae5ae234f5df119422cd240001b4a36f575288278bfd42"
   }
 ]

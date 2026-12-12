@@ -2,28 +2,26 @@
   "license": "CC BY 4.0",
   "format": "https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md",
   "coverage": {
-    "vectors": 51,
-    "schedules": 19,
+    "vectors": 54,
+    "schedules": 21,
     "byChargeType": {
-      "fixed": 51,
+      "fixed": 54,
       "flat-energy": 39,
       "tiered-energy": 9,
       "seasonal-energy": 0,
-      "tou-energy": 0,
-      "flat-demand": 1,
-      "tou-demand": 0,
+      "tou-energy": 3,
+      "flat-demand": 2,
+      "tou-demand": 1,
       "ratchet": 1,
       "power-factor": 1,
-      "minimum-bill": 0,
+      "minimum-bill": 1,
       "rider": 48
     },
     "uncovered": [
-      "seasonal-energy",
-      "tou-energy",
-      "tou-demand",
-      "minimum-bill"
+      "seasonal-energy"
     ],
     "states": [
+      "FL",
       "LA",
       "TX"
     ],
@@ -80,7 +78,10 @@
     "la-washington-st-tammany-a-5-2026-11-5000kwh",
     "tx-oncor-secondary-gt10kw-2026-07-18kw",
     "tx-oncor-secondary-gt10kw-2026-07-16kw-pf80",
-    "tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet"
+    "tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet",
+    "fl-fpl-gst1-2026-07-1200kwh",
+    "fl-fpl-gst1-2026-07-100kwh-minimum",
+    "fl-fpl-gsdt1-2026-07-60kw"
   ],
   "untestable": [
     {

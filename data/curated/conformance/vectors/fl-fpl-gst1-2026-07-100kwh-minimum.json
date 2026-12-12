@@ -1,0 +1,603 @@
+{
+  "id": "fl-fpl-gst1-2026-07-100kwh-minimum",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:fpl-gst1-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:fpl-gst1-plan",
+            "urpx:ratePlanUniqueIdentifier": "fpl-gst1",
+            "urpx:name": "FPL GST-1 General Service - Non Demand - Time of Use, base charges",
+            "urpx:initialEffectiveDate": "2026-01-01",
+            "urpx:timezoneIdentifier": "America/New_York"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:fpl-gst1-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:fpl-gst1-utility",
+            "urpx:legalName": "Florida Power & Light",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-01-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:fpl-gst1-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:fpl-gst1-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:fpl-gst1-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, and energy by season, tier, and time-of-use period. Riders, taxes, and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section8.pdf",
+            "urpx:dateRetrieved": "2026-12-12"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasSeasons": [
+              {
+                "@type": "urpx:Season",
+                "@id": "gp:fpl-gst1-season-1",
+                "urpx:seasonName": "November to March",
+                "urpx:month": [
+                  "--11",
+                  "--12",
+                  "--01",
+                  "--02",
+                  "--03"
+                ]
+              },
+              {
+                "@type": "urpx:Season",
+                "@id": "gp:fpl-gst1-season-2",
+                "urpx:seasonName": "April to October",
+                "urpx:month": [
+                  "--04",
+                  "--05",
+                  "--06",
+                  "--07",
+                  "--08",
+                  "--09",
+                  "--10"
+                ]
+              }
+            ],
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:fpl-gst1-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:fpl-gst1-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:fpl-gst1-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasTOUSchedule": {
+                "@type": "urpx:TOUSchedule",
+                "@id": "gp:fpl-gst1-tou",
+                "urpx:referencesMetricInput": {
+                  "@id": "gp:fpl-gst1-mi-energy"
+                },
+                "urpx:hasTOUTier": [
+                  {
+                    "@type": "urpx:TOUTier",
+                    "@id": "gp:fpl-gst1-tou-tier-1",
+                    "urpx:tierSourceName": "Period 1",
+                    "urpx:touTierNumber": 1,
+                    "urpx:hasTOUPeriod": [
+                      {
+                        "@type": "urpx:TOUPeriod",
+                        "@id": "gp:fpl-gst1-tou-period-1",
+                        "urpx:name": "November to March, period 1",
+                        "urpx:touPeriodNumber": 1,
+                        "urpx:hasTimeBracket": [
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p1-weekdayDays-1",
+                            "urpx:startTime": "00:00:00",
+                            "urpx:endTime": "06:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p1-weekdayDays-2",
+                            "urpx:startTime": "10:00:00",
+                            "urpx:endTime": "18:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p1-weekdayDays-3",
+                            "urpx:startTime": "22:00:00",
+                            "urpx:endTime": "00:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p1-weekendDays-1",
+                            "urpx:startTime": "00:00:00",
+                            "urpx:endTime": "00:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekendDays"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "@type": "urpx:TOUPeriod",
+                        "@id": "gp:fpl-gst1-tou-period-3",
+                        "urpx:name": "April to October, period 1",
+                        "urpx:touPeriodNumber": 3,
+                        "urpx:hasTimeBracket": [
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s2-p1-weekdayDays-1",
+                            "urpx:startTime": "00:00:00",
+                            "urpx:endTime": "12:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-2"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s2-p1-weekdayDays-2",
+                            "urpx:startTime": "21:00:00",
+                            "urpx:endTime": "00:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-2"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s2-p1-weekendDays-1",
+                            "urpx:startTime": "00:00:00",
+                            "urpx:endTime": "00:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-2"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekendDays"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "@type": "urpx:TOUTier",
+                    "@id": "gp:fpl-gst1-tou-tier-2",
+                    "urpx:tierSourceName": "Period 2",
+                    "urpx:touTierNumber": 2,
+                    "urpx:hasTOUPeriod": [
+                      {
+                        "@type": "urpx:TOUPeriod",
+                        "@id": "gp:fpl-gst1-tou-period-2",
+                        "urpx:name": "November to March, period 2",
+                        "urpx:touPeriodNumber": 2,
+                        "urpx:hasTimeBracket": [
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p2-weekdayDays-1",
+                            "urpx:startTime": "06:00:00",
+                            "urpx:endTime": "10:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          },
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s1-p2-weekdayDays-2",
+                            "urpx:startTime": "18:00:00",
+                            "urpx:endTime": "22:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-1"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "@type": "urpx:TOUPeriod",
+                        "@id": "gp:fpl-gst1-tou-period-4",
+                        "urpx:name": "April to October, period 2",
+                        "urpx:touPeriodNumber": 4,
+                        "urpx:hasTimeBracket": [
+                          {
+                            "@type": "urpx:TimeBracket",
+                            "@id": "gp:fpl-gst1-bracket-s2-p2-weekdayDays-1",
+                            "urpx:startTime": "12:00:00",
+                            "urpx:endTime": "21:00:00",
+                            "urpx:appliesInSeason": {
+                              "@id": "gp:fpl-gst1-season-2"
+                            },
+                            "urpx:dayType": {
+                              "@id": "urpx:weekdayDays"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:fpl-gst1-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-gst1-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:fpl-gst1-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-gst1-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-minimum",
+                  "urpx:name": "Minimum Bill",
+                  "urpx:chargeType": {
+                    "@id": "urpx:minimumBill"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-energy-1",
+                  "urpx:name": "Energy, November to March, period 1",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:touPeriodNumber": 1,
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-energy-2",
+                  "urpx:name": "Energy, November to March, period 2",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:touPeriodNumber": 2,
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-energy-3",
+                  "urpx:name": "Energy, April to October, period 1",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:touPeriodNumber": 3,
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-gst1-pd-energy-4",
+                  "urpx:name": "Energy, April to October, period 2",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:touPeriodNumber": 4,
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-gst1-ledger-energy"
+                  }
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "14.2"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-minimum",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-minimum"
+                },
+                "urpx:name": "Minimum Bill",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "30"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-energy-1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-energy-1"
+                },
+                "urpx:name": "Energy, November to March, period 1",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "0.05086",
+                "urpx:appliesInSeason": {
+                  "@id": "gp:fpl-gst1-season-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-energy-2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-energy-2"
+                },
+                "urpx:name": "Energy, November to March, period 2",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "0.14906",
+                "urpx:appliesInSeason": {
+                  "@id": "gp:fpl-gst1-season-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-energy-3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-energy-3"
+                },
+                "urpx:name": "Energy, April to October, period 1",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "0.05086",
+                "urpx:appliesInSeason": {
+                  "@id": "gp:fpl-gst1-season-2"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-gst1-price-energy-4",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-gst1-pd-energy-4"
+                },
+                "urpx:name": "Energy, April to October, period 2",
+                "urpx:startDate": "2026-01-01",
+                "urpx:unitPrice": "0.14906",
+                "urpx:appliesInSeason": {
+                  "@id": "gp:fpl-gst1-season-2"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2026-07-01",
+        "end": "2026-07-31",
+        "kwh": 100,
+        "tou": {
+          "period 1": 80,
+          "period 2": 20
+        }
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 30,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Base Charge",
+        "type": "fixed",
+        "amount": 14.2,
+        "unit": "USD"
+      },
+      {
+        "label": "Base Energy Charge, On-Peak",
+        "type": "tou-energy",
+        "amount": 2.98,
+        "unit": "USD"
+      },
+      {
+        "label": "Base Energy Charge, Off-Peak",
+        "type": "tou-energy",
+        "amount": 4.07,
+        "unit": "USD"
+      },
+      {
+        "label": "Up to the minimum",
+        "type": "minimum-bill",
+        "amount": 8.75,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.01,
+    "unit": "USD",
+    "why": "Every line is the sheet's rate times the billed quantity, rounded to the cent as a bill prints it, so the engine must match to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "tou-energy",
+    "minimum-bill"
+  ],
+  "provenance": {
+    "kind": "tariff-arithmetic",
+    "tariffSheet": "Florida Power & Light Company, GST-1 General Service - Non Demand - Time of Use, Forty-Eighth Revised Sheet No. 8.103, effective January 1, 2026, Monthly Rate base charges and Minimum",
+    "url": "https://www.fpl.com/content/dam/fplgp/us/en/rates/pdf/electric-tariff-section8.pdf",
+    "sha256": "aca4fa294de14821667667e0961f3da9391ae34e3802cd9791d605023dd2b717",
+    "utility": "Florida Power & Light",
+    "schedule": "GST-1",
+    "arithmetic": [
+      "20 kWh on-peak × 14.906¢ = $2.9812, $2.98; 80 kWh off-peak × 5.086¢ = $4.0688, $4.07",
+      "$14.20 + $2.9812 + $4.0688 = $21.25, below the $30.00 minimum, so $8.75 is added",
+      "$14.20 + $2.98 + $4.07 + $8.75 = $30.00"
+    ]
+  },
+  "notes": [
+    "The Billing Adjustments of Sheet No. 8.030 (fuel and the cost recovery clauses) are not included."
+  ]
+}

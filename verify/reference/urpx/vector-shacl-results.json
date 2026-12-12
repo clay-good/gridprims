@@ -9,6 +9,16 @@
   "pyshacl": "0.30.1",
   "rdflib": "7.6.0",
   "cases": {
+    "fpl-gsdt1": {
+      "sha256": "b67d9f2f952e01d68aa046dce44c6f9e9f7a241e5cbb4fee0beb8f256b40ffa5",
+      "conforms": true,
+      "triples": 335
+    },
+    "fpl-gst1": {
+      "sha256": "cd4828660868b88afd882864317f8070de419576d48e86ea65415e77fac18438",
+      "conforms": true,
+      "triples": 255
+    },
     "la-beauregard-rs": {
       "sha256": "68b66bd88ec47b015ca1a23374004af1f85bff83e5c5adde955f990b92897deb",
       "conforms": true,
