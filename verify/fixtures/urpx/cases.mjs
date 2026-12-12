@@ -4,8 +4,8 @@
 // with a daily fixed charge across a season that wraps the year, and
 // time-of-use with weekday peaks that differ by season, riders per kWh
 // and per month in URPX's adjustment category, riders that are a percent of
-// other charges, riders in tiers beside energy tiers, and tier allowances per
-// day of the billing period.
+// other charges, riders in tiers beside energy tiers, tier allowances per
+// day of the billing period, and a flat demand charge with a rider on it.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -27,6 +27,7 @@ export const URPX_CASES = {
   percent: { tariff: { fixedMonthly: 10, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.03762 }] }], charges: [{ label: 'Schedule AMS', monthly: 1.99 }, { label: 'Fuel Adjustment Clause', perKwh: 0.02688, urpxType: 'urpx:fuelCharge' }, { label: 'FRP Rider', percent: 100.698, of: ['energy', 'fixed', 'Schedule AMS'] }, { label: 'Rider SCO-V', percent: -0.0881, of: ['energy', 'fixed', 'Schedule AMS'] }, { label: 'Energy Rider', percent: 13, of: ['energy'] }] }, meta: { id: 'percent', name: 'Residential with percentage riders', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
   'tiered-rider': { tariff: { fixedMonthly: 12, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.0823, upTo: 1000 }, { rate: 0.09875 }] }], charges: [{ label: 'TCJA Bill Credit', tiers: [{ rate: -0.000824, upTo: 1000 }, { rate: -0.000686 }] }, { label: 'SRCA', monthly: 2 }, { label: 'Storm Rider', percent: 5, of: ['TCJA Bill Credit', 'energy'] }] }, meta: { id: 'tiered-rider', name: 'Residential with a rider in tiers', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
   daily: { tariff: { fixedDaily: 0.3, seasons: [{ name: 'October to March', from: '10-01', tiers: [{ rate: 0.09, upToDaily: 16 }, { rate: 0.12 }] }, { name: 'April to September', from: '04-01', tiers: [{ rate: 0.08, upToDaily: 10 }, { rate: 0.11 }] }] }, meta: { id: 'daily', name: 'Residential daily allowance', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Los_Angeles' } },
+  demand: { tariff: { fixedMonthly: 25, demandRate: 8.5, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.072 }] }], charges: [{ label: 'Franchise Fee', percent: 3, of: ['fixed', 'demand', 'energy'] }] }, meta: { id: 'demand', name: 'Small general service with demand', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago' } },
   ...urdbCases(),
 };
 

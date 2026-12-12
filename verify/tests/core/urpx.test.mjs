@@ -12,6 +12,7 @@ import { URPX_CASES } from '../../fixtures/urpx/cases.mjs';
 import { caseBytes } from '../../tools/urpx-emit.mjs';
 import { ROOT } from '../../../pipeline/run.mjs';
 import { priceTotals } from '../../../core/lib/bill-totals.mjs';
+import { runVector } from '../../../core/lib/run-vector.mjs';
 
 const results = JSON.parse(readFileSync(`${ROOT}/verify/reference/urpx/shacl-results.json`, 'utf8'));
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -162,4 +163,47 @@ test('a rider in tiers is a price a tier, each naming a tier of its own, and nev
   const bill = priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 5000 }, back);
   assert.deepEqual(bill.lines.filter((l) => l.label.startsWith('TCJA')).map((l) => [l.label, l.kwh, l.cents]), [['TCJA Bill Credit, tier 1', 1000, -82], ['TCJA Bill Credit, tier 2', 4000, -274]]);
   assert.equal(bill.totalCents, priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 5000 }, c.tariff).totalCents);
+});
+
+test('a flat demand charge is a price a kW on a ledger of the month\'s maximum demand, and reads back the same', () => {
+  const c = URPX_CASES.demand;
+  const { document } = toUrpx(c.tariff, c.meta);
+  const price = nodes(document, 'urpx:Price').find((p) => p['urpx:name'] === 'Demand Charge');
+  assert.equal(price['urpx:unitPrice'], '8.5');
+  const ledger = nodes(document, 'urpx:Ledger').find((l) => l['urpx:name'] === 'Demand Price');
+  assert.deepEqual(ledger['urpx:hasCalculationMethod'], { '@type': 'urpx:CalculationMethod', 'urpx:intervalDuration': 'P1M', 'urpx:aggregationMethod': { '@id': 'urpx:maximum' } });
+  const mi = nodes(document, 'urpx:MetricInput').find((m) => m['@id'] === ledger['urpx:referencesMetricInput']['@id']);
+  assert.deepEqual([mi['urpx:hasMetricSpecification']['urpx:measurementKind']['@id'], mi['urpx:hasMetricSpecification']['urpx:unitOfMeasure']['@id']], ['urpx:demand', 'urpx:kW']);
+  // The franchise fee applies to the demand charge as well: a summary of three prices.
+  const fee = nodes(document, 'urpx:Price').find((p) => p['urpx:name'] === 'Franchise Fee');
+  assert.ok(fee['urpx:basedOnPrice']['urpx:includesPrice'].some((r) => r['@id'] === price['@id']));
+  assert.deepEqual(chargeTypesOf(c.tariff), ['fixed', 'flat-demand', 'rider', 'flat-energy']);
+  const back = fromUrpx(document).tariff;
+  assert.equal(back.demandRate, 8.5);
+  assert.deepEqual([...back.charges[0].of].sort(), ['demand', 'energy', 'fixed']);
+  // $25 + 42.3 kW × $8.50 = $359.55 + 12,000 kWh × $0.072 = $864, and 3% of the $1,248.55 is $37.46 (37.4565).
+  const p = { start: '2026-03-01', end: '2026-03-31', kwh: 12000, kw: 42.3 };
+  const bill = priceTotals(p, back);
+  assert.deepEqual(bill.lines.find((l) => l.label === 'demand'), { label: 'demand', kw: 42.3, rate: 8.5, cents: 35955 });
+  assert.equal(bill.lines.find((l) => l.label === 'Franchise Fee').cents, 3746);
+  assert.equal(bill.totalCents, 128601);
+  assert.equal(priceTotals(p, c.tariff).totalCents, 128601);
+  assert.match(nodes(document, 'urpx:Evaluation')[0]['urpx:description'], /a demand charge a kW/);
+});
+
+test('a demand charge needs the billed kW, and a vector states it on each period', () => {
+  const c = URPX_CASES.demand;
+  assert.throws(() => priceTotals({ start: '2026-03-01', end: '2026-03-31', kwh: 12000 }, c.tariff), /enter the billed kW/);
+  assert.throws(() => priceTotals({ start: '2026-03-01', end: '2026-03-31', kwh: 12000 }, { ...c.tariff, charges: [{ label: 'X', percent: 1, of: ['demand'] }], demandRate: undefined }), /demand is not one/);
+  const v = {
+    id: 'demand-12000-kwh', tariff: { format: 'URPX', version: 'v0.5.1', document: toUrpx(c.tariff, c.meta).document },
+    load: { kind: 'monthly', periods: [{ start: '2026-03-01', end: '2026-03-31', kwh: 12000, kw: 42.3 }] },
+    expected: { total: { amount: 1286.01, unit: 'USD' }, lines: [{ label: 'Customer charge', type: 'fixed', amount: 25, unit: 'USD' }, { label: 'Demand', type: 'flat-demand', amount: 359.55, unit: 'USD' }, { label: 'Energy', type: 'flat-energy', amount: 864, unit: 'USD' }, { label: 'Franchise Fee', type: 'rider', amount: 37.46, unit: 'USD' }] },
+    tolerance: { amount: 0.01, unit: 'USD' },
+    provenance: { kind: 'tariff-arithmetic', tariffSheet: 'Example Electric small general service (a test tariff)', arithmetic: ['$25.00 customer charge', '42.3 kW × $8.50 = $359.55', '12,000 kWh × $0.072 = $864.00', '3% of $1,248.55 = $37.46'] },
+    chargeTypes: ['fixed', 'flat-demand', 'flat-energy', 'rider'],
+  };
+  assert.deepEqual(checkVector(v), []);
+  assert.deepEqual(runVector(v), { id: 'demand-12000-kwh', status: 'pass', expected: 1286.01, computed: 1286.01, difference: 0 });
+  assert.match(checkVector({ ...v, load: { kind: 'monthly', periods: [{ ...v.load.periods[0], kw: -1 }] } }).join('\n'), /billed demand, kw, must be a number of kW/);
 });
