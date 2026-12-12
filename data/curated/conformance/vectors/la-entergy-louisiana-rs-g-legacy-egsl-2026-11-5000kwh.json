@@ -1,0 +1,927 @@
+{
+  "id": "la-entergy-louisiana-rs-g-legacy-egsl-2026-11-5000kwh",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-plan",
+            "urpx:ratePlanUniqueIdentifier": "la-entergy-louisiana-rs-g-legacy-egsl",
+            "urpx:name": "Entergy Louisiana, Schedule RS-G (Legacy EGSL)",
+            "urpx:initialEffectiveDate": "2026-11-01",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-utility",
+            "urpx:legalName": "Entergy Louisiana",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2026-11-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, energy by season, tier, and time-of-use period, and the riders the record names, per kWh or per month, or as a percent of the unrounded sum of the prices each is based on. Taxes and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://lpsc.louisiana.gov/docs/utilities/Comparisons/Electric/Residential-Electric-Bill-Comparison-November-2026.pdf",
+            "urpx:dateRetrieved": "2026-11-21"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent",
+                  "urpx:name": "Riders on Other Charges",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-1",
+                  "urpx:name": "Schedule AMS",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-2",
+                  "urpx:name": "Rider EECR",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-3",
+                  "urpx:name": "Fuel Adjustment Clause",
+                  "urpx:chargeType": {
+                    "@id": "urpx:fuelCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-4",
+                  "urpx:name": "Environmental Adjustment Clause",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-5",
+                  "urpx:name": "Fuel Stabilization Pilot Program Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:fuelCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-6",
+                  "urpx:name": "FRP Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-7",
+                  "urpx:name": "Rider FSC-ELL-IV",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-8",
+                  "urpx:name": "Rider FSC-ELL-V",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-9",
+                  "urpx:name": "Rider SCO-I",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-10",
+                  "urpx:name": "Rider SCO-II",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-11",
+                  "urpx:name": "Rider SCO-III",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-12",
+                  "urpx:name": "Rider SCO-IV",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-13",
+                  "urpx:name": "Rider SCO-V",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-14",
+                  "urpx:name": "Resilience Plan Cost Recovery Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-15",
+                  "urpx:name": "Vegetation Management Rider Schedule",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-ledger-rider-percent"
+                  }
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "10"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-1"
+                },
+                "urpx:name": "Schedule AMS",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "1.99"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-2"
+                },
+                "urpx:name": "Rider EECR",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.00184"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-3"
+                },
+                "urpx:name": "Fuel Adjustment Clause",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.02688"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-4",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-4"
+                },
+                "urpx:name": "Environmental Adjustment Clause",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.000034"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-5",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-5"
+                },
+                "urpx:name": "Fuel Stabilization Pilot Program Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.000002"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-energy"
+                },
+                "urpx:name": "Energy, November 2026",
+                "urpx:startDate": "2026-11-01",
+                "urpx:unitPrice": "0.03762"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-6",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-6"
+                },
+                "urpx:name": "FRP Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-6",
+                  "urpx:name": "What FRP Rider applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "1.00698"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-7",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-7"
+                },
+                "urpx:name": "Rider FSC-ELL-IV",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-7",
+                  "urpx:name": "What Rider FSC-ELL-IV applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "0.175102"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-8",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-8"
+                },
+                "urpx:name": "Rider FSC-ELL-V",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-8",
+                  "urpx:name": "What Rider FSC-ELL-V applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "0.095262"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-9",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-9"
+                },
+                "urpx:name": "Rider SCO-I",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-9",
+                  "urpx:name": "What Rider SCO-I applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "-0.005379"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-10",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-10"
+                },
+                "urpx:name": "Rider SCO-II",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-10",
+                  "urpx:name": "What Rider SCO-II applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "-0.005466"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-11",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-11"
+                },
+                "urpx:name": "Rider SCO-III",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-11",
+                  "urpx:name": "What Rider SCO-III applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "-0.002136"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-12",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-12"
+                },
+                "urpx:name": "Rider SCO-IV",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-12",
+                  "urpx:name": "What Rider SCO-IV applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "-0.016398"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-13",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-13"
+                },
+                "urpx:name": "Rider SCO-V",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-13",
+                  "urpx:name": "What Rider SCO-V applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "-0.000881"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-14",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-14"
+                },
+                "urpx:name": "Resilience Plan Cost Recovery Rider",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-14",
+                  "urpx:name": "What Resilience Plan Cost Recovery Rider applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "0.079118"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-15",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-pd-rider-15"
+                },
+                "urpx:name": "Vegetation Management Rider Schedule",
+                "urpx:startDate": "2026-11-01",
+                "urpx:basedOnPrice": {
+                  "@type": "urpx:PriceSummary",
+                  "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-summary-rider-15",
+                  "urpx:name": "What Vegetation Management Rider Schedule applies to",
+                  "urpx:includesPrice": [
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-energy-s1-t1"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-customer"
+                    },
+                    {
+                      "@id": "gp:la-entergy-louisiana-rs-g-legacy-egsl-price-rider-1"
+                    }
+                  ]
+                },
+                "urpx:multiplier": "0.025771"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2026-11-01",
+        "end": "2026-11-30",
+        "kwh": 5000
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 614.39,
+      "unit": "USD"
+    },
+    "lines": [
+      {
+        "label": "Energy Charge",
+        "type": "flat-energy",
+        "amount": 188.1,
+        "unit": "USD"
+      },
+      {
+        "label": "Monthly Service Charge",
+        "type": "fixed",
+        "amount": 10,
+        "unit": "USD"
+      },
+      {
+        "label": "Schedule AMS",
+        "type": "rider",
+        "amount": 1.99,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider EECR",
+        "type": "rider",
+        "amount": 9.2,
+        "unit": "USD"
+      },
+      {
+        "label": "Fuel Adjustment Clause",
+        "type": "rider",
+        "amount": 134.4,
+        "unit": "USD"
+      },
+      {
+        "label": "Environmental Adjustment Clause",
+        "type": "rider",
+        "amount": 0.17,
+        "unit": "USD"
+      },
+      {
+        "label": "Fuel Stabilization Pilot Program Rider",
+        "type": "rider",
+        "amount": 0.01,
+        "unit": "USD"
+      },
+      {
+        "label": "FRP Rider",
+        "type": "rider",
+        "amount": 201.49,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider FSC-ELL-IV",
+        "type": "rider",
+        "amount": 35.04,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider FSC-ELL-V",
+        "type": "rider",
+        "amount": 19.06,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider SCO-I",
+        "type": "rider",
+        "amount": -1.08,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider SCO-II",
+        "type": "rider",
+        "amount": -1.09,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider SCO-III",
+        "type": "rider",
+        "amount": -0.43,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider SCO-IV",
+        "type": "rider",
+        "amount": -3.28,
+        "unit": "USD"
+      },
+      {
+        "label": "Rider SCO-V",
+        "type": "rider",
+        "amount": -0.18,
+        "unit": "USD"
+      },
+      {
+        "label": "Resilience Plan Cost Recovery Rider",
+        "type": "rider",
+        "amount": 15.83,
+        "unit": "USD"
+      },
+      {
+        "label": "Vegetation Management Rider Schedule",
+        "type": "rider",
+        "amount": 5.16,
+        "unit": "USD"
+      }
+    ]
+  },
+  "tolerance": {
+    "amount": 0.05,
+    "unit": "USD",
+    "why": "The commission itemizes every charge with no tax line, so the figure is the listed charges alone; five cents covers rounding each line to the cent."
+  },
+  "chargeTypes": [
+    "fixed",
+    "flat-energy",
+    "rider"
+  ],
+  "provenance": {
+    "kind": "commission-publication",
+    "publisher": "Louisiana Public Service Commission",
+    "document": "Louisiana Public Service Commission Jurisdictional Electric Utilities Residential Bill Comparison, November 2026",
+    "url": "https://lpsc.louisiana.gov/docs/utilities/Comparisons/Electric/Residential-Electric-Bill-Comparison-November-2026.pdf",
+    "sha256": "44b6f7f5978f6df04bb72bc875d345c199d39c69cb24083b796bdf0486a017ea",
+    "date": "2026-11-13",
+    "page": 2,
+    "utility": "Entergy Louisiana",
+    "schedule": "Schedule RS-G (Legacy EGSL)",
+    "consumptionLevel": "5,000 kWh"
+  },
+  "notes": [
+    "The tariff holds the rates and riders the commission's report applies in the 2026-11 billing month, read from the report's own rate column; other months' rates are not included."
+  ]
+}

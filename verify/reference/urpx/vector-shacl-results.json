@@ -14,10 +14,25 @@
       "conforms": true,
       "triples": 102
     },
+    "la-claiborne-a": {
+      "sha256": "79929bf385dfa8dcf7d7fe2cfe7da587d96a6aa6fc30124a0b2b95f361ccc952",
+      "conforms": true,
+      "triples": 138
+    },
     "la-concordia-a": {
       "sha256": "6da5c3cd829c507f84da0dbac7abb13a1fa98ebdf60bfc371ee72590a7171e00",
       "conforms": true,
       "triples": 129
+    },
+    "la-entergy-louisiana-rs-g-legacy-egsl": {
+      "sha256": "23480182cee8637925326b4ed6e84c0e6fce837afaf8fb8f65528ccb5203ca82",
+      "conforms": true,
+      "triples": 353
+    },
+    "la-entergy-louisiana-rs-l-legacy-ell": {
+      "sha256": "5c912b2020619aead2d3c78ead34df7201f76debd15d9debf29f1cd02fdf44de",
+      "conforms": true,
+      "triples": 353
     },
     "la-jefferson-davis-a": {
       "sha256": "a92c7008bb6a466a0e31be4bf45e126e3b830d394361c1f5b74c23e3848b5645",
@@ -38,6 +53,11 @@
       "sha256": "087dbb23eba2e60fdc562f1969d6f7cd51fbec070c304f3a19a26f3d9851d777",
       "conforms": true,
       "triples": 129
+    },
+    "la-sleca-a": {
+      "sha256": "41ca5378831771a629362046d443f0e977b5417a656af58271d8ddfb133bb3af",
+      "conforms": true,
+      "triples": 128
     },
     "la-slemco-01": {
       "sha256": "2be66a8dfb1326074d8eac3e892dfdd90d1769d530991c24e088efcf46abf0f4",

@@ -69,9 +69,11 @@ function seasonOn(day, seasons) {
  * Price one billing period from its total kWh.
  * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>}} period
  *   tou is the kWh in each time-of-use period, as the bill prints them, for a tariff whose seasons list periods
- * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
+ * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
  *   fixedDaily is a fixed charge billed per day, for the days in the period
- *   charges are other named charges, per kWh or per month (a Texas TDU's delivery charges, a CCA's generation rate, the PCIA)
+ *   charges are other named charges, per kWh or per month (a Texas TDU's delivery charges, a CCA's generation rate, the PCIA),
+ *   or a percent of other charges: of names them, 'fixed' for the fixed charge, 'energy' for every energy line, or another
+ *   charge's label, and the percent applies to their sum before rounding, as Louisiana's formula rate plan riders do
  *   credits are usage credits, such as an EFL's "$30 credit at 1,000 kWh or more" (atLeastKwh, atMostKwh, amount in $)
  *   a tier's upTo is its monthly allowance in kWh, or upToDaily its allowance per day; the last tier has none
  * @param {{prorate?: boolean}} [opts] proration splits kWh and tier allowances by days when the period crosses a season
@@ -95,15 +97,18 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
   const runs = crosses ? parts : [{ season: parts.at(-1).season, days }];
   const lines = [];
   let total = 0n;
+  // Unrounded amounts by what a percentage rider can name: 'fixed', 'energy', or a charge's label.
+  const base = new Map();
+  const keep = (key, m) => base.set(key, (base.get(key) ?? 0n) + m);
   if (tariff.fixedMonthly) {
     const m = nano(tariff.fixedMonthly);
     lines.push({ label: 'fixed', cents: Number(cents(m)) });
-    total += m;
+    total += m; keep('fixed', m);
   }
   if (tariff.fixedDaily) {
     const m = nano(tariff.fixedDaily) * BigInt(days);
     lines.push({ label: 'fixed', days, cents: Number(cents(m)) });
-    total += m;
+    total += m; keep('fixed', m);
   }
   // Time-of-use kWh as printed: each period's kWh split by days across seasons, priced at that season's rate.
   if (tariff.seasons.some((s) => s.periods)) {
@@ -117,7 +122,7 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
         rest -= used;
         const m = (nano(p.rate) * BigInt(Math.round(used * 1000))) / 1000n;
         lines.push({ label: `${r.season.name} ${name}`, kwh: used, rate: p.rate, cents: Number(cents(m)), ...(crosses ? { days: r.days } : {}) });
-        total += m;
+        total += m; keep('energy', m);
       });
     }
   }
@@ -135,13 +140,24 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
       rest -= used;
       const m = (nano(t.rate) * BigInt(Math.round(used * 1000))) / 1000n;
       lines.push({ label: `${r.season.name} tier ${k + 1}`, kwh: used, rate: t.rate, cents: Number(cents(m)), ...(crosses ? { days: r.days } : {}) });
-      total += m;
+      total += m; keep('energy', m);
     });
   });
   // Named charges billed on every kWh or every month, and usage credits, each on its own line.
-  for (const c of tariff.charges ?? []) {
+  const charges = tariff.charges ?? [];
+  for (const c of charges.filter((x) => x.percent === undefined)) {
     const m = c.perKwh !== undefined ? (nano(c.perKwh) * BigInt(Math.round(kwh * 1000))) / 1000n : nano(c.monthly ?? 0);
     lines.push({ label: c.label, ...(c.perKwh !== undefined ? { kwh, rate: c.perKwh } : {}), cents: Number(cents(m)) });
+    total += m; keep(c.label, m);
+  }
+  // Percentage riders, on the unrounded sum of the charges they name; never on one another.
+  for (const c of charges.filter((x) => x.percent !== undefined)) {
+    const named = new Set(['fixed', 'energy', ...charges.filter((x) => x.percent === undefined).map((x) => x.label)]);
+    const missing = (c.of ?? []).filter((k) => !named.has(k));
+    if (!c.of?.length || missing.length) throw new Error(`${c.label}: a percentage rider must name the charges it applies to${missing.length ? `, and ${missing.join(', ')} is not one` : ''}`);
+    const of = c.of.reduce((n, k) => n + (base.get(k) ?? 0n), 0n);
+    const m = (of * BigInt(Math.round(c.percent * 1e6))) / 100_000_000n;
+    lines.push({ label: c.label, percent: c.percent, cents: Number(cents(m)) });
     total += m;
   }
   for (const c of tariff.credits ?? []) {

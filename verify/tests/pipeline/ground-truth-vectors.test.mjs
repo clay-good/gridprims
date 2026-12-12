@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { classifyLine, releaseCoverage, riderType } from '../../../pipeline/lib/ground-truth-vectors.mjs';
+import { classifyLine, percentBase, releaseCoverage, riderType, scheduleTariff } from '../../../pipeline/lib/ground-truth-vectors.mjs';
 import { CHARGE_TYPES, checkVector } from '../../../pipeline/lib/bill-vectors.mjs';
 import { runVector } from '../../../pipeline/lib/run-vectors.mjs';
 import { buildRelease } from '../../tools/ground-truth-vectors.mjs';
@@ -19,17 +19,39 @@ const committed = readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map
 const release = JSON.parse(readFileSync(join(ROOT, 'data/curated/conformance/release.json'), 'utf8'));
 const at = (pairs) => pairs.map(([kwh, amount]) => ({ kwh, amount }));
 
-test('a line is per month, per kWh within a cent of its rate, zero, or untestable with why', () => {
+test('a line is per month, per kWh within a cent of its rate, a percentage, zero, or untestable with why', () => {
   assert.deepEqual(classifyLine('Monthly Service Charge', '15.00', at([[250, 15], [1000, 15]])), { kind: 'monthly', rate: 15 });
   // -0.012404 × 1,250 is -15.505: printed -15.51, so a half cent rounded away from zero still reads per kWh.
   assert.deepEqual(classifyLine('Power Cost Adjustment', '-0.012404', at([[250, -3.10], [1250, -15.51]])), { kind: 'perKwh', rate: -0.012404 });
   assert.deepEqual(classifyLine('Formula Rate Plan', '0.00%', at([[250, 0], [1000, 0]])), { kind: 'zero' });
-  assert.match(classifyLine('FRP Rider', '13.00%', at([[250, 0.89]])).why, /percentage of other charges/);
+  assert.deepEqual(classifyLine('FRP Rider', '13.00%', at([[250, 0.89]])), { kind: 'percent', percent: 13 });
+  assert.deepEqual(classifyLine('Rider SCO-V', '-0.0881%', at([[250, -0.02]])), { kind: 'percent', percent: -0.0881 });
   assert.match(classifyLine('Rate Schedule SRCA', '**', at([[250, 2.79]])).why, /footnote/);
   assert.match(classifyLine('Energy Charge', '0.0823', at([[250, 20.58], [1500, 150]])).why, /not 0.0823 a month or 0.0823 a kWh/);
   assert.equal(riderType('Wholesale Power Charge'), 'urpx:adjustmentPowerCost');
   assert.equal(riderType('Fuel Adjustment Clause'), 'urpx:fuelCharge');
   assert.equal(riderType('Capital Improvement Rider'), 'urpx:tariffRider');
+});
+
+test('percentage riders apply to the one set of other lines that gives every printed amount, or the schedule is untestable', () => {
+  // Claiborne's FRP Rider is 13% of the energy charge alone: 250 × $0.0274 = $6.85, and 13% of it is $0.89.
+  const row = (kwh, energy, frp) => ({ kwh, lines: [{ label: 'Energy Charge', rate: '0.027400', amount: energy }, { label: 'Monthly Service Charge', rate: '15.00', amount: 15 }, { label: 'FRP Rider', rate: '13.00%', amount: frp }] });
+  const built = scheduleTariff([row(250, 6.85, 0.89), row(500, 13.7, 1.78), row(5000, 137, 17.81)]);
+  assert.deepEqual(built.tariff.charges, [{ label: 'FRP Rider', percent: 13, of: ['energy'] }]);
+  assert.deepEqual(built.lines.map((l) => l.type), ['flat-energy', 'fixed', 'rider']);
+  // A printed amount no set of lines gives, and one that two sets give, are both refused with why.
+  assert.match(scheduleTariff([row(250, 6.85, 0.95), row(500, 13.7, 1.78)]).why[0], /no set of the other charges gives its amounts/);
+  const keyed = [{ key: 'energy', amount: () => 10 }, { key: 'fixed', amount: () => 10 }];
+  assert.match(percentBase([{ j: 0, label: 'Rider', percent: 10 }], keyed, [{ kwh: 1, lines: [{ amount: 1 }] }]).why, /2 different sets/);
+  // Entergy Louisiana's ten percentage riders share the lines the commission itself sums as its Subtotal.
+  const entergy = committed.find((v) => v.id === 'la-entergy-louisiana-rs-l-legacy-ell-2026-11-250kwh');
+  assert.ok(entergy, 'Entergy Louisiana RS-L is a vector');
+  const doc = JSON.parse(readFileSync(join(ROOT, 'data/curated/conformance/ground-truth/la-psc-2026-11.json'), 'utf8'));
+  const printed = doc.rows.find((r) => r.utility === 'Entergy Louisiana' && /RS-L/.test(r.schedule) && r.kwh === 250).lines;
+  const sub = printed.findIndex((l) => l.label === 'Subtotal');
+  assert.equal(printed.slice(0, sub).reduce((n, l) => n + l.amount, 0).toFixed(2), printed[sub].amount.toFixed(2));
+  assert.deepEqual(new Set(scheduleTariff(doc.rows.filter((r) => r.utility === 'Entergy Louisiana' && /RS-L/.test(r.schedule))).tariff.charges.find((c) => c.label === 'FRP Rider').of), new Set(['energy', 'fixed', 'Schedule AMS']));
+  assert.deepEqual(printed.slice(0, sub).map((l) => l.label), ['Energy Charge', 'Monthly Service Charge', 'Schedule AMS']);
 });
 
 test('the committed vectors and release are exactly what the ground truth gives', () => {

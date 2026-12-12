@@ -117,3 +117,34 @@ test('a monthly rider on a tariff with a daily fixed charge reads back monthly, 
   assert.deepEqual(fromUrpx(document).tariff.charges, [{ label: 'Reserve Fund', monthly: 2.5 }, { label: 'Fuel', perKwh: 0.03, urpxType: 'urpx:fuelCharge' }]);
   assert.equal(fromUrpx(document).tariff.fixedDaily, 0.5);
 });
+
+test('a percentage rider is a price based on the prices it applies to, with the percent as its multiplier, and reads back the same', () => {
+  const c = URPX_CASES.percent;
+  const { document } = toUrpx(c.tariff, c.meta);
+  const price = (name) => nodes(document, 'urpx:Price').find((p) => p['urpx:name'] === name);
+  // One price applied to: a direct reference. Several: a summary that includes each.
+  assert.equal(price('Energy Rider')['urpx:basedOnPrice']['@id'], price('Energy, all year')['@id']);
+  assert.equal(price('Energy Rider')['urpx:multiplier'], '0.13');
+  const summary = price('FRP Rider')['urpx:basedOnPrice'];
+  assert.equal(summary['@type'], 'urpx:PriceSummary');
+  assert.deepEqual(summary['urpx:includesPrice'].map((r) => r['@id']).sort(), [price('Energy, all year'), price('Customer Charge'), price('Schedule AMS')].map((p) => p['@id']).sort());
+  assert.equal(price('FRP Rider')['urpx:multiplier'], '1.00698');
+  assert.equal(price('Rider SCO-V')['urpx:multiplier'], '-0.000881');
+  assert.equal(price('FRP Rider')['urpx:unitPrice'], undefined);
+  const back = fromUrpx(document).tariff;
+  assert.deepEqual(back.charges.map((x) => ({ ...x, ...(x.of ? { of: [...x.of].sort() } : {}) })), c.tariff.charges.map((x) => ({ ...x, ...(x.of ? { of: [...x.of].sort() } : {}) })));
+  // Entergy Louisiana's 250 kWh bill: FRP is 100.698% of the unrounded $21.395, printed $21.54 (not 100.698% of $21.40).
+  const bill = priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 250 }, back);
+  assert.equal(bill.lines.find((l) => l.label === 'FRP Rider').cents, 2154);
+  assert.equal(bill.lines.find((l) => l.label === 'Rider SCO-V').cents, -2);
+  assert.equal(bill.totalCents, priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 250 }, c.tariff).totalCents);
+  assert.match(nodes(document, 'urpx:Evaluation')[0]['urpx:description'], /a percent of the unrounded sum/);
+});
+
+test('a percentage rider must name what it applies to, and never another percentage rider', () => {
+  const t = (of) => ({ fixedMonthly: 10, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.1 }] }], charges: [{ label: 'A', percent: 5, of: ['energy'] }, { label: 'B', percent: 5, of }] });
+  const p = { start: '2026-11-01', end: '2026-11-30', kwh: 100 };
+  assert.throws(() => priceTotals(p, t([])), /must name the charges it applies to/);
+  assert.throws(() => priceTotals(p, t(['A'])), /A is not one/);
+  assert.equal(priceTotals(p, t(['fixed'])).lines.find((l) => l.label === 'B').cents, 50);
+});

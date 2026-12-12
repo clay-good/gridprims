@@ -3,8 +3,8 @@
 // emitter writes: a flat rate, tiers with a monthly minimum, seasonal tiers
 // with a daily fixed charge across a season that wraps the year, and
 // time-of-use with weekday peaks that differ by season, riders per kWh
-// and per month in URPX's adjustment category, and tier allowances per day of
-// the billing period.
+// and per month in URPX's adjustment category, riders that are a percent of
+// other charges, and tier allowances per day of the billing period.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -23,6 +23,7 @@ export const URPX_CASES = {
   seasonal: { tariff: { fixedDaily: 0.5, seasons: [{ name: 'June to September', from: '06-01', tiers: [{ rate: 0.12, upTo: 600 }, { rate: 0.15 }] }, { name: 'October to May', from: '10-01', tiers: [{ rate: 0.1, upTo: 800 }, { rate: 0.11 }] }] }, meta: { id: 'seasonal', name: 'Residential seasonal', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago', source: { url: 'https://example.com/tariff.pdf', retrieved: '2026-11-16' } } },
   tou: { tariff: { fixedMonthly: 12, seasons: [{ name: 'June to September', from: '06-01', periods: [{ name: 'period 1', rate: 0.09 }, { name: 'period 2', rate: 0.25 }] }, { name: 'October to May', from: '10-01', periods: [{ name: 'period 1', rate: 0.08 }, { name: 'period 3', rate: 0.18 }] }] }, meta: { id: 'tou', name: 'Residential time-of-use', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago' }, opts: { schedule: { weekday, weekend } } },
   riders: { tariff: { fixedMonthly: 15, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.10764 }] }], charges: [{ label: 'Power Cost Adjustment', perKwh: -0.012404, urpxType: 'urpx:adjustmentPowerCost' }, { label: 'Fuel Adjustment Clause', perKwh: 0.03172, urpxType: 'urpx:fuelCharge' }, { label: 'Emergency Reserve Fund Rider', monthly: 2.5 }] }, meta: { id: 'riders', name: 'Residential with riders', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
+  percent: { tariff: { fixedMonthly: 10, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.03762 }] }], charges: [{ label: 'Schedule AMS', monthly: 1.99 }, { label: 'Fuel Adjustment Clause', perKwh: 0.02688, urpxType: 'urpx:fuelCharge' }, { label: 'FRP Rider', percent: 100.698, of: ['energy', 'fixed', 'Schedule AMS'] }, { label: 'Rider SCO-V', percent: -0.0881, of: ['energy', 'fixed', 'Schedule AMS'] }, { label: 'Energy Rider', percent: 13, of: ['energy'] }] }, meta: { id: 'percent', name: 'Residential with percentage riders', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
   daily: { tariff: { fixedDaily: 0.3, seasons: [{ name: 'October to March', from: '10-01', tiers: [{ rate: 0.09, upToDaily: 16 }, { rate: 0.12 }] }, { name: 'April to September', from: '04-01', tiers: [{ rate: 0.08, upToDaily: 10 }, { rate: 0.11 }] }] }, meta: { id: 'daily', name: 'Residential daily allowance', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Los_Angeles' } },
   ...urdbCases(),
 };

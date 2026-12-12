@@ -1,9 +1,12 @@
 // Bill test vectors from an itemized regulator publication (add-tariff-conformance-suite 2.3). Each schedule's
 // printed lines are classified from the figures themselves: a line whose amount is the same at every level and
 // equals its stated rate is billed per month; one whose amount is its rate times the kWh, rounded to the cent,
-// (within a cent, since publishers round half-cents differently) at every level is billed per kWh. A schedule with any other line (a percentage of other charges, a formula
-// in a footnote, tiers the rate column does not give) cannot be written as a tariff our engine reads, and is
-// listed as untestable with the reason rather than approximated.
+// (within a cent, since publishers round half-cents differently) at every level is billed per kWh. A line
+// printed as a percentage is a percentage of other charges: the schedule's percentage lines must share one set
+// of its other lines whose unrounded sum gives every printed amount to the cent at every level, and exactly one
+// set may. A schedule with any other line (a formula in a footnote, tiers the rate column does not give, a
+// percentage no set of lines or more than one set explains) cannot be written as a tariff our engine reads, and
+// is listed as untestable with the reason rather than approximated.
 
 import { toUrpx, URPX_VERSION } from '../../core/lib/urpx.mjs';
 import { CHARGE_TYPES } from './bill-vectors.mjs';
@@ -30,7 +33,8 @@ export function riderType(label) {
 export function classifyLine(label, rate, at) {
   if (at.every((x) => x.amount === 0)) return { kind: 'zero' };
   const r = rate !== null && /^-?\d*\.?\d+$/.test(rate) ? Number(rate) : null;
-  if (r === null) return { kind: 'untestable', why: `${label}: its rate is printed as "${rate ?? ''}", ${/%$/.test(rate ?? '') ? 'a percentage of other charges' : 'with the arithmetic in a footnote'}` };
+  if (/^-?\d*\.?\d+%$/.test(rate ?? '')) return { kind: 'percent', percent: Number(rate.slice(0, -1)) };
+  if (r === null) return { kind: 'untestable', why: `${label}: its rate is printed as "${rate ?? ''}", with the arithmetic in a footnote` };
   if (at.every((x) => cents(x.amount) === cents(r))) return { kind: 'monthly', rate: r };
   if (at.every((x) => Math.abs(cents(x.amount) - Math.round(r * x.kwh * 100)) <= 1)) return { kind: 'perKwh', rate: r };
   return { kind: 'untestable', why: `${label}: the amounts are not ${r} a month or ${r} a kWh at every level` };
@@ -45,27 +49,62 @@ export function scheduleTariff(rows) {
   if (new Set(rows.map((r) => r.kwh)).size < 2 && rows[0].lines.some((l) => l.rate === null)) return { why: ['the publication gives one consumption level and no rates, so charges per month and per kWh cannot be told apart'] };
   const at = (j) => rows.map((r) => ({ kwh: r.kwh, amount: r.lines[j].amount }));
   const tariff = { seasons: [], charges: [] };
-  const why = []; const zero = []; const lines = [];
+  const why = []; const zero = []; const lines = []; const percents = [];
+  // Each written line's key, as a percentage rider names it, and its unrounded amount at a level.
+  const keyed = [];
   rows[0].lines.forEach((l, j) => {
     if (l.label === 'Subtotal') return;
     const c = classifyLine(l.label, l.rate, at(j));
     if (c.kind === 'untestable') return why.push(c.why);
     if (c.kind === 'zero') return zero.push(l.label);
+    if (c.kind === 'percent') return percents.push({ j, label: l.label, percent: c.percent });
+    const amount = (kwh) => (c.kind === 'perKwh' ? c.rate * kwh : c.rate);
     if (ENERGY.test(l.label) && c.kind === 'perKwh' && !tariff.seasons.length) {
       tariff.seasons.push({ name: 'November 2026', from: '01-01', tiers: [{ rate: c.rate }] });
-      lines.push({ j, type: 'flat-energy' });
+      lines.push({ j, type: 'flat-energy' }); keyed.push({ key: 'energy', amount });
     } else if (SERVICE.test(l.label) && c.kind === 'monthly' && tariff.fixedMonthly === undefined) {
       tariff.fixedMonthly = c.rate;
-      lines.push({ j, type: 'fixed' });
+      lines.push({ j, type: 'fixed' }); keyed.push({ key: 'fixed', amount });
     } else {
       tariff.charges.push({ label: l.label, ...(c.kind === 'perKwh' ? { perKwh: c.rate } : { monthly: c.rate }), ...(riderType(l.label) !== 'urpx:tariffRider' ? { urpxType: riderType(l.label) } : {}) });
-      lines.push({ j, type: 'rider' });
+      lines.push({ j, type: 'rider' }); keyed.push({ key: l.label, amount });
     }
   });
   if (!tariff.seasons.length && !why.length) why.push('no energy charge billed per kWh');
+  if (percents.length && !why.length) {
+    const of = percentBase(percents, keyed, rows);
+    if (of.why) why.push(of.why);
+    else for (const p of percents) {
+      tariff.charges.push({ label: p.label, percent: p.percent, of: of.keys, ...(riderType(p.label) !== 'urpx:tariffRider' ? { urpxType: riderType(p.label) } : {}) });
+      lines.push({ j: p.j, type: 'rider' });
+    }
+  }
   if (why.length) return { why };
   if (!tariff.charges.length) delete tariff.charges;
   return { tariff, lines, zero };
+}
+
+/**
+ * The one set of a schedule's other lines whose unrounded sum, times each percentage line's percent, gives that
+ * line's printed amount to the cent at every level; or why there is none, or more than one.
+ * @param {Array<{j: number, label: string, percent: number}>} percents
+ * @param {Array<{key: string, amount: (kwh: number) => number}>} keyed
+ * @param {any[]} rows
+ */
+export function percentBase(percents, keyed, rows) {
+  const fits = [];
+  for (let mask = 1; mask < 1 << keyed.length; mask++) {
+    const set = keyed.filter((_, i) => mask & (1 << i));
+    const ok = rows.every((row) => {
+      const base = set.reduce((n, x) => n + x.amount(row.kwh), 0);
+      return percents.every((p) => Math.round(Number(((p.percent / 100) * base * 100).toFixed(6))) === cents(row.lines[p.j].amount));
+    });
+    if (ok) fits.push(set.map((x) => x.key));
+  }
+  const names = percents.map((p) => p.label).join(', ');
+  if (!fits.length) return { why: `${names}: no set of the other charges gives ${percents.length > 1 ? 'their amounts' : 'its amounts'} at every level` };
+  if (fits.length > 1) return { why: `${names}: ${fits.length} different sets of the other charges give ${percents.length > 1 ? 'their amounts' : 'its amounts'} at every level, so which one ${percents.length > 1 ? 'they apply' : 'it applies'} to is not settled by the figures` };
+  return { keys: fits[0] };
 }
 
 /** Whether a row's printed lines miss its printed total. */
