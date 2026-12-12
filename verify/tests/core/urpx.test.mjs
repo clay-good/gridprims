@@ -11,6 +11,7 @@ import { checkVector } from '../../../pipeline/lib/bill-vectors.mjs';
 import { URPX_CASES } from '../../fixtures/urpx/cases.mjs';
 import { caseBytes } from '../../tools/urpx-emit.mjs';
 import { ROOT } from '../../../pipeline/run.mjs';
+import { priceTotals } from '../../../core/lib/bill-totals.mjs';
 
 const results = JSON.parse(readFileSync(`${ROOT}/verify/reference/urpx/shacl-results.json`, 'utf8'));
 const sha = (s) => createHash('sha256').update(s).digest('hex');
@@ -39,9 +40,37 @@ test('seasons, tiers, and prices say what the tariff says', () => {
   assert.equal(nodes(document, 'urpx:CoverageClaim')[0]['urpx:completenessResult']['@id'], 'urpx:unknown');
 });
 
-test('time-of-use without its hour schedules, and daily allowances, are refused, not written partly', () => {
+test('time-of-use without its hour schedules, and daily allowances mixed with monthly ones, are refused, not written partly', () => {
   assert.match(toUrpx({ seasons: [{ name: 'all year', periods: [{ name: 'period 1', rate: 0.2 }] }] }, URPX_CASES.flat.meta).error, /time-of-use periods need the weekday and weekend hour schedules/);
-  assert.match(toUrpx({ seasons: [{ name: 'all year', tiers: [{ rate: 0.1, upToDaily: 10 }, { rate: 0.2 }] }] }, URPX_CASES.flat.meta).error, /daily tier allowances/);
+  assert.match(toUrpx({ seasons: [{ name: 'winter', from: '10-01', tiers: [{ rate: 0.1, upToDaily: 10 }, { rate: 0.2 }] }, { name: 'summer', from: '04-01', tiers: [{ rate: 0.1, upTo: 500 }, { rate: 0.2 }] }] }, URPX_CASES.flat.meta).error, /both daily and monthly tier allowances/);
+});
+
+test('daily allowances are brackets on a daily kWh metric, and read back as daily allowances that price the same bill', () => {
+  for (const name of ['daily', 'urdb-59f2314d5457a3ff610d792e']) {
+    const c = URPX_CASES[name];
+    const { document } = toUrpx(c.tariff, c.meta, c.opts);
+    const tiers = nodes(document, 'urpx:ServiceTiers')[0];
+    const input = nodes(document, 'urpx:MetricInput').find((m) => m['@id'] === tiers['urpx:referencesMetricInput']['@id']);
+    assert.equal(input['urpx:hasMetricSpecification']['urpx:intervalDuration'], 'P1D', name);
+    // The energy prices stay on the whole-period metric; only the tier bounds are per day.
+    assert.equal(nodes(document, 'urpx:Ledger').find((l) => l['@id'].endsWith('ledger-energy'))['urpx:referencesMetricInput']['@id'].endsWith('mi-energy'), true);
+    const back = fromUrpx(document).tariff;
+    for (const p of [{ start: '2026-01-01', end: '2026-01-31', kwh: 900 }, { start: '2026-06-01', end: '2026-06-30', kwh: 500 }, { start: '2026-02-01', end: '2026-02-28', kwh: 200 }]) {
+      assert.equal(priceTotals(p, back).totalCents, priceTotals(p, c.tariff).totalCents, `${name} ${p.start}`);
+    }
+  }
+  const { document } = toUrpx(URPX_CASES.daily.tariff, URPX_CASES.daily.meta);
+  assert.deepEqual(nodes(document, 'urpx:ServiceBracket').map((b) => [b['urpx:lowerBound'], b['urpx:upperBound'] ?? 'open']), [['0', '16'], ['0', '10'], ['16', 'open'], ['10', 'open']]);
+  assert.deepEqual(fromUrpx(document).tariff.seasons.map((s) => s.tiers), URPX_CASES.daily.tariff.seasons.map((s) => s.tiers));
+  // Seattle's summer: 10 kWh a day over 30 days puts 300 kWh in the first tier.
+  const seattle = fromUrpx(toUrpx(URPX_CASES['urdb-59f2314d5457a3ff610d792e'].tariff, URPX_CASES['urdb-59f2314d5457a3ff610d792e'].meta).document).tariff;
+  assert.deepEqual(priceTotals({ start: '2026-06-01', end: '2026-06-30', kwh: 500 }, seattle).lines.filter((l) => l.kwh).map((l) => l.kwh), [300, 200]);
+});
+
+test('a monthly allowance is not read as a daily one', () => {
+  const back = fromUrpx(toUrpx(URPX_CASES.tiered.tariff, URPX_CASES.tiered.meta).document).tariff;
+  assert.deepEqual(back.seasons[0].tiers, [{ rate: 0.1, upTo: 500 }, { rate: 0.13 }]);
+  assert.equal(nodes(toUrpx(URPX_CASES.tiered.tariff, URPX_CASES.tiered.meta).document, 'urpx:MetricInput').some((m) => m['urpx:hasMetricSpecification']?.['urpx:intervalDuration']), false);
 });
 
 test('time-of-use: the hours of each period become time brackets, weekdays and weekends apart when they differ', () => {

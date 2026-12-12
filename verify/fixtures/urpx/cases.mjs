@@ -2,8 +2,9 @@
 // v0.5.1 SHACL shapes by verify/tools/urpx-shacl.py. Each covers one shape the
 // emitter writes: a flat rate, tiers with a monthly minimum, seasonal tiers
 // with a daily fixed charge across a season that wraps the year, and
-// time-of-use with weekday peaks that differ by season, and riders per kWh
-// and per month in URPX's adjustment category.
+// time-of-use with weekday peaks that differ by season, riders per kWh
+// and per month in URPX's adjustment category, and tier allowances per day of
+// the billing period.
 
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,16 +23,17 @@ export const URPX_CASES = {
   seasonal: { tariff: { fixedDaily: 0.5, seasons: [{ name: 'June to September', from: '06-01', tiers: [{ rate: 0.12, upTo: 600 }, { rate: 0.15 }] }, { name: 'October to May', from: '10-01', tiers: [{ rate: 0.1, upTo: 800 }, { rate: 0.11 }] }] }, meta: { id: 'seasonal', name: 'Residential seasonal', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago', source: { url: 'https://example.com/tariff.pdf', retrieved: '2026-11-16' } } },
   tou: { tariff: { fixedMonthly: 12, seasons: [{ name: 'June to September', from: '06-01', periods: [{ name: 'period 1', rate: 0.09 }, { name: 'period 2', rate: 0.25 }] }, { name: 'October to May', from: '10-01', periods: [{ name: 'period 1', rate: 0.08 }, { name: 'period 3', rate: 0.18 }] }] }, meta: { id: 'tou', name: 'Residential time-of-use', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Chicago' }, opts: { schedule: { weekday, weekend } } },
   riders: { tariff: { fixedMonthly: 15, seasons: [{ name: 'all year', from: '01-01', tiers: [{ rate: 0.10764 }] }], charges: [{ label: 'Power Cost Adjustment', perKwh: -0.012404, urpxType: 'urpx:adjustmentPowerCost' }, { label: 'Fuel Adjustment Clause', perKwh: 0.03172, urpxType: 'urpx:fuelCharge' }, { label: 'Emergency Reserve Fund Rider', monthly: 2.5 }] }, meta: { id: 'riders', name: 'Residential with riders', utility: 'Example Electric', effective: '2026-11-01', zone: 'America/Chicago' } },
+  daily: { tariff: { fixedDaily: 0.3, seasons: [{ name: 'October to March', from: '10-01', tiers: [{ rate: 0.09, upToDaily: 16 }, { rate: 0.12 }] }, { name: 'April to September', from: '04-01', tiers: [{ rate: 0.08, upToDaily: 10 }, { rate: 0.11 }] }] }, meta: { id: 'daily', name: 'Residential daily allowance', utility: 'Example Electric', effective: '2026-01-01', zone: 'America/Los_Angeles' } },
   ...urdbCases(),
 };
 
 /**
- * Three real URDB rates (2026-10 snapshot), as the bill engine reads them: three energy tiers, seasons with
- * different tier counts, and time-of-use with a monthly minimum.
+ * Four real URDB rates (2026-10 snapshot), as the bill engine reads them: three energy tiers, seasons with
+ * different tier counts, time-of-use with a monthly minimum, and Seattle's allowances per day by season.
  */
 function urdbCases() {
   const dir = join(import.meta.dirname, '../../../data/urdb/2026-10/rates');
-  const want = ['5963ede55457a385144c9f92', '539f6a0aec4f024411ec8acb', '5978fc0e5457a3fc3123732c'];
+  const want = ['5963ede55457a385144c9f92', '539f6a0aec4f024411ec8acb', '5978fc0e5457a3fc3123732c', '59f2314d5457a3ff610d792e'];
   const rows = readdirSync(dir).flatMap((f) => readShard(readFileSync(join(dir, f))).rows()).filter((r) => want.includes(r.label));
   return Object.fromEntries(want.map((label) => {
     const r = rows.find((x) => x.label === label);

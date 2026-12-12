@@ -2,8 +2,8 @@
 // format (add-tariff-conformance-suite design D2): JSON-LD a URPX reader or
 // the SHACL shapes can check: a fixed charge by month or day, a monthly
 // minimum, energy by season and tier, and time-of-use energy when the
-// weekday and weekend hour schedules come along. Daily tier allowances are
-// not written yet; the function refuses them rather than writing them partly.
+// weekday and weekend hour schedules come along. Tier allowances per day of
+// the billing period are written on a daily kWh metric.
 
 export const URPX_VERSION = 'v0.5.1';
 export const URPX_CONTEXT = `https://urpx.org/ns/context/releases/${URPX_VERSION}/jsonld/urpx-context.jsonld`;
@@ -62,7 +62,11 @@ function runs(day, p) {
 export function toUrpx(t, meta, { schedule } = {}) {
   const tou = t.seasons.some((s) => s.periods);
   if (tou && !(schedule?.weekday?.length === 12 && schedule?.weekend?.length === 12)) return { error: 'time-of-use periods need the weekday and weekend hour schedules to be written as URPX' };
-  if (t.seasons.some((s) => s.tiers?.some((x) => x.upToDaily !== undefined))) return { error: 'daily tier allowances are not written as URPX yet' };
+  // A tier allowance per day of the billing period is stated on a daily kWh metric (its interval P1D), the way
+  // URPX's own PG&E baseline case states its per-day bounds; mixing daily and monthly allowances is refused.
+  const allowances = t.seasons.flatMap((s) => (s.tiers ?? []).slice(0, -1)).map((x) => (x.upToDaily !== undefined ? 'daily' : 'monthly'));
+  const daily = allowances.includes('daily');
+  if (daily && allowances.includes('monthly')) return { error: 'a tariff with both daily and monthly tier allowances is not written as URPX' };
   const ns = 'gp';
   const id = (local) => `${ns}:${meta.id}-${local}`;
   const many = t.seasons.length > 1;
@@ -132,18 +136,19 @@ export function toUrpx(t, meta, { schedule } = {}) {
     });
   }));
 
-  // Tiers: each season's brackets in cumulative kWh a month, the last open-ended.
+  // Tiers: each season's brackets in cumulative kWh a month, or a day when the allowances are daily, the last open-ended.
+  const allowance = (x) => x.upToDaily ?? x.upTo;
   const serviceTiers = tierCount > 1 ? [{
-    '@type': 'urpx:ServiceTiers', '@id': id('tiers'), 'urpx:referencesMetricInput': ref(id('mi-energy')),
+    '@type': 'urpx:ServiceTiers', '@id': id('tiers'), 'urpx:referencesMetricInput': ref(id(daily ? 'mi-energy-daily' : 'mi-energy')),
     'urpx:hasServiceTier': Array.from({ length: tierCount }, (_, k) => ({
       '@type': 'urpx:ServiceTier', '@id': id(`tier-${k + 1}`), 'urpx:name': `Tier ${k + 1}`, 'urpx:serviceTierNumber': k + 1,
       'urpx:hasServiceBracket': t.seasons.flatMap((s, i) => {
         if (!s.tiers[k]) return [];
-        const lower = s.tiers.slice(0, k).reduce((sum, x) => sum + (x.upTo ?? 0), 0);
+        const lower = s.tiers.slice(0, k).reduce((sum, x) => sum + (allowance(x) ?? 0), 0);
         return [{
           '@type': 'urpx:ServiceBracket', '@id': id(`bracket-s${i + 1}-t${k + 1}`), ...(many ? { 'urpx:appliesInSeason': ref(seasonId(i)) } : {}),
           'urpx:lowerBound': String(lower), 'urpx:lowerBoundOperator': ref(k ? 'urpx:greaterThanOperator' : 'urpx:greaterThanOrEqualOperator'),
-          ...(s.tiers[k].upTo !== undefined ? { 'urpx:upperBound': String(Number((lower + s.tiers[k].upTo).toFixed(6))), 'urpx:upperBoundOperator': ref('urpx:lessThanOrEqualOperator') } : {}),
+          ...(allowance(s.tiers[k]) !== undefined ? { 'urpx:upperBound': String(Number((lower + allowance(s.tiers[k])).toFixed(6))), 'urpx:upperBoundOperator': ref('urpx:lessThanOrEqualOperator') } : {}),
         }];
       }),
     })),
@@ -163,6 +168,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
       ...(many ? { 'urpx:hasSeasons': t.seasons.map((s, i) => ({ '@type': 'urpx:Season', '@id': seasonId(i), 'urpx:seasonName': s.name, 'urpx:month': months[i] })) } : {}),
       'urpx:hasMetricInput': [
         { '@type': 'urpx:MetricInput', '@id': id('mi-energy'), 'urpx:name': 'kWh Energy Consumption', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh') } },
+        ...(daily && tierCount > 1 ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-energy-daily'), 'urpx:name': 'kWh Energy Consumption per Day', 'urpx:description': 'The tier allowances are kWh per day of the billing period: a tier\'s allowance for a bill is its daily bound times the days billed.', 'urpx:metricInputType': ref('urpx:measuredMetricInput'), 'urpx:hasMetricSpecification': { '@type': 'urpx:MetricSpecification', '@id': id('ms-energy-daily'), 'urpx:measurementKind': ref('urpx:energy'), 'urpx:unitOfMeasure': ref('urpx:kWh'), 'urpx:intervalDuration': 'P1D' } }] : []),
         ...(fixed || t.minimumMonthly || t.charges?.some((c) => c.perKwh === undefined) ? [{ '@type': 'urpx:MetricInput', '@id': id('mi-meter-count'), 'urpx:name': 'Per Meter', 'urpx:metricInputType': ref('urpx:profileMetricInput'), 'urpx:profileMetricProperty': ref('urpx:meterCount') }] : []),
       ],
       'urpx:hasBillingModel': { '@type': 'urpx:BillingModel', ...(touSchedule ? { 'urpx:hasTOUSchedule': touSchedule } : {}), 'urpx:hasLedger': ledgers, 'urpx:hasPriceDefinition': definitions, ...(serviceTiers.length ? { 'urpx:hasServiceTiers': serviceTiers } : {}) },
@@ -198,7 +204,9 @@ export function fromUrpx(doc) {
     ? seasonNodes.map((s) => ({ id: s['@id'], name: s['urpx:seasonName'], from: `${[].concat(s['urpx:month'])[0].slice(2)}-01` }))
     : [{ id: null, name: 'all year', from: '01-01' }];
   const touPeriods = new Map(all(doc, 'urpx:TOUTier').flatMap((t) => (t['urpx:hasTOUPeriod'] ?? []).map((p) => [p['urpx:touPeriodNumber'], t['urpx:touTierNumber']])));
-  const brackets = all(doc, 'urpx:ServiceTier').flatMap((t) => (t['urpx:hasServiceBracket'] ?? []).map((b) => ({ tier: t['urpx:serviceTierNumber'], season: idOf(b['urpx:appliesInSeason']) ?? null, lower: Number(b['urpx:lowerBound']), upper: b['urpx:upperBound'] === undefined ? null : Number(b['urpx:upperBound']) })));
+  // Brackets on a metric whose interval is a day are allowances per day of the billing period.
+  const dailyInputs = new Set(all(doc, 'urpx:MetricInput').filter((m) => m['urpx:hasMetricSpecification']?.['urpx:intervalDuration'] === 'P1D').map((m) => m['@id']));
+  const brackets = all(doc, 'urpx:ServiceTiers').flatMap((c) => { const daily = dailyInputs.has(idOf(c['urpx:referencesMetricInput'])); return all(c, 'urpx:ServiceTier').flatMap((t) => (t['urpx:hasServiceBracket'] ?? []).map((b) => ({ tier: t['urpx:serviceTierNumber'], daily, season: idOf(b['urpx:appliesInSeason']) ?? null, lower: Number(b['urpx:lowerBound']), upper: b['urpx:upperBound'] === undefined ? null : Number(b['urpx:upperBound']) }))); });
   const tariff = { seasons: seasons.map((s) => ({ name: s.name, from: s.from })) };
   const unsupported = [];
   const seasonFor = (p) => { const id = idOf(p['urpx:appliesInSeason']); const i = id ? seasons.findIndex((s) => s.id === id) : 0; return i < 0 ? null : i; };
@@ -225,7 +233,7 @@ export function fromUrpx(doc) {
       } else {
         const k = p['urpx:serviceTierNumber'] ?? 1;
         const b = brackets.find((x) => x.tier === k && (x.season === seasons[i].id || x.season === null));
-        (s.tiers ??= [])[k - 1] = { rate, ...(b?.upper !== null && b ? { upTo: Number((b.upper - b.lower).toFixed(6)) } : {}) };
+        (s.tiers ??= [])[k - 1] = { rate, ...(b?.upper !== null && b ? { [b.daily ? 'upToDaily' : 'upTo']: Number((b.upper - b.lower).toFixed(6)) } : {}) };
       }
     } else unsupported.push(`${p['urpx:name'] ?? p['@id']}: charge type ${type ?? 'none'}`);
   }
