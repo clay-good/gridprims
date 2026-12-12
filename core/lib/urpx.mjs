@@ -4,7 +4,8 @@
 // minimum, energy by season and tier, and time-of-use energy when the
 // weekday and weekend hour schedules come along. Tier allowances per day of
 // the billing period are written on a daily kWh metric, and a rider that is a
-// percent of other charges as a price based on them with a multiplier.
+// percent of other charges as a price based on them with a multiplier, and a
+// rider in tiers as a price a tier, each naming a tier of the rider's own.
 
 export const URPX_VERSION = 'v0.5.1';
 export const URPX_CONTEXT = `https://urpx.org/ns/context/releases/${URPX_VERSION}/jsonld/urpx-context.jsonld`;
@@ -96,8 +97,24 @@ export function toUrpx(t, meta, { schedule } = {}) {
   // Riders: each named charge per kWh on the energy ledger, or per month on the service ledger, in URPX's
   // adjustment category, with the charge type the record names (a power cost adjustment, a fuel charge) or a
   // tariff rider.
+  // Riders in tiers: a price a tier on the energy ledger, each naming its tier in a ServiceTiers of the rider's own.
+  const riderTiers = [];
   for (const [k, c] of (t.charges ?? []).entries()) {
     if (c.percent !== undefined) continue;
+    if (c.tiers) {
+      definitions.push({ '@type': 'urpx:PriceDefinition', '@id': id(`pd-rider-${k + 1}`), 'urpx:name': c.label, 'urpx:chargeType': ref(c.urpxType ?? 'urpx:tariffRider'), 'urpx:chargeCategory': ref('urpx:adjustment'), 'urpx:billPortion': ref('urpx:bundledPortion'), 'urpx:referencesLedger': ref(id('ledger-energy')) });
+      let lower = 0;
+      riderTiers.push({
+        '@type': 'urpx:ServiceTiers', '@id': id(`tiers-rider-${k + 1}`), 'urpx:referencesMetricInput': ref(id('mi-energy')),
+        'urpx:hasServiceTier': c.tiers.map((x, n) => {
+          const b = { '@type': 'urpx:ServiceBracket', '@id': id(`bracket-rider-${k + 1}-t${n + 1}`), 'urpx:lowerBound': String(lower), 'urpx:lowerBoundOperator': ref(n ? 'urpx:greaterThanOperator' : 'urpx:greaterThanOrEqualOperator'), ...(x.upTo !== undefined ? { 'urpx:upperBound': String(Number((lower + x.upTo).toFixed(6))), 'urpx:upperBoundOperator': ref('urpx:lessThanOrEqualOperator') } : {}) };
+          if (x.upTo !== undefined) lower = Number((lower + x.upTo).toFixed(6));
+          return { '@type': 'urpx:ServiceTier', '@id': id(`rider-${k + 1}-tier-${n + 1}`), 'urpx:name': `${c.label}, tier ${n + 1}`, 'urpx:serviceTierNumber': n + 1, 'urpx:hasServiceBracket': [b] };
+        }),
+      });
+      c.tiers.forEach((x, n) => prices.push({ '@type': 'urpx:Price', '@id': id(`price-rider-${k + 1}-t${n + 1}`), 'urpx:referencesPriceDefinition': ref(id(`pd-rider-${k + 1}`)), 'urpx:name': c.label, 'urpx:startDate': meta.effective, 'urpx:unitPrice': String(x.rate), 'urpx:serviceTierNumber': n + 1, 'urpx:referencesServiceTier': ref(id(`rider-${k + 1}-tier-${n + 1}`)) }));
+      continue;
+    }
     const monthly = c.perKwh === undefined;
     // A monthly rider needs a monthly ledger: the service ledger when it is monthly, its own when the fixed charge is daily.
     const monthlyLedger = t.fixedDaily ? 'ledger-rider-monthly' : 'ledger-service';
@@ -114,7 +131,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
       if (key === 'fixed') return prices.filter((p) => p['@id'] === id('price-customer'));
       if (key === 'energy') return prices.filter((p) => p['@id'].startsWith(id('price-energy')));
       const k = (t.charges ?? []).findIndex((c) => c.label === key && c.percent === undefined);
-      return prices.filter((p) => p['@id'] === id(`price-rider-${k + 1}`));
+      return prices.filter((p) => p['@id'] === id(`price-rider-${k + 1}`) || p['@id'].startsWith(id(`price-rider-${k + 1}-t`)));
     };
     for (const [k, c] of percentRiders) {
       const based = (c.of ?? []).flatMap(pricesOf).map((p) => ref(p['@id']));
@@ -163,7 +180,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
 
   // Tiers: each season's brackets in cumulative kWh a month, or a day when the allowances are daily, the last open-ended.
   const allowance = (x) => x.upToDaily ?? x.upTo;
-  const serviceTiers = tierCount > 1 ? [{
+  const serviceTiers = [...(tierCount > 1 ? [{
     '@type': 'urpx:ServiceTiers', '@id': id('tiers'), 'urpx:referencesMetricInput': ref(id(daily ? 'mi-energy-daily' : 'mi-energy')),
     'urpx:hasServiceTier': Array.from({ length: tierCount }, (_, k) => ({
       '@type': 'urpx:ServiceTier', '@id': id(`tier-${k + 1}`), 'urpx:name': `Tier ${k + 1}`, 'urpx:serviceTierNumber': k + 1,
@@ -177,7 +194,7 @@ export function toUrpx(t, meta, { schedule } = {}) {
         }];
       }),
     })),
-  }] : [];
+  }] : []), ...riderTiers];
 
   const version = {
     '@type': 'urpx:RatePlanVersion', '@id': id('version'),
@@ -231,7 +248,10 @@ export function fromUrpx(doc) {
   const touPeriods = new Map(all(doc, 'urpx:TOUTier').flatMap((t) => (t['urpx:hasTOUPeriod'] ?? []).map((p) => [p['urpx:touPeriodNumber'], t['urpx:touTierNumber']])));
   // Brackets on a metric whose interval is a day are allowances per day of the billing period.
   const dailyInputs = new Set(all(doc, 'urpx:MetricInput').filter((m) => m['urpx:hasMetricSpecification']?.['urpx:intervalDuration'] === 'P1D').map((m) => m['@id']));
-  const brackets = all(doc, 'urpx:ServiceTiers').flatMap((c) => { const daily = dailyInputs.has(idOf(c['urpx:referencesMetricInput'])); return all(c, 'urpx:ServiceTier').flatMap((t) => (t['urpx:hasServiceBracket'] ?? []).map((b) => ({ tier: t['urpx:serviceTierNumber'], daily, season: idOf(b['urpx:appliesInSeason']) ?? null, lower: Number(b['urpx:lowerBound']), upper: b['urpx:upperBound'] === undefined ? null : Number(b['urpx:upperBound']) }))); });
+  // A tier a price names by referencesServiceTier is that price's own; the energy prices take the rest.
+  const named = new Set(all(doc, 'urpx:Price').map((p) => idOf(p['urpx:referencesServiceTier'])).filter(Boolean));
+  const allBrackets = all(doc, 'urpx:ServiceTiers').flatMap((c) => { const daily = dailyInputs.has(idOf(c['urpx:referencesMetricInput'])); return all(c, 'urpx:ServiceTier').flatMap((t) => (t['urpx:hasServiceBracket'] ?? []).map((b) => ({ tierId: t['@id'], tier: t['urpx:serviceTierNumber'], daily, season: idOf(b['urpx:appliesInSeason']) ?? null, lower: Number(b['urpx:lowerBound']), upper: b['urpx:upperBound'] === undefined ? null : Number(b['urpx:upperBound']) }))); });
+  const brackets = allBrackets.filter((b) => !named.has(b.tierId));
   const tariff = { seasons: seasons.map((s) => ({ name: s.name, from: s.from })) };
   const unsupported = [];
   const seasonFor = (p) => { const id = idOf(p['urpx:appliesInSeason']); const i = id ? seasons.findIndex((s) => s.id === id) : 0; return i < 0 ? null : i; };
@@ -254,6 +274,14 @@ export function fromUrpx(doc) {
       }))];
       if (of.includes(null)) { unsupported.push(`${p['urpx:name']}: a percentage of a price the engine cannot name`); continue; }
       (tariff.charges ??= []).push({ label: p['urpx:name'], percent: Number((Number(p['urpx:multiplier']) * 100).toFixed(6)), of, ...(type !== 'urpx:tariffRider' ? { urpxType: type } : {}) });
+    }
+    else if (idOf(d?.['urpx:chargeCategory']) === 'urpx:adjustment' && p['urpx:referencesServiceTier']) {
+      const b = allBrackets.find((x) => x.tierId === idOf(p['urpx:referencesServiceTier']));
+      if (!b) { unsupported.push(`${p['urpx:name']}: a tier that is not defined`); continue; }
+      tariff.charges ??= [];
+      let c = tariff.charges.find((x) => x.label === p['urpx:name'] && x.tiers);
+      if (!c) tariff.charges.push(c = { label: p['urpx:name'], tiers: [], ...(type !== 'urpx:tariffRider' ? { urpxType: type } : {}) });
+      c.tiers[p['urpx:serviceTierNumber'] - 1] = { rate, ...(b.upper !== null ? { upTo: Number((b.upper - b.lower).toFixed(6)) } : {}) };
     }
     else if (idOf(d?.['urpx:chargeCategory']) === 'urpx:adjustment') {
       const ledger = ledgers.get(idOf(d['urpx:referencesLedger']));

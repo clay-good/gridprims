@@ -109,8 +109,10 @@ export function scheduleTariff(rows, footnotes = []) {
       if (f.tiers && ENERGY.test(l.label) && !tariff.seasons.length) {
         tariff.seasons.push({ name: 'November 2026', from: '01-01', tiers: f.tiers });
         lines.push({ j, type: 'tiered-energy' }); keyed.push({ key: 'energy', amount });
-      } else if (f.tiers) why.push(`${l.label}: its footnote gives tiers for a charge other than energy, which the engine's riders do not take`);
-      else {
+      } else if (f.tiers) {
+        tariff.charges.push({ label: l.label, tiers: f.tiers, ...(riderType(l.label) !== 'urpx:tariffRider' ? { urpxType: riderType(l.label) } : {}) });
+        lines.push({ j, type: 'rider' }); keyed.push({ key: l.label, amount });
+      } else {
         const type = riderType(l.label) !== 'urpx:tariffRider' ? { urpxType: riderType(l.label) } : {};
         tariff.charges.push({ label: `${l.label}, per month`, monthly: f.monthly, ...type }, { label: `${l.label}, per kWh`, perKwh: f.perKwh, ...type });
         lines.push({ j, type: 'rider' }); keyed.push({ key: `${l.label}, per month`, amount: () => f.monthly }, { key: `${l.label}, per kWh`, amount: (kwh) => f.perKwh * kwh });

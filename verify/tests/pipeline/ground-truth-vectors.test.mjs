@@ -72,7 +72,9 @@ test('a footnoted rate is read as tiers or as a charge per month plus one per kW
   // Its formula rate plan and storm riders are percentages of the subtotal, which holds the tiered energy charge.
   assert.deepEqual(new Set(swepco.tariff.charges.find((c) => c.label === 'Formula Rate Plan Rider').of), new Set(['energy', 'fixed']));
   const cleco = scheduleTariff(doc.rows.filter((r) => r.utility === 'CLECO').map((r) => ({ ...r, billingMonth: '2026-11' })), doc.footnotes.filter((f) => f.utility === 'CLECO'));
-  assert.deepEqual(cleco.why, ['TCJA Bill Credit: its footnote gives tiers for a charge other than energy, which the engine\'s riders do not take']);
+  // CLECO's TCJA credit is a rider in tiers; its SRCA is a charge per month plus one per kWh, written as two.
+  assert.deepEqual(cleco.tariff.charges.find((c) => c.label === 'TCJA Bill Credit').tiers, [{ rate: -0.000824, upTo: 1000 }, { rate: -0.000686 }]);
+  assert.deepEqual(cleco.tariff.charges.filter((c) => c.label.startsWith('Rate Schedule SRCA')), [{ label: 'Rate Schedule SRCA, per month', monthly: 2 }, { label: 'Rate Schedule SRCA, per kWh', perKwh: 0.00316 }]);
   // A footnote whose arithmetic misses a printed amount is refused.
   const off = doc.rows.filter((r) => r.utility === 'SWEPCO').map((r) => ({ ...r, billingMonth: '2026-11', lines: r.lines.map((l) => (l.label === 'Energy Charge' && r.kwh === 5000 ? { ...l, amount: l.amount + 1 } : l)) }));
   assert.match(scheduleTariff(off, doc.footnotes.filter((f) => f.utility === 'SWEPCO')).why[0], /does not give the printed amounts/);

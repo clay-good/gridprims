@@ -2,11 +2,11 @@
   "license": "CC BY 4.0",
   "format": "https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md",
   "coverage": {
-    "vectors": 45,
-    "schedules": 15,
+    "vectors": 48,
+    "schedules": 16,
     "byChargeType": {
-      "fixed": 45,
-      "flat-energy": 36,
+      "fixed": 48,
+      "flat-energy": 39,
       "tiered-energy": 9,
       "seasonal-energy": 0,
       "tou-energy": 0,
@@ -15,7 +15,7 @@
       "ratchet": 0,
       "power-factor": 0,
       "minimum-bill": 0,
-      "rider": 45
+      "rider": 48
     },
     "uncovered": [
       "seasonal-energy",
@@ -29,7 +29,7 @@
     "states": [
       "LA"
     ],
-    "untestable": 4
+    "untestable": 3
   },
   "vectors": [
     "la-beauregard-rs-2026-11-250kwh",
@@ -38,6 +38,9 @@
     "la-claiborne-a-2026-11-250kwh",
     "la-claiborne-a-2026-11-1000kwh",
     "la-claiborne-a-2026-11-5000kwh",
+    "la-cleco-rs-2026-11-250kwh",
+    "la-cleco-rs-2026-11-1000kwh",
+    "la-cleco-rs-2026-11-5000kwh",
     "la-concordia-a-2026-11-250kwh",
     "la-concordia-a-2026-11-1000kwh",
     "la-concordia-a-2026-11-5000kwh",
@@ -101,14 +104,6 @@
       "schedule": "Residential",
       "why": [
         "the publication gives one consumption level and no rates, so charges per month and per kWh cannot be told apart"
-      ]
-    },
-    {
-      "state": "LA",
-      "utility": "CLECO",
-      "schedule": "Schedule RS",
-      "why": [
-        "TCJA Bill Credit: its footnote gives tiers for a charge other than energy, which the engine's riders do not take"
       ]
     }
   ]

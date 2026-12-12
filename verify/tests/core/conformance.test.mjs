@@ -22,7 +22,7 @@ const declared = TOOLS.find(({ manifest: m }) => m.id === BILL_TOOLS[0]).manifes
 
 test('the standing is computed by running the latest release: every rate counted, its states listed', () => {
   assert.equal(current.release, changelog(ROOT).at(-1).version);
-  assert.equal(current.rates, 15);
+  assert.equal(current.rates, 16);
   assert.deepEqual(current.states, ['LA']);
   assert.equal(current.missed, 0);
   assert.equal(current.met, false);

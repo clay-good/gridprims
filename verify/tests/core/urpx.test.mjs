@@ -148,3 +148,18 @@ test('a percentage rider must name what it applies to, and never another percent
   assert.throws(() => priceTotals(p, t(['A'])), /A is not one/);
   assert.equal(priceTotals(p, t(['fixed'])).lines.find((l) => l.label === 'B').cents, 50);
 });
+
+test('a rider in tiers is a price a tier, each naming a tier of its own, and never mixes with the energy tiers', () => {
+  const c = URPX_CASES['tiered-rider'];
+  const { document } = toUrpx(c.tariff, c.meta);
+  const credit = nodes(document, 'urpx:Price').filter((p) => p['urpx:name'] === 'TCJA Bill Credit');
+  assert.deepEqual(credit.map((p) => [p['urpx:unitPrice'], p['urpx:serviceTierNumber'], p['urpx:referencesServiceTier']['@id']]), [['-0.000824', 1, 'gp:tiered-rider-rider-1-tier-1'], ['-0.000686', 2, 'gp:tiered-rider-rider-1-tier-2']]);
+  assert.equal(nodes(document, 'urpx:ServiceTiers').length, 2);
+  const back = fromUrpx(document).tariff;
+  assert.deepEqual(back.seasons, c.tariff.seasons);
+  assert.deepEqual(back.charges.find((x) => x.label === 'TCJA Bill Credit'), c.tariff.charges[0]);
+  // CLECO's credit, each tier rounded on its own line as the commission prints it: $0.82 + $2.74 at 5,000 kWh.
+  const bill = priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 5000 }, back);
+  assert.deepEqual(bill.lines.filter((l) => l.label.startsWith('TCJA')).map((l) => [l.label, l.kwh, l.cents]), [['TCJA Bill Credit, tier 1', 1000, -82], ['TCJA Bill Credit, tier 2', 4000, -274]]);
+  assert.equal(bill.totalCents, priceTotals({ start: '2026-11-01', end: '2026-11-30', kwh: 5000 }, c.tariff).totalCents);
+});

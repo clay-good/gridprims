@@ -19,6 +19,11 @@
       "conforms": true,
       "triples": 138
     },
+    "la-cleco-rs": {
+      "sha256": "e6de268adbcb952081f07d7b69024f24bb810f297e9bf7895c3cd28d588c8b79",
+      "conforms": true,
+      "triples": 278
+    },
     "la-concordia-a": {
       "sha256": "6da5c3cd829c507f84da0dbac7abb13a1fa98ebdf60bfc371ee72590a7171e00",
       "conforms": true,

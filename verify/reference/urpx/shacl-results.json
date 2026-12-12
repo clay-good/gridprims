@@ -34,6 +34,11 @@
       "conforms": true,
       "triples": 168
     },
+    "tiered-rider": {
+      "sha256": "133cb171600e38484c496dbc26502a43699c6f143bef7a04db4eba6c68826dfa",
+      "conforms": true,
+      "triples": 200
+    },
     "tiered": {
       "sha256": "e373d566ca40e7ef7faa9b11faba33208a95cf4b5be72996a83f2cebdb6c9515",
       "conforms": true,

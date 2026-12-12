@@ -69,10 +69,10 @@ function seasonOn(day, seasons) {
  * Price one billing period from its total kWh.
  * @param {{start: string, end: string, kwh: number, tou?: Record<string, number>}} period
  *   tou is the kWh in each time-of-use period, as the bill prints them, for a tariff whose seasons list periods
- * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
+ * @param {{fixedMonthly?: number, fixedDaily?: number, minimumMonthly?: number, seasons: Array<{name: string, from: string, tiers?: Array<{upTo?: number, upToDaily?: number, rate: number}>, periods?: Array<{name: string, rate: number}>}>, charges?: Array<{label: string, perKwh?: number, monthly?: number, tiers?: Array<{rate: number, upTo?: number}>, percent?: number, of?: string[]}>, credits?: Array<{label: string, atLeastKwh: number, atMostKwh?: number, amount: number}>}} tariff
  *   fixedDaily is a fixed charge billed per day, for the days in the period
  *   charges are other named charges, per kWh or per month (a Texas TDU's delivery charges, a CCA's generation rate, the PCIA),
- *   or a percent of other charges: of names them, 'fixed' for the fixed charge, 'energy' for every energy line, or another
+ *   or per kWh in tiers (each tier's own monthly allowance, the last open), or a percent of other charges: of names them, 'fixed' for the fixed charge, 'energy' for every energy line, or another
  *   charge's label, and the percent applies to their sum before rounding, as Louisiana's formula rate plan riders do
  *   credits are usage credits, such as an EFL's "$30 credit at 1,000 kWh or more" (atLeastKwh, atMostKwh, amount in $)
  *   a tier's upTo is its monthly allowance in kWh, or upToDaily its allowance per day; the last tier has none
@@ -145,8 +145,22 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
   });
   // Named charges billed on every kWh or every month, and usage credits, each on its own line.
   const charges = tariff.charges ?? [];
+  const perKwhNano = (rate, k) => (nano(rate) * BigInt(Math.round(k * 1000))) / 1000n;
   for (const c of charges.filter((x) => x.percent === undefined)) {
-    const m = c.perKwh !== undefined ? (nano(c.perKwh) * BigInt(Math.round(kwh * 1000))) / 1000n : nano(c.monthly ?? 0);
+    // A charge in tiers prints a line a tier, each rounded, as the energy tiers do.
+    if (c.tiers) {
+      let rest = kwh;
+      c.tiers.forEach((t, k) => {
+        if (rest <= 0) return;
+        const used = Math.min(rest, t.upTo ?? Infinity);
+        rest -= used;
+        const m = perKwhNano(t.rate, used);
+        lines.push({ label: `${c.label}, tier ${k + 1}`, kwh: used, rate: t.rate, cents: Number(cents(m)) });
+        total += m; keep(c.label, m);
+      });
+      continue;
+    }
+    const m = c.perKwh !== undefined ? perKwhNano(c.perKwh, kwh) : nano(c.monthly ?? 0);
     lines.push({ label: c.label, ...(c.perKwh !== undefined ? { kwh, rate: c.perKwh } : {}), cents: Number(cents(m)) });
     total += m; keep(c.label, m);
   }
