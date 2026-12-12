@@ -272,3 +272,36 @@ test('a demand ratchet bills at least its percent of the highest kW before, is w
   assert.deepEqual(runVector(v), { id: 'ratchet-two-months', status: 'pass', expected: 8410.3, computed: 8410.3, difference: 0 });
   assert.match(checkVector({ ...v, load: { ...v.load, priorKw: [-1] } }).join('\n'), /priorKw, must be a list of kW/);
 });
+
+test('a power factor adjustment raises billed kW by the target over a low power factor, written as a calculated kW metric, and reads back', () => {
+  const c = URPX_CASES['power-factor'];
+  const { document } = toUrpx(c.tariff, c.meta);
+  const billed = nodes(document, 'urpx:MetricInput').find((m) => m['@id'] === 'gp:power-factor-mi-billed-demand');
+  assert.deepEqual(billed['urpx:hasCalculationMethod']['urpx:calculatedBasedOn'].map((r) => r['@id']), ['gp:power-factor-mi-demand', 'gp:power-factor-mi-power-factor']);
+  assert.equal(billed['urpx:hasCalculationMethod']['urpx:calculationFormula'], 'kW × max(1, 0.9 ÷ PF)');
+  const pf = nodes(document, 'urpx:MetricInput').find((m) => m['@id'] === 'gp:power-factor-mi-power-factor');
+  assert.deepEqual([pf['urpx:hasMetricSpecification']['urpx:measurementKind']['@id'], pf['urpx:hasMetricSpecification']['urpx:unitOfMeasure']['@id']], ['urpx:powerFactor', 'urpx:ratio']);
+  assert.deepEqual(chargeTypesOf(c.tariff), ['fixed', 'flat-demand', 'power-factor', 'flat-energy']);
+  const back = fromUrpx(document).tariff;
+  assert.deepEqual(back.powerFactor, { target: 0.9 });
+  // 150 kW at a power factor of 0.75 bills 150 × 0.9 ÷ 0.75 = 180 kW, $1,764.00; at 0.95 it bills the 150 kW measured.
+  const p = { start: '2026-03-01', end: '2026-03-31', kwh: 40000, kw: 150, pf: 0.75 };
+  assert.deepEqual(priceTotals(p, back).lines.find((l) => l.label === 'demand'), { label: 'demand', kw: 180, rate: 9.8, cents: 176400, measuredKw: 150, powerFactor: 0.75 });
+  assert.equal(priceTotals({ ...p, pf: 0.95 }, back).lines.find((l) => l.label === 'demand').kw, 150);
+  assert.equal(priceTotals(p, back).totalCents, 40 * 100 + 176400 + 239200);
+  assert.throws(() => priceTotals({ ...p, pf: undefined }, back), /enter the month's power factor/);
+  assert.throws(() => priceTotals({ ...p, pf: 1.2 }, back), /at most 1/);
+  assert.throws(() => priceTotals({ ...p, priorKw: [] }, { ...back, ratchet: { percent: 80, months: 11 } }), /ratchet with a power factor adjustment is not priced/);
+  assert.match(toUrpx({ ...c.tariff, ratchet: { percent: 80, months: 11 } }, c.meta).error, /power factor adjustment is written only on a flat demand charge/);
+  const v = {
+    id: 'power-factor-march', tariff: { format: 'URPX', version: 'v0.5.1', document },
+    load: { kind: 'monthly', periods: [{ start: '2026-03-01', end: '2026-03-31', kwh: 40000, kw: 150, pf: 0.75 }] },
+    expected: { total: { amount: 4196, unit: 'USD' }, lines: [{ label: 'Customer charge', type: 'fixed', amount: 40, unit: 'USD' }, { label: 'Demand', type: 'power-factor', amount: 1764, unit: 'USD' }, { label: 'Energy', type: 'flat-energy', amount: 2392, unit: 'USD' }] },
+    tolerance: { amount: 0.01, unit: 'USD' },
+    provenance: { kind: 'tariff-arithmetic', tariffSheet: 'Example Electric general service with a power factor adjustment (a test tariff)', arithmetic: ['$40.00 customer charge', '150 kW × 0.9 ÷ 0.75 = 180 kW × $9.80 = $1,764.00', '40,000 kWh × $0.0598 = $2,392.00'] },
+    chargeTypes: ['fixed', 'power-factor', 'flat-energy'],
+  };
+  assert.deepEqual(checkVector(v), []);
+  assert.deepEqual(runVector(v), { id: 'power-factor-march', status: 'pass', expected: 4196, computed: 4196, difference: 0 });
+  assert.match(checkVector({ ...v, load: { kind: 'monthly', periods: [{ ...v.load.periods[0], pf: 0 }] } }).join('\n'), /power factor, pf, must be above 0/);
+});

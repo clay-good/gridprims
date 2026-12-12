@@ -29,6 +29,11 @@
       "conforms": true,
       "triples": 172
     },
+    "power-factor": {
+      "sha256": "ae15911dac2558624fecebad722dffd8a6d15d200a8f5749af41aacd2a934030",
+      "conforms": true,
+      "triples": 139
+    },
     "ratchet": {
       "sha256": "8c33f50fed6057eb5fd46a392b7d313e4c31ae1d4eda5328fa96cd843fe74171",
       "conforms": true,
