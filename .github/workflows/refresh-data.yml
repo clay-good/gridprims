@@ -39,6 +39,8 @@ jobs:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           # EIA-930's monthly version holds about five million hourly rows, and the previous version's, at once.
           NODE_OPTIONS: --max-old-space-size=12288
+      - name: Rerun the scorecard independently on a new URDB snapshot
+        run: node verify/tools/scorecard-rerun-current.mjs
       - name: Rebuild the cross-source join report
         run: node pipeline/joins.mjs
       - name: Gates on the result
@@ -52,6 +54,6 @@ jobs:
         run: |
           git config user.name "gridprims pipeline"
           git config user.email "pipeline@gridprims.com"
-          git add data
+          git add data verify/reference/scorecard docs/reference-artifacts.md
           git diff --cached --quiet || git commit -m "chore(data): scheduled refresh-data run"
           git pull --rebase && git push
