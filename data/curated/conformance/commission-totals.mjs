@@ -27,8 +27,10 @@
 // Universal System Benefits charge: $92.11, leaving $1.43 between the Rate 56 tax tracker (0.2946%, its base not
 // stated on the sheet) and the month's Rate 58 fuel tracking adjustment, which Montana-Dakota does not post for
 // Montana. Two unknowns in one remainder would be a fit, so it waits for the November 2026 Rate 58 filing.
-// NorthWestern Energy and New Jersey's four utilities (whose release does not say whether taxes are included)
-// are not yet attempted.
+// NorthWestern Energy, looked at the same day: its bill joins a delivery rate, a supply rate reset each quarter with
+// a refund applied through September 2026, and a yearly tax adjustment, and its Montana bill-rates page builds its
+// figures in the browser, so no filed sheet for November 2026 was found to copy. New Jersey's four utilities are
+// not attempted: the Board's release does not say whether its bills include taxes.
 
 const fplRs1 = (transition) => ({
   fixedMonthly: 9.61,
