@@ -1,0 +1,557 @@
+{
+  "id": "fl-fpl-nw-rs1-2025-12-500kwh",
+  "tariff": {
+    "format": "URPX",
+    "version": "v0.5.1",
+    "document": {
+      "@context": [
+        "https://urpx.org/ns/context/releases/v0.5.1/jsonld/urpx-context.jsonld",
+        {
+          "gp": "https://gridprims.com/urpx/"
+        }
+      ],
+      "@graph": [
+        {
+          "@type": "urpx:URPXPackage",
+          "@id": "gp:fpl-nw-rs1-2025-package",
+          "urpx:targetURPXVersion": "https://github.com/urpx-org/urpx/raw/v0.5.1/ontology/urpx-ontology.ttl",
+          "urpx:hasRatePlan": {
+            "@type": "urpx:RatePlan",
+            "@id": "gp:fpl-nw-rs1-2025-plan",
+            "urpx:ratePlanUniqueIdentifier": "fpl-nw-rs1-2025",
+            "urpx:name": "FPL Northwest Florida RS-1 Residential Service, rates and clauses approved February 2025",
+            "urpx:initialEffectiveDate": "2025-02-01",
+            "urpx:timezoneIdentifier": "America/Chicago"
+          }
+        },
+        {
+          "@type": "urpx:RatePlanVersion",
+          "@id": "gp:fpl-nw-rs1-2025-version",
+          "urpx:offeredBy": {
+            "@type": "urpx:UtilityOperator",
+            "@id": "gp:fpl-nw-rs1-2025-utility",
+            "urpx:legalName": "Florida Power & Light (Northwest Florida)",
+            "urpx:organizationType": {
+              "@id": "urpx:utilityOrganization"
+            }
+          },
+          "urpx:effectiveDateTime": "2025-02-01T00:00:00",
+          "urpx:priceCurrency": "USD",
+          "urpx:commodity": {
+            "@id": "urpx:electricity"
+          },
+          "urpx:serviceRole": {
+            "@id": "urpx:bundledServiceRole"
+          },
+          "urpx:forRatePlan": {
+            "@id": "gp:fpl-nw-rs1-2025-plan"
+          },
+          "urpx:changeReason": {
+            "@id": "urpx:changeReasonOther"
+          },
+          "urpx:hasCoverageClaim": {
+            "@type": "urpx:CoverageClaim",
+            "@id": "gp:fpl-nw-rs1-2025-coverage",
+            "urpx:completenessResult": {
+              "@id": "urpx:unknown"
+            },
+            "urpx:selfContained": true,
+            "urpx:explainedBy": {
+              "@type": "urpx:Evaluation",
+              "@id": "gp:fpl-nw-rs1-2025-evaluation",
+              "urpx:description": "Written by gridprims from the tariff record its bill engine prices: the fixed charge, any monthly minimum, energy by season, tier, and time-of-use period, and the riders the record names, per kWh or per month. Taxes and anything else on the tariff sheet that the record does not hold are not included, so completeness is not claimed."
+            }
+          },
+          "urpx:hasDataSourceReference": {
+            "@type": "urpx:DataSourceReference",
+            "urpx:url": "https://www.fpl.com/content/dam/fplgp/us/en/northwest/pdf/rates/feb-2025-res-eff-rates-rules-and-regulations.pdf",
+            "urpx:dateRetrieved": "2026-12-13"
+          },
+          "urpx:hasPlanElements": {
+            "@type": "urpx:PlanElements",
+            "urpx:hasMetricInput": [
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:fpl-nw-rs1-2025-mi-energy",
+                "urpx:name": "kWh Energy Consumption",
+                "urpx:metricInputType": {
+                  "@id": "urpx:measuredMetricInput"
+                },
+                "urpx:hasMetricSpecification": {
+                  "@type": "urpx:MetricSpecification",
+                  "@id": "gp:fpl-nw-rs1-2025-ms-energy",
+                  "urpx:measurementKind": {
+                    "@id": "urpx:energy"
+                  },
+                  "urpx:unitOfMeasure": {
+                    "@id": "urpx:kWh"
+                  }
+                }
+              },
+              {
+                "@type": "urpx:MetricInput",
+                "@id": "gp:fpl-nw-rs1-2025-mi-meter-count",
+                "urpx:name": "Per Meter",
+                "urpx:metricInputType": {
+                  "@id": "urpx:profileMetricInput"
+                },
+                "urpx:profileMetricProperty": {
+                  "@id": "urpx:meterCount"
+                }
+              }
+            ],
+            "urpx:hasBillingModel": {
+              "@type": "urpx:BillingModel",
+              "urpx:hasLedger": [
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:fpl-nw-rs1-2025-ledger-energy",
+                  "urpx:name": "Energy Prices",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-nw-rs1-2025-mi-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:Ledger",
+                  "@id": "gp:fpl-nw-rs1-2025-ledger-service",
+                  "urpx:name": "Service Price",
+                  "urpx:ledgerType": {
+                    "@id": "urpx:bundledLedger"
+                  },
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-nw-rs1-2025-mi-meter-count"
+                  },
+                  "urpx:hasCalculationMethod": {
+                    "@type": "urpx:CalculationMethod",
+                    "urpx:intervalDuration": "P1M"
+                  }
+                }
+              ],
+              "urpx:hasPriceDefinition": [
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-energy",
+                  "urpx:name": "Energy Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:usageCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:auxiliaryCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-customer",
+                  "urpx:name": "Customer Charge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:customerCharge"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:serviceCharge"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:baseQuantity": "1",
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-service"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-1",
+                  "urpx:name": "Conservation",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-2",
+                  "urpx:name": "Capacity",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-3",
+                  "urpx:name": "Environmental",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-4",
+                  "urpx:name": "Storm Protection",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-5",
+                  "urpx:name": "Fuel",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-6",
+                  "urpx:name": "2025 Interim Storm Restoration Recovery Surcharge",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                },
+                {
+                  "@type": "urpx:PriceDefinition",
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-7",
+                  "urpx:name": "Transition Rider",
+                  "urpx:chargeType": {
+                    "@id": "urpx:tariffRider"
+                  },
+                  "urpx:chargeCategory": {
+                    "@id": "urpx:adjustment"
+                  },
+                  "urpx:billPortion": {
+                    "@id": "urpx:bundledPortion"
+                  },
+                  "urpx:referencesLedger": {
+                    "@id": "gp:fpl-nw-rs1-2025-ledger-energy"
+                  }
+                }
+              ],
+              "urpx:hasServiceTiers": [
+                {
+                  "@type": "urpx:ServiceTiers",
+                  "@id": "gp:fpl-nw-rs1-2025-tiers",
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-nw-rs1-2025-mi-energy"
+                  },
+                  "urpx:hasServiceTier": [
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:fpl-nw-rs1-2025-tier-1",
+                      "urpx:name": "Tier 1",
+                      "urpx:serviceTierNumber": 1,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:fpl-nw-rs1-2025-bracket-s1-t1",
+                          "urpx:lowerBound": "0",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOrEqualOperator"
+                          },
+                          "urpx:upperBound": "1000",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:fpl-nw-rs1-2025-tier-2",
+                      "urpx:name": "Tier 2",
+                      "urpx:serviceTierNumber": 2,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:fpl-nw-rs1-2025-bracket-s1-t2",
+                          "urpx:lowerBound": "1000",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "@type": "urpx:ServiceTiers",
+                  "@id": "gp:fpl-nw-rs1-2025-tiers-rider-5",
+                  "urpx:referencesMetricInput": {
+                    "@id": "gp:fpl-nw-rs1-2025-mi-energy"
+                  },
+                  "urpx:hasServiceTier": [
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:fpl-nw-rs1-2025-rider-5-tier-1",
+                      "urpx:name": "Fuel, tier 1",
+                      "urpx:serviceTierNumber": 1,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:fpl-nw-rs1-2025-bracket-rider-5-t1",
+                          "urpx:lowerBound": "0",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOrEqualOperator"
+                          },
+                          "urpx:upperBound": "1000",
+                          "urpx:upperBoundOperator": {
+                            "@id": "urpx:lessThanOrEqualOperator"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "@type": "urpx:ServiceTier",
+                      "@id": "gp:fpl-nw-rs1-2025-rider-5-tier-2",
+                      "urpx:name": "Fuel, tier 2",
+                      "urpx:serviceTierNumber": 2,
+                      "urpx:hasServiceBracket": [
+                        {
+                          "@type": "urpx:ServiceBracket",
+                          "@id": "gp:fpl-nw-rs1-2025-bracket-rider-5-t2",
+                          "urpx:lowerBound": "1000",
+                          "urpx:lowerBoundOperator": {
+                            "@id": "urpx:greaterThanOperator"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "urpx:hasPrices": {
+            "@type": "urpx:Prices",
+            "urpx:hasPrice": [
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-customer",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-customer"
+                },
+                "urpx:name": "Customer Charge",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "9.61"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-1"
+                },
+                "urpx:name": "Conservation",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.00138"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-2"
+                },
+                "urpx:name": "Capacity",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.00103"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-3",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-3"
+                },
+                "urpx:name": "Environmental",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.00361"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-4",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-4"
+                },
+                "urpx:name": "Storm Protection",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.0081"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-5-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-5"
+                },
+                "urpx:name": "Fuel",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.02408",
+                "urpx:serviceTierNumber": 1,
+                "urpx:referencesServiceTier": {
+                  "@id": "gp:fpl-nw-rs1-2025-rider-5-tier-1"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-5-t2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-5"
+                },
+                "urpx:name": "Fuel",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.03408",
+                "urpx:serviceTierNumber": 2,
+                "urpx:referencesServiceTier": {
+                  "@id": "gp:fpl-nw-rs1-2025-rider-5-tier-2"
+                }
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-6",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-6"
+                },
+                "urpx:name": "2025 Interim Storm Restoration Recovery Surcharge",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.01202"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-rider-7",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-rider-7"
+                },
+                "urpx:name": "Transition Rider",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.00842"
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-energy-s1-t1",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-energy"
+                },
+                "urpx:name": "Energy, All year, tier 1",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.07164",
+                "urpx:serviceTierNumber": 1
+              },
+              {
+                "@type": "urpx:Price",
+                "@id": "gp:fpl-nw-rs1-2025-price-energy-s1-t2",
+                "urpx:referencesPriceDefinition": {
+                  "@id": "gp:fpl-nw-rs1-2025-pd-energy"
+                },
+                "urpx:name": "Energy, All year, tier 2",
+                "urpx:startDate": "2025-02-01",
+                "urpx:unitPrice": "0.0817",
+                "urpx:serviceTierNumber": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "load": {
+    "kind": "monthly",
+    "periods": [
+      {
+        "start": "2025-12-01",
+        "end": "2025-12-31",
+        "kwh": 500
+      }
+    ]
+  },
+  "expected": {
+    "total": {
+      "amount": 74.76,
+      "unit": "USD"
+    },
+    "totalOnly": true
+  },
+  "tolerance": {
+    "amount": 0.05,
+    "unit": "USD",
+    "why": "The commission prints the total of the charges, each rounded to the cent, with taxes billed as a separate line left out; five cents covers that rounding."
+  },
+  "chargeTypes": [
+    "fixed",
+    "tiered-energy",
+    "rider"
+  ],
+  "provenance": {
+    "kind": "commission-publication",
+    "publisher": "Florida Public Service Commission",
+    "document": "Comparative Rate Statistics as of December 31, 2025",
+    "url": "https://www.floridapsc.com/pscfiles/website-files/PDF/Publications/Reports/General/Comparative/December%2031,%202025.pdf",
+    "sha256": "27ecfe13d5f305d7fdd470cc9c7b9ac84d0799871c9ad06bec66ffe6ffcbbf8c",
+    "date": "2025-12-31",
+    "page": "A-1",
+    "utility": "FPL - NW Division",
+    "consumptionLevel": "500 kWh",
+    "tariffSheet": "Florida Power & Light, Northwest Florida, Residential Rates and Clauses, Approved February 2025: Residential Service (RS-1) base charge, energy charge, and the conservation, capacity, environmental, storm protection, fuel, interim storm restoration recovery, and transition rider factors",
+    "tariffUrl": "https://www.fpl.com/content/dam/fplgp/us/en/northwest/pdf/rates/feb-2025-res-eff-rates-rules-and-regulations.pdf",
+    "tariffSha256": "5770de64bf967d48a1e88db6f2bb91c9f39e6c996b8567dbf5b81ce40cfb1cc5"
+  },
+  "notes": [
+    "The commission prints only the total, so this vector checks the bill as a whole: it cannot say which charge is wrong.",
+    "The sheet's $25 minimum base bill is not in this tariff: it binds only below the levels these vectors price."
+  ]
+}

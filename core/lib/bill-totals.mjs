@@ -225,10 +225,13 @@ export function priceTotals(period, tariff, { prorate = true } = {}) {
     lines.push({ label: c.label, cents: Number(cents(m)) });
     total += m;
   }
-  if (tariff.minimumMonthly && total < nano(tariff.minimumMonthly)) {
-    const top = nano(tariff.minimumMonthly) - total;
-    lines.push({ label: 'minimum bill', cents: Number(cents(top)) });
-    total += top;
+  // A minimum bill tops up the printed lines, so the bill as printed is the minimum to the cent: topping up the
+  // unrounded total instead can leave the rounded lines a cent short of it.
+  const minCents = tariff.minimumMonthly ? Number(cents(nano(tariff.minimumMonthly))) : 0;
+  const printed = lines.reduce((n, l) => n + l.cents, 0);
+  if (tariff.minimumMonthly && printed < minCents) {
+    lines.push({ label: 'minimum bill', cents: minCents - printed });
+    total = nano(tariff.minimumMonthly);
   }
   // The total is the sum of the rounded lines, as a bill prints it.
   return {

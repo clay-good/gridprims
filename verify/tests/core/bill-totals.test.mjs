@@ -81,3 +81,17 @@ test('five days in projects from the daily average; two days in projects nothing
   assert.deepEqual([r.method, r.projectedKwh], ['daily-average', 900]);
   assert.deepEqual(projectPeriod(five.slice(0, 2), period), { status: 'too-little-data', present: 2 });
 });
+
+test('a binding minimum makes the printed bill the minimum to the cent, even when the lines round down', () => {
+  // $9.61 + 100 kWh at 7.164¢ and 4.943¢ of clauses is $21.717 unrounded and $21.71 or $21.72 by line; topping up
+  // the unrounded total once printed $24.99.
+  const t = { fixedMonthly: 9.61, minimumMonthly: 25, seasons: [{ name: 'All year', from: '01-01', tiers: [{ rate: 0.07164 }] }],
+    charges: [{ label: 'Conservation', perKwh: 0.00138 }, { label: 'Capacity', perKwh: 0.00103 }, { label: 'Environmental', perKwh: 0.00361 }, { label: 'Storm', perKwh: 0.0081 }, { label: 'Fuel', perKwh: 0.02408 }, { label: 'Restoration', perKwh: 0.01202 }, { label: 'Credit', perKwh: -0.00079 }] };
+  const r = priceTotals({ start: '2025-12-01', end: '2025-12-31', kwh: 100 }, t);
+  assert.equal(r.totalCents, 2500);
+  assert.equal(r.lines.at(-1).label, 'minimum bill');
+  assert.equal(r.lines.reduce((n, l) => n + l.cents, 0), 2500);
+  // With no minimum, a bill that credits more than it charges stays negative.
+  const credit = priceTotals({ start: '2025-12-01', end: '2025-12-31', kwh: 100 }, { fixedMonthly: 5, seasons: [{ name: 'All year', from: '01-01', tiers: [{ rate: 0.1 }] }], credits: [{ label: 'Credit', atLeastKwh: 0, amount: 20 }] });
+  assert.equal(credit.totalCents, -500);
+});

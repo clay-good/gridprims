@@ -24,6 +24,16 @@
       "conforms": true,
       "triples": 255
     },
+    "fpl-nw-rs1-2025": {
+      "sha256": "039b96fbef282f7cd90d39bee4df9a57170bdd8686f82a83fb9292f7c4d1f49f",
+      "conforms": true,
+      "triples": 240
+    },
+    "fpl-rs1-2025": {
+      "sha256": "2bde8f17797117f1994812ee5e8dbbe502da9d33a79eb46bda7b0e318349e3c2",
+      "conforms": true,
+      "triples": 240
+    },
     "la-beauregard-rs": {
       "sha256": "68b66bd88ec47b015ca1a23374004af1f85bff83e5c5adde955f990b92897deb",
       "conforms": true,

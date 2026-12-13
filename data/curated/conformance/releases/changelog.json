@@ -54,5 +54,12 @@
     "summary": "Two vectors computed by hand from Evergy Missouri Metro's Schedule R as filed with the Missouri commission, effective February 4, 2026: the same 1,200 kWh in July and in November, priced at the summer and the winter tiers. Every charge type the format names now has at least one vector. The DSIM rider, fuel adjustment, and tax adjustment are left out and the vectors say so; like the other tariff-sheet vectors, they do not count toward the conformance bar.",
     "vectors": 56,
     "sha256": "e5a0090ddcf7cb9264d5fde9992262a7fd4fcc73ec7bffd4b87e82e6bd425943"
+  },
+  {
+    "version": "2026.12.6",
+    "date": "2026-12-13",
+    "summary": "Total-only vectors: a commission's published total beside the tariff copied from the utility's filed sheet in force on the publication's date. Florida Power & Light's RS-1, peninsular and Northwest, priced from FPL's sheets approved February 2025, match the Florida PSC's December 31, 2025 totals to the cent at 250 to 1,500 kWh: 10 vectors, and the bar's standing moves to 18 rates in 2 states. The 100 kWh level is left out because the sheet's $25 minimum applies to base costs alone, a rule our tariff record cannot state. A total-only vector checks the bill as a whole and cannot say which charge is wrong.",
+    "vectors": 66,
+    "sha256": "662307606bae3581389f41322157480e750d277dcaafb15b7e7d085b76d1cb58"
   }
 ]

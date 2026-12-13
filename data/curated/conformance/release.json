@@ -2,12 +2,12 @@
   "license": "CC BY 4.0",
   "format": "https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md",
   "coverage": {
-    "vectors": 56,
-    "schedules": 22,
+    "vectors": 66,
+    "schedules": 24,
     "byChargeType": {
-      "fixed": 56,
+      "fixed": 66,
       "flat-energy": 39,
-      "tiered-energy": 11,
+      "tiered-energy": 21,
       "seasonal-energy": 2,
       "tou-energy": 3,
       "flat-demand": 2,
@@ -15,7 +15,7 @@
       "ratchet": 1,
       "power-factor": 1,
       "minimum-bill": 1,
-      "rider": 48
+      "rider": 58
     },
     "uncovered": [],
     "states": [
@@ -24,6 +24,7 @@
       "MO",
       "TX"
     ],
+    "totalOnly": 10,
     "untestable": 3
   },
   "vectors": [
@@ -75,6 +76,16 @@
     "la-washington-st-tammany-a-5-2026-11-250kwh",
     "la-washington-st-tammany-a-5-2026-11-1000kwh",
     "la-washington-st-tammany-a-5-2026-11-5000kwh",
+    "fl-fpl-rs1-2025-12-250kwh",
+    "fl-fpl-rs1-2025-12-500kwh",
+    "fl-fpl-rs1-2025-12-750kwh",
+    "fl-fpl-rs1-2025-12-1000kwh",
+    "fl-fpl-rs1-2025-12-1500kwh",
+    "fl-fpl-nw-rs1-2025-12-250kwh",
+    "fl-fpl-nw-rs1-2025-12-500kwh",
+    "fl-fpl-nw-rs1-2025-12-750kwh",
+    "fl-fpl-nw-rs1-2025-12-1000kwh",
+    "fl-fpl-nw-rs1-2025-12-1500kwh",
     "tx-oncor-secondary-gt10kw-2026-07-18kw",
     "tx-oncor-secondary-gt10kw-2026-07-16kw-pf80",
     "tx-oncor-secondary-gt10kw-2026-07-30kw-ratchet",

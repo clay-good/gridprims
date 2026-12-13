@@ -222,5 +222,5 @@ export function vectorsFrom(doc) {
 export function releaseCoverage(vectors, untestable = []) {
   const byChargeType = Object.fromEntries(CHARGE_TYPES.map((t) => [t, vectors.filter((v) => v.chargeTypes.includes(t)).length]));
   const states = [...new Set(vectors.map((v) => v.id.slice(0, 2).toUpperCase()))].sort();
-  return { vectors: vectors.length, schedules: new Set(vectors.map((v) => v.tariff.document['@graph'][0]['urpx:hasRatePlan']['urpx:ratePlanUniqueIdentifier'])).size, byChargeType, uncovered: CHARGE_TYPES.filter((t) => !byChargeType[t]), states, untestable: untestable.length };
+  return { vectors: vectors.length, schedules: new Set(vectors.map((v) => v.tariff.document['@graph'][0]['urpx:hasRatePlan']['urpx:ratePlanUniqueIdentifier'])).size, byChargeType, uncovered: CHARGE_TYPES.filter((t) => !byChargeType[t]), states, totalOnly: vectors.filter((v) => v.expected.totalOnly).length, untestable: untestable.length };
 }

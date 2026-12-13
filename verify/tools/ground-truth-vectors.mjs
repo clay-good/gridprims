@@ -15,13 +15,14 @@ import { LIMITS, loadGroundTruth } from '../../site/entities/ground-truth.mjs';
 import { RELEASES_DIR, changelog, changelogEntry, committedVectors, releaseBundle, releaseBytes, releaseFile } from '../../pipeline/lib/vector-releases.mjs';
 import { releaseCoverage, vectorsFrom } from '../../pipeline/lib/ground-truth-vectors.mjs';
 import { tariffSheetVectors } from '../../pipeline/lib/tariff-sheet-vectors.mjs';
+import { commissionTotalVectors } from '../../pipeline/lib/commission-total-vectors.mjs';
 import { ROOT } from '../../pipeline/run.mjs';
 
 /** The release as the committed files hold it. */
 export function buildRelease(root = ROOT) {
   const built = loadGroundTruth(root).map(vectorsFrom);
-  // The regulators' vectors, then those computed by hand from a filed tariff sheet.
-  const vectors = [...built.flatMap((b) => b.vectors), ...tariffSheetVectors()];
+  // The regulators' itemized vectors, their total-only ones, then those computed by hand from a filed tariff sheet.
+  const vectors = [...built.flatMap((b) => b.vectors), ...commissionTotalVectors(root).vectors, ...tariffSheetVectors()];
   const untestable = built.flatMap((b) => b.untestable);
   return { vectors, release: { license: 'CC BY 4.0', format: 'https://github.com/clay-good/gridprims/blob/main/docs/formats/bill-test-vector.md', coverage: releaseCoverage(vectors, untestable), vectors: vectors.map((v) => v.id), untestable } };
 }

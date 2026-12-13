@@ -6,6 +6,7 @@
 // identifier, or bill document.
 
 import { PERSONAL } from './curated.mjs';
+import { chargeTypesOf, fromUrpx } from '../../core/lib/urpx.mjs';
 
 /** The charge types the suite counts coverage by, in the order the coverage table lists them. */
 export const CHARGE_TYPES = ['fixed', 'flat-energy', 'tiered-energy', 'seasonal-energy', 'tou-energy', 'flat-demand', 'tou-demand', 'ratchet', 'power-factor', 'minimum-bill', 'rider'];
@@ -48,10 +49,15 @@ export function checkVector(v) {
     need(Number.isFinite(v.load.intervalMinutes) && present(v.load.zone) && present(v.load.start) && present(v.load.kwh), 'an interval load needs its interval minutes, time zone, start, and kWh values');
   } else p.push(`${id}: the load must be "monthly" or "interval"`);
 
-  // The expected bill: a total and every charge line, each with its unit and charge type.
+  // The expected bill: a total and every charge line, each with its unit and charge type; or, when the source
+  // prints only the total (expected.totalOnly), the total alone, its tariff copied from the filed sheet it cites.
   const lines = v.expected?.lines ?? [];
+  const totalOnly = v.expected?.totalOnly === true;
   need(money(v.expected?.total), 'the expected total needs an amount and its unit, USD');
-  need(lines.length > 0, 'the expected bill needs its charge lines');
+  if (totalOnly) {
+    need(!lines.length, 'a total-only vector carries no charge lines: its source prints only the total');
+    need(present(v.provenance?.tariffSheet), 'a total-only vector names the filed tariff sheet its tariff was copied from (provenance.tariffSheet)');
+  } else need(lines.length > 0, 'the expected bill needs its charge lines');
   for (const [i, l] of lines.entries()) {
     need(present(l.label) && money(l), `expected line ${i + 1} needs a label, an amount, and its unit, USD`);
     need(CHARGE_TYPES.includes(l.type), `expected line ${i + 1} needs a charge type, one of ${CHARGE_TYPES.join(', ')}`);
@@ -67,10 +73,16 @@ export function checkVector(v) {
   // The tolerance, with its unit.
   need(Number.isFinite(v.tolerance?.amount) && v.tolerance.amount >= 0 && ['USD', '%'].includes(v.tolerance?.unit), 'a tolerance needs an amount and its unit, USD or %');
 
-  // The charge types: declared, and exactly those the expected lines exercise.
+  // The charge types: declared, and exactly those the expected lines exercise; for a total-only vector, exactly
+  // those its tariff prices, since a wrong charge of any of them moves the total.
   const declared = v.chargeTypes ?? [];
   if (!present(declared)) p.push(`${id}: the vector must declare the charge types it exercises`);
-  else {
+  else if (totalOnly) {
+    const read = fromUrpx(v.tariff?.document);
+    const priced = read.error ? null : chargeTypesOf(read.tariff);
+    if (!priced) p.push(`${id}: its tariff cannot be read, so the charge types it prices cannot be checked`);
+    else if (JSON.stringify([...declared].sort()) !== JSON.stringify([...priced].sort())) p.push(`${id}: a total-only vector declares the charge types its tariff prices, ${priced.join(', ')}, not ${declared.join(', ')}`);
+  } else {
     const used = new Set(lines.map((l) => l.type).filter((t) => CHARGE_TYPES.includes(t)));
     for (const t of declared) {
       if (!CHARGE_TYPES.includes(t)) p.push(`${id}: "${t}" is not a charge type the suite counts`);
