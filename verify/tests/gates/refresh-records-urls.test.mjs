@@ -15,6 +15,6 @@ test('the refresh workflow records new URLs, and only URLs, on its gates step', 
   assert.match(step, /GRIDPRIMS_RECORD_URLS: '1'/);
   assert.doesNotMatch(yml, /GRIDPRIMS_RECORD[^_]/);
   const check = readFileSync(join(ROOT, 'verify/check.mjs'), 'utf8');
-  assert.match(check, /checkSiteUrls\(root, \{ record: Boolean\(process\.env\.GRIDPRIMS_RECORD \|\| process\.env\.GRIDPRIMS_RECORD_URLS\) \}\)/);
+  assert.match(check, /checkSiteUrls\(root, \{ built: dist, record: Boolean\(process\.env\.GRIDPRIMS_RECORD \|\| process\.env\.GRIDPRIMS_RECORD_URLS\) \}\)/);
   assert.match(check, /checkVersions\(root, \{ record: Boolean\(process\.env\.GRIDPRIMS_RECORD\) \}\)/, 'the versions gate does not take the URL switch');
 });

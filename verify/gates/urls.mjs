@@ -46,13 +46,17 @@ export function checkUrls({ pages, published, rules, moved = {}, budget = RULE_B
 
 /** @param {string} root */
 export async function checkSiteUrls(root, opts = {}) {
-  const { build } = await import(pathToFileURL(join(root, 'site/build.mjs')).href);
-  const out = mkdtempSync(join(tmpdir(), 'gridprims-urls-'));
-  await build({ outDir: out });
+  // opts.built: a site already built from this tree, which the caller keeps and removes.
+  let out = opts.built;
+  if (!out) {
+    const { build } = await import(pathToFileURL(join(root, 'site/build.mjs')).href);
+    out = mkdtempSync(join(tmpdir(), 'gridprims-urls-'));
+    await build({ outDir: out });
+  }
   const pages = pagesOf(out);
   const movedFile = join(out, 'moved-plants.json');
   const moved = existsSync(movedFile) ? JSON.parse(readFileSync(movedFile, 'utf8')) : {};
-  rmSync(out, { recursive: true, force: true }); // a built site is about 300 MB
+  if (!opts.built) rmSync(out, { recursive: true, force: true }); // a built site is about 300 MB
   const file = join(root, 'data/curated/published-urls.json');
   let published = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
   if (opts.record) {

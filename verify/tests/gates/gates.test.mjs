@@ -98,10 +98,10 @@ test('served-imports gate: the built site has no import it does not serve, and a
 });
 
 test('file-count gate: fails on a fixture build over the limit', () => {
-  const files = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`dist/p${i}.html`, '']));
+  const files = { ...Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`dist/plants/p${i}.html`, ''])), ...Object.fromEntries(Array.from({ length: 4 }, (_, i) => [`dist/data/eia-930/2026-1${i % 2}/s${i}.bin`, ''])), 'dist/data/urdb/2026-12/r.bin': '', 'dist/index.html': '' };
   const root = fixtureRepo(files);
   assert.deepEqual(checkFileCount(join(root, 'dist'), { limit: 12 }), []);
-  assert.match(checkFileCount(join(root, 'dist'), { limit: 11 })[0], /12 deployable files, over the limit of 11/);
+  assert.match(checkFileCount(join(root, 'dist'), { limit: 11 })[0], /12 deployable files, over the limit of 11; largest: plants\/ 6, data\/eia-930\/ 4, data\/urdb\/ 1$/, 'the largest contributors, by dataset under data/');
   assert.equal(FILE_LIMIT, 20_000);
 });
 

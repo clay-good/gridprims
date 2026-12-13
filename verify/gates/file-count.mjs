@@ -27,5 +27,16 @@ export function checkFileCount(distDir, opts = {}) {
   const limit = opts.limit ?? FILE_LIMIT;
   if (!existsSync(distDir)) return [];
   const n = count(distDir);
-  return n > limit ? [`${distDir}: ${n.toLocaleString('en-US')} deployable files, over the limit of ${limit.toLocaleString('en-US')}`] : [];
+  if (n <= limit) return [];
+  // The largest contributors: each dataset under data/ (every version it serves), and each other top-level folder.
+  const parts = [];
+  for (const ent of readdirSync(distDir, { withFileTypes: true })) {
+    if (!ent.isDirectory()) continue;
+    if (ent.name !== 'data') { parts.push([`${ent.name}/`, count(join(distDir, ent.name))]); continue; }
+    for (const d of readdirSync(join(distDir, 'data'), { withFileTypes: true })) {
+      if (d.isDirectory()) parts.push([`data/${d.name}/`, count(join(distDir, 'data', d.name))]);
+    }
+  }
+  const largest = parts.sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).slice(0, 5).map(([k, c]) => `${k} ${c.toLocaleString('en-US')}`).join(', ');
+  return [`${distDir}: ${n.toLocaleString('en-US')} deployable files, over the limit of ${limit.toLocaleString('en-US')}; largest: ${largest}`];
 }
