@@ -1,0 +1,580 @@
+{
+  "dataset": "eia-860m",
+  "version": "2026-12",
+  "title": "Monthly Update to the Annual Electric Generator Report (Form EIA-860M)",
+  "publisher": "U.S. Energy Information Administration",
+  "sourceUrl": "https://www.eia.gov/electricity/data/eia860m/",
+  "terms": {
+    "url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "section": "Public domain and use of EIA content",
+    "text": "U.S. government publications are in the public domain and are not subject to copyright protection. You may use and/or distribute any of our data, files, databases, reports, graphs, charts, and other information products that are on our website or that you receive through our email distribution service. However, if you use or reproduce any of our information products, you should use an acknowledgment, which includes the publication date, such as: \"Source: U.S. Energy Information Administration (Oct 2008).\"",
+    "captured": "2026-10-31"
+  },
+  "redistributionBasis": {
+    "kind": "public domain",
+    "note": "U.S. federal government work (17 U.S.C. 105)"
+  },
+  "posture": "mirror",
+  "postureAdvisory": {
+    "posture": "mirror",
+    "license": "us-federal-public-domain",
+    "reason": "recognized us-federal-public-domain",
+    "agrees": true
+  },
+  "license": "public domain (U.S. federal government work (17 U.S.C. 105))",
+  "attribution": "Source: U.S. Energy Information Administration, Form EIA-860M (Nov 2026).",
+  "asOf": "2026-11-24",
+  "retrieved": "2026-12-13",
+  "generatedAt": "2026-12-13T00:00:00Z",
+  "cadence": {
+    "every": "monthly",
+    "nextRelease": {
+      "date": "2026-11-24",
+      "posted": false,
+      "note": "EIA posts each month's inventory near the end of the following month; the date is inferred, not posted"
+    }
+  },
+  "raw": [
+    {
+      "url": "https://www.eia.gov/electricity/data/eia860m/xls/october_generator2026.xlsx",
+      "name": "october_generator2026.xlsx",
+      "bytes": 14033583,
+      "sha256": "18b37ac0aeb9e78da6fb0733dc857df2ed5c8f33dc506872fac7cdd61ab98a2c",
+      "lastModified": "Tue, 24 Nov 2026 16:26:10 GMT"
+    }
+  ],
+  "previousVersion": "2026-10",
+  "ceiiScreen": {
+    "rule": "18 CFR 388.113",
+    "screened": "2026-12-13",
+    "infrastructure": true,
+    "checklist": {
+      "publicSourceOnly": true,
+      "noPlanningModels": true,
+      "noSubstationPoints": true,
+      "noOneLineDiagrams": true,
+      "noBusImpedances": true,
+      "noNdaData": true
+    },
+    "columnsChecked": 28,
+    "flagged": [],
+    "unconfirmed": [],
+    "passed": true,
+    "note": "Generator characteristics and status EIA publishes monthly for plants of 1 MW or more. Coordinates and map links are left out of our table."
+  },
+  "tables": [
+    {
+      "name": "generators",
+      "title": "Generators by status as of the month: operating, planned, retired, canceled or postponed",
+      "dataPeriod": "2026-10",
+      "rows": 39953,
+      "changes": {
+        "from": "2026-10",
+        "added": 124,
+        "removed": 79,
+        "changed": 357
+      },
+      "columns": [
+        {
+          "name": "plant_id",
+          "type": "f64"
+        },
+        {
+          "name": "generator_id",
+          "type": "str"
+        },
+        {
+          "name": "category",
+          "type": "str"
+        },
+        {
+          "name": "utility_id",
+          "type": "f64"
+        },
+        {
+          "name": "utility_name",
+          "type": "str"
+        },
+        {
+          "name": "plant_name",
+          "type": "str"
+        },
+        {
+          "name": "state",
+          "type": "str"
+        },
+        {
+          "name": "county",
+          "type": "str"
+        },
+        {
+          "name": "ba_code",
+          "type": "str"
+        },
+        {
+          "name": "sector_name",
+          "type": "str"
+        },
+        {
+          "name": "technology",
+          "type": "str"
+        },
+        {
+          "name": "energy_source",
+          "type": "str"
+        },
+        {
+          "name": "prime_mover",
+          "type": "str"
+        },
+        {
+          "name": "status",
+          "type": "str"
+        },
+        {
+          "name": "status_description",
+          "type": "str"
+        },
+        {
+          "name": "nameplate_mw",
+          "type": "f64",
+          "unit": "MW"
+        },
+        {
+          "name": "summer_mw",
+          "type": "f64",
+          "unit": "MW"
+        },
+        {
+          "name": "winter_mw",
+          "type": "f64",
+          "unit": "MW"
+        },
+        {
+          "name": "energy_capacity_mwh",
+          "type": "f64",
+          "unit": "MWh"
+        },
+        {
+          "name": "dc_net_mw",
+          "type": "f64",
+          "unit": "MW"
+        },
+        {
+          "name": "operating_month",
+          "type": "f64"
+        },
+        {
+          "name": "operating_year",
+          "type": "f64"
+        },
+        {
+          "name": "planned_retirement_month",
+          "type": "f64"
+        },
+        {
+          "name": "planned_retirement_year",
+          "type": "f64"
+        },
+        {
+          "name": "planned_operation_month",
+          "type": "f64"
+        },
+        {
+          "name": "planned_operation_year",
+          "type": "f64"
+        },
+        {
+          "name": "retirement_month",
+          "type": "f64"
+        },
+        {
+          "name": "retirement_year",
+          "type": "f64"
+        }
+      ],
+      "partition": "state",
+      "shards": [
+        {
+          "path": "generators/AK.bin",
+          "state": "AK",
+          "rows": 810,
+          "bytes": 148872,
+          "sha256": "98ae1b194b53e249cdf2c398b4b7d9df45baed0b808154e48db6634227eba207"
+        },
+        {
+          "path": "generators/AL.bin",
+          "state": "AL",
+          "rows": 364,
+          "bytes": 71920,
+          "sha256": "3101ea20ab2fa5099a5a76ef3ca4647462bf389ee594deda1eb24c2d908f3a89"
+        },
+        {
+          "path": "generators/AR.bin",
+          "state": "AR",
+          "rows": 312,
+          "bytes": 65280,
+          "sha256": "111af56bcbf34b64fca93ef892b7fe19f56f4ebee97c1c74ad462364f569cdcc"
+        },
+        {
+          "path": "generators/AZ.bin",
+          "state": "AZ",
+          "rows": 645,
+          "bytes": 127648,
+          "sha256": "20108d5c657ff9fb03954cb6f39b4eb1436f7a2e831015b70bd951aad8f0cb4a"
+        },
+        {
+          "path": "generators/CA.bin",
+          "state": "CA",
+          "rows": 4608,
+          "bytes": 902888,
+          "sha256": "2b5d229f264bc2f2a884178e1fade5fe436629cffbbfb9c9652ea6abff8890ff"
+        },
+        {
+          "path": "generators/CO.bin",
+          "state": "CO",
+          "rows": 691,
+          "bytes": 140760,
+          "sha256": "aa3ce860389028d0699a99818152a7378fa84965e1d187f6eb0b52d5acda100e"
+        },
+        {
+          "path": "generators/CT.bin",
+          "state": "CT",
+          "rows": 421,
+          "bytes": 87472,
+          "sha256": "4470b404feaed36d8472ea1a1505351e42435c8dcbcf621a63067fa75fdedcb3"
+        },
+        {
+          "path": "generators/DC.bin",
+          "state": "DC",
+          "rows": 45,
+          "bytes": 12152,
+          "sha256": "0b3d3ff4bf90e158d5bf4852898c5a6f297dce4667608e4164a1fda8a4bf3db5"
+        },
+        {
+          "path": "generators/DE.bin",
+          "state": "DE",
+          "rows": 114,
+          "bytes": 26512,
+          "sha256": "8f49f15f236a809313292bebce138ca29d6649f6258c3412c36d17655e21978f"
+        },
+        {
+          "path": "generators/FL.bin",
+          "state": "FL",
+          "rows": 1174,
+          "bytes": 223072,
+          "sha256": "9fa85e028ad70468d6086fba34b3de4f65895acfd31e11aa3675c0d80b694f40"
+        },
+        {
+          "path": "generators/GA.bin",
+          "state": "GA",
+          "rows": 767,
+          "bytes": 151192,
+          "sha256": "f61ea8602af7b1bd66a58c83809771f9effbc53df3c31422fd96663220a9c03d"
+        },
+        {
+          "path": "generators/HI.bin",
+          "state": "HI",
+          "rows": 314,
+          "bytes": 63096,
+          "sha256": "f5572d9c0c869d3c61325b1bd5ab7d692a571c8a41d1360a9d7d8b0d9ff5b56a"
+        },
+        {
+          "path": "generators/IA.bin",
+          "state": "IA",
+          "rows": 957,
+          "bytes": 184336,
+          "sha256": "ac572ea3d01df22e4ed30a0b081b1c8299efcd13b923bc491c4a91987119ef07"
+        },
+        {
+          "path": "generators/ID.bin",
+          "state": "ID",
+          "rows": 360,
+          "bytes": 73744,
+          "sha256": "b6826884b87359a855174bf58b0c262f86a1da25bd1120a471dbffbc9ea0aa28"
+        },
+        {
+          "path": "generators/IL.bin",
+          "state": "IL",
+          "rows": 1753,
+          "bytes": 348176,
+          "sha256": "0ab42375aa45df2bde4a52bb1bf4b72c89543f2b62cbf68d786748bc0107e5e4"
+        },
+        {
+          "path": "generators/IN.bin",
+          "state": "IN",
+          "rows": 649,
+          "bytes": 129208,
+          "sha256": "017025f6a94047e6a24edb5d995012d88d149d73558d1f662ef08a076f5d5a03"
+        },
+        {
+          "path": "generators/KS.bin",
+          "state": "KS",
+          "rows": 718,
+          "bytes": 137744,
+          "sha256": "3ed01b3fd45d20ad2fd69bffc6851ab308d799d22e0ef98f7ccc1c5830ed6359"
+        },
+        {
+          "path": "generators/KY.bin",
+          "state": "KY",
+          "rows": 309,
+          "bytes": 61784,
+          "sha256": "364218fe958b6fca3e56b220775cc950b2b2cb4e3b414300ab2f7d7256f3d18c"
+        },
+        {
+          "path": "generators/LA.bin",
+          "state": "LA",
+          "rows": 450,
+          "bytes": 89280,
+          "sha256": "52d9f9562b517b8129883eb5d8db658ed0b91d99024e057652345ae02201fa09"
+        },
+        {
+          "path": "generators/MA.bin",
+          "state": "MA",
+          "rows": 1241,
+          "bytes": 253024,
+          "sha256": "6f3a9dda3dd93b2e7a9423dce4ee510b6773e3484485928af94a85e9aa8c4a33"
+        },
+        {
+          "path": "generators/MD.bin",
+          "state": "MD",
+          "rows": 497,
+          "bytes": 103592,
+          "sha256": "1870019d6b53b422c642ab5eb523f22e1f26ebc3ef1edd036761978755c26b15"
+        },
+        {
+          "path": "generators/ME.bin",
+          "state": "ME",
+          "rows": 618,
+          "bytes": 125240,
+          "sha256": "ebf9920f93e6fa891fad333bbfeb13d48cdd76ed42f43a5906875f79dc4018d6"
+        },
+        {
+          "path": "generators/MI.bin",
+          "state": "MI",
+          "rows": 1147,
+          "bytes": 218640,
+          "sha256": "8457eca2257b08d52cb982afa080ae9ef6ea165817383163d875d04a11b1e136"
+        },
+        {
+          "path": "generators/MN.bin",
+          "state": "MN",
+          "rows": 1618,
+          "bytes": 319696,
+          "sha256": "416b914e515c4ef34bd00b765e0c7df357c77ead070e7ee9d77806dc8c23a033"
+        },
+        {
+          "path": "generators/MO.bin",
+          "state": "MO",
+          "rows": 617,
+          "bytes": 119320,
+          "sha256": "8462137442ddd9c87e5b59fb7490ce13ab4202a7a3928fab032313ab25e53667"
+        },
+        {
+          "path": "generators/MS.bin",
+          "state": "MS",
+          "rows": 253,
+          "bytes": 52616,
+          "sha256": "d4ec43cc6c365edb3a4833f73e3c94b37d42fca37f01f84e70343b967c2dc9e8"
+        },
+        {
+          "path": "generators/MT.bin",
+          "state": "MT",
+          "rows": 225,
+          "bytes": 47808,
+          "sha256": "8a07131b80513e61bc661147ad74e92a2c60cc0d872a8a1dadd959d96e492769"
+        },
+        {
+          "path": "generators/NC.bin",
+          "state": "NC",
+          "rows": 1616,
+          "bytes": 319792,
+          "sha256": "6456c052da0d5e4c7f27a4558fb507f3752d2dc3ebf374edbd35c2a60f3fa20c"
+        },
+        {
+          "path": "generators/ND.bin",
+          "state": "ND",
+          "rows": 152,
+          "bytes": 33568,
+          "sha256": "a72da23c4111b414bef110727429fc075602354d1e7ac57d8cec5106454b5968"
+        },
+        {
+          "path": "generators/NE.bin",
+          "state": "NE",
+          "rows": 432,
+          "bytes": 85560,
+          "sha256": "56c7eac06d342a728861d563402bcec683a04575dd204c8e003ac83a75cb565e"
+        },
+        {
+          "path": "generators/NH.bin",
+          "state": "NH",
+          "rows": 174,
+          "bytes": 37152,
+          "sha256": "55a0baf960a61771041ee8f47e948b35a7e847d4c3eecd902d6659cffb6ac4c3"
+        },
+        {
+          "path": "generators/NJ.bin",
+          "state": "NJ",
+          "rows": 904,
+          "bytes": 183424,
+          "sha256": "8bb44ee1489f794d5cb5b0eb80f7ce772ebb8c12f8fc2330a9cacb26d7afb619"
+        },
+        {
+          "path": "generators/NM.bin",
+          "state": "NM",
+          "rows": 387,
+          "bytes": 81272,
+          "sha256": "d2de7625ab1d8159d97a0ba5a0a60d0026146271b40c07fa7476396c23b912cd"
+        },
+        {
+          "path": "generators/NV.bin",
+          "state": "NV",
+          "rows": 452,
+          "bytes": 90000,
+          "sha256": "2685a8d1a2866d4e5de6258e5f8aa4f5f91c0aa240bb6a660b3ef405313382d7"
+        },
+        {
+          "path": "generators/NY.bin",
+          "state": "NY",
+          "rows": 2555,
+          "bytes": 504456,
+          "sha256": "02d5d086171502995193752b237b825d8174b3919534229c4aef0e79a58840c4"
+        },
+        {
+          "path": "generators/OH.bin",
+          "state": "OH",
+          "rows": 814,
+          "bytes": 159696,
+          "sha256": "3edbcc1291dfef86682f5d48020dda585353ef1c8d05fcb8556533d15bf68090"
+        },
+        {
+          "path": "generators/OK.bin",
+          "state": "OK",
+          "rows": 433,
+          "bytes": 87432,
+          "sha256": "1b1f1a02083803f635d17bd8f2aa72bce4b197b1505615ae3974eb10c1da4868"
+        },
+        {
+          "path": "generators/OR.bin",
+          "state": "OR",
+          "rows": 612,
+          "bytes": 123928,
+          "sha256": "b5b3cd6925cd4fb7e9316e06abfec73b060c725132e28679cd69c0e31063252f"
+        },
+        {
+          "path": "generators/PA.bin",
+          "state": "PA",
+          "rows": 1106,
+          "bytes": 217480,
+          "sha256": "3bc50ce8a946a5c9e309cda878087a9fa6ff7b36245dfd3904793c1fe18e8b0b"
+        },
+        {
+          "path": "generators/PR.bin",
+          "state": "PR",
+          "rows": 2,
+          "bytes": 3136,
+          "sha256": "670b5dd74c0223b34bd66bbba42c71fb59d8705aa70259b83bf1431565903bca"
+        },
+        {
+          "path": "generators/RI.bin",
+          "state": "RI",
+          "rows": 190,
+          "bytes": 42616,
+          "sha256": "d5d0591a8a1f0239e83e37e656de87757b14a8805b3a82959f99d5fcaa45431c"
+        },
+        {
+          "path": "generators/SC.bin",
+          "state": "SC",
+          "rows": 593,
+          "bytes": 117944,
+          "sha256": "43355d64b96cd1fbbedc61023971103238fade8c349df6dffd45cc38999607b8"
+        },
+        {
+          "path": "generators/SD.bin",
+          "state": "SD",
+          "rows": 137,
+          "bytes": 30184,
+          "sha256": "ee87bdec8bae26f68677c1c93a79486e47b6e8075d08033aa480182397870447"
+        },
+        {
+          "path": "generators/TN.bin",
+          "state": "TN",
+          "rows": 425,
+          "bytes": 83568,
+          "sha256": "4ac787f96137d96a1907f05087cf265d8db8fd33f87bd213d40339b8eb650f01"
+        },
+        {
+          "path": "generators/TX.bin",
+          "state": "TX",
+          "rows": 3733,
+          "bytes": 723496,
+          "sha256": "78f7f2a424daf8c05fc8726d7314aa99bef2dac3f6b29c03134791bf8fe144f7"
+        },
+        {
+          "path": "generators/UT.bin",
+          "state": "UT",
+          "rows": 366,
+          "bytes": 75096,
+          "sha256": "dee173b9d21901fda8ac08c0ad62955371c421c0aefa434e308635627aa76484"
+        },
+        {
+          "path": "generators/VA.bin",
+          "state": "VA",
+          "rows": 1078,
+          "bytes": 207256,
+          "sha256": "9e6613b1f2a3c42c42a1ae486e46077f2e427d1524dcb5acd6ead2b81e9d7fb8"
+        },
+        {
+          "path": "generators/VT.bin",
+          "state": "VT",
+          "rows": 249,
+          "bytes": 51504,
+          "sha256": "8846ebd61eb5a54b4e6ed00322b12f2f8ae426bea1eb0bb416d8138cc8785327"
+        },
+        {
+          "path": "generators/WA.bin",
+          "state": "WA",
+          "rows": 561,
+          "bytes": 108976,
+          "sha256": "d73e10ce9a52799ede5c14ecd34a794f6378ccf0990bdb57ad9ea2c7944625f0"
+        },
+        {
+          "path": "generators/WI.bin",
+          "state": "WI",
+          "rows": 956,
+          "bytes": 182144,
+          "sha256": "386625b8c6f8f5350a42ae81db5e0d33c51f9ffeafd0cebe54c2bf52523c14b6"
+        },
+        {
+          "path": "generators/WV.bin",
+          "state": "WV",
+          "rows": 165,
+          "bytes": 35752,
+          "sha256": "9024e9b133ee4394bc0112fcba0b029e1e76371faff352565455940e9eb3ebf0"
+        },
+        {
+          "path": "generators/WY.bin",
+          "state": "WY",
+          "rows": 184,
+          "bytes": 39448,
+          "sha256": "1c6827fb7c4fb3bc8628acd805154e016608587f477b037e7e75b5a96fbe021f"
+        }
+      ],
+      "download": {
+        "path": "generators.csv.gz",
+        "bytes": 972939,
+        "sha256": "36a0a8c0c4d937869bb77d995c992d5f6b387d052f52aac3a33ba8ab2116dbba",
+        "format": "text/csv; gzip"
+      },
+      "license": "CC-BY-4.0",
+      "credits": [
+        {
+          "publisher": "U.S. Energy Information Administration",
+          "attribution": "Source: U.S. Energy Information Administration, Form EIA-860M (Nov 2026).",
+          "note": "Modified by gridprims."
+        }
+      ],
+      "notices": []
+    }
+  ]
+}

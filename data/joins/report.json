@@ -423,9 +423,9 @@
    "right": {
     "dataset": "eia-860m",
     "table": "generators",
-    "version": "2026-10",
-    "keys": 39908,
-    "unmatched": 11994,
+    "version": "2026-12",
+    "keys": 39953,
+    "unmatched": 12039,
     "sample": [
      {
       "key": "10002|GEN1",
