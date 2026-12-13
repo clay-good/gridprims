@@ -20,6 +20,15 @@
 // $161.89 at 1,000 kWh against the report's $163.81, short by about 0.19¢ a kWh at every level: some factor
 // changed during 2025, and no sheet in force in December 2025 has been found to say which. Duke Energy Florida
 // and Florida Public Utilities likewise need their December 2025 sheets. None is fitted to the report's figure.
+//
+// Not yet priced, checked 2026-12-13: Montana-Dakota Utilities' Montana Rate 10, against the Montana PSC's
+// November 2026 bill of $93.54 (30 days, 750 kWh, taxes included). Its filed sheets give $0.19 a day, 7.264¢
+// winter energy, 2.336¢ base fuel, the 22.008% interim increase on the service and energy charges, and the 0.1566¢
+// Universal System Benefits charge: $92.11, leaving $1.43 between the Rate 56 tax tracker (0.2946%, its base not
+// stated on the sheet) and the month's Rate 58 fuel tracking adjustment, which Montana-Dakota does not post for
+// Montana. Two unknowns in one remainder would be a fit, so it waits for the November 2026 Rate 58 filing.
+// NorthWestern Energy and New Jersey's four utilities (whose release does not say whether taxes are included)
+// are not yet attempted.
 
 const fplRs1 = (transition) => ({
   fixedMonthly: 9.61,
