@@ -57,7 +57,9 @@ function stageTiles(summary, { t }) {
 }
 
 const limits = ({ t }) => html`<p class="strip" data-project-limits>${t('projects.limits')}</p>`;
-const canceledNote = (c, { t }) => (c.generators ? html`<p class="unit-hint">${t('projects.canceled', { count: c.generators, shown: whole(c.generators), mw: whole(c.mw) })}</p>` : '');
+const countNote = (key, c, { t }) => (c.generators ? html`<p class="unit-hint">${t(key, { count: c.generators, shown: whole(c.generators), mw: whole(c.mw) })}</p>` : '');
+const canceledNote = (c, i18n) => countNote('projects.canceled', c, i18n);
+const otherNote = (c, i18n) => countNote('projects.other', c, i18n);
 
 /** @param {{p: any, i18n: any}} a */
 export function projectsIndexPage({ p, i18n }) {
@@ -70,6 +72,7 @@ ${plate(p.national, t('projects.national.sentence', { mw: whole(p.national.inPro
 ${limits(i18n)}
 ${stageTiles(p.national, i18n)}
 ${canceledNote(p.canceled, i18n)}
+${otherNote(p.other, i18n)}
 <section><h2>${t('projects.byState')}</h2>
 ${numberTable([t('utility.col.state'), ...stageHeaders(i18n)], [...p.states].sort((a, b) => (STATE_NAMES[a.state] ?? a.state).localeCompare(STATE_NAMES[b.state] ?? b.state)).map((s) => [html`<a href="${projectsPath(s.state)}">${STATE_NAMES[s.state] ?? s.state}</a>`, ...stageValues(s.summary)]), t('projects.tableCaption', { place: t('projects.byState'), month }))}</section>
 <section><h2>${t('projects.byBa')}</h2>
@@ -130,6 +133,7 @@ ${plate(s.summary, t('projects.state.sentence', { mw: whole(s.summary.inProgress
 ${limits(i18n)}
 ${stageTiles(s.summary, i18n)}
 ${canceledNote(s.canceled, i18n)}
+${otherNote(s.other, i18n)}
 ${queue ? html`<p data-project-queue>${t('projects.queueLine', { count: queue.state.summary.activeCount, shown: whole(queue.state.summary.activeCount), mw: whole(queue.state.summary.activeMw), state: name, asOf: date(queue.asOf) })} <a href="${queue.path}">${t('projects.queueLink', { state: name })}</a></p>` : ''}
 <section><h2>${t('projects.byCounty')}</h2>
 ${numberTable([t('projects.col.county'), ...stageHeaders(i18n)], s.counties.map((c) => [c.county ?? t('projects.countyUnconfirmed'), ...stageValues(c.summary)]), t('projects.tableCaption', { place: name, month }))}</section>

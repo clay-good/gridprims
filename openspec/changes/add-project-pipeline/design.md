@@ -15,6 +15,8 @@
 
 **Alternatives considered.** Showing all six codes is more exact, but harder to scan. A separate sixth stage for TS would hold only 157 generators.
 
+**Added 2026-12-13.** EIA's October 2026 inventory (release 2026-12) carried the first planned generators with status OT, "Other": Kitt Solar's 100 MW solar unit and 100 MW battery in Pinal County, Arizona. The build stopped on them as designed. "Other" says nothing of progress, and placing it in a stage would infer what EIA did not report, so OT generators go in no stage and are counted apart, like the canceled or postponed sheet. Any other new code still stops the build.
+
 ## D3. Finished means online in the last 24 months
 
 **Decision.** Finished holds generators in EIA's operating sheet whose first operating month falls in the 24 months ending at the inventory month. The window moves with each release.

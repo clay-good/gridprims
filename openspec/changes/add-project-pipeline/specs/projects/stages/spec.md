@@ -12,14 +12,18 @@ Project data SHALL come only from the `generators` table of the `eia-860m` datas
 - **THEN** it names EIA, Form EIA-860M, publication date 2026-10-23, and inventory month September 2026
 
 ### Requirement: EIA status codes map to five stages
-The build SHALL assign planned generators by EIA status: P to Planned, L to Waiting for approval, T to Approvals received, and U, V, or TS to Being built. A planned generator with any other status SHALL fail the build with the plant, generator, and status named.
+The build SHALL assign planned generators by EIA status: P to Planned, L to Waiting for approval, T to Approvals received, and U, V, or TS to Being built. A planned generator with status OT ("Other") SHALL go in no stage and SHALL be reported only as a count and nameplate MW for the nation and each state, since the status says nothing of its progress. A planned generator with any other status SHALL fail the build with the plant, generator, and status named.
 
 #### Scenario: A generator is more than half built
 - **WHEN** a generator in EIA's planned sheet has status V
 - **THEN** it counts as Being built and its row keeps EIA's status wording
 
+#### Scenario: EIA marks a planned generator Other
+- **WHEN** release 2026-12 (inventory month October 2026) is summarized
+- **THEN** Kitt Solar's two generators in Arizona, 200 MW with status OT, are in no stage and are counted as Other for the nation and Arizona
+
 #### Scenario: EIA adds a new status code
-- **WHEN** a planned generator has a status outside the six mapped codes
+- **WHEN** a planned generator has a status outside the six mapped codes and OT
 - **THEN** the build fails and writes no project files
 
 ### Requirement: Finished is a rolling 24-month window

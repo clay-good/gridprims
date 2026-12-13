@@ -2,7 +2,7 @@
 // then totaled for the nation, each state, each county, and each balancing
 // authority. Location stops at the county.
 
-import { canceledTotals, projectRows, stageTotals } from '../../core/lib/project-stages.mjs';
+import { canceledTotals, otherTotals, projectRows, stageTotals } from '../../core/lib/project-stages.mjs';
 import { COUNTY_SUCCESSORS, countyKey } from '../../pipeline/joins.mjs';
 import { served } from './plants.mjs';
 
@@ -28,15 +28,15 @@ export function summarizeProjects(generators, period, counties) {
     return counties.has(k) || k in COUNTY_SUCCESSORS;
   };
   const rows = projectRows(generators, period, countyKnown);
-  const canceledByState = groupBy(generators.filter((g) => g.category === 'canceled_or_postponed'), (g) => g.state);
+  const byState = groupBy(generators, (g) => g.state);
   const states = [...groupBy(rows, (r) => r.state)].sort(([a], [b]) => (a < b ? -1 : 1)).map(([state, list]) => ({
-    state, rows: list, summary: stageTotals(list), canceled: canceledTotals(canceledByState.get(state) ?? []),
+    state, rows: list, summary: stageTotals(list), canceled: canceledTotals(byState.get(state) ?? []), other: otherTotals(byState.get(state) ?? []),
     counties: [...groupBy(list, (r) => (r.countyConfirmed ? countyKey(r.county) : null))].map(([key, cr]) => ({ county: key === null ? null : cr[0].county, summary: stageTotals(cr) }))
       .sort((a, b) => Number(a.county === null) - Number(b.county === null) || largestFirst(a, b)),
   }));
   const bas = [...groupBy(rows, (r) => r.ba)].map(([ba, list]) => ({ ba, summary: stageTotals(list) }))
     .sort((a, b) => Number(a.ba === null) - Number(b.ba === null) || largestFirst(a, b));
-  return { period, national: stageTotals(rows), canceled: canceledTotals(generators), states, bas };
+  return { period, national: stageTotals(rows), canceled: canceledTotals(generators), other: otherTotals(generators), states, bas };
 }
 
 /**
@@ -54,13 +54,13 @@ export function projectPages(dataDir) {
 /**
  * One state's rows as the open JSON file carries them.
  * @param {{period: string, manifest: any}} p
- * @param {{state: string, summary: any, canceled: any, rows: any[]}} s
+ * @param {{state: string, summary: any, canceled: any, other: any, rows: any[]}} s
  */
 export function projectStateJson(p, s) {
   return {
     state: s.state, publisher: p.manifest.publisher, dataset: p.manifest.dataset, release: p.manifest.release ?? p.manifest.version ?? null,
     asOf: p.manifest.asOf ?? null, inventoryMonth: p.period, license: p.manifest.license ?? null, attribution: p.manifest.attribution ?? null,
-    capacity: 'nameplate MW', summary: s.summary, canceledOrPostponed: s.canceled,
+    capacity: 'nameplate MW', summary: s.summary, canceledOrPostponed: s.canceled, otherStatus: s.other,
     rows: s.rows.map(({ plantId, plant, entity, county, countyConfirmed, ba, stage, status, generators, technologies, mw, dateFrom, dateTo, datePassed }) => ({ plantId, plant, entity, county, countyConfirmed, ba, stage, status, generators, technologies, mw, dateFrom, dateTo, datePassed })),
   };
 }

@@ -828,6 +828,7 @@ export default {
   'projects.plants': { one: '{shown} plant', other: '{shown} plants' },
   'projects.tileCount': '{generators} at {plants}',
   'projects.canceled': { one: '{shown} canceled or postponed generator, {mw} MW, is counted in no stage.', other: '{shown} canceled or postponed generators, {mw} MW, are counted in no stage.' },
+  'projects.other': { one: '{shown} planned generator, {mw} MW, has the EIA status Other. That says nothing about its progress, so it is counted in no stage.', other: '{shown} planned generators, {mw} MW, have the EIA status Other. That says nothing about their progress, so they are counted in no stage.' },
   'projects.queueLine': { one: 'Counted separately: Lawrence Berkeley National Laboratory and GridTracker list {shown} active interconnection request in {state}, {mw} MW, as of {asOf}. A queue request is not a commitment to build.', other: 'Counted separately: Lawrence Berkeley National Laboratory and GridTracker list {shown} active interconnection requests in {state}, {mw} MW, as of {asOf}. A queue request is not a commitment to build.' },
   'projects.queueLink': 'See the queue in {state}.',
   'projects.list': 'Projects',

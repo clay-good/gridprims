@@ -7,22 +7,29 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { sharedSite } from '../../lib/shared-site.mjs';
+import { projectPages } from '../../../site/entities/projects.mjs';
 
 const out = await sharedSite();
 const page = (p) => readFileSync(join(out, p, 'index.html'), 'utf8');
 const text = (s) => s.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#39;/g, '\'').replace(/\s+/g, ' ');
 const state = (st) => JSON.parse(readFileSync(join(out, 'projects', `${st}.json`), 'utf8'));
+// The pages are checked against the stage code run on the data in force, so a monthly EIA-860M refresh does not
+// fail them; the figures themselves are recounted without our code, on a pinned release, in core/project-stages.
+const ROOT = join(import.meta.dirname, '../../..');
+const p = projectPages(join(ROOT, 'data'));
+const n = (x) => Math.round(x).toLocaleString('en-US');
+const MONTH = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${p.period}-01T00:00:00Z`));
 const LIMIT = /leaves out transmission lines, pipelines, data centers, and projects not yet reported\. Location stops at the county, and capacity is nameplate\. A reported date is the owner's, not a forecast\./;
 
 test('the national page answers first and keeps Finished apart from work in progress', () => {
   const body = text(page('projects'));
-  assert.match(body, /290,242 MW of generating capacity is in progress in the United States, from first plans through construction, as reported to EIA for September 2026\./);
-  assert.match(body, /Planned 100,557 MW 695 generators at 320 plants/);
-  assert.match(body, /Waiting for approval 64,727 MW 406 generators at 269 plants/);
-  assert.match(body, /Approvals received 27,036 MW 228 generators at 189 plants/);
-  assert.match(body, /Being built 97,922 MW 1,029 generators at 849 plants/);
-  assert.match(body, /Finished 118,972 MW 2,176 generators at 1,831 plants/);
-  assert.match(body, /1,745 canceled or postponed generators, 185,357 MW, are counted in no stage\./);
+  const { stages, inProgress } = p.national;
+  assert.ok(body.includes(`${n(inProgress.mw)} MW of generating capacity is in progress in the United States, from first plans through construction, as reported to EIA for ${MONTH}.`));
+  const names = { planned: 'Planned', waiting: 'Waiting for approval', approved: 'Approvals received', building: 'Being built', finished: 'Finished' };
+  for (const [k, name] of Object.entries(names)) assert.ok(body.includes(`${name} ${n(stages[k].mw)} MW ${n(stages[k].generators)} generators at ${n(stages[k].plants)} plants`), name);
+  assert.ok(body.includes(`${n(p.canceled.generators)} canceled or postponed generators, ${n(p.canceled.mw)} MW, are counted in no stage.`));
+  if (p.other.generators) assert.match(body, new RegExp(`${n(p.other.generators)} planned generators?, ${n(p.other.mw)} MW, ha(s|ve) the EIA status Other\\.`));
+  else assert.doesNotMatch(body, /the EIA status Other/);
   assert.match(body, LIMIT);
   assert.match(page('projects'), /href="\/projects\/tx\/"/);
 });
@@ -67,7 +74,8 @@ test('the JSON holds one state, with its source, inside the size budget', () => 
   console.log(`BUDGET project JSON largest ${largest} bytes gzip`);
   const tx = state('tx');
   assert.equal(tx.state, 'TX');
-  assert.deepEqual([tx.inventoryMonth, tx.asOf, tx.publisher], ['2026-09', '2026-10-23', 'U.S. Energy Information Administration']);
+  assert.deepEqual([tx.inventoryMonth, tx.asOf, tx.publisher], [p.period, p.manifest.asOf, 'U.S. Energy Information Administration']);
+  assert.deepEqual(tx.otherStatus, p.states.find((s) => s.state === 'TX').other);
   assert.match(tx.attribution, /Form EIA-860M/);
 });
 

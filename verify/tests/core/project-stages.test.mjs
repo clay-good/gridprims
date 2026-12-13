@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { canceledTotals, projectRows, stageOf, stageTotals, statusWording } from '../../../core/lib/project-stages.mjs';
+import { canceledTotals, otherTotals, projectRows, stageOf, stageTotals, statusWording } from '../../../core/lib/project-stages.mjs';
 import { readShard } from '../../../core/lib/shard.mjs';
 import { countyKey } from '../../../pipeline/joins.mjs';
 import { summarizeProjects } from '../../../site/entities/projects.mjs';
@@ -22,6 +22,18 @@ test('each planned status maps to its stage', () => {
 
 test('a planned status with no stage stops the build and names the generator', () => {
   assert.throws(() => stageOf(planned({ status: 'XX', plant_id: 77, generator_id: 'G2' }), PERIOD), /plant 77 generator G2: planned status "XX"/);
+});
+
+test('a planned generator EIA marks Other is in no stage and is counted apart', () => {
+  const kitt = [planned({ status: 'OT', generator_id: 'KITTS', nameplate_mw: 100, state: 'AZ' }), planned({ status: 'OT', generator_id: 'KITTB', nameplate_mw: 100, state: 'AZ' })];
+  assert.equal(stageOf(kitt[0], PERIOD), null);
+  const gens = [...kitt, planned({ generator_id: 'B' })];
+  assert.deepEqual(projectRows(gens, PERIOD).map((r) => [r.stage, r.generators]), [['planned', 1]]);
+  assert.deepEqual(otherTotals(gens), { generators: 2, mw: 200 });
+  assert.deepEqual(otherTotals([{ ...kitt[0], category: 'operating' }]), { generators: 0, mw: 0 }, 'only the planned sheet');
+  const s = summarizeProjects(gens, PERIOD, new Set(['TX|travis']));
+  assert.deepEqual(s.other, { generators: 2, mw: 200 });
+  assert.deepEqual(s.states.find((x) => x.state === 'TX').other, { generators: 0, mw: 0 });
 });
 
 test('finished reaches back 24 months, the inventory month included', () => {

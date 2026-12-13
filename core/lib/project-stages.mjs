@@ -11,6 +11,8 @@ export const IN_PROGRESS = ['planned', 'waiting', 'approved', 'building'];
 export const FINISHED_MONTHS = 24;
 
 const STATUS_STAGE = { P: 'planned', L: 'waiting', T: 'approved', U: 'building', V: 'building', TS: 'building' };
+/** EIA's "(OT) Other" says nothing of a project's progress, so its generators go in no stage and are counted apart. */
+const OTHER = 'OT';
 
 /** EIA's capacities are published to a tenth of a MW; this removes floating-point noise from a sum. */
 const tenth = (x) => Math.round(x * 10) / 10;
@@ -20,7 +22,7 @@ const monthIndex = (year, month) => year * 12 + month - 1;
 const periodIndex = (period) => monthIndex(Number(period.slice(0, 4)), Number(period.slice(5, 7)));
 
 /**
- * A generator's stage in an inventory, or null when it is in none.
+ * A generator's stage in an inventory, or null when it is in none, as for a planned generator EIA marks Other.
  * @param {any} g an EIA-860M generator row
  * @param {string} period the inventory month, YYYY-MM
  * @returns {string | null}
@@ -28,6 +30,7 @@ const periodIndex = (period) => monthIndex(Number(period.slice(0, 4)), Number(pe
  */
 export function stageOf(g, period) {
   if (g.category === 'planned') {
+    if (g.status === OTHER) return null;
     const stage = STATUS_STAGE[g.status];
     if (!stage) throw new Error(`plant ${g.plant_id} generator ${g.generator_id}: planned status "${g.status}" has no project stage`);
     return stage;
@@ -99,12 +102,18 @@ export function stageTotals(rows) {
   return { stages, inProgress: { generators: sum('generators'), plants: active.size, mw: tenth(sum('mw')) } };
 }
 
+const totals = (list) => ({ generators: list.length, mw: tenth(list.reduce((n, g) => n + (g.nameplate_mw ?? 0), 0)) });
+
+/**
+ * Planned generators EIA marks "(OT) Other", kept out of every stage.
+ * @param {any[]} generators
+ * @returns {{generators: number, mw: number}}
+ */
+export const otherTotals = (generators) => totals(generators.filter((g) => g.category === 'planned' && g.status === OTHER));
+
 /**
  * EIA's canceled or postponed sheet, kept out of every stage.
  * @param {any[]} generators
  * @returns {{generators: number, mw: number}}
  */
-export function canceledTotals(generators) {
-  const list = generators.filter((g) => g.category === 'canceled_or_postponed');
-  return { generators: list.length, mw: tenth(list.reduce((n, g) => n + (g.nameplate_mw ?? 0), 0)) };
-}
+export const canceledTotals = (generators) => totals(generators.filter((g) => g.category === 'canceled_or_postponed'));

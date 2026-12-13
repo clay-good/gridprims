@@ -59,9 +59,10 @@ const SCRIPTS = {
  * date, what is late today, and which cited link died this week, so pinning its
  * text would make this fixture fail on every data refresh rather than on a
  * protocol change. The envelope stays pinned; the body is checked where it is
- * built (verify/tests/site/limits.test.mjs).
+ * built (verify/tests/site/limits.test.mjs). The dataset catalog names each dataset's version, which every refresh
+ * changes; its body is checked against the catalog in verify/tests/mcp/query.test.mjs.
  */
-const LIVE = new Set(['gridprims://limits', 'gridprims://ledger', 'gridprims://conformance']);
+const LIVE = new Set(['gridprims://limits', 'gridprims://ledger', 'gridprims://conformance', 'gridprims://datasets']);
 const pinnable = (pairs) => pairs.map(({ request, response }) => (
   LIVE.has(request.params?.uri) && response.result?.contents
     ? { request, response: { ...response, result: { ...response.result, contents: response.result.contents.map((c) => ({ ...c, text: `<live ${request.params.uri}>` })) } } }
