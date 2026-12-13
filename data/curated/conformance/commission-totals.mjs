@@ -13,6 +13,13 @@
 // gives $139.89 at 1,000 kWh, again the report's figure. Both sheets' $25 minimum applies to base electric service
 // costs, with the clauses billed on top, a rule our tariff record cannot state; at 100 kWh it binds, and the
 // report prints $25.00, the minimum applied to the whole bill, so that level is left out.
+//
+// Not yet priced, checked 2026-12-13: Tampa Electric's RS. Its "Approved Rates for January 2025" insert ($0.43 a
+// day, which the report bills for 30 days as $12.90; 8.924¢ and 9.924¢ energy, 2.852¢ and 3.852¢ fuel, 0.722¢ storm
+// protection, 0.406¢ clean energy transition) plus the 1.995¢ storm surcharge in force from March 2025 gives
+// $161.89 at 1,000 kWh against the report's $163.81, short by about 0.19¢ a kWh at every level: some factor
+// changed during 2025, and no sheet in force in December 2025 has been found to say which. Duke Energy Florida
+// and Florida Public Utilities likewise need their December 2025 sheets. None is fitted to the report's figure.
 
 const fplRs1 = (transition) => ({
   fixedMonthly: 9.61,
