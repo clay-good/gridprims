@@ -50,6 +50,10 @@ const ADJUSTMENTS = 'The Billing Adjustments of Sheet No. 8.030 (fuel and the co
 // 2026, effective February 4, 2026, Residential General Use (1RS1A). Summer is the June through September
 // billing periods (5th Revised Sheet No. 5C) and winter October through May; each tier is the sheet's own kWh allowance, the last open. The
 // DSIM rider, the Fuel Adjustment Clause, and the Tax Adjustment are filed apart and not included.
+// Checked 2026-12-12: the rate case Evergy filed on February 6, 2026 (File No. ER-2026-0143) proposes a 13th
+// Revised Sheet No. 5A at higher rates, but the Commission suspended it, and its procedural order of March 18,
+// 2026 (EFIS document 868764) sets the operation-of-law date at January 6, 2027, so the 12th Revised sheet is the
+// one in force for both vectors' months. Recheck when that case ends: a vector for a 2027 month needs the new sheet.
 const EVERGY = {
   utility: 'Evergy Missouri Metro',
   schedule: 'R',
