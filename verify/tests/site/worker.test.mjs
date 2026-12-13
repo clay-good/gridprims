@@ -93,3 +93,26 @@ test('queue summaries are a public table, readable from any origin, and carry no
   const travis = body.counties.find((c) => c.county === 'Travis');
   assert.ok(travis.fips === '48453' && typeof travis.summary.activeMw === 'number');
 });
+
+test('an earlier dataset version keeps its record here, and its files redirect to the repository at the commit that wrote them', async () => {
+  const archived = JSON.parse(readFileSync(join(out, 'data/archived.json'), 'utf8'));
+  const [key, commit] = Object.entries(archived).find(([k]) => k.startsWith('eia-930/'));
+  const [id, version] = key.split('/');
+  assert.notEqual(JSON.parse(readFileSync(join(out, `data/${id}/current.json`), 'utf8')).version, version, 'only an earlier version');
+  assert.ok(existsSync(join(out, `data/${id}/${version}/manifest.json`)), 'its manifest stays on the site');
+  assert.ok(!existsSync(join(out, `data/${id}/${version}/hourly`)), 'its files do not ship');
+  const res = await get(`/data/${id}/${version}/hourly/AEC-2018.bin`);
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get('location'), `https://raw.githubusercontent.com/clay-good/gridprims/${commit}/data/${id}/${version}/hourly/AEC-2018.bin`);
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.deepEqual(checkHeaders(res), []);
+  // An unrecorded version, a climbing path, and the version in force are never sent elsewhere.
+  for (const path of [`/data/${id}/1999-01/hourly/AEC-2018.bin`, `/data/${id}/${version}/..%2F..%2Fsecret`, `/data/${id}/${version}/a%0d%0aSet-Cookie:x=1`]) {
+    const r = await get(path);
+    assert.equal(r.status, 404, path);
+    assert.equal(r.headers.get('location'), null, path);
+  }
+  const current = JSON.parse(readFileSync(join(out, `data/${id}/current.json`), 'utf8')).version;
+  assert.equal(archived[`${id}/${current}`], undefined, 'the version in force ships whole');
+  assert.equal((await get(`/data/${id}/${current}/manifest.json`)).status, 200);
+});

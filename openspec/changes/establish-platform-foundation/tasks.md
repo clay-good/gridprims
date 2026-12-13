@@ -6,7 +6,7 @@
 - [x] 1.4 Pin Node 24.12+ and run CI on Node 24 and 26; verify a clean clone builds and tests with no install step
 - [x] 1.5 Start `docs/own-implementations.md` with a build check that every general-purpose module has an entry; verify the check fails on an unlisted module rather than relying on a review
 - [x] 1.6 Commit the phase-0 fixture subset: EIA-861 (the one dataset phase 0 builds) plus synthetic fixtures for every other shape, and record that the full three-state, three-balancing-authority subset in D11 is a phase-1 exit item; verify every phase-0 worked example runs offline from a fresh clone
-- [x] 1.7 Add the deployable file-count gate (80,000); verify it fails on a fixture build over the limit
+- [x] 1.7 Add the deployable file-count gate (80,000, now 20,000 for the Free plan; see design, "Versions and the file budget"); verify it fails on a fixture build over the limit
 
 ## 2. Measure before committing the risky numbers
 

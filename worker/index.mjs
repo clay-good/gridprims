@@ -49,6 +49,13 @@ async function assetJson(env, url, request, path) {
 /** The shape of a data file's path under a version: letters, digits, dots, dashes and folders, no climbing. */
 const DATA_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/;
 
+/**
+ * Where an earlier dataset version's files live: this public repository, at the commit that last wrote them
+ * (site/build.mjs archiveEarlierVersions). The one other origin a redirect may name, fixed here; only the commit
+ * and the checked path come from the build's record and the request.
+ */
+const ARCHIVE = 'https://raw.githubusercontent.com/clay-good/gridprims/';
+
 /** A redirect target of our own: a path on this site, never another origin. */
 const ownPath = (to) => typeof to === 'string' && /^\/[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(to) && !to.includes('..');
 
@@ -89,6 +96,14 @@ async function serve(request, env) {
   // The data library, the queue summaries, and the project lists are public tables: readable from any origin, without credentials.
   if ((url.pathname.startsWith('/data/') || /^\/(queue|projects)\/[a-z]{2}\.json$/.test(url.pathname)) && res.ok && !url.pathname.endsWith('/')) return openData(await withHeaders(res));
   if (res.status === 404) {
+    // An earlier version's file: every version keeps its permanent URL, but only the version in force ships its files.
+    const earlier = /^\/data\/([a-z0-9-]+)\/(\d{4}-\d{2})\/(.+)$/.exec(url.pathname);
+    if (earlier && DATA_FILE.test(earlier[3])) {
+      const commit = (await assetJson(env, url, request, '/data/archived.json'))?.[`${earlier[1]}/${earlier[2]}`];
+      if (typeof commit === 'string' && /^[0-9a-f]{40}$/.test(commit)) {
+        return openData(await withHeaders(new Response(null, { status: 302, headers: { location: `${ARCHIVE}${commit}/data/${earlier[1]}/${earlier[2]}/${earlier[3]}`, 'cache-control': 'public, max-age=86400' } })));
+      }
+    }
     // A plant page that fell below the content minimum redirects to its state page (site/build.mjs MOVED_PLANTS).
     const plant = /^\/plants\/(\d+)\/?$/.exec(url.pathname);
     if (plant) {

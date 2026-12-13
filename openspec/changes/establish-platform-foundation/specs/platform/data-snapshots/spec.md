@@ -37,14 +37,14 @@ Lateness SHALL be computed by one rule, defined here and cited rather than redef
 - **THEN** pages show the staleness note and the registry page lists the dataset as "waiting on publisher"
 
 ### Requirement: Version cadence and file budget
-Datasets MAY refresh their current shards as often as their recipe's schedule allows, but permanent versions SHALL be cut at most monthly, by the pipeline on a schedule rather than by anyone deciding. The deployable file count SHALL stay at or below 80,000, checked in CI.
+Datasets MAY refresh their current shards as often as their recipe's schedule allows, but permanent versions SHALL be cut at most monthly, by the pipeline on a schedule rather than by anyone deciding. The deployable file count SHALL stay at or below 20,000, the Workers Free plan's limit per version, checked by the gates on a site built from the tree, so a scheduled refresh that would pass it fails before it publishes. Only each dataset's version in force SHALL ship its files (`data/data-library`, "Stable file URLs anyone can use").
 
 #### Scenario: Two versions in one month
 - **WHEN** a second permanent version of the same dataset is cut in the same calendar month
 - **THEN** CI fails and names the dataset and both versions
 
 #### Scenario: Budget exceeded
-- **WHEN** a build would deploy 80,001 files
+- **WHEN** a build would deploy 20,001 files
 - **THEN** CI fails and lists the largest contributors by dataset
 
 ### Requirement: Where each kind of file lives

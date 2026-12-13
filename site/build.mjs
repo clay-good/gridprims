@@ -138,6 +138,35 @@ const STYLE_PARTS = ['site/styles/site.css', 'site/styles/home.css', 'site/style
 export const sha256 = (s) => createHash('sha256').update(s).digest('hex');
 
 /**
+ * Only each dataset's version in force ships its files: every version's shards would pass the Workers Free plan's
+ * 20,000-file limit within months (platform/data-snapshots, "Version cadence and file budget"). An earlier version
+ * keeps its manifest and diff here, and its files stay at their URLs: the Worker redirects them to the same path in
+ * this public repository at the commit that last wrote them, where those bytes can never change. A version with
+ * changes git has not committed, as in a refresh run before it commits, ships whole.
+ * @param {string} dataOut the built site's data folder
+ * @returns {Record<string, string>} `<dataset>/<version>` to that commit
+ */
+function archiveEarlierVersions(dataOut) {
+  const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const archived = {};
+  for (const id of readdirSync(dataOut).sort()) {
+    const cur = join(ROOT, 'data', id, 'current.json');
+    if (!existsSync(cur)) continue;
+    const { version } = JSON.parse(readFileSync(cur, 'utf8'));
+    for (const v of readdirSync(join(dataOut, id)).filter((d) => /^\d{4}-\d{2}$/.test(d) && d !== version).sort()) {
+      let commit = '';
+      try {
+        if (git(['status', '--porcelain', '--', `data/${id}/${v}`]) === '') commit = git(['log', '-1', '--format=%H', '--', `data/${id}/${v}`]);
+      } catch { /* not a git checkout: the version ships whole */ }
+      if (!/^[0-9a-f]{40}$/.test(commit)) continue;
+      for (const f of readdirSync(join(dataOut, id, v))) if (f !== 'manifest.json' && f !== 'diff.json') rmSync(join(dataOut, id, v, f), { recursive: true, force: true });
+      archived[`${id}/${v}`] = commit;
+    }
+  }
+  return archived;
+}
+
+/**
  * @param {{outDir?: string, pseudo?: boolean}} [opts] pseudo renders every string in the pseudo-locale for the layout sweep
  * @returns {{outDir: string, pages: string[], files: number}}
  */
@@ -153,6 +182,7 @@ export async function build(opts = {}) {
   if (opts.pseudo) writeFileSync(join(outDir, 'site/strings/en-US.mjs'), `export default ${JSON.stringify(pseudoMessages(strings), null, 2)};\n`);
   // Built dataset versions ship with the site (foundation design D5, D16); curated records feed the build only.
   cpSync(join(ROOT, 'data'), join(outDir, 'data'), { recursive: true, filter: (src) => !src.endsWith('README.md') && !src.includes(`${'/'}curated`) && !src.includes(`${'/'}health`) });
+  const archived = archiveEarlierVersions(join(outDir, 'data'));
 
   const i18n = createI18n(opts.pseudo ? pseudoMessages(strings) : strings, 'en-US');
   const pages = [];
@@ -264,9 +294,13 @@ export async function build(opts = {}) {
       const df = join(ROOT, 'data', id, v, 'diff.json');
       if (existsSync(df)) write(diffPath(id, v), diffPage({ diff: JSON.parse(readFileSync(df, 'utf8')), entry, i18n }));
     }
-    // Under the link posture no values are published, so none of the dataset's files deploy.
-    if (posture === 'link') rmSync(join(outDir, 'data', id), { recursive: true, force: true });
+    // Under the link posture no values are published, so none of the dataset's files deploy, nor are any redirected.
+    if (posture === 'link') {
+      rmSync(join(outDir, 'data', id), { recursive: true, force: true });
+      for (const k of Object.keys(archived)) if (k.startsWith(`${id}/`)) delete archived[k];
+    }
   }
+  writeFileSync(join(outDir, 'data/archived.json'), JSON.stringify(archived, null, 2) + '\n');
   // Entity pages, one per plant that passes the content minimum (add-public-grid-data: plant pages).
   const plants = plantPages(join(ROOT, 'data'));
   const utilities = utilityPages(join(ROOT, 'data'));
