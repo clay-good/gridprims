@@ -22,7 +22,8 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # The refresh took about 35 minutes in 2026-12; the unit suite on new data adds about 10.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -48,6 +49,11 @@ jobs:
         env:
           # The refresh publishes each new release's diff page on purpose: record the new URLs, and only those.
           GRIDPRIMS_RECORD_URLS: '1'
+      # Tests that read the data in force run on the new data before it is published, so a refresh that would fail
+      # them stops here with the previous version live, instead of breaking main. Skipped when nothing changed.
+      - name: Tests on the result
+        run: |
+          if [ -n "$(git status --porcelain -- data verify/reference docs/reference-artifacts.md)" ]; then npm run test:unit; else echo "no new data: tests skipped"; fi
       - name: Record that every tool's evidence passed
         run: node pipeline/record-evidence.mjs
       - name: Publish

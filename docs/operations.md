@@ -6,7 +6,7 @@ What runs on a schedule, what each run needs, and what happens when it does not 
 
 | Workflow | When (UTC) | What it does | Needs | Without it |
 |---|---|---|---|---|
-| `refresh-data` | daily, 09:17 | Checks every watched dataset, refreshes what changed, deposits each new version to the research archive, records the run | `ZENODO_TOKEN` | The version still ships and is marked "archive pending"; the next run retries |
+| `refresh-data` | daily, 09:17 | Checks every watched dataset, refreshes what changed, runs the gates and, when data changed, the unit tests on the result before publishing (a failure keeps the previous version live), deposits each new version to the research archive, records the run | `ZENODO_TOKEN` | The version still ships and is marked "archive pending"; the next run retries |
 | `link-check` | Tuesdays, 07:23 | Checks every outbound link in manifests, guides, and citations | — | |
 | `rule-watch` | Mondays, 08:19 | Rechecks the rules and dockets the screens cite | — | |
 | `go95-watch` | Thursdays, 07:31 | Watches the interconnection rule the DER screens read | — | |
