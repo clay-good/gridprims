@@ -48,7 +48,7 @@ export const FOOTER_CARDS = [['tools', '/tools/'], ['source', REPO_URL], ['about
 /** The trust page set, linked in full from /about/ (site/trust-pages). */
 export const TRUST_PAGES = [['about', '/about/'], ['methods', '/methods/'], ['privacy', '/privacy/'], ['accessibility', '/accessibility/'], ['corrections', '/corrections/'], ['changelog', '/changelog/'], ['license', '/license/'], ['sources', '/sources/'], ['review', '/review-status/'], ['limits', '/limits/'], ['terms', '/terms/'], ['continuity', '/continuity/'], ['developers', '/developers/'], ['security', '/security/'], ['settings', '/settings/'], ['report', '/report/']];
 
-export function layout({ i18n, title, description, path, body, modules = [], section, pulse = defaultPulse, structured = [], crumbs = null, feed = null, card = null, commandBar = true }) {
+export function layout({ i18n, title, description, path, body, modules = [], section, pulse = defaultPulse, structured = [], crumbs = null, feed = null, card = null, commandBar = true, noindex = false }) {
   const { t } = i18n;
   const summary = fit(description, DESCRIPTION_MAX);
   // Breadcrumbs on every page: home, the section, then the page, as the page's own links show them.
@@ -62,13 +62,13 @@ export function layout({ i18n, title, description, path, body, modules = [], sec
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title>
 <meta name="description" content="${summary}">
-<link rel="canonical" href="${ORIGIN}${path}">
+${noindex ? html`<meta name="robots" content="noindex">` : html`<link rel="canonical" href="${ORIGIN}${path}">`}
 ${feed ? html`<link rel="alternate" type="application/atom+xml" title="${feed.title}" href="${feed.href}">` : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${t('site.name')}">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${summary}">
-<meta property="og:url" content="${ORIGIN}${path}">
+${noindex ? '' : html`<meta property="og:url" content="${ORIGIN}${path}">`}
 <meta property="og:image" content="${ORIGIN}/site/cards/${card ?? (CARDS.includes(section) ? section : 'home')}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
