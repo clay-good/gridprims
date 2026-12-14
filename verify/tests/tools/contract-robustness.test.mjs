@@ -18,6 +18,30 @@ const LEAK = /NaN|Infinity|undefined/;
 /** A message that quotes the caller's own text back is doing its job, not leaking a non-number. */
 const echoes = (text, inputs) => Object.values(inputs).some((v) => typeof v === 'string' && v.length > 1 && text.includes(v.slice(0, 40)));
 
+/**
+ * A text input whose example is JSON (a tariff, a pattern) is a structure a person or an agent types by hand, so
+ * every node in it is also tried as null, as an object, and as a word: a null season in a tariff once threw.
+ * @returns {Array<[string, string]>} label and the edited JSON text
+ */
+function jsonEdits(example) {
+  let root;
+  try { root = JSON.parse(example); } catch { return []; }
+  if (!root || typeof root !== 'object') return [];
+  const out = [];
+  const walk = (node, path) => {
+    for (const k of Object.keys(node)) {
+      for (const v of [null, {}, 'x']) {
+        const copy = structuredClone(root);
+        path.reduce((n, p) => n[p], copy)[k] = v;
+        out.push([`${[...path, k].join('.')} = ${JSON.stringify(v)}`, JSON.stringify(copy)]);
+      }
+      if (node[k] && typeof node[k] === 'object') walk(node[k], [...path, k]);
+    }
+  };
+  walk(root, []);
+  return out;
+}
+
 /** Every input set this tool is asked to survive, each with a label that says what was done to it. */
 function sets(manifest) {
   const good = {};
@@ -28,6 +52,7 @@ function sets(manifest) {
     for (const h of HOSTILE) out.push([`${i.name} = ${JSON.stringify(h).slice(0, 24)}`, { ...good, [i.name]: h }]);
     for (const [n, h] of TYPED.entries()) out.push([`${i.name} = the ${n + 1}th value a JSON caller can send`, { ...good, [i.name]: h }]);
     out.push([`${i.name} left out`, Object.fromEntries(Object.entries(good).filter(([k]) => k !== i.name))]);
+    if (typeof i.example === 'string') for (const [what, text] of jsonEdits(i.example)) out.push([`${i.name} with ${what}`, { ...good, [i.name]: text }]);
     if (i.type === 'number' && i.range) {
       for (const [what, n] of [['its lowest', i.range.min], ['its highest', i.range.max], ['below its lowest', i.range.min - 1], ['above its highest', i.range.max + 1]]) out.push([`${i.name} at ${what}`, { ...good, [i.name]: n }]);
     }
