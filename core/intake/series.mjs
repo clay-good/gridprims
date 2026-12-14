@@ -4,7 +4,7 @@
 /**
  * @param {Array<{ms: number, value: number, line?: number}>} items readings with UTC start times
  * @param {{meter: string, channel: string, intervalMinutes: number, unitRead: string, quantity: 'energy' | 'demand', toKwh: number}} meta
- *   toKwh converts an energy reading to kWh; demand readings (kW) are converted by the interval length
+ *   toKwh converts a reading's unit to kWh (or, for demand, to kW); demand is then converted by the interval length
  * @param {{identical: number, conflicting: number, examples: any[]}} duplicates tally shared across series
  * @param {any[]} gaps list shared across series
  */
@@ -31,9 +31,12 @@ export function assembleSeries(items, meta, duplicates, gaps) {
     const missing = Math.round((ms[i] - ms[i - 1]) / step) - 1;
     if (missing > 0) gaps.push({ meter: meta.meter, channel: meta.channel, startMs: ms[i - 1] + step, endMs: ms[i], intervals: missing });
   }
-  const factor = meta.quantity === 'demand' ? meta.intervalMinutes / 60 : meta.toKwh;
-  // Divide for factors below 1 (Wh to kWh is ÷ 1,000), so whole watt-hours convert exactly.
-  const convert = factor < 1 ? (v) => v / Math.round(1 / factor) : (v) => v * factor;
+  // A demand reading is converted by the interval and by its unit (a Green Button reading in W is ÷ 1,000 to kW).
+  // Divide where the factor is a whole fraction (15 minutes is ÷ 4, Wh to kWh is ÷ 1,000), so whole readings
+  // convert exactly; a length that does not divide the hour, such as 45 minutes, multiplies by its share.
+  const perHour = 60 / meta.intervalMinutes;
+  const energy = meta.quantity !== 'demand' ? (v) => v : Number.isInteger(perHour) ? (v) => v / perHour : (v) => (v * meta.intervalMinutes) / 60;
+  const convert = meta.toKwh < 1 ? (v) => energy(v) / Math.round(1 / meta.toKwh) : (v) => energy(v) * meta.toKwh;
   return {
     meter: meta.meter, channel: meta.channel, intervalMinutes: meta.intervalMinutes, unitRead: meta.unitRead, quantity: meta.quantity,
     startMs: Float64Array.from(ms), kwh: Float64Array.from(vals, convert),

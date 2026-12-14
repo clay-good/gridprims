@@ -51,10 +51,12 @@ export function parsePeriods(text) {
       } else if ((m = /^(.+?)\s+([-\d,.]+)\s*kWh$/i.exec(part)) && !/^-?[\d,.]+$/.test(m[1])) {
         const n = readNumber(m[2]);
         if (n === null) return errors.push(`${at}: read "${part}" as kWh in a time-of-use period, such as period 1 300 kWh.`);
+        if (p.tou && Object.hasOwn(p.tou, m[1].trim())) return errors.push(`${at}: ${m[1].trim()} is entered twice; enter its kWh once.`);
         (p.tou ??= {})[m[1].trim()] = n;
       } else if ((m = /^([-\d,.]+)\s*kWh$/i.exec(part))) {
         const n = readNumber(m[1]);
         if (n === null) return errors.push(`${at}: read "${part}" as kWh, such as 800 kWh or 1,250 kWh.`);
+        if (p.kwh !== null) return errors.push(`${at}: there are two kWh totals; enter the period's kWh once.`);
         p.kwh = n;
       } else return errors.push(`${at}: "${part}" is not kWh, an amount paid, or "confirmed".`);
     }
@@ -93,19 +95,21 @@ export function parseTariff(text) {
       s.tiers.forEach((x, k) => {
         if (!rateOk(x?.rate)) errors.push(`${at}, tier ${k + 1}: the rate must be in $/kWh, such as 0.12.`);
         const last = k === s.tiers.length - 1;
-        if (!last && !(x.upTo > 0 || x.upToDaily > 0)) errors.push(`${at}, tier ${k + 1}: every tier but the last needs its kWh allowance.`);
+        if (!last && !(x?.upTo > 0 || x?.upToDaily > 0)) errors.push(`${at}, tier ${k + 1}: every tier but the last needs its kWh allowance.`);
       });
     } else errors.push(`${at} needs tiers or time-of-use periods.`);
   });
-  for (const [i, c] of (t.charges ?? []).entries()) {
+  // A hand-typed tariff can put anything anywhere: a list that is not a list is an error to name, not a throw.
+  for (const k of ['charges', 'credits']) if (t[k] !== undefined && t[k] !== null && !Array.isArray(t[k])) errors.push(`${k} must be a list.`);
+  for (const [i, c] of (Array.isArray(t.charges) ? t.charges : []).entries()) {
     if (typeof c?.label !== 'string' || (c.perKwh === undefined) === (c.monthly === undefined)) errors.push(`Charge ${i + 1} needs a label and either perKwh ($/kWh) or monthly ($).`);
     else if (c.perKwh !== undefined && !rateOk(c.perKwh)) errors.push(`Charge ${i + 1}: perKwh must be in $/kWh, such as 0.054.`);
   }
-  for (const [i, c] of (t.credits ?? []).entries()) {
+  for (const [i, c] of (Array.isArray(t.credits) ? t.credits : []).entries()) {
     if (typeof c?.label !== 'string' || !(c.atLeastKwh >= 0) || !(c.amount >= 0)) errors.push(`Credit ${i + 1} needs a label, atLeastKwh, and an amount in $.`);
   }
-  const tou = t.seasons.some((s) => s.periods);
-  if (tou && !t.seasons.every((s) => s.periods)) errors.push('Either every season lists time-of-use periods or none does.');
+  const tou = t.seasons.some((s) => s?.periods);
+  if (tou && !t.seasons.every((s) => s?.periods)) errors.push('Either every season lists time-of-use periods or none does.');
   return { tariff: errors.length ? null : t, errors };
 }
 

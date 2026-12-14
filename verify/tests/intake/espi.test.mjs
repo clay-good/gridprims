@@ -58,6 +58,18 @@ test('kilowatt-hour multiplier: uom 72 with powerOfTenMultiplier 3 reads a value
   assert.deepEqual(r.receipt.values.unitsRead, ['Wh × 10^3']);
 });
 
+// A demand channel is in watts (uom 38), scaled by its multiplier like any other: the reader converted it by
+// the interval alone, so 2,000 W over 15 minutes came back as 500 kWh, a thousand times the 0.5 kWh it is.
+test('demand in watts: uom 38 is scaled to kW before the interval converts it to kWh', async () => {
+  const watts = await intakeFile(enc(feed({ channels: [{ flow: 1, uom: 38, values: [2000, 4000] }] })), { name: 'g.xml' }, { zone: 'America/New_York' });
+  assert.equal(watts.receipt.values.quantity, 'demand');
+  assert.deepEqual([...watts.series[0].kwh], [0.5, 1]);
+  // The same demand written in kilowatts (multiplier 3) reads the same.
+  const kilowatts = await intakeFile(enc(feed({ channels: [{ flow: 1, uom: 38, mult: 3, values: [2, 4] }] })), { name: 'g.xml' }, { zone: 'America/New_York' });
+  assert.deepEqual([...kilowatts.series[0].kwh], [0.5, 1]);
+  assert.deepEqual(kilowatts.receipt.values.unitsRead, ['W × 10^3']);
+});
+
 test('solar export: flowDirection 1 and 19 stay two series, never netted', async () => {
   const r = await intakeFile(enc(feed({ channels: [{ flow: 1, values: [500, 600] }, { flow: 19, values: [100, 0] }] })), { name: 'g.xml' }, { zone: 'America/New_York' });
   assert.deepEqual(r.series.map((s) => s.channel), ['delivered', 'received']);
@@ -118,8 +130,8 @@ test('an interval length that is not a positive span of at most a day is refused
     assert.match(r.message, /no electricity interval readings we read \(channels whose interval length is not a positive span of at most a day\)/);
   }
 
-  // What a Green Button file may legitimately declare still reads, up to a whole day.
-  for (const [seconds, minutes, first] of [[900, 15, 2.5], [3600, 60, 10], [86_400, 1440, 240]]) {
+  // What a Green Button file may legitimately declare still reads, up to a whole day: 10 W over the interval.
+  for (const [seconds, minutes, first] of [[900, 15, 0.0025], [3600, 60, 0.01], [86_400, 1440, 0.24]]) {
     const r = await read(seconds);
     assert.equal(r.ok, true, `${seconds} seconds: ${r.message}`);
     assert.equal(r.series[0].intervalMinutes, minutes);

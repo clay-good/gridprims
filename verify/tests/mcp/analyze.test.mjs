@@ -87,6 +87,29 @@ test('a year of 15-minute intervals pages under the size limit with deterministi
   assert.equal(again.intervals.nextCursor, view.intervals.nextCursor, 'cursors are deterministic');
 });
 
+// A cursor is opaque but not trusted: it comes back from the client. A negative offset paged rows of nulls, and
+// a series named after an Object property threw out of the handler as an internal error.
+test('an edited cursor is refused with the analyze-again message, never paged or thrown', async () => {
+  const s = createServer({ allowDirs: realAllowDirs([dir]) });
+  const view = (await call(s, 1, { path: 'iso-timestamp.csv', zone: 'America/New_York' })).result.structuredContent;
+  const { handle } = view;
+  const cursor = (c) => Buffer.from(JSON.stringify(c)).toString('base64url');
+  const forged = [{ h: handle, s: 0, o: -3 }, { h: handle, s: 0, o: 'x' }, { h: handle, s: 0, o: 1.5 }, { h: handle, s: 'constructor', o: 0 },
+    { h: handle, s: -1, o: 0 }, { h: handle, s: '0', o: 0 }, { h: handle }, { h: 'h_none', s: 0, o: 0 }, 7, null];
+  for (const c of [...forged.map(cursor), 'not base64 json', '']) {
+    const r = (await call(s, 2, { cursor: c })).result;
+    assert.ok(r, `${c}: no result`);
+    assert.equal(r.isError, true, `${c}: ${r.content[0].text.slice(0, 120)}`);
+    assert.match(r.content[0].text, /cursor is unknown/);
+  }
+  // A real cursor still pages, and a series past the last is named, not thrown.
+  const total = view.series[0].intervals;
+  const ok = (await call(s, 3, { cursor: cursor({ h: handle, s: 0, o: total - 6 }) })).result.structuredContent;
+  assert.deepEqual([ok.offset, ok.total, ok.rows.length], [total - 6, total, 6]);
+  assert.ok(ok.rows.every(([start, kwh]) => typeof start === 'string' && Number.isFinite(kwh)));
+  assert.match((await call(s, 4, { cursor: cursor({ h: handle, s: 9, o: 0 }) })).result.structuredContent.error, new RegExp(`No series 9; this file has ${view.series.length}\\.`));
+});
+
 test('a bad choice value names the allowed values', async () => {
   const r = (await call(createServer({ allowDirs: realAllowDirs([dir]) }), 1, { path: 'iso-timestamp.csv', stampsMark: 'middle' })).result;
   assert.equal(r.isError, true);
