@@ -55,7 +55,7 @@ We also answer, privately and with sources, "what is my own meter data and bill 
 
 ## Evidence on Hand
 
-- Research briefs: `docs/research/01`–`17`. Each tags facts verified or unverified; where two briefs disagree, the later, more specific direct check wins and the conflict is recorded in the affected change's design.
+- Research briefs: `docs/research/01`–`18`. Each tags facts verified or unverified; where two briefs disagree, the later, more specific direct check wins and the conflict is recorded in the affected change's design.
 - No users, testimonials, endorsements, or accuracy benchmarks exist yet. Never fabricate them; accuracy claims come only from CI results.
 
 ## Product Principles
