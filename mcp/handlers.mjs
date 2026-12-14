@@ -164,7 +164,9 @@ export function createHandlers(ctx) {
       let entry;
       if (cursor !== undefined) {
         const c = decodeCursor(cursor);
-        entry = c && handles.get(c.h);
+        // A cursor comes back from the client, so its series and offset are checked like any argument: a
+        // negative offset paged null rows, and a series named "constructor" threw out of the handler.
+        entry = c && Number.isInteger(c.s) && c.s >= 0 && Number.isInteger(c.o) && c.o >= 0 && handles.get(c.h);
         if (!entry) return fail('That cursor is unknown or its handle expired. Analyze the file again.');
         return ok(page(entry, c.h, c.s, c.o));
       }
