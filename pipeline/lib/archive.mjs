@@ -14,7 +14,6 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 const UA = 'gridprims-pipeline';
-const MONTH = 30 * 86_400_000;
 
 /** Zenodo's per-record file limit (docs/research/17). */
 export const FILES_PER_RECORD = 100;
@@ -342,9 +341,6 @@ export function depositSummary(deposits) {
     codeCanary: deposits.codeCanary ?? null,
   };
 }
-
-/** Months since a time, for the overdue wording. */
-export const monthsSince = (iso, now = Date.now()) => Math.floor((now - Date.parse(iso)) / MONTH);
 
 /**
  * Software Heritage's Save Code Now interface, verified against its own API
