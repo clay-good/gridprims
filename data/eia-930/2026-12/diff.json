@@ -1,0 +1,339 @@
+{
+  "dataset": "eia-930",
+  "license": "CC BY 4.0",
+  "from": {
+    "version": "2026-11",
+    "asOf": "2026-11-21",
+    "retrieved": "2026-11-22"
+  },
+  "to": {
+    "version": "2026-12",
+    "asOf": "2026-12-13",
+    "retrieved": "2026-12-14"
+  },
+  "files": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "hourly/AECI-2026.bin",
+        "from": "93e1657fc661c6c5bdabfa7d80e7d413c2936550f227f9185ef5cb8f0bf4f332",
+        "to": "220dc532f887eda5a94e84c2e3b94e51d518617eb9ee0d6b43be8c5d108953a5"
+      },
+      {
+        "path": "hourly/AVA-2026.bin",
+        "from": "f8b7ed611807e308f7bae4b7209fd006b37b7288f171261534022abf99a6cb1b",
+        "to": "54e41920e65b680b34e636307242cd529e3041a11af217af81e579367d87f57a"
+      },
+      {
+        "path": "hourly/AVRN-2026.bin",
+        "from": "c5b194e013493644d0484a6404f2d2ad0434c65e33f696d5e2120a7208822f71",
+        "to": "bfc0354b97ac278a1c4609c923b7c3a8078f1e08da87b98dbce48a1dd19a9978"
+      },
+      {
+        "path": "hourly/AZPS-2026.bin",
+        "from": "0904830d306ed64423edc743f629b174ba185ef169df5cc09e4c8abc47e1f1a5",
+        "to": "93cc68caff05a915f62352c64fd9a264c70773033eb4c1489172914aad853700"
+      },
+      {
+        "path": "hourly/BANC-2026.bin",
+        "from": "495a3c8406d79f15754404d42c2a203bbc9729aa38c3b8923b4309e1360a512a",
+        "to": "89077e74b7c4c36f1b861debf0099dbbfe12445c5f796558b20492f269d0a6f9"
+      },
+      {
+        "path": "hourly/BPAT-2026.bin",
+        "from": "5736cf4dc645253d482e691b6be948143addc0e122b839e2abe97dd2d103886c",
+        "to": "97e85b092dd8dfc3f0c68d4ccaf70f0ee7f28ac0ffc3c383f6e4785a5b8ca654"
+      },
+      {
+        "path": "hourly/CHPD-2026.bin",
+        "from": "f06fb8a59f057489b14eb95ae7f440b657c725dc4150c30153bc7458c3e3f453",
+        "to": "a7718256e1658598dd18f361c6a4fdfdc67c65d55d5d90e37135ba44863b6236"
+      },
+      {
+        "path": "hourly/CISO-2026.bin",
+        "from": "1587962f61e59414f246c2fda0d77094d190b84e53b5f85c39963e761b556538",
+        "to": "42ad9ce341fccaae9db90243224330162cd66443311eb4aab040299d1a5c45f5"
+      },
+      {
+        "path": "hourly/CPLE-2026.bin",
+        "from": "9386144ec5c26bb968db4e79dccf5a96bd9fd87fd848204b210e2c02b7590d9a",
+        "to": "4c9bf5642bf4f0fc3296b24c9a9d13b7c14710d031fe0c84bbfc27ff0d2e8395"
+      },
+      {
+        "path": "hourly/CPLW-2026.bin",
+        "from": "02f3df4f285c414db846e00342dd707d2e4010b4daea19d833b8b998f5124b2b",
+        "to": "1e36c512dda648125c01d9c97f3a2c51b17c7dfc0b3f4a93b3706e45c8e84345"
+      },
+      {
+        "path": "hourly/DEAA-2026.bin",
+        "from": "79597992bb6291d28807b45e6257ef2cd17435a3f424a4c0cc71ddefd3e6741c",
+        "to": "a968bb9c8216d95db68c599219f3b1d223c37b5514fea381dc532cbef8440805"
+      },
+      {
+        "path": "hourly/DOPD-2026.bin",
+        "from": "d29a1f264b221c03942cd815b13f85ec68e67e9e00a6e344f042ce8881a02e17",
+        "to": "17eebe6dfd16bf8c26b16fad2d2898833fe8316eaab135de718c4cedf1e9940a"
+      },
+      {
+        "path": "hourly/DUK-2026.bin",
+        "from": "9fd6a6859625ef80aba03e459fa5ecdfe667a93e116651aadacde6b391a0b8f0",
+        "to": "0742fb96f55cb2cd8009e1bd07cea85c2133f22d9101a51b7f0971e9a8de6a54"
+      },
+      {
+        "path": "hourly/EPE-2026.bin",
+        "from": "454d9298f7b170c48a370dfd7e90f24e6f710bcac772b1d22ee9ba4e2fafb038",
+        "to": "caa659903d7433de4c395df1be86ecc08837da4db293994e7346d0638a73141e"
+      },
+      {
+        "path": "hourly/ERCO-2026.bin",
+        "from": "e4ebb1f24e979e2ad3762f19d29fda3e8bd73889d53793235d56fd14ba0b755c",
+        "to": "c3c3279a37878ee82089987a25bf01500a700e237baa71f825c4027be4bf73be"
+      },
+      {
+        "path": "hourly/FMPP-2026.bin",
+        "from": "689b4f8241b07eaab8bcca3bf21085f8b7f059cd962d7c7d16248ef2a1c028a0",
+        "to": "160918399f542f1c627c4d340da46fb2db633bb49b59d1a2b71447d98a37c7ac"
+      },
+      {
+        "path": "hourly/FPC-2026.bin",
+        "from": "d83643877389ff2d741232a75a376146157a7c83e12266e51b00f5e2a2aa101e",
+        "to": "c6a0257fdffb3929eff6c94de6b8250607b1ba1a2ec40598cf752231a5f7d38f"
+      },
+      {
+        "path": "hourly/FPL-2026.bin",
+        "from": "67268809ff5e84dc5b4743247896bcd45d04e961b83b03f7e97307aba9015f09",
+        "to": "147a66178951cde5415683d5289bc857c4e9e35af5dd8d737e0d56927384a997"
+      },
+      {
+        "path": "hourly/GCPD-2026.bin",
+        "from": "68eda6ffe63cdaa06b9ffecbca191d52e61022374fd4c7657d044e25f3eb34e0",
+        "to": "d37648a233053d894da278d6120fa6c79b2a5856c07d85a8d2f243c64989a860"
+      },
+      {
+        "path": "hourly/GRID-2026.bin",
+        "from": "62f3c138329f467eda7ddb9cb61e80abbcedc060d88251474cbd62ffa0c1a98c",
+        "to": "921fc60231d169f82bc6041f41a064fd1d7d46971f0f4900c7beda5704a5d18f"
+      },
+      {
+        "path": "hourly/GVL-2026.bin",
+        "from": "18edf3f0cbc79d69d636781f3cbb3b7a77d410c41dc3485e96105dd0b9197113",
+        "to": "38506ae4b45875b736646da472952db35e71ba7e5295c8628490706586d4959d"
+      },
+      {
+        "path": "hourly/GWA-2026.bin",
+        "from": "5b8588b72ec981bc92d559c26b8bb142d1b0d9152535dcc0ee4217be103ce00e",
+        "to": "901d5f6cc5dee3c95cdf2863bcf2e71965519aa90bcb2fc086090fa2b7e9bb73"
+      },
+      {
+        "path": "hourly/HST-2026.bin",
+        "from": "050e0f7022c14bf30b3a46d925acd4ba92eccbb827d5c7d1d4c90ce192c43b4b",
+        "to": "7760af83b3e99a15857c725fbcf7643aed7ea257ae403569d5365c2c4746b9a8"
+      },
+      {
+        "path": "hourly/IID-2026.bin",
+        "from": "72d46246cdff46ac1231afe431b2da2eab69a5bb4931933ce4eee24d0b559065",
+        "to": "4463f8197ed022a4dae1377a12baf03e0c0caff5b315c46b2d1f82b5dbec0ba5"
+      },
+      {
+        "path": "hourly/IPCO-2026.bin",
+        "from": "bd82358fde8cac1c7402a95c66fa2dc72189549a0ad2472a45dc2595582fc1b3",
+        "to": "ec9fbd87518ee71d94a6fde71db91a8f9012cdea3481739c1aadcebb169f325e"
+      },
+      {
+        "path": "hourly/ISNE-2026.bin",
+        "from": "b39d75307b19bff4a531ee958dc4c60ba901bfc4afdbb998f1357162e9b94e54",
+        "to": "b49d93f8e8c175d753b5c94bbc509fa3ea42f51d5b36f8527697af2c9d5859e3"
+      },
+      {
+        "path": "hourly/JEA-2026.bin",
+        "from": "5e7e8c21a1d98149521cdcb4a8d2a32ffe4caaf6f5fdf9e66d15b85a989f5aa5",
+        "to": "263b2a7de0fece1b8f6834011b5313fd72468a9b97e044131cfde462e6100ac3"
+      },
+      {
+        "path": "hourly/LDWP-2026.bin",
+        "from": "d60f9f2a5075b34cf2e7313dd4c114c2b0fd2b43e28000fd3fffaded85b12006",
+        "to": "28e7ed7d39280e30e4fc5571b2e1d46bd54a1d0dfe24143ea9150a946ba7aec1"
+      },
+      {
+        "path": "hourly/LGEE-2026.bin",
+        "from": "e206a5df2673de22747643eecbc0cc0766696c6182674262095ac73697935499",
+        "to": "0e14a5f973f166ea383ca644bd8c9607f3dd24145e86e0c494d8448d1390f20b"
+      },
+      {
+        "path": "hourly/MISO-2026.bin",
+        "from": "fd954b5761272e3dd2ec82aadaf1edd717036b08f485ef4d1e9ea764cf0b7a6c",
+        "to": "44bba7733c3df9bdfac27fc132eb9ac8e97194eca6a8f4866c76104afa74ea48"
+      },
+      {
+        "path": "hourly/NEVP-2026.bin",
+        "from": "a7f62d4379d059a863adca1a2fc4703241b2fffbdbeb957e0a49d04fbbff7a2d",
+        "to": "5b0e83f8718240aed690fda2be86e9a8dcfd7299bb958bd4401f4641cbb572f8"
+      },
+      {
+        "path": "hourly/NWMT-2026.bin",
+        "from": "8d84de36c7f7bbb378d67f76d4066c8d15a4be2e3cecf26700d91abeb2a27217",
+        "to": "157050b49abe7d1606acc1b3487c95fbdf26ada329a49076feb491e99150c7b0"
+      },
+      {
+        "path": "hourly/NYIS-2026.bin",
+        "from": "2189983997f77a6ac94591a871df5e6cad027aa0026f47417cf83e2ceb71bf84",
+        "to": "96f8eba3fdeb52797104223243795f5f74ad6789da8b16e277ba17c2b142ac77"
+      },
+      {
+        "path": "hourly/PACE-2026.bin",
+        "from": "b4a609b96fbbb27d8e43f470fec7326dc293497a988f72511d3181ec2504abeb",
+        "to": "64e8a1661acdaf42eed0c6b98e88b22003df63e83b089392138b248c437aca97"
+      },
+      {
+        "path": "hourly/PACW-2026.bin",
+        "from": "c798e3d0400684cfecfd49807b87f41d5ae947f52302ef8715624363ce9d9d0e",
+        "to": "9371899ca686f363af2fdfd85307e4358b5ecabac93b58fe7a5974d44a52f902"
+      },
+      {
+        "path": "hourly/PGE-2026.bin",
+        "from": "a3063f4b3eda55776ae2b6a5aaa9bdea07794c6cc225e69247931646088965b2",
+        "to": "33cc8f96ff1d0a4afd2d6027d9e3e47b9def402b174697ed41d42b0989c16554"
+      },
+      {
+        "path": "hourly/PJM-2026.bin",
+        "from": "ca4eb1ba31a85e0d54103ae7e7814eb8c5ecbca8d97f9624e768cd5fbc9b2a4e",
+        "to": "27498533194797256a65a348a72e06a55836ff680149f2187e21f487c7825afa"
+      },
+      {
+        "path": "hourly/PNM-2026.bin",
+        "from": "943fbfc39fe0f1b9aef035eb25429c1cdf438013a726a85f899586467f9dcd23",
+        "to": "2279613ff7d714a4895a857ab0eb5b41e1fc0a58c21af4435566abbabafbfbe3"
+      },
+      {
+        "path": "hourly/PSCO-2026.bin",
+        "from": "2b5224ea0a466f4fc308a4733c8af9088d25c1cc8e1cc8c73a54bff8e1755aaf",
+        "to": "0c995a82f6f30888f75cc55c24c318e9aab5d9625be68ace25d7e1b893dee3e8"
+      },
+      {
+        "path": "hourly/PSEI-2026.bin",
+        "from": "32a601d379f85338686d406ef5ea5d6b92bff879c575933948b6f70f2f894fbd",
+        "to": "dd23d683b76037bfb1c8c36ed46c737d5feecd2101344c62af4981884100945e"
+      },
+      {
+        "path": "hourly/SC-2026.bin",
+        "from": "1f89c8a23d760af1b03480f585158803c7f1a88375acb7b50858b463daf023a3",
+        "to": "e1f49057fe37972f8804c6f5711011411912c326b8bd72fb81daadf5ac50aea6"
+      },
+      {
+        "path": "hourly/SCEG-2026.bin",
+        "from": "48a20ee54a8881a04404fdc219043b02fa0043fea60078523c0c2237cb50a07e",
+        "to": "7134cf07841cb66402148b5054ffc751f3bfa2fa3f885913b38329da55b9f833"
+      },
+      {
+        "path": "hourly/SCL-2026.bin",
+        "from": "1ffd343ac74604e4db4bc725c72b6b5e0f0ac29c4d2b65ccd4799392985651ba",
+        "to": "85134d491556217f9902e78cd0949245455ca1db072bd594afac8abc1ac26264"
+      },
+      {
+        "path": "hourly/SEC-2026.bin",
+        "from": "b0c82680b9ce6c715d69be6ba7d59baf370935e4f2f4e4f109855d60763c4289",
+        "to": "e891dac047c8f1c6ff69576bbdd0363937e7a7c4bfab3ee94a9d6114a998bd6b"
+      },
+      {
+        "path": "hourly/SEPA-2026.bin",
+        "from": "2c129a85b7d68b8bb94c52e8232943bfc24385c8616426a23a69393111b8c824",
+        "to": "d2520f39ebacb4038c670991f8371f74998ad56c57443088fc52a52aaa9dc6b7"
+      },
+      {
+        "path": "hourly/SOCO-2026.bin",
+        "from": "e8b3e0b2ca0fb339954f618f79661736c0110396f2b33fcdae8c4b3efec563c3",
+        "to": "a268ae477cbb1c7812fc9983ff4561f59a9bb2a00fb218a96dc2fadb46f4efe6"
+      },
+      {
+        "path": "hourly/SPA-2026.bin",
+        "from": "7b5e84a01fc36d2de427c263d54a9c7fa1fb0a770dee671dc1122eac9cbc096d",
+        "to": "478c4960d04a9ca769522f673d81aaf4fd3a1e020a3ed1ae53b62125a20586c2"
+      },
+      {
+        "path": "hourly/SRP-2026.bin",
+        "from": "d7fc6112f3ba11b16503dea08f79a51ffbe0d812eb603bde5e9c27c4e9c9a968",
+        "to": "57770ee1ab6df5a05e19d1e3f7225feefbee38d85b5ffb4e210bd52e62bce5fe"
+      },
+      {
+        "path": "hourly/SWPP-2026.bin",
+        "from": "e7e33f9e4018116bac6ff035a6080e22b9d42d362da0b996d79c4da4e478868b",
+        "to": "5a8276761a4911bedd0748416b1c4df76b3b4c391b968f9a41bc09ba93351e4f"
+      },
+      {
+        "path": "hourly/TAL-2026.bin",
+        "from": "ba297e754ad30a2275f940df5838bef4e16e3abfbcaa6c7964bbc8d08b78525c",
+        "to": "47661f99be5e37cbf56ddffd0967b22447f12bad1d4090376f070a42a5e4cd3e"
+      },
+      {
+        "path": "hourly/TEC-2026.bin",
+        "from": "4fa1dfdf4ff6200f8f320586fdd5a74cccd8e9d7f78deda781d99d5fc9228a17",
+        "to": "bee6a7078d47477afd05c97a001e6c196e8fbac2c3d9f6bc8a699195d1fb8c20"
+      },
+      {
+        "path": "hourly/TEPC-2026.bin",
+        "from": "300807f65412510374c713f2ad416ca250b3831725a96991f786a9cd0501caa5",
+        "to": "ef0bfbc52ea77fd3d54f21ef8d28c5f85d44a2c0b70b2bc847667bc99f6ea751"
+      },
+      {
+        "path": "hourly/TIDC-2026.bin",
+        "from": "333957698f790d7d31e3704e3d00dfe14036a38b788fbb831322ee8ec2a2f528",
+        "to": "afe9c9e2038ac3351aeba963573d028511e4484448386d1c9dd83baa6c4c9eed"
+      },
+      {
+        "path": "hourly/TPWR-2026.bin",
+        "from": "c3c9f8e689e2ef2198a0cf6d2d11ead4e2a4a2b8ec0fe19cccb5d4c0df50368c",
+        "to": "9971beb43ef3d0e150d8e401e7895e2a4843893698292dce90d9da82983fff47"
+      },
+      {
+        "path": "hourly/TVA-2026.bin",
+        "from": "13f149a66dfdbda16c66d4f9595631328ab7f2040d4d1aaa5eacac9061ec3bd6",
+        "to": "028473a47b018b9b33f441a37480c4b42eb71c097ab2f97f3f1265e1a863fbe2"
+      },
+      {
+        "path": "hourly/WALC-2026.bin",
+        "from": "cd6a4db1b63a79048b06e64d85f77c89b83d927420b9d2e7d6aadaae0930747d",
+        "to": "6d7969da7c0ab53f4a75471e8a5b2bf4966832cd706b261445f76ea82324e9c0"
+      },
+      {
+        "path": "hourly/YAD-2026.bin",
+        "from": "6ee649ea05bf4e2c76978625753d343bb664926aab925dcf1b8712a12a091f64",
+        "to": "27205a991164d17b76a6d74c7f9e6d888113da60f0cfed916842c5e91af79d85"
+      }
+    ],
+    "unchanged": 510
+  },
+  "tables": [
+    {
+      "name": "hourly",
+      "rows": {
+        "before": 4582089,
+        "after": 4612185,
+        "delta": 30096
+      },
+      "columns": {
+        "added": [],
+        "removed": [],
+        "renamed": [],
+        "unit": []
+      },
+      "changes": {
+        "from": "2026-11",
+        "added": 30096,
+        "removed": 0,
+        "changed": 23494,
+        "by": [
+          {
+            "group": 2026,
+            "changed": 23494,
+            "added": 30096,
+            "removed": 0,
+            "first": "2026-10-07T14:00Z",
+            "last": "2026-12-14T07:00Z"
+          }
+        ]
+      }
+    }
+  ],
+  "tablesRemoved": []
+}

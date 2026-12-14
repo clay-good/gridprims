@@ -1,0 +1,304 @@
+{
+  "dataset": "urdb",
+  "license": "CC BY 4.0",
+  "from": {
+    "version": "2026-11",
+    "asOf": "2026-11-22",
+    "retrieved": "2026-11-22"
+  },
+  "to": {
+    "version": "2026-12",
+    "asOf": "2026-12-13",
+    "retrieved": "2026-12-14"
+  },
+  "files": {
+    "added": [],
+    "removed": [],
+    "changed": [
+      {
+        "path": "rates/AK.bin",
+        "from": "b6474c843cd90e87f9818590fff6a6d0e1cc2795c3cb0b0d3836a93150bfcda3",
+        "to": "3e08a04cf7dbf89339aa810ea2db06e9a6406d62ee39449c5217067e299c5a6d"
+      },
+      {
+        "path": "rates/AL.bin",
+        "from": "c553b0ea0aaaf559b6bdaf5ec294d3189ad702a0bc1a19970b451b24f5ed9e43",
+        "to": "a5075006559e662247bdf2598ccfaf59e4323d5acb6156216dffb437b446b3a9"
+      },
+      {
+        "path": "rates/AR.bin",
+        "from": "360435191fba379d510048487d897fbf99e45ee4c41483a13a7067c26abf2833",
+        "to": "25f3c872c782c223e44c371e03c96030c66bb70c6fb7895cbd92ef2b484b72d0"
+      },
+      {
+        "path": "rates/AZ.bin",
+        "from": "3879c086cec56e161690f0f0b051cdfc9588abe3ba62843a4accd838239ff882",
+        "to": "796389c72820f8e3c0035537fe3b87f9f18e688b3a33af883342ee6204bd6f64"
+      },
+      {
+        "path": "rates/CA.bin",
+        "from": "a9c38976c408b61b8734136fc72472186d173d6851f456963521e4af006ead34",
+        "to": "2c1f0ddc106d59cf6ec5a28ec39491a95b03c15df2441f793d655838c963e01e"
+      },
+      {
+        "path": "rates/CO.bin",
+        "from": "34015e7fc7f2639e58d16ea6894220e5d691b9b64b96cb7c909757fadda10317",
+        "to": "9f78e4c712f7d651b3b002b35a64b83868436af301a031f54385e11dc6e5d1ad"
+      },
+      {
+        "path": "rates/CT.bin",
+        "from": "121139263739c8acd6bfe8f9091f21eb1b0b01d8a1c4106e1157a790ed2d30a5",
+        "to": "92b448559fb06f4d58a2b01b8f9fb2b548996cc57ef14a1c7c7fc82cf3e0cd3c"
+      },
+      {
+        "path": "rates/DC.bin",
+        "from": "93432cef08777a8e5c44584633733537e9cc2f5611e1a3b584c4d18efb87d0a0",
+        "to": "c06cf997eed8848786a42d82a20f07072c17c89429a5b9d4a8ee975b97899e5b"
+      },
+      {
+        "path": "rates/DE.bin",
+        "from": "e790b60937fe6b255cff3d3d5441b63d95f72b01115b3afbde0208dd1deac206",
+        "to": "eefcc6d77f27dbc7bfba8bc1cc3db51e72080a7c44fd9e14e33e752bc0412b09"
+      },
+      {
+        "path": "rates/FL.bin",
+        "from": "cf454ef2d9eb9a4c887f0bb180f0f627eef91bfdf796930c9afbf4bf4f8e71da",
+        "to": "df203553ad2bb2451dd8a7874a1f4c5e10453bc17719cd630ce7f1bf5bcd288d"
+      },
+      {
+        "path": "rates/GA.bin",
+        "from": "e80db3e9f7be4e9606eb43ef9f08ac5dced7b56e612e0062de1fccc196a206cd",
+        "to": "04e533603f3a9541227f3da2292cd1ef05e983354b659860fddd6cedbeed9632"
+      },
+      {
+        "path": "rates/HI.bin",
+        "from": "f9b0bd704432d0d136756c3d07244e166fb9c839a8aac68aadd2ebe71113457a",
+        "to": "c19541dff540593e96734a71700075c2518f347f06647a8a9003dd958892cd60"
+      },
+      {
+        "path": "rates/IA.bin",
+        "from": "0916c046ed81f1ba1112b3f6a9f93e016246ea5e1a723bb7f5c027c0f5097a2d",
+        "to": "2f570c5f648a370b80a06b34149978d7d6c6ad8b466f9e5e23947e16849eb3ff"
+      },
+      {
+        "path": "rates/ID.bin",
+        "from": "6945c744f33baaa18b49d9dd46d28977fed7c6547401e54d52ae758625a37a6f",
+        "to": "ca4365465af1fa63857886e747208af90b7049644566596353f0db7cb923c752"
+      },
+      {
+        "path": "rates/IL.bin",
+        "from": "96182ee6dc0db29696e366e8bbda92c1dc9656f77c3bb68b85ff1d9d6b243513",
+        "to": "f1a941a453fae8ed9e769416ba7868ff3bdfd683ee7587dcafaefc82150d4ba9"
+      },
+      {
+        "path": "rates/IN.bin",
+        "from": "b9536a96241be53c9b64b20a05c91d4241cc1c7ccff2ffccb9073056cec018a4",
+        "to": "66642dbb90a22d91fbd1ce5076727c4fdec5ecfef78d6f7afe9faabbf5080828"
+      },
+      {
+        "path": "rates/KS.bin",
+        "from": "04fe086296941b1e466460bd1ab99c3dbc953325154a478e1c79ecf5105d4544",
+        "to": "6a2d7b83d5dd32459fb8f04072ee1ee4624182f6f6c797b2845abc11a1c94794"
+      },
+      {
+        "path": "rates/KY.bin",
+        "from": "2801fef5238112e7bb546d0bb1ab4ad5940c405f1d4b8d0173eb2993ac2a2aeb",
+        "to": "765707a7a118915b9207d2e3643ca80f921acc88059acf4dcc412ecffc4adbf6"
+      },
+      {
+        "path": "rates/LA.bin",
+        "from": "d02606fa7d6e646784a8c9e5f36254c9dfbde5dceffd7771d62ba965b9bfa7d1",
+        "to": "69c10770288a7a11afcbd33025ee7a7e639bb823e4a0edc28d2462b787dc245d"
+      },
+      {
+        "path": "rates/MA.bin",
+        "from": "81bcd8e9b73ea8037ca5d21e538c7f000e8952f49cb29d50eb0bae1608abb5bc",
+        "to": "a375fad12b44a101849e0bd0fc94c6176bfa7162b28c5ee969bd41f39d89bbba"
+      },
+      {
+        "path": "rates/MD.bin",
+        "from": "6e9aad5601fa321679ca26610ee4146f0eb5666eaa90a27a27f74ef1f2ce26eb",
+        "to": "7d848f87519c34ccd3a36db2a4e800c4651e9ab50d874c8bba46527162e98c3f"
+      },
+      {
+        "path": "rates/ME.bin",
+        "from": "68743534d62ed888330ee25949dd8ff48b97a32b978290c3a05f52773b54cc79",
+        "to": "d27b889eef4e1599c5cb5177294486881b688ae1a0821597c742c9b2055afba8"
+      },
+      {
+        "path": "rates/MI.bin",
+        "from": "2544c7538c1e148556f44e7acfc60d15843527b93f5c66556860d170fee68c78",
+        "to": "2ebdd6cbb9b8c6a88b76933aeb9e1aece7a6c44a616813b78a35694f75e6df7d"
+      },
+      {
+        "path": "rates/MN.bin",
+        "from": "71a368c542237c3a48d6c6f707525058d3aa5fc93d3b3f173f322ea03501651b",
+        "to": "9c538472064e6cf29e6a31e9dc7a34f72c936290a5181b6192aae99113a2d08b"
+      },
+      {
+        "path": "rates/MO.bin",
+        "from": "b55067b4497c4255287bf1be5936dadbdb60f69cd92996631ca472dca372049c",
+        "to": "491e412d7d44f369c57431b18ffacea847fbdbd8cb9e2bc52a6faa86db0840f1"
+      },
+      {
+        "path": "rates/MS.bin",
+        "from": "e3145bc7e7c52cb6887bf8fcce2d87ba945237fb82ea30da7d9c0eb23f14fe53",
+        "to": "9455a1c5b50abf3ffad1f3044871af4002331afea772a0d0c2547ed3602ba167"
+      },
+      {
+        "path": "rates/MT.bin",
+        "from": "6f268e4539ec547e5f853886a5e1c00a476e2cffb90b0b3d9636fe2b778f3ee9",
+        "to": "8a4111280c826d6bd088c440c8988241a2a26cd2aa7ae3668e630ac7e05d378b"
+      },
+      {
+        "path": "rates/NC.bin",
+        "from": "1b9b947bfe349a1ee618a496f2efb1e41c15b0bf01e1767cdec59cfbd0cc29d9",
+        "to": "02d84c8152d4d0370609586f469ab4b4d32a24be7546ba62720222975f2000d7"
+      },
+      {
+        "path": "rates/ND.bin",
+        "from": "902849a448eb9a9bc4adc7f5b0e7913d50dfac6f52e544b9d36fc34bfe9989a3",
+        "to": "a7e29cdb36e1b92f38775100f41afb62a63f85331fc645a22f05a7e34d913f5e"
+      },
+      {
+        "path": "rates/NE.bin",
+        "from": "26d1c290e80c6191f78abe50248456fda3b345fc09be3d0bc66931689fc06781",
+        "to": "095ff5d4176fba6045fa913b88fbef8cfb27dbf09f5b4f1ac3cb5c312b0151e8"
+      },
+      {
+        "path": "rates/NH.bin",
+        "from": "5d962e39d26768e017b6d4f6adf661b210c2c7aea6e02e8cdd2e032db5d9d164",
+        "to": "8cf7277ec50febe751e96c5db66d4a83a6674886d055fbc647bceeb488410530"
+      },
+      {
+        "path": "rates/NJ.bin",
+        "from": "478b3aa6e247bbc6baa374d854a52ea53a0259b88506dd500d4a9bee0349c26f",
+        "to": "5536e5b854df1aa294a3069cbacee2a8c6469ea4700e3ca052e4a4983543eb3c"
+      },
+      {
+        "path": "rates/NM.bin",
+        "from": "d957cfee2663b8664ddb9db4e8047a6b8d03270454f2c37f9894cf8727161481",
+        "to": "5743c0b183e9d96218aaba5e84e10d50cc2b20386d71bde7c71fa503296e6a5c"
+      },
+      {
+        "path": "rates/NV.bin",
+        "from": "cd42def58c0f7f784728866be8372bb48c630f31a2eae37d6af119868a671754",
+        "to": "fd8df3787351bab03dde4f120d5a9bcf36bd7f6665c7eca43281d302a5390475"
+      },
+      {
+        "path": "rates/NY.bin",
+        "from": "4eeb0daed0967d964565a9214d0d7621ec4115d5b6f2a280fdf911928650c4c7",
+        "to": "df6804f7b03459a6c0e53524c0ce74a34aaf2c3bfa528ad01c5629e2a4d75468"
+      },
+      {
+        "path": "rates/OH.bin",
+        "from": "fde809980ce0db20896fae37d55b72274b70d590433b2b6c3a0eeb17576963a3",
+        "to": "4fa6f3415e4707bdccb52b3104aef559278c60a4d33f24e08f12a2d6b7e8ffc2"
+      },
+      {
+        "path": "rates/OK.bin",
+        "from": "538ced86e8d4dd8665e8f676fe1434a6b3c5cef62c8df6fbf263fa225f3ab5a6",
+        "to": "c33c943d60c45d4e2868d42d49c6f28f990bd572ba281ef230ddf6c4273bbfca"
+      },
+      {
+        "path": "rates/OR.bin",
+        "from": "5f12fcdea0998ac47598910a123cdd819401b7b90a042144019ac2995b556a16",
+        "to": "1ad3451b73cd954d91dee9dd70259ed0cadb083c4d933712ec87a5559e4b7bdd"
+      },
+      {
+        "path": "rates/PA.bin",
+        "from": "bf0dba51001881d7b5ec98ab8b955065eedbfdaa9135d0a4c61a07c333d82a58",
+        "to": "e4ecb8f9962b0c3123bbd2953ec3fb2c7ded702e57f5cb9847639598156d2f07"
+      },
+      {
+        "path": "rates/RI.bin",
+        "from": "fa65afc4a801f86bec89a3a64b5af920b6c7f6b544d398ddf56fea82ccddf898",
+        "to": "27d9ad0ea9f4ab19f4144f82118336957c249f595b42051b950b96f3dd2605a1"
+      },
+      {
+        "path": "rates/SC.bin",
+        "from": "2a71d2a4bd466c5d63687d212a68b24289ebcbb7550107e9dbc5905f51d47a81",
+        "to": "c4eb092102bde52b266258adb0ae3d94f772ab84e89f7efa3115b01825069910"
+      },
+      {
+        "path": "rates/SD.bin",
+        "from": "3afb3213d4b65cb7f99c9653b8c0cbe1a189ee198d443033974592bddf2c7811",
+        "to": "ac193df2eeb3c52b158a0ec537e6b6559f97adc800a325868925b970646dbe75"
+      },
+      {
+        "path": "rates/TN.bin",
+        "from": "ef94fe9c8161214dd1e7888916d549b686dabf05b68339d1d5443050a7d3d4fa",
+        "to": "ecb27985a2f4c6e3594d7ed004131862b0f5017d6dd0f26f4de4762d32e52267"
+      },
+      {
+        "path": "rates/TX.bin",
+        "from": "9f55655c052ab65c3d2e1aef5b88b4cd5aaae28d29feb247f021d2f1868f6be9",
+        "to": "fa2c876bbb71f7901f9fd0ed9a840e8cb517bfad22db07525fb18af8ec9661f6"
+      },
+      {
+        "path": "rates/UT.bin",
+        "from": "dd5803da6bd808bfcbd79195437416f0e719758918b3ce70a747e36b3ad26ce3",
+        "to": "49851d3af39a4530dcd330035022b33064d9dd1fd6e90ad0f8652f2a4963c121"
+      },
+      {
+        "path": "rates/VA.bin",
+        "from": "fda41c17abdc42b2c6871a460e847f7d75b12fe5d2b55326fe889eb0df8d0e1b",
+        "to": "249ffb90d7694d341fb4f5af654828adc0922ff4db2278406f8fb5562ab6913e"
+      },
+      {
+        "path": "rates/VT.bin",
+        "from": "c14cfce9abab465d1351d0ab46309c300af12b3f83d4f9e24c4ea8644d409ea5",
+        "to": "bce4cb8626d1c45d67c2bf504bdc95b2cadae0c40d8f1243bc8b54a5d25ed173"
+      },
+      {
+        "path": "rates/WA.bin",
+        "from": "14d6a73a580b72dd2a367c004f5d02bb6eed42e7adf5956f8259e42b1af1be9a",
+        "to": "8e22997de0ec762ae326fc0eab32f93ed5b4628669c21390541140deadba2edc"
+      },
+      {
+        "path": "rates/WI.bin",
+        "from": "71f0d9a32f040fdb0646b56a48fe44e9e9964982c726636110880793cd9554ff",
+        "to": "38c700faba8324f4c40c9779dfa9a092098a74a9caeecfe59f91ebf598026684"
+      },
+      {
+        "path": "rates/WV.bin",
+        "from": "b4863fb730efed10cfcb442ba58379921c5773a4f4d1252cbc618f442b892bf5",
+        "to": "223c9fadbada024f00aa1f90ebe08e4a552a6469ef04d2e383d4b2cc00226c19"
+      },
+      {
+        "path": "rates/WY.bin",
+        "from": "06efe19bfa01a609fde7ff314cce2f1462f6a71cde4c15030ddd10d1057ec61f",
+        "to": "de5d8c3e210faeba065b5ff62a8568708ee4d0d7278917745ae37e668e0df929"
+      },
+      {
+        "path": "rates/unmatched.bin",
+        "from": "6d0b906a78e8d9e982b9867495df18ade3fa9da790c9fff4e566be25eac8aed0",
+        "to": "9d1e967bfbf8367cfea3296c8f046cd78c5edc14db5f0047286e5cc7d210f906"
+      }
+    ],
+    "unchanged": 1
+  },
+  "tables": [
+    {
+      "name": "rates",
+      "rows": {
+        "before": 38765,
+        "after": 38765,
+        "delta": 0
+      },
+      "columns": {
+        "added": [],
+        "removed": [],
+        "renamed": [],
+        "unit": []
+      },
+      "changes": {
+        "from": "2026-11",
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      }
+    }
+  ],
+  "tablesRemoved": []
+}

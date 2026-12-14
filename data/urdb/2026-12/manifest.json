@@ -1,0 +1,697 @@
+{
+  "dataset": "urdb",
+  "version": "2026-12",
+  "title": "U.S. Utility Rate Database (OpenEI)",
+  "publisher": "OpenEI (National Laboratory of the Rockies), with rates entered by contributors",
+  "sourceUrl": "https://apps.openei.org/USURDB/",
+  "terms": {
+    "url": "https://apps.openei.org/USURDB/",
+    "section": "Page footer",
+    "text": "Content is available under Creative Commons Zero unless otherwise noted.",
+    "captured": "2026-10-31",
+    "license": "CC0-1.0"
+  },
+  "redistributionBasis": {
+    "kind": "named license",
+    "note": "CC0 1.0; no credit required, given as a courtesy"
+  },
+  "posture": "mirror",
+  "postureAdvisory": {
+    "posture": "mirror",
+    "license": "CC0-1.0",
+    "reason": "recognized CC0-1.0",
+    "agrees": true
+  },
+  "license": "named license (CC0 1.0; no credit required, given as a courtesy)",
+  "attribution": "U.S. Utility Rate Database, OpenEI (apps.openei.org/USURDB), CC0, retrieved Dec 2026.",
+  "asOf": "2026-12-13",
+  "retrieved": "2026-12-14",
+  "generatedAt": "2026-12-14T00:00:00Z",
+  "cadence": {
+    "every": "monthly",
+    "nextRelease": {
+      "date": "2026-11-30",
+      "posted": false,
+      "note": "OpenEI rewrites the bulk file daily; gridprims takes it once a month"
+    }
+  },
+  "raw": [
+    {
+      "url": "https://apps.openei.org/USURDB/download/usurdb.json.gz",
+      "name": "usurdb.json.gz",
+      "bytes": 15274489,
+      "sha256": "419b2a89cb81e2f84f66c37b7ceea642d36ffd3bd1b3b0d7469f0455511f82de",
+      "lastModified": "Sun, 13 Dec 2026 12:24:31 GMT",
+      "release": "https://github.com/clay-good/gridprims/releases/download/data-urdb-2026-12/usurdb.json.gz"
+    }
+  ],
+  "previousVersion": "2026-11",
+  "ceiiScreen": {
+    "rule": "18 CFR 388.113",
+    "screened": "2026-12-14",
+    "infrastructure": false,
+    "columnsChecked": 49,
+    "flagged": [],
+    "unconfirmed": [],
+    "passed": true,
+    "note": "Published retail tariffs; no facility, location, or network data."
+  },
+  "tables": [
+    {
+      "name": "rates",
+      "title": "Rates in effect, by state, with their structures and schedules",
+      "dataPeriod": "2026-12",
+      "rows": 38765,
+      "changes": {
+        "from": "2026-11",
+        "added": 0,
+        "removed": 0,
+        "changed": 0
+      },
+      "columns": [
+        {
+          "name": "label",
+          "type": "str"
+        },
+        {
+          "name": "state",
+          "type": "str"
+        },
+        {
+          "name": "utility_id",
+          "type": "f64"
+        },
+        {
+          "name": "utility_states",
+          "type": "f64",
+          "unit": "count"
+        },
+        {
+          "name": "utility_name",
+          "type": "str"
+        },
+        {
+          "name": "rate_name",
+          "type": "str"
+        },
+        {
+          "name": "sector",
+          "type": "str"
+        },
+        {
+          "name": "service_type",
+          "type": "str"
+        },
+        {
+          "name": "description",
+          "type": "str"
+        },
+        {
+          "name": "source_reference",
+          "type": "str"
+        },
+        {
+          "name": "supersedes",
+          "type": "str"
+        },
+        {
+          "name": "fixed_charge_units",
+          "type": "str"
+        },
+        {
+          "name": "min_charge_units",
+          "type": "str"
+        },
+        {
+          "name": "demand_rate_units",
+          "type": "str"
+        },
+        {
+          "name": "flat_demand_units",
+          "type": "str"
+        },
+        {
+          "name": "coincident_rate_units",
+          "type": "str"
+        },
+        {
+          "name": "voltage_category",
+          "type": "str"
+        },
+        {
+          "name": "phase_wiring",
+          "type": "str"
+        },
+        {
+          "name": "dg_rules",
+          "type": "str"
+        },
+        {
+          "name": "approved",
+          "type": "str"
+        },
+        {
+          "name": "is_default",
+          "type": "str"
+        },
+        {
+          "name": "effective_date",
+          "type": "str"
+        },
+        {
+          "name": "end_date",
+          "type": "str"
+        },
+        {
+          "name": "last_revised",
+          "type": "str"
+        },
+        {
+          "name": "fixed_charge",
+          "type": "f64",
+          "unit": "$ per fixed_charge_units"
+        },
+        {
+          "name": "min_charge",
+          "type": "f64",
+          "unit": "$ per min_charge_units"
+        },
+        {
+          "name": "demand_min_kw",
+          "type": "f64",
+          "unit": "kW"
+        },
+        {
+          "name": "demand_max_kw",
+          "type": "f64",
+          "unit": "kW"
+        },
+        {
+          "name": "energy_min_kwh",
+          "type": "f64",
+          "unit": "kWh"
+        },
+        {
+          "name": "energy_max_kwh",
+          "type": "f64",
+          "unit": "kWh"
+        },
+        {
+          "name": "service_min_v",
+          "type": "f64",
+          "unit": "V"
+        },
+        {
+          "name": "service_max_v",
+          "type": "f64",
+          "unit": "V"
+        },
+        {
+          "name": "lookback_percent",
+          "type": "f64",
+          "unit": "fraction"
+        },
+        {
+          "name": "lookback_range",
+          "type": "f64",
+          "unit": "months"
+        },
+        {
+          "name": "demand_window",
+          "type": "f64",
+          "unit": "minutes"
+        },
+        {
+          "name": "reactive_power_charge",
+          "type": "f64",
+          "unit": "$ per kVAR"
+        },
+        {
+          "name": "energy_rate_structure",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "energy_weekday_schedule",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "energy_weekend_schedule",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "demand_rate_structure",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "demand_weekday_schedule",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "demand_weekend_schedule",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "flat_demand_structure",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "flat_demand_months",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "coincident_rate_structure",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "coincident_schedule",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "demand_ratchet_percentage",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "lookback_months",
+          "type": "str",
+          "unit": "JSON"
+        },
+        {
+          "name": "fuel_adjustments_monthly",
+          "type": "str",
+          "unit": "JSON"
+        }
+      ],
+      "partition": "state",
+      "shards": [
+        {
+          "path": "rates/AK.bin",
+          "state": "AK",
+          "rows": 350,
+          "bytes": 184472,
+          "sha256": "3e08a04cf7dbf89339aa810ea2db06e9a6406d62ee39449c5217067e299c5a6d"
+        },
+        {
+          "path": "rates/AL.bin",
+          "state": "AL",
+          "rows": 624,
+          "bytes": 384296,
+          "sha256": "a5075006559e662247bdf2598ccfaf59e4323d5acb6156216dffb437b446b3a9"
+        },
+        {
+          "path": "rates/AR.bin",
+          "state": "AR",
+          "rows": 481,
+          "bytes": 367672,
+          "sha256": "25f3c872c782c223e44c371e03c96030c66bb70c6fb7895cbd92ef2b484b72d0"
+        },
+        {
+          "path": "rates/AZ.bin",
+          "state": "AZ",
+          "rows": 905,
+          "bytes": 804648,
+          "sha256": "796389c72820f8e3c0035537fe3b87f9f18e688b3a33af883342ee6204bd6f64"
+        },
+        {
+          "path": "rates/CA.bin",
+          "state": "CA",
+          "rows": 1540,
+          "bytes": 1492744,
+          "sha256": "2c1f0ddc106d59cf6ec5a28ec39491a95b03c15df2441f793d655838c963e01e"
+        },
+        {
+          "path": "rates/CO.bin",
+          "state": "CO",
+          "rows": 944,
+          "bytes": 645976,
+          "sha256": "9f78e4c712f7d651b3b002b35a64b83868436af301a031f54385e11dc6e5d1ad"
+        },
+        {
+          "path": "rates/CT.bin",
+          "state": "CT",
+          "rows": 158,
+          "bytes": 111592,
+          "sha256": "92b448559fb06f4d58a2b01b8f9fb2b548996cc57ef14a1c7c7fc82cf3e0cd3c"
+        },
+        {
+          "path": "rates/DC.bin",
+          "state": "DC",
+          "rows": 54,
+          "bytes": 60472,
+          "sha256": "c06cf997eed8848786a42d82a20f07072c17c89429a5b9d4a8ee975b97899e5b"
+        },
+        {
+          "path": "rates/DE.bin",
+          "state": "DE",
+          "rows": 112,
+          "bytes": 100776,
+          "sha256": "eefcc6d77f27dbc7bfba8bc1cc3db51e72080a7c44fd9e14e33e752bc0412b09"
+        },
+        {
+          "path": "rates/FL.bin",
+          "state": "FL",
+          "rows": 736,
+          "bytes": 532200,
+          "sha256": "df203553ad2bb2451dd8a7874a1f4c5e10453bc17719cd630ce7f1bf5bcd288d"
+        },
+        {
+          "path": "rates/GA.bin",
+          "state": "GA",
+          "rows": 915,
+          "bytes": 623088,
+          "sha256": "04e533603f3a9541227f3da2292cd1ef05e983354b659860fddd6cedbeed9632"
+        },
+        {
+          "path": "rates/HI.bin",
+          "state": "HI",
+          "rows": 120,
+          "bytes": 116728,
+          "sha256": "c19541dff540593e96734a71700075c2518f347f06647a8a9003dd958892cd60"
+        },
+        {
+          "path": "rates/IA.bin",
+          "state": "IA",
+          "rows": 1308,
+          "bytes": 761744,
+          "sha256": "2f570c5f648a370b80a06b34149978d7d6c6ad8b466f9e5e23947e16849eb3ff"
+        },
+        {
+          "path": "rates/ID.bin",
+          "state": "ID",
+          "rows": 695,
+          "bytes": 471504,
+          "sha256": "ca4365465af1fa63857886e747208af90b7049644566596353f0db7cb923c752"
+        },
+        {
+          "path": "rates/IL.bin",
+          "state": "IL",
+          "rows": 797,
+          "bytes": 511472,
+          "sha256": "f1a941a453fae8ed9e769416ba7868ff3bdfd683ee7587dcafaefc82150d4ba9"
+        },
+        {
+          "path": "rates/IN.bin",
+          "state": "IN",
+          "rows": 1252,
+          "bytes": 806176,
+          "sha256": "66642dbb90a22d91fbd1ce5076727c4fdec5ecfef78d6f7afe9faabbf5080828"
+        },
+        {
+          "path": "rates/KS.bin",
+          "state": "KS",
+          "rows": 1181,
+          "bytes": 740312,
+          "sha256": "6a2d7b83d5dd32459fb8f04072ee1ee4624182f6f6c797b2845abc11a1c94794"
+        },
+        {
+          "path": "rates/KY.bin",
+          "state": "KY",
+          "rows": 711,
+          "bytes": 431968,
+          "sha256": "765707a7a118915b9207d2e3643ca80f921acc88059acf4dcc412ecffc4adbf6"
+        },
+        {
+          "path": "rates/LA.bin",
+          "state": "LA",
+          "rows": 374,
+          "bytes": 298512,
+          "sha256": "69c10770288a7a11afcbd33025ee7a7e639bb823e4a0edc28d2462b787dc245d"
+        },
+        {
+          "path": "rates/MA.bin",
+          "state": "MA",
+          "rows": 555,
+          "bytes": 421272,
+          "sha256": "a375fad12b44a101849e0bd0fc94c6176bfa7162b28c5ee969bd41f39d89bbba"
+        },
+        {
+          "path": "rates/MD.bin",
+          "state": "MD",
+          "rows": 254,
+          "bytes": 226144,
+          "sha256": "7d848f87519c34ccd3a36db2a4e800c4651e9ab50d874c8bba46527162e98c3f"
+        },
+        {
+          "path": "rates/ME.bin",
+          "state": "ME",
+          "rows": 104,
+          "bytes": 102432,
+          "sha256": "d27b889eef4e1599c5cb5177294486881b688ae1a0821597c742c9b2055afba8"
+        },
+        {
+          "path": "rates/MI.bin",
+          "state": "MI",
+          "rows": 1151,
+          "bytes": 704008,
+          "sha256": "2ebdd6cbb9b8c6a88b76933aeb9e1aece7a6c44a616813b78a35694f75e6df7d"
+        },
+        {
+          "path": "rates/MN.bin",
+          "state": "MN",
+          "rows": 1703,
+          "bytes": 1028656,
+          "sha256": "9c538472064e6cf29e6a31e9dc7a34f72c936290a5181b6192aae99113a2d08b"
+        },
+        {
+          "path": "rates/MO.bin",
+          "state": "MO",
+          "rows": 957,
+          "bytes": 639496,
+          "sha256": "491e412d7d44f369c57431b18ffacea847fbdbd8cb9e2bc52a6faa86db0840f1"
+        },
+        {
+          "path": "rates/MS.bin",
+          "state": "MS",
+          "rows": 457,
+          "bytes": 305216,
+          "sha256": "9455a1c5b50abf3ffad1f3044871af4002331afea772a0d0c2547ed3602ba167"
+        },
+        {
+          "path": "rates/MT.bin",
+          "state": "MT",
+          "rows": 675,
+          "bytes": 386584,
+          "sha256": "8a4111280c826d6bd088c440c8988241a2a26cd2aa7ae3668e630ac7e05d378b"
+        },
+        {
+          "path": "rates/NC.bin",
+          "state": "NC",
+          "rows": 1720,
+          "bytes": 1315592,
+          "sha256": "02d84c8152d4d0370609586f469ab4b4d32a24be7546ba62720222975f2000d7"
+        },
+        {
+          "path": "rates/ND.bin",
+          "state": "ND",
+          "rows": 544,
+          "bytes": 386072,
+          "sha256": "a7e29cdb36e1b92f38775100f41afb62a63f85331fc645a22f05a7e34d913f5e"
+        },
+        {
+          "path": "rates/NE.bin",
+          "state": "NE",
+          "rows": 1695,
+          "bytes": 998488,
+          "sha256": "095ff5d4176fba6045fa913b88fbef8cfb27dbf09f5b4f1ac3cb5c312b0151e8"
+        },
+        {
+          "path": "rates/NH.bin",
+          "state": "NH",
+          "rows": 148,
+          "bytes": 101568,
+          "sha256": "8cf7277ec50febe751e96c5db66d4a83a6674886d055fbc647bceeb488410530"
+        },
+        {
+          "path": "rates/NJ.bin",
+          "state": "NJ",
+          "rows": 185,
+          "bytes": 140216,
+          "sha256": "5536e5b854df1aa294a3069cbacee2a8c6469ea4700e3ca052e4a4983543eb3c"
+        },
+        {
+          "path": "rates/NM.bin",
+          "state": "NM",
+          "rows": 609,
+          "bytes": 447864,
+          "sha256": "5743c0b183e9d96218aaba5e84e10d50cc2b20386d71bde7c71fa503296e6a5c"
+        },
+        {
+          "path": "rates/NV.bin",
+          "state": "NV",
+          "rows": 540,
+          "bytes": 507144,
+          "sha256": "fd8df3787351bab03dde4f120d5a9bcf36bd7f6665c7eca43281d302a5390475"
+        },
+        {
+          "path": "rates/NY.bin",
+          "state": "NY",
+          "rows": 813,
+          "bytes": 502856,
+          "sha256": "df6804f7b03459a6c0e53524c0ce74a34aaf2c3bfa528ad01c5629e2a4d75468"
+        },
+        {
+          "path": "rates/OH.bin",
+          "state": "OH",
+          "rows": 946,
+          "bytes": 614520,
+          "sha256": "4fa6f3415e4707bdccb52b3104aef559278c60a4d33f24e08f12a2d6b7e8ffc2"
+        },
+        {
+          "path": "rates/OK.bin",
+          "state": "OK",
+          "rows": 898,
+          "bytes": 611664,
+          "sha256": "c33c943d60c45d4e2868d42d49c6f28f990bd572ba281ef230ddf6c4273bbfca"
+        },
+        {
+          "path": "rates/OR.bin",
+          "state": "OR",
+          "rows": 849,
+          "bytes": 602280,
+          "sha256": "1ad3451b73cd954d91dee9dd70259ed0cadb083c4d933712ec87a5559e4b7bdd"
+        },
+        {
+          "path": "rates/PA.bin",
+          "state": "PA",
+          "rows": 420,
+          "bytes": 267536,
+          "sha256": "e4ecb8f9962b0c3123bbd2953ec3fb2c7ded702e57f5cb9847639598156d2f07"
+        },
+        {
+          "path": "rates/RI.bin",
+          "state": "RI",
+          "rows": 32,
+          "bytes": 26616,
+          "sha256": "27d9ad0ea9f4ab19f4144f82118336957c249f595b42051b950b96f3dd2605a1"
+        },
+        {
+          "path": "rates/SC.bin",
+          "state": "SC",
+          "rows": 512,
+          "bytes": 457480,
+          "sha256": "c4eb092102bde52b266258adb0ae3d94f772ab84e89f7efa3115b01825069910"
+        },
+        {
+          "path": "rates/SD.bin",
+          "state": "SD",
+          "rows": 936,
+          "bytes": 602688,
+          "sha256": "ac193df2eeb3c52b158a0ec537e6b6559f97adc800a325868925b970646dbe75"
+        },
+        {
+          "path": "rates/TN.bin",
+          "state": "TN",
+          "rows": 909,
+          "bytes": 591704,
+          "sha256": "ecb27985a2f4c6e3594d7ed004131862b0f5017d6dd0f26f4de4762d32e52267"
+        },
+        {
+          "path": "rates/TX.bin",
+          "state": "TX",
+          "rows": 1807,
+          "bytes": 1118896,
+          "sha256": "fa2c876bbb71f7901f9fd0ed9a840e8cb517bfad22db07525fb18af8ec9661f6"
+        },
+        {
+          "path": "rates/UT.bin",
+          "state": "UT",
+          "rows": 601,
+          "bytes": 446384,
+          "sha256": "49851d3af39a4530dcd330035022b33064d9dd1fd6e90ad0f8652f2a4963c121"
+        },
+        {
+          "path": "rates/VA.bin",
+          "state": "VA",
+          "rows": 515,
+          "bytes": 420024,
+          "sha256": "249ffb90d7694d341fb4f5af654828adc0922ff4db2278406f8fb5562ab6913e"
+        },
+        {
+          "path": "rates/VT.bin",
+          "state": "VT",
+          "rows": 238,
+          "bytes": 158192,
+          "sha256": "bce4cb8626d1c45d67c2bf504bdc95b2cadae0c40d8f1243bc8b54a5d25ed173"
+        },
+        {
+          "path": "rates/WA.bin",
+          "state": "WA",
+          "rows": 1094,
+          "bytes": 739144,
+          "sha256": "8e22997de0ec762ae326fc0eab32f93ed5b4628669c21390541140deadba2edc"
+        },
+        {
+          "path": "rates/WI.bin",
+          "state": "WI",
+          "rows": 2031,
+          "bytes": 1153056,
+          "sha256": "38c700faba8324f4c40c9779dfa9a092098a74a9caeecfe59f91ebf598026684"
+        },
+        {
+          "path": "rates/WV.bin",
+          "state": "WV",
+          "rows": 190,
+          "bytes": 199544,
+          "sha256": "223c9fadbada024f00aa1f90ebe08e4a552a6469ef04d2e383d4b2cc00226c19"
+        },
+        {
+          "path": "rates/WY.bin",
+          "state": "WY",
+          "rows": 713,
+          "bytes": 527880,
+          "sha256": "de5d8c3e210faeba065b5ff62a8568708ee4d0d7278917745ae37e668e0df929"
+        },
+        {
+          "path": "rates/unmatched.bin",
+          "state": "unmatched",
+          "rows": 707,
+          "bytes": 563792,
+          "sha256": "9d1e967bfbf8367cfea3296c8f046cd78c5edc14db5f0047286e5cc7d210f906"
+        }
+      ],
+      "download": {
+        "path": "rates.csv.gz",
+        "bytes": 5487750,
+        "sha256": "89bd026559ed1fb67cf41b4ebeb8030ba29393831efe34802da584f859636424",
+        "format": "text/csv; gzip"
+      },
+      "license": "CC-BY-4.0",
+      "credits": [
+        {
+          "publisher": "OpenEI (National Laboratory of the Rockies), with rates entered by contributors",
+          "attribution": "U.S. Utility Rate Database, OpenEI (apps.openei.org/USURDB), CC0, retrieved Dec 2026.",
+          "note": "Modified by gridprims."
+        },
+        {
+          "publisher": "U.S. Energy Information Administration",
+          "attribution": "Source: U.S. Energy Information Administration, Form EIA-861 (Oct 2026).",
+          "note": "Modified by gridprims."
+        }
+      ],
+      "notices": [],
+      "joinedFrom": [
+        {
+          "dataset": "eia-861",
+          "table": "sales",
+          "version": "2026-10"
+        },
+        {
+          "dataset": "eia-861",
+          "table": "service_territory",
+          "version": "2026-10"
+        }
+      ],
+      "unmatched": 707
+    }
+  ]
+}
