@@ -4,7 +4,7 @@
 // assumptions unless a utility value is entered (add-interconnection-screens:
 // minimum-load range). Peak load is always the user's.
 
-import { BAND, minLoadBand, minLoadMet, peakScreen } from '../../lib/min-load.mjs';
+import { minLoadBand, minLoadMet, peakScreen } from '../../lib/min-load.mjs';
 import FALLBACKS from '../../../data/curated/min-load-fallbacks/_index.mjs';
 import PENDING from '../../../data/curated/min-load-fallbacks/_pending.mjs';
 import ASSUMPTIONS from '../../../data/curated/min-load-assumptions.mjs';

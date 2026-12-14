@@ -9,7 +9,6 @@
 import { utcToLocal } from '../../parsers/time.mjs';
 
 const DAY = 86_400_000;
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const dayMs = (y, m, d) => Date.UTC(y, m - 1, d);
 const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;

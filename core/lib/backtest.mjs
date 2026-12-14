@@ -9,9 +9,6 @@ import { COLUMN, RECORDED, applyEdits, dispatch } from './dispatch.mjs';
 
 const rank = (v, q) => v[Math.min(v.length - 1, Math.max(0, Math.ceil(q * v.length) - 1))];
 
-/** Definitions shown beside every metric. */
-export const METRIC_KEYS = ['bias', 'mae', 'marginalMatch'];
-
 /**
  * The fuel recorded data indicates was marginal in an hour: the dispatched fuel whose recorded output moved
  * most from the previous reported hour in the direction their total moved. Null when the total did not move.

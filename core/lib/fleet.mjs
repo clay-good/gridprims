@@ -16,9 +16,9 @@ export const DISPATCHED = ['coal', 'gas', 'oil'];
  * Kilograms of CO2 per MMBtu burned, by EIA energy source code: EIA's "Carbon Dioxide Emissions Coefficients
  * by Fuel" (released September 18, 2024, from EPA's greenhouse gas inventory). Coal codes without a coefficient
  * of their own (refined, waste, and synthesis coal) take EIA's all-coal value.
+ * Source: https://www.eia.gov/environment/emissions/co2_vol_mass.php
  */
 export const CO2_KG_PER_MMBTU = { BIT: 93.24, SUB: 97.13, LIG: 98.27, ANT: 103.69, RC: 95.99, WC: 95.99, SC: 95.99, SGC: 95.99, NG: 52.91, DFO: 74.14, RFO: 75.09, KER: 73.19, JF: 72.23, PC: 102.12, WO: 74.0 };
-export const CO2_SOURCE = 'https://www.eia.gov/environment/emissions/co2_vol_mass.php';
 
 /**
  * Heat rates outside this band (MMBtu per net MWh) are not a usable plant rate: start-up fuel, CHP accounting,

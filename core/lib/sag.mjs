@@ -13,12 +13,6 @@ export const catenarySag = (w, S, H) => { const c = H / w; return c * (Math.cosh
 /** Sag below the chord at an offset x (ft) from midspan. */
 export const sagAt = (D, S, x) => D * (1 - ((2 * x) / S) ** 2);
 
-/**
- * A line's height above ground at a fraction u (0 at pole A, 1 at pole B) of the span.
- * @param {{a: number, b: number, sag: number}} line heights at each pole and midspan sag below the chord (ft)
- */
-export const heightAt = (line, u) => line.a * (1 - u) + line.b * u - 4 * line.sag * u * (1 - u);
-
 /** Where a quadratic in u, given by its values at 0, 1 and its curvature term, is smallest on [0, 1]. */
 function lowest(at0, at1, k) {
   // f(u) = at0 + (at1 − at0)u − k u(1 − u); f'(u) = (at1 − at0) − k + 2k u.
