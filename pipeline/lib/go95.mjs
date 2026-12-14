@@ -4,7 +4,6 @@
 // table rows as text; the watch compares that text, not the page's bytes, so a
 // regenerated page with the same rules raises no alarm.
 
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -52,10 +51,6 @@ export function readCapture(root, rel) {
   const field = (name) => new RegExp(`^${name}: (.*)$`, 'm').exec(head)?.[1] ?? null;
   return { source: field('Source'), retrieved: field('Retrieved'), body: rest.join('\n----\n').replace(/\n$/, '') };
 }
-
-/** A capture's text, with the header that records where it came from. */
-export const captureFile = (url, bytes, body, how) =>
-  `Source: ${url}\nRetrieved: ${new Date().toISOString().slice(0, 10)}\nOriginal: ${bytes.length} bytes, SHA-256 ${createHash('sha256').update(bytes).digest('hex')}\nCapture: ${how}\n----\n${body}\n`;
 
 /**
  * Compare each GO 95 page with its stored capture.

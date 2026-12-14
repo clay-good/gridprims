@@ -123,8 +123,6 @@ async function entities(dir) {
   return entityCache.get(dir);
 }
 
-export const ENTITY_KINDS = ['plant', 'utility', 'state', 'subregion', 'zip', 'scenario', 'term'];
-
 /** The scenario model's inputs, assembled once per data folder; each region's hours are read when asked for. */
 const scenarioCache = new Map();
 

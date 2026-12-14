@@ -5,7 +5,6 @@
 // nano-dollars, so every cent rounds exactly.
 
 const DAY = 86_400_000;
-const MICRO = 1_000_000n;
 const at = (iso) => Date.parse(`${iso}T00:00:00Z`);
 const isoOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 

@@ -12,7 +12,6 @@ import { TEMPLATE_IDS } from './standards-template.mjs';
 export const SUPPLY = ['primary', 'neutral', 'secondary', 'streetlight', 'transformer'];
 export const COMM = ['catv', 'telephone', 'fiber', 'communication-other'];
 export const KIND_NAME = { primary: 'primary', neutral: 'neutral', secondary: 'secondary', streetlight: 'streetlight', transformer: 'transformer', catv: 'cable TV', telephone: 'telephone', fiber: 'fiber', 'communication-other': 'communication' };
-export const MAX_MOVES = 2;
 
 const toIn = (ft) => Math.round(ft * 12);
 
