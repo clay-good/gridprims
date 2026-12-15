@@ -50,6 +50,21 @@ test('a missing page gets the 404 page with status 404 and the same headers', as
   assert.deepEqual(checkHeaders(res), []);
 });
 
+test('a revalidating or range request for a missing page still gets the whole 404 page', async () => {
+  // The host answers a matching If-None-Match with 304 and a Range with 206; neither carries the whole page.
+  const conditional = { async fetch(r) {
+    const found = new URL(r.url).pathname === '/404';
+    if (found && r.headers.get('if-none-match')) return new Response(null, { status: 304 });
+    if (found && r.headers.get('range')) return new Response('<!doc', { status: 206 });
+    return ASSETS.fetch(r);
+  } };
+  for (const headers of [{ 'if-none-match': '"abc"' }, { range: 'bytes=0-10' }]) {
+    const res = await worker.fetch(new Request('https://gridprims.com/utility/oncor/', { headers }), { ASSETS: conditional });
+    assert.equal(res.status, 404);
+    assert.match(await res.text(), /Page not found/);
+  }
+});
+
 test('the smoke check fails on a header regression', () => {
   const bad = new Response('x', { headers: { 'content-security-policy': "default-src 'self'; script-src 'self' 'unsafe-inline'", 'set-cookie': 'id=1' } });
   const problems = checkHeaders(bad);
