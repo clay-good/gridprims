@@ -48,3 +48,23 @@ test('a state with no record: the federal procedure labeled as a reference, and 
   assert.match(r.work.steps[0], /does not hold Ohio's interconnection rules\. This is the federal procedure as a reference, not the rule that applies to you\. .*Public Utilities Commission of Ohio/);
   assert.equal(run({ jurisdiction: 'XX' }).status, 'invalid');
 });
+
+test('the boundaries of § 2.1 and § 1.1.1: at a ceiling is eligible, above it is not; 69 kV is in, 10 kW and 20 MW are inclusive', () => {
+  const r = (kw, kv, mainline = 'no', technology = 'inverter-certified') => route({ kw, kv, technology, mainline }).process;
+  assert.equal(r(2000, 12.47), 'fast-track');
+  assert.equal(r(2000.1, 12.47), 'study');
+  assert.equal(r(500, 4.99, 'yes'), 'fast-track');
+  assert.equal(r(501, 4.99, 'yes'), 'study');
+  assert.equal(route({ kw: 3000, kv: 5, technology: 'inverter-certified', mainline: 'yes' }).ceilingKw, 3000, '5 kV starts the second band');
+  assert.equal(route({ kw: 3000, kv: 15, technology: 'inverter-certified', mainline: 'no' }).ceilingKw, 3000, '15 kV starts the third band');
+  assert.equal(r(5000, 69, 'yes'), 'fast-track');
+  assert.equal(r(10.01, 0.24), 'fast-track');
+  assert.equal(r(10, 0.24, 'no', 'inverter-other'), 'study', 'the 10 kW process is for certified inverters only');
+  assert.equal(r(20000, 69, 'no', 'rotating'), 'study');
+  assert.equal(r(20000.1, 12.47), 'large');
+  assert.equal(r(2000, 70, 'yes', 'rotating'), 'study', 'above 69 kV no machine is eligible');
+});
+
+test('the customer options meeting deadline cites § 2.3, where the 10 business days are written', () => {
+  assert.match(run({ kw: 100 }).work.steps.join('\n'), /Customer options meeting after an indeterminate failure: 10 business days from the utility's determination \(§§ 2\.2\.4 and 2\.3\)/);
+});

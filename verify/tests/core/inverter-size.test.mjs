@@ -49,3 +49,11 @@ test('an inverter larger than the array does not clip, and busbar questions go t
   assert.ok(tool.manifest.handoffs.some((h) => h.url === 'https://roughlogic.com/'));
   assert.equal(run({ acKw: 0 }).status, 'invalid');
 });
+
+test('a limit equal to the inverter rating limits nothing; the EIA range is named as large-scale plants', () => {
+  const r = run({ exportKw: 120 });
+  assert.equal(r.outputs.screenedKw.value, 120);
+  assert.match(r.work.steps.join('\n'), /For large-scale solar plants, EIA reported/);
+  assert.equal(run({ dcKw: 120 }).work.steps[1], 'At 1, the panels and the inverter are matched.');
+  assert.equal(run({ dcKw: 0.333, acKw: 0.3 }).outputs.ratio.display, '1.11');
+});

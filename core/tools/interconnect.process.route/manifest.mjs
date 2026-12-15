@@ -3,7 +3,7 @@ const FR = 'https://www.federalregister.gov/documents/2013/12/05/2013-28515/smal
 
 export default {
   id: 'interconnect.process.route',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Which interconnection process applies',
   purpose: 'Which federal process a generator or storage project goes through to connect to the grid, why, and the deadlines and pre-application report the procedures set.',
   archetype: 'calculator',
@@ -22,7 +22,7 @@ export default {
   method: 'Above 20 MW: the large generator procedures. A listed inverter-based system of 10 kW or less: the 10 kW Inverter Process (§ 1.1.1). Above 69 kV: not eligible for Fast Track. A synchronous or induction machine: Fast Track up to 2 MW. A listed inverter-based system: Fast Track up to the § 2.1 ceiling for its voltage, higher on a mainline within 2.5 electrical circuit miles of the substation. Anything else goes to the § 3 study process.',
   assumptions: ['The project connects under procedures that follow FERC\'s pro forma; many utilities use a state version instead.'],
   citations: [
-    { source: 'FERC Order No. 792, Small Generator Interconnection Agreements and Procedures, 78 FR 73240', edition: 'December 5, 2013; carried forward through Order No. 2023', locator: 'pro forma SGIP §§ 1.1.1, 1.2 (pre-application report), 2.1 (Fast Track eligibility table), 2.2 and 2.4 (review deadlines)', url: FR },
+    { source: 'FERC Order No. 792, Small Generator Interconnection Agreements and Procedures, 78 FR 73240', edition: 'December 5, 2013; carried forward through Order No. 2023', locator: 'pro forma SGIP §§ 1.1.1, 1.2 (pre-application report), 2.1 (Fast Track eligibility table), 2.2 to 2.4 (review deadlines)', url: FR },
   ],
   datasets: [],
   glossary: ['kw', 'interconnection-queue'],

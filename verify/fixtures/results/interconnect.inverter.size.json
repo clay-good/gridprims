@@ -1,13 +1,13 @@
 {
   "toolId": "interconnect.inverter.size",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "ratio",
       "result": {
         "status": "ok",
         "toolId": "interconnect.inverter.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "ratio": {
             "value": 1.25,
@@ -28,7 +28,7 @@
             "150 kW of panels ÷ 120 kW of inverter = 1.25.",
             "Above 1, the panels can make more than the inverter passes, so the inverter clips the top of sunny days. That trades a little summer energy for more output in the morning, the evening, and winter, and for a smaller inverter.",
             "The screens generally see the 120 kW alternating-current rating, not the 150 kW of panels: the panels set how much energy you make, and the inverter sets how much can reach the grid at once.",
-            "gridprims ships no benchmark table of typical ratios. EIA reported individual-system inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
+            "gridprims ships no benchmark table of typical ratios. For large-scale solar plants, EIA reported inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
             "Service, panel, busbar, and conductor questions are electrical-code matters, not interconnection ones, and are not covered here."
           ],
           "constants": [],
@@ -40,7 +40,7 @@
             {
               "source": "U.S. Energy Information Administration, Today in Energy, \"Solar plants typically install more panel capacity relative to their inverter capacity\"",
               "edition": "May 25, 2018; figures as of end-2016",
-              "locator": "individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
+              "locator": "large-scale photovoltaic plants: individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
               "url": "https://www.eia.gov/todayinenergy/detail.php?id=35372"
             },
             {
@@ -63,7 +63,7 @@
       "result": {
         "status": "ok",
         "toolId": "interconnect.inverter.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "ratio": {
             "value": 1.25,
@@ -84,7 +84,7 @@
             "625 kW of panels ÷ 500 kW of inverter = 1.25.",
             "Above 1, the panels can make more than the inverter passes, so the inverter clips the top of sunny days. That trades a little summer energy for more output in the morning, the evening, and winter, and for a smaller inverter.",
             "The screens generally see the 500 kW alternating-current rating, not the 625 kW of panels: the panels set how much energy you make, and the inverter sets how much can reach the grid at once.",
-            "gridprims ships no benchmark table of typical ratios. EIA reported individual-system inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
+            "gridprims ships no benchmark table of typical ratios. For large-scale solar plants, EIA reported inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
             "With an export limit of 100 kW, a rule that tests what the project exports would see 100 kW rather than 500 kW: Texas, for example, keys its no-study-fee class to units that \"export not more than 15% of the total load on a single radial feeder\" (16 TAC § 25.211(g)(1)).",
             "A rule that tests nameplate instead still sees the full inverter rating. The utility decides whether it accepts your limiting method, and some rules name which methods qualify.",
             "With storage, how the limit is enforced matters: a limit held by programming or by an on-site limiting element is what some rules credit, so say which yours uses in the application.",
@@ -99,7 +99,7 @@
             {
               "source": "U.S. Energy Information Administration, Today in Energy, \"Solar plants typically install more panel capacity relative to their inverter capacity\"",
               "edition": "May 25, 2018; figures as of end-2016",
-              "locator": "individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
+              "locator": "large-scale photovoltaic plants: individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
               "url": "https://www.eia.gov/todayinenergy/detail.php?id=35372"
             },
             {
@@ -122,7 +122,7 @@
       "result": {
         "status": "ok",
         "toolId": "interconnect.inverter.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "ratio": {
             "value": 0.75,
@@ -143,7 +143,7 @@
             "90 kW of panels ÷ 120 kW of inverter = 0.75.",
             "Below 1, the inverter is larger than the panels can fill, so nothing clips and the inverter runs below its rating most of the time.",
             "The screens generally see the 120 kW alternating-current rating, not the 90 kW of panels: the panels set how much energy you make, and the inverter sets how much can reach the grid at once.",
-            "gridprims ships no benchmark table of typical ratios. EIA reported individual-system inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
+            "gridprims ships no benchmark table of typical ratios. For large-scale solar plants, EIA reported inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.",
             "Service, panel, busbar, and conductor questions are electrical-code matters, not interconnection ones, and are not covered here."
           ],
           "constants": [],
@@ -155,7 +155,7 @@
             {
               "source": "U.S. Energy Information Administration, Today in Energy, \"Solar plants typically install more panel capacity relative to their inverter capacity\"",
               "edition": "May 25, 2018; figures as of end-2016",
-              "locator": "individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
+              "locator": "large-scale photovoltaic plants: individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25",
               "url": "https://www.eia.gov/todayinenergy/detail.php?id=35372"
             },
             {

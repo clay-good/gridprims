@@ -2,7 +2,7 @@ const base = { dcKw: 150, acKw: 120, exportKw: 0, storage: 'no' };
 
 export default {
   id: 'interconnect.inverter.size',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Inverter sizing and export limits',
   purpose: 'The ratio of your panels to your inverter, what a high or low ratio means for clipping, and which figure the interconnection screens look at when you limit export.',
   archetype: 'calculator',
@@ -23,7 +23,7 @@ export default {
     'Whether a limiting method qualifies is the utility\'s decision under its own rules.',
   ],
   citations: [
-    { source: 'U.S. Energy Information Administration, Today in Energy, "Solar plants typically install more panel capacity relative to their inverter capacity"', edition: 'May 25, 2018; figures as of end-2016', locator: 'individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25', url: 'https://www.eia.gov/todayinenergy/detail.php?id=35372' },
+    { source: 'U.S. Energy Information Administration, Today in Energy, "Solar plants typically install more panel capacity relative to their inverter capacity"', edition: 'May 25, 2018; figures as of end-2016', locator: 'large-scale photovoltaic plants: individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25', url: 'https://www.eia.gov/todayinenergy/detail.php?id=35372' },
     { source: 'Public Utility Commission of Texas, 16 TAC § 25.211, Interconnection of On-Site Distributed Generation', edition: 'effective January 5, 2017; read 2026-11-01', locator: '§ 25.211(g)(1): no pre-interconnection study fee for pre-certified units up to 500 kW that export not more than 15% of the total load on a single radial feeder', url: 'https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.211/25.211.pdf' },
   ],
   datasets: [],

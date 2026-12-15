@@ -39,7 +39,7 @@ export const TIMELINE = {
   'fast-track': [
     ['Initial review of the screens', '15 business days from a complete application (§ 2.2)'],
     ['Agreement after passing, or failing but still interconnectable', '5 business days (§§ 2.2.2 to 2.2.3)'],
-    ['Customer options meeting after an indeterminate failure', '10 business days (§ 2.2.4)'],
+    ['Customer options meeting after an indeterminate failure', '10 business days from the utility\'s determination (§§ 2.2.4 and 2.3)'],
     ['Supplemental review, if you elect and pay for it', '30 business days from the deposit (§ 2.4)'],
   ],
   'inverter-10kw': [['The 10 kW Inverter Process', 'Attachment 5 of the procedures sets its own short steps']],

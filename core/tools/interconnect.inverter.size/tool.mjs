@@ -20,7 +20,7 @@ export function compute({ dcKw, acKw, exportKw, storage }) {
         ? 'Below 1, the inverter is larger than the panels can fill, so nothing clips and the inverter runs below its rating most of the time.'
         : 'At 1, the panels and the inverter are matched.',
     `The screens generally see the ${kw(acKw)} alternating-current rating, not the ${kw(dcKw)} of panels: the panels set how much energy you make, and the inverter sets how much can reach the grid at once.`,
-    'gridprims ships no benchmark table of typical ratios. EIA reported individual-system inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.',
+    'gridprims ships no benchmark table of typical ratios. For large-scale solar plants, EIA reported inverter loading ratios usually between 1.13 and 1.30, and a capacity-weighted average of 1.25 at the end of 2016; for current distributions, read the published reports linked below.',
   ];
   if (limited) {
     steps.push(`With an export limit of ${kw(exportKw)}, a rule that tests what the project exports would see ${kw(exportKw)} rather than ${kw(acKw)}: Texas, for example, keys its no-study-fee class to units that "export not more than 15% of the total load on a single radial feeder" (16 TAC § 25.211(g)(1)).`);
