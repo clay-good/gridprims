@@ -46,6 +46,17 @@ async function assetJson(env, url, request, path) {
   }
 }
 
+/**
+ * The 404 page, answered with status 404. It is fetched as a plain GET or HEAD: the visitor's own request
+ * headers stay behind, because a conditional or range request would bring back a 304 or 206 with no page in
+ * it, which would then go out as an empty 404. The clean URL, not /404.html: with html_handling
+ * "auto-trailing-slash" the host redirects /404.html to /404, and wrapping that redirect's body as a 404
+ * threw on some requests.
+ */
+async function notFoundPage(env, url, request) {
+  return withHeaders(await env.ASSETS.fetch(new Request(new URL('/404', url), { method: request.method })), 404);
+}
+
 /** The shape of a data file's path under a version: letters, digits, dots, dashes and folders, no climbing. */
 const DATA_FILE = /^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/;
 
@@ -84,7 +95,7 @@ async function serve(request, env) {
   // the current version, and every data file can be read from any origin, without credentials.
   const latest = /^\/data\/([a-z0-9-]+)\/latest\/(.+)$/.exec(url.pathname);
   if (latest) {
-    const notFound = async () => openData(await withHeaders(await env.ASSETS.fetch(new Request(new URL('/404', url), request)), 404));
+    const notFound = async () => openData(await notFoundPage(env, url, request));
     // The file part goes into a header, so it is checked rather than passed through: a percent-encoded
     // climb (`..%2f`) is not a file this site has, and a redirect is not the place to find out.
     if (!DATA_FILE.test(latest[2])) return notFound();
@@ -111,10 +122,7 @@ async function serve(request, env) {
       const to = moved?.[plant[1]] ?? null;
       if (ownPath(to)) return withHeaders(new Response(null, { status: 301, headers: { location: to } }));
     }
-    // The clean URL, not /404.html: with html_handling "auto-trailing-slash" the host redirects
-    // /404.html to /404, and wrapping that redirect's body as a 404 threw on some requests.
-    const notFound = await env.ASSETS.fetch(new Request(new URL('/404', url), request));
-    return withHeaders(notFound, 404);
+    return notFoundPage(env, url, request);
   }
   // RFC 9116 asks for plain text in UTF-8, whatever the host would infer.
   if (url.pathname === '/.well-known/security.txt') {
