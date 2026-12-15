@@ -4,4 +4,6 @@
 // to dist/_redirects and fails past 1,500 rules.
 
 /** @type {Array<{from: string, to: string, reason: string, date: string}>} */
-export default [];
+export default [
+  { from: '/utilities/99999/', to: '/utilities/', reason: 'Utility number 99999 is EIA-861\'s per-state "Adjustment" row, an estimate added to state totals, not a utility, so it no longer has a page.', date: '2026-12-15' },
+];
