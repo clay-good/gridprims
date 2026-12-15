@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:17:48.088Z",
+  "generatedAt": "2026-12-15T05:18:15.635Z",
   "workflows": [
     {
       "id": "refresh-data",
@@ -32,8 +32,8 @@
       "id": "rule-watch",
       "intervalHours": 168,
       "thresholdHours": 504,
-      "lastSuccess": "2026-12-07T21:57:24.523Z",
-      "lastRun": "2026-12-07T21:57:24.523Z",
+      "lastSuccess": "2026-12-15T05:18:15.635Z",
+      "lastRun": "2026-12-15T05:18:15.635Z",
       "enabled": true,
       "events": []
     },
@@ -4265,6 +4265,17 @@
     "lastHeartbeat": null
   },
   "runs": [
+    {
+      "workflow": "rule-watch",
+      "started": "2026-12-15T05:18:02.206Z",
+      "finished": "2026-12-15T05:18:15.635Z",
+      "durationMs": 13429,
+      "ok": true,
+      "datasets": [],
+      "notes": [
+        "45 sources for 28 items checked. 2 items with a source that moved: 2021 4CP dates (trade press); eGRID. 10 items with a source that changed since the last check: ERCOT 4CP page and 1996–2020 zip; ERCOT NP9-83-M; ERCOT terms; PUCT 58000 proposal; PJM ER25-1525 filing; NYISO summer 2025; NYISO request (trade press); eGRID; EIA; Xcel MN (advocacy). 3 refused an automated reader and keep their last reading: MISO extension concurrence; FERC show-cause press release; GHG Protocol Scope 2 draft. 1 item names an adoption: PUCT 58000 proposal (\"Order Adopting Amended §25.192, Amended §25.193, and New §25.252 78 12/11/2026 TCPA LTRS TCPA\"). Reread the flagged items before stating them at the next phase gate."
+      ]
+    },
     {
       "workflow": "refresh-data",
       "started": "2026-12-14T00:56:34.036Z",
