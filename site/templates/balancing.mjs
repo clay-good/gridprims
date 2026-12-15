@@ -55,18 +55,25 @@ ${source ? sourceStamp(source, source.tables.find((x) => x.name === 'region_hour
 </section>`;
 }
 
+/** A monitored unit's plant: its name, linked to its page when it has one, else the EIA plant code. */
+const plantCell = (id, byId) => {
+  const p = byId.get(id);
+  return p ? html`<a href="${plantPath(p.id)}">${p.name}</a>` : String(id);
+};
+
 /**
  * The region's highest-demand hours and what the monitors measured in them
  * (add-measured-plant-emissions 2.4): the hour on the region's own clock, its
  * demand, and the units that were running, with their generation, their
  * measured carbon dioxide, and the rate that implies.
  */
-function peakHoursSection(peak, source, { t, date }, regionName) {
+function peakHoursSection(peak, source, { t, date }, regionName, plants = []) {
   if (!peak?.length) return '';
   const latest = peak[0];
   if (!latest.hours.length) return '';
   const top = latest.hours[0];
   const table = source?.tables.find((x) => x.name === 'peak_hour_units') ?? null;
+  const byId = new Map(plants.map((p) => [p.id, p]));
   return html`<section data-peak-hours><h2 id="peak-hours">${t('peak.title')}</h2>
 <p>${t('peak.intro', { count: latest.hours.length, year: latest.year })}</p>
 ${tableView([t('peak.hour'), t('peak.rank'), t('peak.demand'), t('peak.units'), t('peak.load'), t('peak.co2'), t('peak.rate'), t('peak.share')],
@@ -74,7 +81,7 @@ ${tableView([t('peak.hour'), t('peak.rank'), t('peak.demand'), t('peak.units'), 
     t('peak.caption', { year: latest.year }))}
 <details data-peak-detail><summary>${t('peak.detail', { year: latest.year, hour: top.localStart })}</summary>
 ${tableView([t('peak.plant'), t('peak.unit'), t('peak.fuel'), t('peak.unitLoad'), t('peak.unitCo2'), t('peak.unitRate'), t('peak.apportioned')],
-    top.units.map((u) => [String(u.plant_id), u.unit_id, t(`peak.fuel.${u.fuel}`), whole(u.gross_load_mwh), whole(u.co2_tonnes), u.rate_lb_mwh === null ? '' : whole(u.rate_lb_mwh), u.apportioned === 'yes' ? t('plant.measured.yes') : t('plant.measured.no')]),
+    top.units.map((u) => [plantCell(u.plant_id, byId), u.unit_id, t(`peak.fuel.${u.fuel}`), whole(u.gross_load_mwh), whole(u.co2_tonnes), u.rate_lb_mwh === null ? '' : whole(u.rate_lb_mwh), u.apportioned === 'yes' ? t('plant.measured.yes') : t('plant.measured.no')]),
     t('peak.detailCaption', { region: regionName, hour: top.localStart }))}</details>
 <p class="unit-hint">${t('peak.note')}</p>
 ${table && source ? sourceStamp(source, table, { t, date }) : ''}
@@ -107,12 +114,12 @@ ${chart || ''}
 <section><h2>${t('ba.monthly')}</h2>
 <div class="table-wrap"><table data-monthly>
   <thead><tr><th scope="col">${t('ba.col.month')}</th>${r.record ? html`<th scope="col" class="num">${t('ba.col.demandGwh')}</th>` : ''}<th scope="col" class="num">${t('ba.col.interchangeGwh')}</th>${fuels.map((f) => html`<th scope="col" class="num">${t(`ba.fuel.${f}`)}</th>`)}</tr></thead>
-  <tbody>${r.months.map((m) => html`<tr><th scope="row">${monthName(m.month)}</th>${r.record ? html`<td class="num">${gwh(m.energyMwh)}</td>` : ''}<td class="num">${gwh(m.interchangeMwh)}</td>${fuels.map((f) => html`<td class="num">${m.generation[f] === undefined ? '' : gwh(m.generation[f])}</td>`)}</tr>`)}</tbody>
+  <tbody>${r.months.map((m) => html`<tr><th scope="row">${r.partial?.month === m.month ? t('ba.partialMonth', { month: monthName(m.month), day: `${MONTHS[Number(r.partial.through.slice(5, 7)) - 1].slice(0, 3)} ${Number(r.partial.through.slice(8, 10))}` }) : monthName(m.month)}</th>${r.record ? html`<td class="num">${gwh(m.energyMwh)}</td>` : ''}<td class="num">${gwh(m.interchangeMwh)}</td>${fuels.map((f) => html`<td class="num">${m.generation[f] === undefined ? '' : gwh(m.generation[f])}</td>`)}</tr>`)}</tbody>
 </table></div>
-<p class="unit-hint">${t('ba.monthlyNote')}</p>
+<p class="unit-hint">${t('ba.monthlyNote')}${r.partial && r.months.at(-1)?.month === r.partial.month ? ` ${t('ba.partialNote', { date: longDate(r.partial.through) })}` : ''}</p>
 ${sourceStamp(manifest, manifest.tables[0], i18n)}
 </section>
-${peakHoursSection(peak, comparisonSource, i18n, r.name)}
+${peakHoursSection(peak, comparisonSource, i18n, r.name, plants)}
 ${comparisonSection(comparison, comparisonSource, i18n, r.name)}
 <section><h2>${t('ba.inside')}</h2>
 ${utilities.length ? html`<p>${t('ba.utilities', { count: whole(utilities.length) })}</p><ul>${utilities.map((u) => html`<li><a href="${utilityPath(u.id)}">${u.name}</a></li>`)}</ul>` : html`<p>${t('ba.noUtilities')}</p>`}

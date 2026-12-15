@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { readShard } from '../../core/lib/shard.mjs';
 import { complete, dailyRollup, monthlyRollup, recordPeak, sumDemand } from '../../core/lib/grid-rollups.mjs';
 import { NAMES, REPORT_ZONES } from '../../pipeline/registry/eia-930.mjs';
+import { utcToLocal } from '../../parsers/time.mjs';
 
 /** The lower 48 total's days are Eastern, as EIA's US48 figures are. */
 export const L48_ZONE = 'America/New_York';
@@ -16,6 +17,23 @@ const DAY_MS = 86_400_000;
 // Hours read for the lower 48 total: enough that the 14 days it shows are still 14 when a
 // publisher leaves a day or two out, which EIA-930 does.
 const L48_HOURS = 28 * 24;
+const HOUR_MS = 3_600_000;
+const pad = (n) => String(n).padStart(2, '0');
+
+/**
+ * Whether the region's latest month is cut short by the end of the data: when the hour after the
+ * last one still falls in the same local month, the month's totals cover only part of it, so the
+ * table says through which day. EIA-930 hours count from the Unix epoch, as the shards store them.
+ * @param {string} zone @param {number} lastHour
+ * @returns {{month: string, through: string} | null}
+ */
+export function partialMonth(zone, lastHour) {
+  if (!Number.isFinite(lastHour)) return null;
+  const last = utcToLocal(zone, lastHour * HOUR_MS);
+  const next = utcToLocal(zone, (lastHour + 1) * HOUR_MS);
+  if (next.year !== last.year || next.month !== last.month) return null;
+  return { month: `${last.year}-${pad(last.month)}`, through: `${last.year}-${pad(last.month)}-${pad(last.day)}` };
+}
 
 /**
  * @param {string} dataDir
@@ -45,6 +63,7 @@ export function balancingPages(dataDir) {
       ba, name: NAMES[ba]?.name ?? ba, zone, generationOnly: Boolean(NAMES[ba]?.generationOnly),
       days: since ? days.filter((d) => d.date >= since) : [],
       months: months.slice(-13),
+      partial: partialMonth(zone, lastHour),
       record: recordPeak(days),
       pulse: days.slice(-14).map((d) => ({ date: d.date, mw: d.peakMw })),
       firstHour: rows.reduce((n, r) => Math.min(n, r.hour), Infinity), lastHour,

@@ -41,7 +41,7 @@ ${e.finding?.reported ? html`<p class="unit-hint" data-reported>${t('sc.reported
 <p class="strip" data-limits>${t('gt.limits')}</p>
 <p data-no-composite>${t('sc.noComposite')}</p>
 <div class="table-wrap"><table data-side-by-side><caption>${t('sc.sideCaption')}</caption>
-<thead><tr><th scope="col"></th><th scope="col" class="num">${t('sc.colDatabase')}</th><th scope="col" class="num">${t('sc.colEngine')}</th></tr></thead>
+<thead><tr><th scope="col">${t('sc.colCount')}</th><th scope="col" class="num">${t('sc.colDatabase')}</th><th scope="col" class="num">${t('sc.colEngine')}</th></tr></thead>
 <tbody>
 ${row(t('sc.rowTested'), c.schedules.tested, engine.schedules.tested)}
 ${row(t('sc.rowUntestable'), c.schedules.untestable, engine.schedules.untestable)}

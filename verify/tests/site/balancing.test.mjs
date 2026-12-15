@@ -8,7 +8,10 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
-import { balancingPages } from '../../../site/entities/balancing.mjs';
+import { balancingPages, partialMonth } from '../../../site/entities/balancing.mjs';
+import { balancingPage } from '../../../site/templates/balancing.mjs';
+import { createI18n } from '../../../site/lib/i18n.mjs';
+import strings from '../../../site/strings/en-US.mjs';
 import { dailyRollup } from '../../../core/lib/grid-rollups.mjs';
 import { readShard } from '../../../core/lib/shard.mjs';
 import { REPORT_ZONES } from '../../../pipeline/registry/eia-930.mjs';
@@ -67,4 +70,25 @@ test('the built PJM page states its record peak and links the dataset and its cl
   assert.equal(pages.pulse.asOf, pages.pulse.values.at(-1).date);
   const home = readFileSync(join(out, 'index.html'), 'utf8');
   assert.match(home, /Lower 48 daily peak demand, latest [\d,]+ MW/);
+});
+
+test('a latest month the data stops partway through is named as partial, with the day it ends', () => {
+  const hour = (iso) => Date.parse(iso) / 3_600_000;
+  // 2026-12-12 23:00 Eastern is 2026-12-13 04:00 UTC: the day is the local one, and the next hour is still December.
+  assert.deepEqual(partialMonth('America/New_York', hour('2026-12-13T04:00:00Z')), { month: '2026-12', through: '2026-12-12' });
+  assert.deepEqual(partialMonth('America/New_York', hour('2026-12-13T05:00:00Z')), { month: '2026-12', through: '2026-12-13' });
+  // The last hour of November in Pacific time (2026-12-01 07:00 UTC) closes the month.
+  assert.equal(partialMonth('America/Los_Angeles', hour('2026-12-01T07:00:00Z')), null);
+  assert.equal(partialMonth('America/New_York', -Infinity), null);
+});
+
+test('the monthly table marks a partial latest month and names its plants by name', { skip: !built && 'eia-930 is not built' }, () => {
+  const i18n = createI18n(strings, 'en-US');
+  const region = { ...pages.regions.find((r) => r.ba === 'PJM') };
+  region.partial = { month: region.months.at(-1).month, through: `${region.months.at(-1).month}-12` };
+  const html = String(balancingPage({ region, manifest: pages.manifest, utilities: [], plants: [], i18n }));
+  assert.match(html, /<th scope="row">\w{3} \d{4} \(through \w{3} 12\)<\/th>/);
+  assert.match(html, /The latest month is partial: our data ends on/);
+  const whole = String(balancingPage({ region: { ...region, partial: null }, manifest: pages.manifest, utilities: [], plants: [], i18n }));
+  assert.doesNotMatch(whole, /through \w{3} \d+\)|latest month is partial/);
 });

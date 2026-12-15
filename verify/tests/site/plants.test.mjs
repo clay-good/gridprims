@@ -100,3 +100,9 @@ test('content minimum: a plant with only proposed generators gets no page until 
   assert.ok(proposedOnly.length > 100, `${proposedOnly.length} proposed-only plants`);
   for (const id of proposedOnly) assert.equal(byId.has(id), false, `plant ${id} has a page`);
 });
+
+test('the generator table names each energy source in words, not EIA\'s code', () => {
+  const html = page(3470);
+  assert.match(html, /<td>Natural gas<\/td>/);
+  assert.doesNotMatch(html, /<td>(NG|SUB|BIT)<\/td>/);
+});

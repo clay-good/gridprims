@@ -72,7 +72,7 @@ ${header(i18n, q.asOf, posture)}
 ${projectsHref ? html`<p><a href="${projectsHref}">${t('queue.projectsLink', { state: name })}</a></p>` : ''}
 <section><h2>${t('queue.stateSummary')}</h2>${summaryFacts(s.summary, i18n)}</section>
 <section><h2>${t('queue.byCounty')}</h2>
-${tableView([t('queue.col.county'), t('state.col.activeMw'), t('state.col.projects'), ...TYPES.map((k) => t(`state.queueType.${k}`)), t('queue.medianYears'), t('queue.withdrawn', { year: WITHDRAWAL_COHORT })],
+${tableView([t('queue.col.county'), t('state.col.activeMw'), t('state.col.projects'), ...TYPES.map((k) => t('queue.col.typeMw', { type: t(`state.queueType.${k}`) })), t('queue.medianYears'), t('queue.withdrawn', { year: WITHDRAWAL_COHORT })],
     s.counties.map((c) => [c.county ?? t('queue.noCounty'), whole(c.summary.activeMw), whole(c.summary.activeCount), ...TYPES.map((k) => (c.summary.byType[k] ? whole(c.summary.byType[k].mw) : '')), years(c.summary.medianYears), share(c.summary.withdrawn)]), t('queue.byCountyCaption', { state: name, asOf: date(q.asOf) }))}
 <p>${t('queue.capacityNote')}</p></section>
 ${posture === 'mirror' ? html`<section><h2>${t('queue.projects')}</h2>
