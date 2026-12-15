@@ -43,3 +43,18 @@ test('the Form 1 snapshot matches figures computed independently from PUDL\'s fi
   }
   assert.equal(rows.find((r) => r.utility_id_ferc1 === 295).utility_ids_eia, '7140', 'Georgia Power maps to its EIA id');
 });
+
+test('below a 1% return on equity the one-point step goes up, not to a negative return, and is worth the same', () => {
+  const r = runTool(manifest, impl, { ...base, roe: 0.5 });
+  assert.equal(r.outputs.perPoint.display, '13,333,333');
+  const step = r.work.steps.find((s) => s.startsWith('One point'));
+  assert.match(step, /One point more return on equity \(0\.5% to 1\.5%\) raises it/);
+  assert.doesNotMatch(step, /−|-0\.5%/);
+});
+
+test('a 0% return on equity still prices the point, and no income tax falls on a zero equity return', () => {
+  const r = runTool(manifest, impl, { ...base, roe: 0 });
+  assert.equal(r.outputs.incomeTax.value, 0);
+  assert.equal(r.outputs.perPoint.display, '13,333,333');
+  assert.equal(r.outputs.wacc.display, '2.5');
+});

@@ -48,7 +48,7 @@ test('a line with two kWh totals, or one time-of-use period twice, is refused ra
 });
 
 test('each unreadable line is named by number with what to write', () => {
-  assert.match(error('2026-02-29 to 2026-03-30, 500 kWh'), /Line 1: start with the dates/, 'a day that does not exist');
+  assert.match(error('2026-02-29 to 2026-03-30, 500 kWh'), /Line 1: 2026-02-29 is not a calendar date/, 'a day that does not exist');
   assert.match(error('2026-13, 500 kWh'), /Line 1: start with the dates/, 'a month that does not exist');
   assert.match(error('2026-03-30 to 2026-03-01, 500 kWh'), /ends \(2026-03-01\) before it starts \(2026-03-30\)/);
   assert.match(error('2026-03, paid $5'), /add the kWh used/);
@@ -120,4 +120,14 @@ test('no tariff shape makes the bill check throw: each is refused with a message
   }
   // A null list is the same as none.
   assert.deepEqual(parseTariff(tariff({ charges: null, credits: null })).errors, []);
+});
+
+test('a date that is not on the calendar is named, and a month 13 no longer throws', () => {
+  assert.deepEqual(parsePeriods('2026-02-01 to 2026-02-30, 800 kWh').errors, ['Line 1: 2026-02-30 is not a calendar date. Check the day and month.']);
+  assert.deepEqual(parsePeriods('2026-13-01 to 2026-13-30, 800 kWh').errors, ['Line 1: 2026-13-01 is not a calendar date. Check the day and month.']);
+});
+
+test('a kWh figure far above a home\'s month reads as a statement, not a broken question', () => {
+  const asks = entryQuestions(parsePeriods('2026-03-01 to 2026-03-30, 99999999 kWh').periods);
+  assert.deepEqual(asks, ['Line 1 has 99,999,999 kWh, far more than a home uses in a month. Fix the number, or add "confirmed" to the line.']);
 });

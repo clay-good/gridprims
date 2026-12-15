@@ -23,7 +23,12 @@ export function compute({ kwhPerDay, currentLbPerMwh, proposedLbPerMwh, days }) 
   return {
     status: 'ok',
     outputs: { changeLb, changeT },
-    sentence: (out) => `Moving ${kwhPerDay.toLocaleString('en-US')} kWh a day ${less ? 'cuts' : 'adds'} about ${out.changeT.display.replace('-', '')} metric tons of CO₂ a year.`,
+    // Under 0.05 metric tons the tons round to 0.0, so the sentence speaks in pounds instead.
+    sentence: (out) => (Math.round(changeLb) === 0
+      ? `Moving ${kwhPerDay.toLocaleString('en-US')} kWh a day makes no difference to the CO₂ attributed to it.`
+      : Math.abs(changeT) < 0.05
+        ? `Moving ${kwhPerDay.toLocaleString('en-US')} kWh a day ${less ? 'cuts' : 'adds'} about ${out.changeLb.display.replace('-', '')} lb of CO₂ a year.`
+        : `Moving ${kwhPerDay.toLocaleString('en-US')} kWh a day ${less ? 'cuts' : 'adds'} about ${out.changeT.display.replace('-', '')} metric tons of CO₂ a year.`),
     steps,
   };
 }

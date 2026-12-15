@@ -12,6 +12,9 @@ export function compute(v) {
   const components = v.components.split('\n').filter((l) => l.trim()).map(parseComponent);
   const bad = components.find((c) => c.error);
   if (bad || !components.length) return { status: 'invalid', errors: [{ field: 'components', message: bad?.error ?? 'Enter at least one charge, such as "generation: 60% at $10/kW-month".' }] };
+  // A minimum above the capacity in force would bill for capacity the contract does not hold.
+  const over = components.find((c) => (c.formula.kind === 'flat' ? c.formula.pct : c.formula.capPct ?? 0) > 1);
+  if (over) return { status: 'invalid', errors: [{ field: 'components', message: `The minimum for ${over.name} is over 100% of the capacity in force. Enter a percent from 0 to 100.` }] };
   const ramp = parseList(v.ramp);
   if (!ramp) return { status: 'invalid', errors: [{ field: 'ramp', message: 'Enter percents of contract demand by year, such as 50, 65, 80, 90, 100.' }] };
   const actual = parseList(v.actual);

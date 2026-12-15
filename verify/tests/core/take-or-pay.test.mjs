@@ -40,3 +40,20 @@ test('Indiana\'s record prefills the screen with the settled minimum, including 
   assert.equal(r.status, 'ok', JSON.stringify(r.errors ?? ''));
   assert.equal(r.outputs.minimumKw.value, 800_000);
 });
+
+test('a minimum above 100% of the capacity in force is refused, flat or as a tier\'s cap', () => {
+  const base = manifest.examples[0].inputs;
+  for (const components of ['generation: 150% at $10/kW-month', 'demand: 57,500 kW + 100% above 75 MW, cap 120% at $10/kW-month']) {
+    const r = runTool(manifest, impl, { ...base, components });
+    assert.equal(r.status, 'invalid', components);
+    assert.match(r.errors[0].message, /over 100%/);
+  }
+  assert.equal(runTool(manifest, impl, { ...base, components: 'generation: 100% at $10/kW-month' }).status, 'ok');
+});
+
+test('leaving at the end of the last year owes no exit fee: the term is done', () => {
+  const base = manifest.examples[0].inputs;
+  for (const exitRule of ['remaining term', '36 months']) {
+    assert.equal(runTool(manifest, impl, { ...base, exitRule, exitYear: 2 }).outputs.exitFee.value, 0, exitRule);
+  }
+});

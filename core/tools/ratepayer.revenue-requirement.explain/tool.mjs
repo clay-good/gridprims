@@ -21,8 +21,11 @@ export function compute(v) {
   const n = { ...v, equityRatio: v.equityRatio / 100, roe: v.roe / 100, costOfDebt: v.costOfDebt / 100, taxRate: v.taxRate / 100 };
   if (n.taxRate >= 1) return { status: 'invalid', errors: [{ field: 'taxRate', message: 'The tax rate must be below 100%.' }] };
   const p = parts(n);
-  const lower = parts({ ...n, roe: n.roe - 0.01 });
-  const perPoint = p.total - lower.total;
+  // The formula is linear in return on equity, so a point either way is worth the same. Step down unless that
+  // would go below zero, then step up.
+  const up = n.roe < 0.01;
+  const other = parts({ ...n, roe: n.roe + (up ? 0.01 : -0.01) });
+  const perPoint = Math.abs(p.total - other.total);
   const perCustomerMonth = v.residentialCustomers > 0 ? (perPoint * (v.residentialShare / 100)) / v.residentialCustomers / 12 : null;
   return {
     status: 'ok',
@@ -33,7 +36,7 @@ export function compute(v) {
       `Return on rate base: ${M(v.rateBase)} × ${pct(p.wacc)} = ${M(p.ret)}.`,
       `Income tax on the equity return: ${M(p.equityReturn)} × ${pct(n.taxRate)} ÷ (1 − ${pct(n.taxRate)}) = ${M(p.incomeTax)}.`,
       `Revenue requirement: O&M ${M(v.om)} + depreciation ${M(v.depreciation)} + other taxes ${M(v.otherTaxes)} + income tax ${M(p.incomeTax)} + return ${M(p.ret)} = ${M(p.total)}.`,
-      `One point less return on equity (${pct(n.roe)} to ${pct(n.roe - 0.01)}) lowers it by ${M(perPoint)}: ${M(p.ret - lower.ret)} of return and ${M(p.incomeTax - lower.incomeTax)} of income tax.`,
+      `One point ${up ? 'more' : 'less'} return on equity (${pct(n.roe)} to ${pct(n.roe + (up ? 0.01 : -0.01))}) ${up ? 'raises' : 'lowers'} it by ${M(perPoint)}: ${M(Math.abs(p.ret - other.ret))} of return and ${M(Math.abs(p.incomeTax - other.incomeTax))} of income tax.`,
       ...(perCustomerMonth !== null ? [`Per home: ${M(perPoint)} × ${v.residentialShare}% residential share ÷ ${v.residentialCustomers.toLocaleString('en-US')} residential customers ÷ 12 = $${perCustomerMonth.toFixed(2)} a month. This is an approximation: rates are not set by revenue share alone.`] : []),
     ],
   };
