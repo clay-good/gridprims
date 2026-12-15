@@ -148,5 +148,5 @@ ${filters(s, i18n)}
   <tbody>${s.rows.map((r) => projectRow(r, plantHref, i18n))}</tbody>
 </table></div></section>
 ${sourceStamp(p.manifest, p.table, i18n)}`;
-  return layout({ i18n, title: pageTitle(t('projects.stateTitle', { state: name })), description: t('projects.description'), path: projectsPath(s.state), body, section: 'grid', modules: ['/site/pages/projects.js'] });
+  return layout({ i18n, title: pageTitle(t('projects.stateTitle', { state: name })), description: t('projects.stateDescription', { state: name }), path: projectsPath(s.state), body, section: 'grid', modules: ['/site/pages/projects.js'] });
 }

@@ -81,5 +81,5 @@ ${tableView([t('queue.col.project'), t('queue.col.county'), t('state.col.type'),
     s.projects.map((p) => [p.project_name ?? p.q_id, p.county ?? '', p.type_clean ?? '', p.mw_1 === null ? '' : whole(p.mw_1), p.q_date ?? '', p.ia_phase ?? '', p.utility ?? p.entity ?? '', html`<a href="${LIVE_STATUS}">${t('queue.liveShort')}</a>`]), t('queue.projectsCaption', { state: name }))}
 </section>` : ''}
 ${sourceStamp(q.manifest, q.manifest.tables[0], i18n)}`;
-  return layout({ i18n, title: pageTitle(t('queue.stateTitle', { state: name })), description: t('queue.description'), path: queuePath(s.state), body, section: 'grid' });
+  return layout({ i18n, title: pageTitle(t('queue.stateTitle', { state: name })), description: t('queue.stateDescription', { state: name }), path: queuePath(s.state), body, section: 'grid' });
 }

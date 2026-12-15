@@ -248,7 +248,7 @@ export function notFoundPage({ tools = [], i18n }) {
 <ul>${SECTIONS.map((x) => html`<li><a href="${x.path}">${t(`nav.${x.id}`)}</a></li>`)}</ul>
 <h2>${t('notFound.catalog')}</h2>
 <ul>${tools.map(({ manifest: m }) => html`<li><a href="${toolPath(m.id)}">${m.title}</a></li>`)}</ul>`;
-  return layout({ i18n, title: `${t('notFound.title')} · ${t('site.name')}`, description: t('notFound.body'), path: '/404.html', body, modules: ['/site/pages/not-found.js'] });
+  return layout({ i18n, title: `${t('notFound.title')} · ${t('site.name')}`, description: t('notFound.body'), path: '/404.html', body, modules: ['/site/pages/not-found.js'], noindex: true });
 }
 
 /** A tool cell (DESIGN.md "Tool cell"): section, name, the question it answers, and what you need. */
@@ -543,7 +543,7 @@ export function methodsPage({ manifest: m, i18n, passed }) {
 </table></div>
 <h2>${t('methods.differences')}</h2><p>${t('methods.differencesNone')}</p>
 <h2>${t('methods.cite')}</h2><pre class="mono report-preview">${t('cite.tool', { title: m.title, version: m.version, url: `${ORIGIN}${toolPath(m.id)}` })}</pre>`;
-  return layout({ i18n, title: `${t('methods.title')}: ${m.title} · ${t('site.name')}`, description: m.purpose, path: `/methods/${m.id}/`, body });
+  return layout({ i18n, title: `${t('methods.title')}: ${m.title} · ${t('site.name')}`, description: t('methods.description', { purpose: m.purpose }), path: `/methods/${m.id}/`, body });
 }
 
 export function accessibilityPage({ i18n }) {

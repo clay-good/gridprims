@@ -47,7 +47,7 @@ export function setupHeadroom({ i18n, view, when }) {
       // A page of its own, made here, so only the report prints: every input and step for the electrician.
       const inputs = [[t('headroom.volts'), `${volts} V`], [t('headroom.phase'), form.phase.selectedOptions[0].textContent], [t('headroom.rating'), `${ratingA} A`], [t('headroom.pf'), String(powerFactor)], [t('headroom.edition'), form.edition.selectedOptions[0].textContent], [t('headroom.periodLabel'), period]];
       const esc = (x) => String(x).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
-      const page = `<!doctype html><meta charset="utf-8"><title>${esc(t('headroom.title'))}</title><body style="font:11pt/1.45 Georgia,serif;max-width:7in;margin:0.5in auto"><h1 style="font-size:16pt">${esc(t('headroom.title'))}</h1><table>${inputs.map(([k, x]) => `<tr><th style="text-align:left;padding-right:1em">${esc(k)}</th><td>${esc(x)}</td></tr>`).join('')}</table>${out.innerHTML.replace(/<button[\s\S]*?<\/button>/g, '')}<p>gridprims.com</p><script>print()</script>`;
+      const page = `<!doctype html><html lang="${document.documentElement.lang}"><meta charset="utf-8"><title>${esc(t('headroom.title'))}</title><body style="font:11pt/1.45 Georgia,serif;max-width:7in;margin:0.5in auto"><h1 style="font-size:16pt">${esc(t('headroom.title'))}</h1><table>${inputs.map(([k, x]) => `<tr><th style="text-align:left;padding-right:1em">${esc(k)}</th><td>${esc(x)}</td></tr>`).join('')}</table>${out.innerHTML.replace(/<button[\s\S]*?<\/button>/g, '')}<p>gridprims.com</p><script>print()</script>`;
       open(URL.createObjectURL(new Blob([page], { type: 'text/html' })));
     });
   });

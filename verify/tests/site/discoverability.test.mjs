@@ -49,6 +49,24 @@ test('every page has a unique title, a fitted description, a canonical URL, Open
   }
 });
 
+// A tool and its methods page, and two versions' change pages, once shared a description word for word.
+test('no two pages share a description', () => {
+  const seen = new Map();
+  for (const f of walk(out).filter((x) => x.endsWith('index.html') && !/^(plants|utilities)\//.test(x))) {
+    const d = read(f).match(/<meta name="description" content="([^"]*)">/)[1];
+    assert.ok(!seen.has(d), `${f} and ${seen.get(d)} share the description "${d}"`);
+    seen.set(d, f);
+  }
+});
+
+// The 404 answers every missing address; a canonical there named /404.html, which the host redirects.
+test('the 404 page asks not to be indexed and names no canonical URL', () => {
+  const html = read('404.html');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /rel="canonical"|og:url/);
+  assert.doesNotMatch(read('index.html'), /noindex/);
+});
+
 test('the EIA-861 library page\'s Dataset markup names EIA, the license, the period, and each download with its SHA-256', () => {
   const html = read('data/eia-861/index.html');
   const d = ld(html).find((x) => x['@type'] === 'Dataset');

@@ -113,7 +113,7 @@ export function setupProposal({ i18n, view, priced, utility, period, version }) 
     const printBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'button', textContent: t('draft.print') });
     printBtn.addEventListener('click', () => {
       // A page of its own, made here, so only the draft prints.
-      const page = `<!doctype html><meta charset="utf-8"><title>${t('draft.title')}</title><pre style="white-space:pre-wrap;font:12pt/1.5 Georgia,serif">${text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</pre><script>print()</script>`;
+      const page = `<!doctype html><html lang="${document.documentElement.lang}"><meta charset="utf-8"><title>${t('draft.title')}</title><pre style="white-space:pre-wrap;font:12pt/1.5 Georgia,serif">${text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c])}</pre><script>print()</script>`;
       open(URL.createObjectURL(new Blob([page], { type: 'text/html' })));
     });
     box.replaceChildren(area, copy, document.createTextNode(' '), printBtn, ...regulatorLinks(), Object.assign(document.createElement('p'), { className: 'unit-hint', textContent: t('draft.yours') }));
