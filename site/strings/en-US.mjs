@@ -1073,7 +1073,7 @@ export default {
   'a11y.checks': 'How it is checked',
   'a11y.checksBody': 'Every change runs automated checks on every page in Chrome and Firefox, in both themes, before it can publish: labels, names, heading order, landmarks, target sizes, sideways scrolling at five widths, keyboard reach, and how often screen readers hear an answer. No manual check by a disabled user has been done yet.',
   'a11y.known': 'Known issues',
-  'a11y.known1': 'Glossary pop-ups are not built yet, so their keyboard and screen-reader behavior is not yet checked. They will be checked when the Learn guides ship.',
+  'a11y.known1': 'Glossary pop-ups are checked by keyboard in Chrome and Firefox, but no one has yet tried them with a screen reader.',
   'a11y.known2': 'Safari runs a smaller set of checks than Chrome and Firefox; the page-wide accessibility audit does not run there yet.',
   'a11y.known3': 'The print layout is checked only in Chrome.',
   'a11y.report': 'If something on gridprims is hard or impossible to use, tell us with the report form. Say which page and what you were trying to do.',
