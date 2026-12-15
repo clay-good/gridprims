@@ -568,7 +568,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 **Sources.**
 
 - AEP Ohio, Data Center Tariff (filed under PUCO Case No. 24-0508-EL-ATA, order 2025-07-09, effective 2025-07-23), tariff page as checked 2026-10-29, minimum demand: the greater of 85% of the highest billing demand in the past 11 months, or 15,000 kW + 85% above 25,000 kW (25 to 75 MW) or 57,500 kW + 100% above 75,000 kW (over 75 MW), capped at 85% of contract; ramp of at most 4 years at 50/65/80/90%; exit fee of 36 months of minimums (https://www.aepohio.com/company/about/rates/data-center-tariff)
-- Virginia State Corporation Commission, Final Order, Case No. PUR-2025-00058 (Dominion Energy Virginia, rate schedule GS-5), 2025-11-25, GS-5 minimum demand: 85% of contracted demand for distribution and transmission, 60% for generation; 14-year term (https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf)
+- Virginia State Corporation Commission, Final Order, Case No. PUR-2025-00058 (Dominion Energy Virginia, rate schedule GS-5), 2025-11-25, GS-5 minimum demand: 85% of contracted demand for distribution and transmission, 60% for generation; 14-year term (https://www.scc.virginia.gov/docketsearch/DOCS/89g601!.PDF)
 
 **Known limits.**
 
