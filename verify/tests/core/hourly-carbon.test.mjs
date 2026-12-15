@@ -212,3 +212,16 @@ test('region assignment: one region assigned, two listed for the user to pick, H
   assert.deepEqual(assignRegion({ bas: ['SWPP', 'MISO', 'NA'], state: 'LA' }, withData), { status: 'choose', choices: ['MISO', 'SWPP'] });
   assert.deepEqual(assignRegion({ bas: ['HECO'], state: 'HI' }, withData), { status: 'none', noHourly: true });
 });
+
+test('the load-shift sentence never says "about 0.0 metric tons": a tiny move speaks in pounds, and no change says so', async () => {
+  const { runTool } = await import('../../../core/contract/run.mjs');
+  const { getTool } = await import('../../../core/tools/index.mjs');
+  const { manifest, impl } = getTool('carbon.load-shift.estimate');
+  const run = (o) => runTool(manifest, impl, { ...manifest.examples[0].inputs, ...o });
+  // 0.3 kWh × 0.3 lb/kWh × 365 = 32.85 lb, which is 0.015 metric tons.
+  assert.equal(run({ kwhPerDay: 0.3 }).sentence, 'Moving 0.3 kWh a day cuts about 33 lb of CO₂ a year.');
+  assert.equal(run({ kwhPerDay: 0.3, currentLbPerMwh: 700, proposedLbPerMwh: 1000 }).sentence, 'Moving 0.3 kWh a day adds about 33 lb of CO₂ a year.');
+  assert.equal(run({ kwhPerDay: 0 }).sentence, 'Moving 0 kWh a day makes no difference to the CO₂ attributed to it.');
+  assert.equal(run({ proposedLbPerMwh: 1000 }).outputs.changeLb.value, 0);
+  assert.equal(run({}).sentence, 'Moving 200 kWh a day cuts about 9.9 metric tons of CO₂ a year.');
+});

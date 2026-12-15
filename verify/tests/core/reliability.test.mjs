@@ -316,3 +316,32 @@ test('the IEEE Boston tutorial\'s two worked examples reproduce to the precision
     assert.equal(Math.round(r.outputs.minutesPerInterrupted.value), c.printed.caidi, `${c.id}: CAIDI`);
   }
 });
+
+test('the indices tool refuses dates that are not on the calendar, rather than rolling them into the next month', () => {
+  const { manifest, impl } = getTool('reliability.outage-log.indices');
+  const base = manifest.examples[0].inputs;
+  const run = (o) => runTool(manifest, impl, { ...base, ...o });
+  // 2025-02-30 used to parse as March 2, shortening the period and moving the availability.
+  assert.equal(run({ from: '2025-02-30' }).errors[0].field, 'from');
+  assert.equal(run({ to: 'end of year' }).errors[0].field, 'to');
+  assert.match(run({ events: '2025-13-45 18:40, 420, 95' }).errors[0].message, /not a real date/);
+  assert.match(run({ events: '2025-03-14 25:10, 420, 95' }).errors[0].message, /not a real date/);
+});
+
+test('with only momentary interruptions there is no minutes per interrupted customer to show, not a zero', () => {
+  const { manifest, impl } = getTool('reliability.outage-log.indices');
+  const r = runTool(manifest, impl, { ...manifest.examples[0].inputs, events: '2025-03-14 18:40, 420, 4' });
+  assert.equal(r.status, 'ok');
+  assert.equal(r.outputs.minutesPerInterrupted, undefined);
+  assert.equal(r.outputs.perCustomer.value, 0);
+  assert.equal(r.outputs.availability.display, '100.0000');
+});
+
+test('a single-customer system out for an hour: 1 interruption, 60 minutes, and the sentence says "1 time"', () => {
+  const { manifest, impl } = getTool('reliability.outage-log.indices');
+  const r = runTool(manifest, impl, { ...manifest.examples[0].inputs, customersServed: 1, events: '2025-03-14 18:40, 1, 60' });
+  assert.deepEqual([r.outputs.perCustomer.display, r.outputs.minutesPerCustomer.display, r.outputs.minutesPerInterrupted.display], ['1', '60.0', '60']);
+  // 1 − 60 ÷ 525,600 minutes in 2025.
+  assert.equal(r.outputs.availability.display, (100 * (1 - 60 / 525_600)).toFixed(4));
+  assert.match(r.sentence, /lost power 1 time,/);
+});

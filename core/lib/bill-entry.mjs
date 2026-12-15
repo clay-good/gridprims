@@ -13,7 +13,7 @@ import { checkPeriods, readNumber } from './bill-totals.mjs';
 
 export const MAX_PERIODS = 24;
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const valid = (iso) => ISO.test(iso) && new Date(`${iso}T00:00:00Z`).toISOString().slice(0, 10) === iso;
+const valid = (iso) => { const d = new Date(`${iso}T00:00:00Z`); return ISO.test(iso) && Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === iso; };
 const lastDay = (y, m) => new Date(Date.UTC(y, m, 0)).getUTCDate();
 
 /**
@@ -39,6 +39,8 @@ export function parsePeriods(text) {
     } else if (range && valid(range[1]) && valid(range[2])) {
       [start, end] = [range[1], range[2]];
       if (end < start) return errors.push(`${at}: the period ends (${end}) before it starts (${start}).`);
+    } else if (range && ISO.test(range[1]) && ISO.test(range[2])) {
+      return errors.push(`${at}: ${valid(range[1]) ? range[2] : range[1]} is not a calendar date. Check the day and month.`);
     } else return errors.push(`${at}: start with the dates, as 2026-03-01 to 2026-03-30, or a month, as 2026-03.`);
     const p = { start, end, kwh: null, confirmed: false };
     for (const part of parts) {
@@ -123,7 +125,7 @@ export function entryQuestions(periods) {
     if (f.kind === 'overlap') asks.push(`Lines ${f.periods.map((i) => i + 1).join(' and ')} overlap by ${f.days} day${f.days === 1 ? '' : 's'}. Which dates are correct?`);
     if (f.kind === 'duplicate') asks.push(`${lines[0].toUpperCase()}${lines.slice(1)} are the same period. Remove the duplicate.`);
     if (f.kind === 'long' && !periods[f.periods[0]].confirmed) asks.push(`Line ${f.periods[0] + 1} spans ${f.days} days, longer than a billing period usually runs. Check the dates, or add "confirmed" to the line.`);
-    if (f.kind === 'typo' && !periods[f.periods[0]].confirmed) asks.push(`Line ${f.periods[0] + 1} has ${kwhText(periods[f.periods[0]].kwh)}${f.suggestion ? `; was ${kwhText(f.suggestion)} meant` : ', far above a household month'}? Fix the number, or add "confirmed" to the line.`);
+    if (f.kind === 'typo' && !periods[f.periods[0]].confirmed) asks.push(`Line ${f.periods[0] + 1} has ${kwhText(periods[f.periods[0]].kwh)}${f.suggestion ? `; was ${kwhText(f.suggestion)} meant?` : ', far more than a home uses in a month.'} Fix the number, or add "confirmed" to the line.`);
   }
   return asks;
 }
