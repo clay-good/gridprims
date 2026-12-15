@@ -95,15 +95,30 @@ form.addEventListener('input', () => update());
 form.addEventListener('change', () => update());
 form.addEventListener('submit', (e) => e.preventDefault());
 
-root.querySelector('[data-copy]').addEventListener('click', async (e) => {
+/**
+ * Copy text, then say on the button whether it worked, and put the button's own
+ * label back after a moment so a second copy is acknowledged too. The button is
+ * held before the await: an event's currentTarget is gone once dispatch ends.
+ * @param {HTMLButtonElement} button
+ * @param {string} text
+ */
+async function copyFrom(button, text) {
+  button.dataset.label ??= button.textContent;
+  let ok = false;
+  try {
+    if (navigator.clipboard) { await navigator.clipboard.writeText(text); ok = true; }
+  } catch { /* refused or not focused: said below */ }
+  button.textContent = i18n.t(ok ? 'answer.copied' : 'answer.copyFailed');
+  announce.textContent = button.textContent;
+  clearTimeout(Number(button.dataset.timer));
+  button.dataset.timer = String(setTimeout(() => { button.textContent = button.dataset.label; }, 2000));
+}
+root.querySelector('[data-copy]').addEventListener('click', (e) => {
   if (!last) last = runTool(manifest, impl, readForm());
-  await navigator.clipboard?.writeText(copyText(manifest, last, i18n, location.href));
-  e.currentTarget.textContent = i18n.t('answer.copied');
+  copyFrom(e.currentTarget, copyText(manifest, last, i18n, location.href));
 });
-root.querySelector('[data-share]').addEventListener('click', async (e) => {
-  const url = `${location.origin}${location.pathname}${encodeState(manifest, readForm(), fromFile())}`;
-  await navigator.clipboard?.writeText(url);
-  e.currentTarget.textContent = i18n.t('answer.copied');
+root.querySelector('[data-share]').addEventListener('click', (e) => {
+  copyFrom(e.currentTarget, `${location.origin}${location.pathname}${encodeState(manifest, readForm(), fromFile())}`);
 });
 
 // What "Attach my inputs and result" adds to a problem report.

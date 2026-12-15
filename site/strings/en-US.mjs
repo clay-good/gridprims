@@ -136,6 +136,7 @@ export default {
   'answer.refusedLink': 'Why, and what would change it',
   'answer.copy': 'Copy result',
   'answer.copied': 'Copied',
+  'answer.copyFailed': 'Could not copy. Select the text and copy it yourself.',
   'answer.share': 'Copy link to this result',
   'validation.0': 'Unvalidated',
   'validation.1': 'Self-checked',

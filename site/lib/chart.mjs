@@ -124,16 +124,40 @@ export function heatmapChart(c) {
 </figure>`;
 }
 
+/** A cell that says nothing: empty, or a dash standing in for no value. */
+const BLANK = /^\s*(?:[–—-])?\s*$/;
+/** A number as the templates format it: sign, dollar sign, thousands commas, decimals, percent. */
+const NUMBER = /^[−+-]?\$?[−+-]?\d[\d,]*(?:\.\d+)?%?$/;
+
 /**
- * The table view every chart offers.
+ * Whether column `i` holds numbers: every cell is a number or reads as one,
+ * blanks aside, and at least one is not blank. Templates pass formatted
+ * strings ("1,234", "12.5%"), so a string that reads as a number counts.
+ * @param {Array<Array<unknown>>} rows
+ * @param {number} i
+ */
+function numericColumn(rows, i) {
+  let any = false;
+  for (const r of rows) {
+    const v = r[i];
+    if (v === null || v === undefined || (typeof v === 'string' && BLANK.test(v))) continue;
+    if (!(typeof v === 'number' || (typeof v === 'string' && NUMBER.test(v.trim())))) return false;
+    any = true;
+  }
+  return any;
+}
+
+/**
+ * The table view every chart offers. Number columns align right, heading included.
  * @param {string[]} headers
  * @param {Array<Array<string | number>>} rows
  * @param {string} caption
  */
 export function tableView(headers, rows, caption) {
+  const num = headers.map((_, i) => i > 0 && numericColumn(rows, i));
   return html`<div class="table-wrap"><table>
   <caption>${caption}</caption>
-  <thead><tr>${headers.map((h) => html`<th scope="col">${h}</th>`)}</tr></thead>
-  <tbody>${rows.map((r) => html`<tr>${r.map((v, i) => (i === 0 ? html`<th scope="row">${v}</th>` : typeof v === 'number' ? html`<td class="num">${v}</td>` : html`<td>${v}</td>`))}</tr>`)}</tbody>
+  <thead><tr>${headers.map((h, i) => (num[i] ? html`<th scope="col" class="num">${h}</th>` : html`<th scope="col">${h}</th>`))}</tr></thead>
+  <tbody>${rows.map((r) => html`<tr>${r.map((v, i) => (i === 0 ? html`<th scope="row">${v}</th>` : num[i] ? html`<td class="num">${v}</td>` : html`<td>${v}</td>`))}</tr>`)}</tbody>
 </table></div>`;
 }

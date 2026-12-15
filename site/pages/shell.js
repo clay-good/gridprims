@@ -48,7 +48,7 @@ async function preview(r) {
 
 function render() {
   list.replaceChildren();
-  if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+  if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); return; }
   if (!results.length) {
     const li = document.createElement('li');
     li.className = 'hint';
@@ -76,7 +76,9 @@ function render() {
   });
   list.hidden = false;
   input.setAttribute('aria-expanded', 'true');
-  input.setAttribute('aria-activedescendant', results.length ? `command-option-${selected}` : '');
+  // An empty id points at nothing, so with no results the attribute goes.
+  if (results.length) input.setAttribute('aria-activedescendant', `command-option-${selected}`);
+  else input.removeAttribute('aria-activedescendant');
 }
 
 input?.addEventListener('focus', loadIndex, { once: true });
