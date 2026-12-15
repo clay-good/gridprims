@@ -1,13 +1,13 @@
 {
   "toolId": "interconnect.fast-track.screens",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "results": [
     {
       "example": "mixed",
       "result": {
         "status": "ok",
         "toolId": "interconnect.fast-track.screens",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.2.1",
         "outputs": {
           "met": {
             "value": 3,
@@ -28,7 +28,7 @@
         "sentence": "3 screens are met, 0 not met, and 7 still open. The utility runs every screen and decides.",
         "notes": [],
         "work": {
-          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and an imbalance of at most 20% of the service transformer rating on a 240 V center-tap service (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
+          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and, for a single-phase generator on a 240 V center-tap service, an imbalance of at most 20% of the service transformer rating (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
           "steps": [
             "§ 2.2.1.1, The point of interconnection is on the utility's tariffed distribution system: yes or no. Answered by only the utility (where the utility's distribution system ends). Open.",
             "§ 2.2.1.2, Generation on the line section: at most 15% of the line section's annual peak load, as last measured at the substation. Answered by only the utility (the line section's annual peak load and the generation already on it). Open. The load-ratio screens tool works it out once you have the peak load from the utility.",
@@ -68,7 +68,7 @@
       "result": {
         "status": "ok",
         "toolId": "interconnect.fast-track.screens",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.2.1",
         "outputs": {
           "met": {
             "value": 1,
@@ -89,7 +89,7 @@
         "sentence": "1 screen is met, 2 not met, and 7 still open. The utility runs every screen and decides.",
         "notes": [],
         "work": {
-          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and an imbalance of at most 20% of the service transformer rating on a 240 V center-tap service (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
+          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and, for a single-phase generator on a 240 V center-tap service, an imbalance of at most 20% of the service transformer rating (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
           "steps": [
             "§ 2.2.1.1, The point of interconnection is on the utility's tariffed distribution system: yes or no. Answered by only the utility (where the utility's distribution system ends). Open.",
             "§ 2.2.1.2, Generation on the line section: at most 15% of the line section's annual peak load, as last measured at the substation. Answered by only the utility (the line section's annual peak load and the generation already on it). Open. The load-ratio screens tool works it out once you have the peak load from the utility.",
@@ -129,7 +129,7 @@
       "result": {
         "status": "ok",
         "toolId": "interconnect.fast-track.screens",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.2.1",
         "outputs": {
           "met": {
             "value": 2,
@@ -155,7 +155,7 @@
         "sentence": "2 screens are met, 1 not met, and 7 still open. The utility runs every screen and decides.",
         "notes": [],
         "work": {
-          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and an imbalance of at most 20% of the service transformer rating on a 240 V center-tap service (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
+          "method": "The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and, for a single-phase generator on a 240 V center-tap service, an imbalance of at most 20% of the service transformer rating (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.",
           "steps": [
             "§ 2.2.1.1, The point of interconnection is on the utility's tariffed distribution system: yes or no. Answered by only the utility (where the utility's distribution system ends). Open.",
             "§ 2.2.1.2, Generation on the line section: at most 15% of the line section's annual peak load, as last measured at the substation. Answered by only the utility (the line section's annual peak load and the generation already on it). Open. The load-ratio screens tool works it out once you have the peak load from the utility.",

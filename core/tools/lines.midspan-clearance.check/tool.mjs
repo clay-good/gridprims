@@ -50,6 +50,8 @@ export function compute(v) {
   else if (deep) notes.push('Sag is more than 5% of the span, where the parabolic method understates deep sag.');
   if (parsed.offset.ft !== null) steps.push(`Sag ${feetInches(parsed.offset.ft, 'down')} from midspan = ${D.toFixed(3)} × (1 − (2 × ${+parsed.offset.ft.toFixed(2)} ÷ ${+S.toFixed(2)})²) = ${sagAt(D, S, parsed.offset.ft).toFixed(3)} ft, or ${feetInches(sagAt(D, S, parsed.offset.ft), 'up', 0.5)}`);
 
+  // A curve that dips below the ground cannot hang that way: the sag, the tension, or a height is off.
+  if (low.height < 0) notes.unshift(`At this sag the curve dips ${feetInches(-low.height, 'up')} below the ground, which a real line cannot do. Check the sag, the weight and tension, and the heights.`);
   const where = low.atPole ? `at the lower pole, at ${feetInches(low.height, 'down')}` : `${feetInches(low.height, 'down')}${low.midspan ? ', at midspan' : `, ${low.fromLower.toFixed(0)} ft from the lower pole`}`;
   const sentences = [];
   let margin;
@@ -83,6 +85,7 @@ export function compute(v) {
   }
   const who = clearanceFrom.startsWith('GO 95') ? 'GO 95 requires' : nesc ? `the NESC ${nesc} value you entered requires` : 'your rules require';
   if (ground) notes.push(`${ground.label}: ${ruleLength(ground.ft)}.${exceptions(ground)}${review(ground)}`);
+  if (low.height < 0) sentences.push('At this sag the line would reach the ground, so check the values entered.');
   if (!checks) sentences.push(`The lowest point is ${where}. No rules were loaded, so there is no pass or fail.`);
   else if (v.crosses === 'not-chosen') sentences.push(`The lowest point is ${where}. What does the span cross?`);
   else if (parsed.required.ft === null) sentences.push(nesc ? `The lowest point is ${where}. Enter the clearance from your NESC ${nesc} copy for what it crosses.` : `The lowest point is ${where}. What clearance do your rules require over it?`);

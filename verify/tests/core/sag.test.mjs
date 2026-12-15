@@ -128,3 +128,13 @@ test('layered and NESC sources: GO 95 fills only what you leave blank, NESC valu
   const gap = go({ ruleSource: 'yours-go95', crosses: 'not-chosen', required: 'none', sag: '2 ft 6 in', above: '28 ft 4 in, 28 ft 4 in, 4 ft', aboveKind: 'secondary' });
   assert.match(gap.sentence, /short of the 48 in\. GO 95 value/);
 });
+
+test('a sag that would put the line below the ground says so; a level span at exactly the clearance has a margin of 0', () => {
+  const deep = run({ span: '300 ft', weight: 5, tension: 100 });
+  assert.match(deep.sentence, /^At this sag the line would reach the ground, so check the values entered\./);
+  assert.ok(deep.work.steps.some((s) => /curve dips .* below the ground, which a real line cannot do/.test(s)));
+  assert.doesNotMatch(run({}).sentence, /reach the ground/);
+  const exact = run({ required: '22 ft 6 in' });
+  assert.equal(exact.outputs.margin.value, 0);
+  assert.doesNotMatch(exact.sentence, /lower than/);
+});

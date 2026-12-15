@@ -1,6 +1,6 @@
 export default {
   id: 'electrify.backup-power.size',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Backup power size',
   purpose: 'A first-pass battery and generator size for the loads you need through an outage.',
   archetype: 'calculator',
@@ -19,7 +19,7 @@ export default {
     { name: 'dailyKwh', label: 'Daily critical energy', unit: 'kWh', rounding: { decimals: 1, fixed: true } },
     { name: 'peakKw', label: 'Critical load that can run at once', unit: 'kW', rounding: { decimals: 1, fixed: true } },
   ],
-  method: 'Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = peak critical kW − the largest motor\'s running kW + its starting kW.',
+  method: 'Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = the most critical kW running at once − the largest motor\'s running kW + its starting kW; a motor not in the list has its starting kW added to the peak.',
   assumptions: [
     'Loads with no start time are spread evenly over the day for the battery, and counted at full kW for the generator.',
     'No inverter losses, battery aging, or temperature derating.',

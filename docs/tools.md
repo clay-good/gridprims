@@ -337,7 +337,7 @@ Version 0.2.1 · experimental · validation level 2, cross-checked
 
 A first-pass battery and generator size for the loads you need through an outage.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -355,7 +355,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 | Daily critical energy | `dailyKwh` | kWh | 1 decimals |
 | Critical load that can run at once | `peakKw` | kW | 1 decimals |
 
-**Method.** Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = peak critical kW − the largest motor's running kW + its starting kW.
+**Method.** Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = the most critical kW running at once − the largest motor's running kW + its starting kW; a motor not in the list has its starting kW added to the peak.
 
 **Sources.**
 
@@ -613,7 +613,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 
 How far a line sags between two poles, how high its lowest point is, and how that compares with the clearance your rules require over what the span crosses.
 
-Version 0.4.0 · experimental · validation level 2, cross-checked
+Version 0.4.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -644,7 +644,7 @@ Version 0.4.0 · experimental · validation level 2, cross-checked
 | Sag at the offset | `offsetSag` | ft | 3 decimals |
 | Exact catenary sag | `catenary` | ft | 2 decimals |
 
-**Method.** Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.
+**Method.** Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.
 
 **Sources.**
 
@@ -733,7 +733,7 @@ Version 0.4.1 · experimental · validation level 1, self-checked
 
 Which federal process a generator or storage project goes through to connect to the grid, why, and the deadlines and pre-application report the procedures set.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -752,7 +752,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 **Sources.**
 
-- FERC Order No. 792, Small Generator Interconnection Agreements and Procedures, 78 FR 73240, December 5, 2013; carried forward through Order No. 2023, pro forma SGIP §§ 1.1.1, 1.2 (pre-application report), 2.1 (Fast Track eligibility table), 2.2 and 2.4 (review deadlines) (https://www.federalregister.gov/documents/2013/12/05/2013-28515/small-generator-interconnection-agreements-and-procedures)
+- FERC Order No. 792, Small Generator Interconnection Agreements and Procedures, 78 FR 73240, December 5, 2013; carried forward through Order No. 2023, pro forma SGIP §§ 1.1.1, 1.2 (pre-application report), 2.1 (Fast Track eligibility table), 2.2 to 2.4 (review deadlines) (https://www.federalregister.gov/documents/2013/12/05/2013-28515/small-generator-interconnection-agreements-and-procedures)
 
 **Known limits.**
 
@@ -764,7 +764,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 Every screen the utility runs on a small generator under the federal Fast Track, what each tests and at what threshold, who can answer it, and a result for the ones you can settle yourself.
 
-Version 0.2.0 · experimental · validation level 1, self-checked
+Version 0.2.1 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -783,7 +783,7 @@ Version 0.2.0 · experimental · validation level 1, self-checked
 | Screens still open | `open` |  | 0 decimals |
 | Gross ratings as a share of the service transformer rating | `transformerShare` | % | 1 decimals |
 
-**Method.** The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and an imbalance of at most 20% of the service transformer rating on a 240 V center-tap service (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.
+**Method.** The ten Initial Review screens of SGIP § 2.2.1, in the rule's order, each with its threshold and who can answer it. Three are settled from your entries: line configuration and grounding (§ 2.2.1.6), at most 20 kW on a shared single-phase secondary (§ 2.2.1.7), and, for a single-phase generator on a 240 V center-tap service, an imbalance of at most 20% of the service transformer rating (§ 2.2.1.8). The rest need the utility's data or circuit model and stay open.
 
 **Sources.**
 
@@ -798,7 +798,7 @@ Version 0.2.0 · experimental · validation level 1, self-checked
 
 The ratio of your panels to your inverter, what a high or low ratio means for clipping, and which figure the interconnection screens look at when you limit export.
 
-Version 0.1.0 · experimental · validation level 1, self-checked
+Version 0.1.1 · experimental · validation level 1, self-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -816,7 +816,7 @@ Version 0.1.0 · experimental · validation level 1, self-checked
 
 **Sources.**
 
-- U.S. Energy Information Administration, Today in Energy, "Solar plants typically install more panel capacity relative to their inverter capacity", May 25, 2018; figures as of end-2016, individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25 (https://www.eia.gov/todayinenergy/detail.php?id=35372)
+- U.S. Energy Information Administration, Today in Energy, "Solar plants typically install more panel capacity relative to their inverter capacity", May 25, 2018; figures as of end-2016, large-scale photovoltaic plants: individual-system inverter loading ratios usually between 1.13 and 1.30; capacity-weighted average 1.25 (https://www.eia.gov/todayinenergy/detail.php?id=35372)
 - Public Utility Commission of Texas, 16 TAC § 25.211, Interconnection of On-Site Distributed Generation, effective January 5, 2017; read 2026-11-01, § 25.211(g)(1): no pre-interconnection study fee for pre-certified units up to 500 kW that export not more than 15% of the total load on a single radial feeder (https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.211/25.211.pdf)
 
 **Known limits.**

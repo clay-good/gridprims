@@ -23,7 +23,9 @@ export function parseLoads(text) {
     const name = line.split(',')[0].replace(/[\d.]+\s*kw.*$/i, '').trim() || `Load ${i + 1}`;
     if (!kw || !h) { errors.push(`Line ${i + 1}: add ${[!kw && 'the running kW', !h && 'the hours a day it runs'].filter(Boolean).join(' and ')}, as "well pump, 1.5 kW, 2 h".`); return; }
     const hours = Number(h[1]);
+    if (!Number.isFinite(Number(kw[1]))) { errors.push(`Line ${i + 1}: "${kw[1]}" is not a number of kW.`); return; }
     if (!(hours > 0 && hours <= 24)) { errors.push(`Line ${i + 1}: hours a day are between 0 and 24.`); return; }
+    if (from && !(Number(from[1]) <= 23 && Number(from[2]) <= 59)) { errors.push(`Line ${i + 1}: a start time runs from 00:00 to 23:59.`); return; }
     loads.push({ name, kw: Number(kw[1]), hours, from: from ? Number(from[1]) + Number(from[2]) / 60 : null });
   });
   return { loads, errors };
@@ -50,8 +52,12 @@ export function profile(loads) {
  * since it could start at any moment.
  */
 export function peakRunningKw(loads) {
-  const placed = profile(loads.filter((l) => l.from !== null));
-  return Math.max(...placed) + loads.filter((l) => l.from === null).reduce((n, l) => n + l.kw, 0);
+  // Power, not the hour's average energy: a load runs at its full kW for its whole window, so the most that runs
+  // at once is found at some scheduled load's start time.
+  const placed = loads.filter((l) => l.from !== null);
+  const on = (l, t) => [0, 24].some((shift) => t >= l.from - shift && t < l.from + l.hours - shift);
+  const most = placed.reduce((m, s) => Math.max(m, placed.reduce((n, l) => n + (on(l, s.from) ? l.kw : 0), 0)), 0);
+  return most + loads.filter((l) => l.from === null).reduce((n, l) => n + l.kw, 0);
 }
 
 /**
@@ -66,9 +72,16 @@ export function battery(kw, hours, usableShare = 0.8) {
   return { startHour: start, usableKwh: usable, nameplateKwh: usable / usableShare };
 }
 
-/** Peak critical kW, less the largest motor's running kW, plus that motor's starting kW. */
+/**
+ * Peak critical kW, less the largest motor's running kW, plus that motor's starting kW. A motor running at more
+ * than the whole peak is not in the load list, so its start is added on top of the peak.
+ */
 export function generator(peakKw, motor) {
-  if (!motor) return { kw: peakKw, formula: `${peakKw} kW peak critical load` };
+  if (!motor) return { kw: peakKw, formula: `${+peakKw.toFixed(3)} kW peak critical load` };
+  if (motor.runKw > peakKw + 1e-9) {
+    const kw = peakKw + motor.startKw;
+    return { kw, formula: `the motor's ${motor.runKw} kW running is more than the ${+peakKw.toFixed(3)} kW peak, so it is not in your load list: ${+peakKw.toFixed(3)} kW + ${motor.startKw} kW starting = ${+kw.toFixed(3)} kW` };
+  }
   const kw = peakKw - motor.runKw + motor.startKw;
   return { kw, formula: `${+peakKw.toFixed(3)} kW − ${motor.runKw} kW running + ${motor.startKw} kW starting = ${+kw.toFixed(3)} kW` };
 }

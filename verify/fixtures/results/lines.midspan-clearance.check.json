@@ -1,13 +1,13 @@
 {
   "toolId": "lines.midspan-clearance.check",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "results": [
     {
       "example": "level",
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -43,7 +43,7 @@
         "sentence": "The lowest point is 22 ft 6 in., 4 ft 6 in. above the 18 ft your rules require over a road.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (200 ft)² ÷ (8 × 1,000 lb) = 2.500 ft, or 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",
@@ -94,7 +94,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -115,7 +115,7 @@
         "sentence": "The lowest point is 20 ft 1 in., 60 ft from the lower pole. No rules were loaded, so there is no pass or fail.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (200 ft)² ÷ (8 × 1,000 lb) = 2.500 ft, or 2 ft 6 in.",
             "The lowest point is 60.0 ft from the lower pole, 20 ft 1 in. above ground.",
@@ -164,7 +164,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 0.63,
@@ -185,7 +185,7 @@
         "sentence": "The lowest point is at the lower pole, at 21 ft 0 in. No rules were loaded, so there is no pass or fail.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (100 ft)² ÷ (8 × 1,000 lb) = 0.625 ft, or 8 in.",
             "The bottom of the curve falls outside the span, so the lowest point is the lower pole, at 21 ft 0 in.",
@@ -234,7 +234,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -260,7 +260,7 @@
         "sentence": "The lowest point is 4 in. lower than the 18 ft your rules require over a road.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag at the design condition, as you entered it: 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 17 ft 8 in. above ground.",
@@ -310,7 +310,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -341,7 +341,7 @@
         "sentence": "The lowest point is 22 ft 6 in., 4 ft 6 in. above the 18 ft GO 95 requires over a road.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (200 ft)² ÷ (8 × 1,000 lb) = 2.500 ft, or 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",
@@ -392,7 +392,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -423,7 +423,7 @@
         "sentence": "The lowest point is 22 ft 6 in., 4 ft 6 in. above the 18 ft GO 95 requires over a road.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (200 ft)² ÷ (8 × 1,000 lb) = 2.500 ft, or 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",
@@ -475,7 +475,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -506,7 +506,7 @@
         "sentence": "The lowest point is 22 ft 6 in., 7 ft 0 in. above the 15 ft 6 in. the NESC 2023 value you entered requires over a road.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag = 0.5 lb/ft × (200 ft)² ÷ (8 × 1,000 lb) = 2.500 ft, or 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",
@@ -557,7 +557,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -583,7 +583,7 @@
         "sentence": "The lowest point is 22 ft 6 in., at midspan. What does the span cross? The gap to the line above is 22 in. at midspan, 8 in. short of the 30 in. midspan value.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag at the design condition, as you entered it: 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",
@@ -633,7 +633,7 @@
       "result": {
         "status": "ok",
         "toolId": "lines.midspan-clearance.check",
-        "toolVersion": "0.4.0",
+        "toolVersion": "0.4.1",
         "outputs": {
           "sag": {
             "value": 2.5,
@@ -664,7 +664,7 @@
         "sentence": "The lowest point is 22 ft 6 in., 4 ft 6 in. above the 18 ft your rules require over a road. The gap to the line above is 22 in. at midspan, 8 in. short of the 30 in. midspan value.",
         "notes": [],
         "work": {
-          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.",
+          "method": "Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.",
           "steps": [
             "Sag at the design condition, as you entered it: 2 ft 6 in.",
             "The lowest point is 100.0 ft from the lower pole, 22 ft 6 in. above ground.",

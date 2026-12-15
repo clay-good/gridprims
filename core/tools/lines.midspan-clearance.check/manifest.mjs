@@ -2,7 +2,7 @@ const LENGTH_HINT = 'As crews write it: 22\' 4", 22-4, 22 ft 4 in, 22.33 ft, or 
 
 export default {
   id: 'lines.midspan-clearance.check',
-  version: '0.4.0',
+  version: '0.4.1',
   title: 'Midspan clearance of a line',
   purpose: 'How far a line sags between two poles, how high its lowest point is, and how that compares with the clearance your rules require over what the span crosses.',
   archetype: 'calculator',
@@ -34,7 +34,7 @@ export default {
     { name: 'offsetSag', label: 'Sag at the offset', unit: 'ft', rounding: { decimals: 3, fixed: true } },
     { name: 'catenary', label: 'Exact catenary sag', unit: 'ft', rounding: { decimals: 2, fixed: true } },
   ],
-  method: 'Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. Sag and shortfalls round up; heights and margins round down.',
+  method: 'Sag D = wS² ÷ 8H (RUS Bulletin 1724E-152, §2.3.1), or the sag you enter. The line hangs below the straight line between its two attachments by 4D·u(1 − u), where u is the share of the span from the first pole; with heights above the ground at each pole and the ground straight between them, the lowest point above ground is the bottom of that curve, or the lower pole when the bottom falls outside the span. Sag at x from midspan is D(1 − (2x/S)²). The gap to the line above is the smallest difference of the two curves. In the written answer, sag and shortfalls round up to the inch, and heights and margins round down.',
   assumptions: [
     'The sag is at the condition you enter; it is not converted from the field temperature to a hotter or icier design condition.',
     'The ground is straight between the poles, and heights are above the ground at each pole.',

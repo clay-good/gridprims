@@ -82,3 +82,29 @@ test('county history: a year under 50% coverage is dropped and named; a year wit
   assert.equal(h.longest, 30);
   assert.equal(h.p50, 4);
 });
+
+test('generator: a scheduled load counts at its full kW however much of an hour it runs', async () => {
+  const { peakRunningKw } = await import('../../../core/lib/backup-power.mjs');
+  const { loads } = parseLoads('well pump, 1.5 kW, 0.5 h, from 06:00\nrefrigerator, 0.2 kW, 24 h');
+  assert.equal(peakRunningKw(loads), 1.7);
+  // Starting on the half hour, it still runs 1.5 kW at once, not 0.75 kW in each of two hours.
+  assert.equal(peakRunningKw(parseLoads('well pump, 1.5 kW, 1 h, from 06:30').loads), 1.5);
+  // Loads that overlap across midnight add; ones that do not, do not.
+  assert.equal(peakRunningKw(parseLoads('heater, 2 kW, 4 h, from 22:00\nlights, 1 kW, 2 h, from 01:00\nfan, 5 kW, 1 h, from 03:00').loads), 5);
+  assert.equal(peakRunningKw(parseLoads('heater, 2 kW, 4 h, from 22:00\nlights, 1 kW, 2 h, from 01:00').loads), 3);
+});
+
+test('generator: a motor bigger than the whole peak is not in the list, so its start adds to the peak', () => {
+  const g = generator(0.3, { runKw: 1.5, startKw: 4.5 });
+  assert.equal(g.kw, 4.8);
+  assert.match(g.formula, /not in your load list: 0\.3 kW \+ 4\.5 kW starting = 4\.8 kW/);
+  // A motor at exactly the peak is in the list.
+  assert.equal(generator(1.5, { runKw: 1.5, startKw: 4.5 }).kw, 4.5);
+});
+
+test('a kW that is not a number, and a start time past 23:59, are refused with the line', () => {
+  assert.deepEqual(parseLoads('pump, 1..5 kW, 2 h').errors, ['Line 1: "1..5" is not a number of kW.']);
+  assert.deepEqual(parseLoads('pump, 1.5 kW, 2 h, from 25:00').errors, ['Line 1: a start time runs from 00:00 to 23:59.']);
+  assert.deepEqual(parseLoads('pump, 1.5 kW, 2 h, from 23:59').errors, []);
+  assert.deepEqual(parseLoads('pump, 1.5 kW, 0 h').errors, ['Line 1: hours a day are between 0 and 24.']);
+});

@@ -1,13 +1,13 @@
 {
   "toolId": "electrify.backup-power.size",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "spec-list",
       "result": {
         "status": "ok",
         "toolId": "electrify.backup-power.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "usableKwh": {
             "value": 5.7,
@@ -38,7 +38,7 @@
         "sentence": "For 12 hours, get a battery of about 7.1 kWh (5.7 kWh you can use). Or get a generator of at least 5.0 kW.",
         "notes": [],
         "work": {
-          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = peak critical kW − the largest motor's running kW + its starting kW.",
+          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = the most critical kW running at once − the largest motor's running kW + its starting kW; a motor not in the list has its starting kW added to the peak.",
           "steps": [
             "Daily critical energy: refrigerator 0.2 kW × 24 h = 4.8 kWh; well pump 1.5 kW × 2 h = 3 kWh; lights 0.3 kW × 6 h = 1.8 kWh; total 9.6 kWh.",
             "Critical load by hour: 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.33, 0.63, 0.63, 0.63, 0.63, 0.63, 0.63 kW (midnight to 11 pm). A load with no start time is spread over the day.",
@@ -76,7 +76,7 @@
       "result": {
         "status": "ok",
         "toolId": "electrify.backup-power.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "usableKwh": {
             "value": 60,
@@ -107,7 +107,7 @@
         "sentence": "For 12 hours, get a battery of about 75.0 kWh (60.0 kWh you can use). Or get a generator of at least 5.0 kW.",
         "notes": [],
         "work": {
-          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = peak critical kW − the largest motor's running kW + its starting kW.",
+          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = the most critical kW running at once − the largest motor's running kW + its starting kW; a motor not in the list has its starting kW added to the peak.",
           "steps": [
             "Daily critical energy: critical panel 5 kW × 24 h = 120 kWh; total 120 kWh.",
             "Critical load by hour: 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5 kW (midnight to 11 pm). A load with no start time is spread over the day.",
@@ -145,7 +145,7 @@
       "result": {
         "status": "ok",
         "toolId": "electrify.backup-power.size",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "usableKwh": {
             "value": 10.3,
@@ -176,7 +176,7 @@
         "sentence": "For 4 hours, get a battery of about 12.8 kWh (10.3 kWh you can use). Or get a generator of at least 7.0 kW.",
         "notes": [],
         "work": {
-          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = peak critical kW − the largest motor's running kW + its starting kW.",
+          "method": "Battery usable kWh = critical energy over the outage, starting at the hour with the most critical load; nameplate = usable ÷ usable share. Generator kW = the most critical kW running at once − the largest motor's running kW + its starting kW; a motor not in the list has its starting kW added to the peak.",
           "steps": [
             "Daily critical energy: well pump 1.5 kW × 1 h = 1.5 kWh; house loads 2.5 kW × 24 h = 60 kWh; total 61.5 kWh.",
             "Critical load by hour: 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56, 2.56 kW (midnight to 11 pm). A load with no start time is spread over the day.",
