@@ -78,3 +78,11 @@ test('a state\'s prices are the same state averages checked against EIA\'s Table
   for (const s of regions.states) assert.ok(Math.abs(Math.round(s.prices.res * 100) / 100 - ref[s.code].residential) <= 0.01, s.code);
   assert.ok(readdirSync(join(ROOT, 'data')).includes('lbnl-queued-up'));
 });
+
+test('a state page names every fuel in words, and labels EIA\'s adjustment row as not a utility', () => {
+  const html = text(statePage({ state: state('GA'), sources: regions.sources, i18n }));
+  for (const code of ['BLQ', 'PUR', 'TDF', 'OBL', 'SLW', 'OBS', 'WO']) assert.doesNotMatch(html, new RegExp(`\\b${code}\\b`), code);
+  assert.match(html, /Black liquor/);
+  assert.doesNotMatch(html, /Adjustment 2025/);
+  assert.match(html, /EIA state adjustment \(an estimate EIA adds to the state total, not a utility\)/);
+});

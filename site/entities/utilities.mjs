@@ -10,6 +10,14 @@ import { served } from './plants.mjs';
 export const SECTORS = ['res', 'com', 'ind', 'trn'];
 
 /**
+ * EIA-861's per-state "Adjustment {year}" rows (utility number 99999, data type I for imputed): EIA's
+ * estimate added to each state's totals, not a utility. They count in state totals and never get a page.
+ */
+export const ADJUSTMENT_ID = 99999;
+/** Rows that belong to no single utility: the adjustment, and the withheld respondents (88888). */
+const notAUtility = (id) => id === 88888 || id === ADJUSTMENT_ID;
+
+/**
  * Average revenue per kWh in cents: thousand dollars over MWh.
  * $50,000,000 over 400,000 MWh is 12.50 cents.
  * @returns {number | null}
@@ -56,7 +64,7 @@ export function utilityPages(dataDir) {
   const historyDelivery = served(dataDir, 'eia-861-history', 'delivery');
   const trendRows = new Map();
   for (const r of [...(history?.rows ?? []), ...(historyDelivery?.rows ?? [])]) {
-    if (r.utility_id === 88888) continue;
+    if (notAUtility(r.utility_id)) continue;
     const t = trendRows.get(r.utility_id) ?? trendRows.set(r.utility_id, new Map()).get(r.utility_id);
     const y = t.get(r.data_year) ?? t.set(r.data_year, { customers: 0, bundled: { revenue: 0, sales: 0 }, delivery: { revenue: 0, sales: 0 } }).get(r.data_year);
     y.customers += r.tot_customers ?? 0;
@@ -69,7 +77,7 @@ export function utilityPages(dataDir) {
     for (const r of rows ?? []) (m.get(r[key]) ?? m.set(r[key], []).get(r[key])).push(r);
     return m;
   };
-  const salesBy = group([...sales.rows, ...(delivery?.rows ?? [])].filter((r) => r.utility_id !== 88888), 'utility_id');
+  const salesBy = group([...sales.rows, ...(delivery?.rows ?? [])].filter((r) => !notAUtility(r.utility_id)), 'utility_id');
   const territoryBy = group(territory?.rows, 'utility_id');
   const reliabilityBy = group(reliability?.rows, 'utility_id');
   // Every published reliability figure, for placing each utility among its peers (add-reliability-tools 4.4).
