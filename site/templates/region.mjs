@@ -6,6 +6,7 @@ import { layout } from './layout.mjs';
 import { sourceStamp } from '../ui/source-stamp.mjs';
 import { tableView } from '../lib/chart.mjs';
 import { utilityPath } from './utility.mjs';
+import { ADJUSTMENT_ID } from '../entities/utilities.mjs';
 import { plantPath } from './plant.mjs';
 import { pageTitle, titleOr } from '../lib/meta.mjs';
 
@@ -54,7 +55,7 @@ ${sources.queue ? sourceStamp(sources.queue, sources.queue.tables[0], i18n) : ''
 
 <section><h2>${t('state.utilities')}</h2>
 ${tableView([t('state.col.utility'), t('utility.ownership'), t('utility.col.customers'), t('utility.col.sales')],
-    s.utilities.map((u) => [u.page ? html`<a href="${utilityPath(u.id)}">${u.name}</a>` : u.name, u.ownership ?? '', whole(u.customers), whole(u.sales)]), t('state.utilities'))}
+    s.utilities.map((u) => [u.id === ADJUSTMENT_ID ? t('state.adjustment') : u.page ? html`<a href="${utilityPath(u.id)}">${u.name}</a>` : u.name, u.ownership ?? '', whole(u.customers), whole(u.sales)]), t('state.utilities'))}
 <p>${t('state.utilitiesNote')}</p>
 </section>
 ${plants.length ? html`<section><h2>${t('state.plants', { count: plants.length.toLocaleString('en-US') })}</h2>

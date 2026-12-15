@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
-import { SECTORS, centsPerKwh, utilityPages } from '../../../site/entities/utilities.mjs';
+import { ADJUSTMENT_ID, SECTORS, centsPerKwh, utilityPages } from '../../../site/entities/utilities.mjs';
 import { comparison, utilityPage } from '../../../site/templates/utility.mjs';
 import { createI18n } from '../../../site/lib/i18n.mjs';
 import strings from '../../../site/strings/en-US.mjs';
@@ -121,4 +121,9 @@ test('household tool links are preset to the utility by the fragment, and its ow
   // A utility with no guide of its own links the general one.
   const other = all.utilities.find((u) => u.page && u.homeState && !['oncor'].includes(u.id) && (u.kinds.bundled?.res.customers > 0) && u.id === 1015);
   assert.match(page(other ?? 1015), /<a href="\/learn\/get-your-data\/" data-guide-link>How to download your meter data<\/a>/);
+});
+
+test('EIA\'s per-state "Adjustment" rows (utility 99999) are an estimate, not a utility, so they get no page', () => {
+  assert.equal(byId.get(ADJUSTMENT_ID), undefined);
+  assert.equal(byId.get(88888), undefined);
 });

@@ -131,6 +131,21 @@ export function comparisonSummary(comparison) {
   };
 }
 
+/**
+ * The overview's headline figures over the informative region-years: how many, how many read high, and the
+ * median size of the gap (the mean of the two middle values when the count is even).
+ * @param {Array<{informative: boolean, difference: number}>} rows
+ * @returns {{cases: number, over: number, under: number, median: number | null}}
+ */
+export function headline(rows) {
+  const informative = rows.filter((r) => r.informative);
+  const over = informative.filter((r) => r.difference > 0).length;
+  const m = informative.map((r) => Math.abs(r.difference)).sort((a, b) => a - b);
+  const mid = m.length >> 1;
+  const median = !m.length ? null : m.length % 2 ? m[mid] : (m[mid - 1] + m[mid]) / 2;
+  return { cases: informative.length, over, under: informative.length - over, median };
+}
+
 /** One row per region and year, for the download. */
 export function comparisonCsv(comparison) {
   const head = 'region,year,coverage,informative,measured_tonnes,estimated_tonnes,difference_tonnes,difference,hours,unmatched_hours,fit_r2\n';

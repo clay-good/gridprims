@@ -9,7 +9,7 @@ import { html } from '../lib/html.mjs';
 import { layout } from './layout.mjs';
 import { pageTitle } from '../lib/meta.mjs';
 import { sourceStamp } from '../ui/source-stamp.mjs';
-import { COMPARISON_PATH, METHOD } from '../entities/estimated-vs-measured.mjs';
+import { COMPARISON_PATH, METHOD, headline } from '../entities/estimated-vs-measured.mjs';
 import { balancingPath } from './balancing.mjs';
 
 const whole = (x) => Math.round(x).toLocaleString('en-US');
@@ -20,16 +20,13 @@ const signed = (x) => (x === null || x === undefined ? '' : `${x > 0 ? '+' : ''}
 export function estimatedVsMeasuredPage({ comparison, i18n }) {
   const { t } = i18n;
   const rows = comparison.rows;
-  const informative = rows.filter((r) => r.informative);
-  const over = informative.filter((r) => r.difference > 0).length;
-  const magnitudes = informative.map((r) => Math.abs(r.difference)).sort((a, b) => a - b);
-  const median = magnitudes.length ? magnitudes[Math.floor(magnitudes.length / 2)] : null;
+  const h = headline(rows);
   const camdTable = comparison.sources.camd.tables.find((x) => x.name === 'region_hourly');
   const gridTable = comparison.sources.grid.tables.find((x) => x.name === 'hourly');
   const body = html`<h1>${t('evm.title')}</h1>
 <p class="purpose">${t('evm.intro')}</p>
 <p class="strip" data-scope>${t('evm.scope')}</p>
-${informative.length ? html`<p class="sentence" data-headline>${t('evm.headline', { cases: informative.length, total: rows.length, median: pct(median), over, under: informative.length - over })}</p>` : ''}
+${h.cases ? html`<p class="sentence" data-headline>${t('evm.headline', { cases: h.cases, total: rows.length, median: pct(h.median), over: h.over, under: h.under })}</p>` : ''}
 <p><a href="${COMPARISON_PATH}comparison.csv" download>${t('evm.downloadCsv')}</a> <a href="${COMPARISON_PATH}comparison.json">${t('evm.downloadJson')}</a> ${t('evm.downloadNote')}</p>
 
 <section><h2 id="published">${t('evm.published')}</h2>

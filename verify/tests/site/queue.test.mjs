@@ -82,3 +82,8 @@ test('a negative published capacity is shown as published, named by count, and s
   const noNegative = q.states.find((s) => !s.summary.negative);
   assert.doesNotMatch(text(queueStatePage({ q, state: noNegative, i18n, posture: 'mirror' })), /negative capacity/);
 });
+
+test('the county table states the unit of every capacity column', () => {
+  const html = text(queueStatePage({ q, state: tx, i18n, posture: 'derive' }));
+  for (const type of ['Solar', 'Wind', 'Storage', 'Gas', 'Hybrid', 'Other']) assert.match(html, new RegExp(`${type} \\(MW\\)`), type);
+});

@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../../pipeline/run.mjs';
-import { COMPARISON_PATH, comparisonCsv, comparisonJson, comparisonSummary, forRegion, loadComparison, worstHours } from '../../../site/entities/estimated-vs-measured.mjs';
+import { COMPARISON_PATH, comparisonCsv, comparisonJson, comparisonSummary, forRegion, headline, loadComparison, worstHours } from '../../../site/entities/estimated-vs-measured.mjs';
 import { estimatedVsMeasuredPage } from '../../../site/templates/estimated-vs-measured.mjs';
 import { balancingPage } from '../../../site/templates/balancing.mjs';
 import { balancingPages } from '../../../site/entities/balancing.mjs';
@@ -110,4 +110,12 @@ test('the published summary is on the built site, beside the page and the downlo
   assert.ok(Object.keys(s.regions).length > 50);
   assert.ok(existsSync(join(dist, COMPARISON_PATH, 'comparison.csv')));
   assert.ok(existsSync(join(dist, COMPARISON_PATH, 'comparison.json')));
+});
+
+test('the headline median is the middle gap, or the mean of the two middle gaps for an even count', () => {
+  const row = (difference, informative = true) => ({ difference, informative });
+  assert.deepEqual(headline([row(0.1), row(-0.02), row(0.05), row(0.9, false)]), { cases: 3, over: 2, under: 1, median: 0.05 });
+  const even = headline([row(0.01), row(-0.03), row(0.05), row(-0.07)]);
+  assert.equal(even.median.toFixed(6), '0.040000');
+  assert.deepEqual(headline([row(0.2, false)]), { cases: 0, over: 0, under: 0, median: null });
 });
