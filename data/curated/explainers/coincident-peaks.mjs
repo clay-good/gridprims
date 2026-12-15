@@ -10,7 +10,7 @@ export default {
   summary: 'Some charges are set by your use during the grid\'s busiest hours of the year. Those hours are known only after the season ends. Using less in them can cut next year\'s charges a lot.',
   sections: [
     { heading: 'How it works', paragraphs: [
-      'In ERCOT, transmission costs are shared by each customer\'s demand in the single busiest interval of each summer month, June through September: the 4CP. PJM uses the five busiest days of summer, the 5CP, to set capacity tags. Either way, the intervals are named only after the season ends.',
+      'In ERCOT, transmission costs are shared by each customer\'s demand in the single busiest interval of each summer month, June through September: the 4CP. PJM uses the peak hour of each of the five busiest summer days, the 5CP, to set capacity tags. Either way, the intervals are named only after the season ends.',
     ] },
     { heading: 'ERCOT\'s last published peaks', paragraphs: [
       'For {year}, ERCOT\'s four intervals ended at {intervals}, Central Prevailing Time. Each interval lasts {minutes} minutes.',
