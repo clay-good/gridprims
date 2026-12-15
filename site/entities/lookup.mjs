@@ -35,7 +35,8 @@ export function lookupData(dataDir) {
   // Each utility's customers, kind, and balancing authority in each state.
   const inState = new Map();
   for (const r of [...sales.rows, ...(delivery?.rows ?? [])]) {
-    if (r.utility_id === 88888) continue;
+    // 88888 is withheld respondents and 99999 is EIA's per-state adjustment: neither is a utility to look up.
+    if (r.utility_id === 88888 || r.utility_id === 99999) continue;
     const k = `${r.state}|${r.utility_id}`;
     const e = inState.get(k) ?? inState.set(k, { name: r.utility_name, ownership: r.ownership, customers: 0, resCustomers: 0, resRevenue: 0, revenue: 0, kinds: new Set(), bas: new Set() }).get(k);
     e.customers += r.tot_customers ?? 0;

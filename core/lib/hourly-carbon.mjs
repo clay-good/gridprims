@@ -367,6 +367,7 @@ const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const meanOver = (month, [from, to]) => {
   const hs = [];
   for (let h = from; h !== to; h = (h + 1) % 24) hs.push(h);
+  if (!hs.length) return null; // a window that starts and ends on the same hour holds no hours
   const v = hs.map((h) => month.hours[h].median).filter((x) => x !== null);
   return v.length === hs.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
 };

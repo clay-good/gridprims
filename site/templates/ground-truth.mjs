@@ -64,7 +64,7 @@ ${release.coverage.uncovered.length ? html`<p data-uncovered>${t('gt.uncovered',
 ${release.untestable.length ? html`<details><summary>${t('gt.untestable', { n: release.untestable.length })}</summary><ul>${release.untestable.map((u) => html`<li data-untestable>${u.utility}, ${u.schedule}: ${u.why.join('; ')}</li>`)}</ul></details>` : ''}
 <p><a href="${GROUND_TRUTH_PATH}scorecard/">${t('gt.scorecardLink')}</a></p>
 <p><a href="${GROUND_TRUTH_PATH}vectors.json">${t('gt.vectorsDownload')}</a> <a href="${REPO_URL}/blob/main/docs/formats/bill-test-vector.md">${t('gt.vectorsFormat')}</a></p>
-<div class="panel" data-vector-run data-src="${GROUND_TRUTH_PATH}vectors.json"><h3>${t('gt.run.title')}</h3><p>${t('gt.run.intro')}</p><p><button type="button">${t('gt.run.button')}</button></p><div data-vector-results></div></div>
+<div class="panel" data-vector-run data-src="${GROUND_TRUTH_PATH}vectors.json"><h3>${t('gt.run.title')}</h3><p>${t('gt.run.intro')}</p><p><button type="button" class="button">${t('gt.run.button')}</button></p><div data-vector-results></div></div>
 <p>${t('gt.releasesIntro')}</p>
 ${releases.length ? html`<h3>${t('gt.releasesCaption')}</h3>
 <ul data-releases>${[...releases].reverse().map((e) => html`<li data-release="${e.version}"><a href="${GROUND_TRUTH_PATH}vectors/${releaseFile(e.version)}">${e.version}</a>, ${date(e.date)}, ${t('gt.releaseVectors', { n: e.vectors })}: ${e.summary} <span class="mono unit-hint">${t('gt.sha256', { sha: e.sha256.slice(0, 12) })}</span></li>`)}</ul>

@@ -173,6 +173,14 @@ test('moving 200 kWh a day of EV charging from 6–10 pm to 11 am–3 pm at 1,00
   assert.equal(yearWindowMean(typical, [11, 15]), 700);
 });
 
+test('a window that starts and ends on the same hour holds no hours, so it has no mean rather than NaN', () => {
+  const typical = Array.from({ length: 12 }, (_, i) => ({ month: i + 1, hours: Array.from({ length: 24 }, () => ({ median: 1000 })) }));
+  assert.equal(yearWindowMean(typical, [5, 5]), null);
+  const r = shiftEstimate(typical, { kwhPerDay: 200, current: [5, 5], proposed: [11, 15] });
+  assert.equal(r.lb, 0);
+  assert.equal(r.days, 0);
+});
+
 test('a supply file in MWh, local standard time, for 8,760 hours of another year, on a 2024 load', () => {
   // 2023 in Central standard time (UTC-6 all year): the value is the month × 100 plus the hour, in MWh.
   const lines = ['time,Output (MWh)'];

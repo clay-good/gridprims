@@ -127,6 +127,7 @@ main { padding-bottom: var(--s7); }
 .stamp { margin: var(--s3) 0 var(--s4); font-size: .8125rem; line-height: 1.5; color: var(--muted); max-width: 88ch; }
 .stamp .ok, .stamp .diamond { font-weight: 600; }
 .stamp .glyph { vertical-align: -2px; margin-right: var(--s1); }
+td .glyph { vertical-align: -2px; }
 .stamp .ok { color: var(--ok); }
 .stamp .diamond { color: var(--work-zone-text); }
 /* Screening and example values are stamped, tight and flat, never a full-bleed hazard bar. */
