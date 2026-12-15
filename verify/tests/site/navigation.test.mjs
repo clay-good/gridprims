@@ -65,6 +65,8 @@ test('404 suggestions are computed from the path on the device, best match first
   assert.deepEqual(suggest('/zzzz/', index), []);
   // A number in a path is an id, not a word: 404 is not a near miss for utility 4604.
   assert.deepEqual(suggest('/404.html', index), []);
+  // A broken escape in a mistyped link still gets suggestions instead of throwing.
+  assert.equal(suggest('/tools/calc/energy-unit/conver/%E0%A4%A', index)[0].id, 'calc.energy-units.convert');
   const html = readFileSync(join(out, '404.html'), 'utf8');
   assert.match(html, /<h2>Sections<\/h2>/, 'without script it lists the sections');
   assert.match(html, /<h2>Every tool<\/h2>[\s\S]*Energy unit converter/);

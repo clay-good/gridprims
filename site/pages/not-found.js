@@ -13,7 +13,10 @@ function distance(a, b) {
 
 /** Score each index entry against the words of the requested path; best first. */
 export function suggest(path, index, limit = 5) {
-  const want = words(decodeURIComponent(path));
+  // A mistyped link can hold a broken escape such as %E0%A4%A, which decodeURIComponent throws on.
+  let decoded = path;
+  try { decoded = decodeURIComponent(path); } catch { /* keep the raw path */ }
+  const want = words(decoded);
   return index.map((e) => {
     const have = [...words(e.title), ...words(e.url), ...(e.words ?? [])];
     let score = 0;
