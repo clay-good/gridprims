@@ -4,6 +4,21 @@
 
 import { html } from '../lib/html.mjs';
 
+/** The air temperatures the table takes, in °C: wide enough for any site, narrow enough that the table stays small. */
+export const RANGE_C = { min: -90, max: 60 };
+
+/**
+ * The typed range as numbers, or null when either end is blank, not a number, outside RANGE_C, or the end is not
+ * above the start. A typographic minus (−) reads as a minus sign.
+ * @param {string} fromText @param {string} toText @returns {{from: number, to: number} | null}
+ */
+export function readRange(fromText, toText) {
+  const read = (s) => { const x = String(s ?? '').trim().replace(/^[\u2212\u2013]/, '-'); return x === '' ? NaN : Number(x); };
+  const from = read(fromText);
+  const to = read(toText);
+  return Number.isFinite(from) && Number.isFinite(to) && from >= RANGE_C.min && to <= RANGE_C.max && to > from ? { from, to } : null;
+}
+
 /** @param {{t: Function}} i18n */
 export function ratingTablePanel({ t }) {
   return html`<section class="panel picker" data-rating-table aria-labelledby="rating-table-title">

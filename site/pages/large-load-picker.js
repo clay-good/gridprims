@@ -2,7 +2,7 @@
 // annual peak, the energy over its wires, and its average home use, from the
 // same figures its utility page shows. The ZIP stays on this device.
 
-import { getJson, utilitiesForZip } from './zip-utilities.js';
+import { getJson, showZipError, utilitiesForZip } from './zip-utilities.js';
 import { createI18n } from '../lib/i18n.mjs';
 import { termsFor } from '../ui/large-load-picker.mjs';
 import strings from '../strings/en-US.mjs';
@@ -19,7 +19,19 @@ const el = (tag, text) => Object.assign(document.createElement(tag), { textConte
 const whole = (x) => Math.round(x).toLocaleString('en-US');
 let found = [];
 
-const set = (name, value) => { form.elements.namedItem(name).value = String(value); };
+const filled = {}; // what this picker last wrote, so a utility without figures clears only those
+const set = (name, value) => { form.elements.namedItem(name).value = filled[name] = String(value); };
+
+/** Empty the fields this picker filled and nobody has edited since. */
+function clearFilled() {
+  let changed = false;
+  for (const [name, value] of Object.entries(filled)) {
+    const input = form.elements.namedItem(name);
+    if (input.value === value) { input.value = ''; changed = true; }
+    delete filled[name];
+  }
+  if (changed) form.dispatchEvent(new Event('input', { bubbles: true }));
+}
 
 async function showUtility() {
   const u = found[Number(utilitySelect.value)];
@@ -27,7 +39,7 @@ async function showUtility() {
   if (!u) return;
   const all = await getJson('/large-load/utilities.json');
   const f = all.utilities.find((x) => x.id === u.id);
-  if (!f || !f.resKwh) { note.append(el('p', t('largeload.picker.none', { utility: u.name }))); return; }
+  if (!f || !f.resKwh) { clearFilled(); note.append(el('p', t('largeload.picker.none', { utility: u.name }))); return; }
   set('peakMw', f.peak ? f.peak.mw : 0);
   set('salesMwh', f.salesMwh);
   set('residentialKwh', f.resKwh);
@@ -65,11 +77,7 @@ zipForm.addEventListener('submit', async (e) => {
   utilityField.hidden = true;
   note.replaceChildren();
   const r = await utilitiesForZip(new FormData(zipForm).get('zip'));
-  if (!r.parsed.ok) {
-    zipError.textContent = r.parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: r.parsed.suggestion }) : t(`lookup.error.${r.parsed.reason}`);
-    return;
-  }
-  zipError.textContent = '';
+  if (!showZipError(zipForm.elements.namedItem('zip'), zipError, r.parsed, t)) return;
   found = r.utilities;
   if (!found.length) { note.append(el('p', t('largeload.picker.noUtility'))); return; }
   utilitySelect.replaceChildren(...found.map((u, i) => Object.assign(el('option', `${u.name} · ${u.state}`), { value: String(i) })));

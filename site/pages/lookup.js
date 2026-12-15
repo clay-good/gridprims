@@ -3,6 +3,7 @@
 // and results never leave the page.
 
 import { countiesMatching, lookupCounty, lookupZip, parseZip, statesFor } from '../../core/lib/zip-lookup.mjs';
+import { showZipError } from './zip-utilities.js';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
 
@@ -64,12 +65,7 @@ async function withPages(r) {
 zipForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const parsed = parseZip(new FormData(zipForm).get('zip'));
-  if (!parsed.ok) {
-    zipError.textContent = parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-    out.replaceChildren();
-    return;
-  }
-  zipError.textContent = '';
+  if (!showZipError(zipForm.elements.namedItem('zip'), zipError, parsed, t)) { out.replaceChildren(); return; }
   const zip3 = await get('/lookup/zip3.json');
   const states = statesFor(parsed.zip, zip3);
   if (!states.length) { out.replaceChildren(el('p', t('lookup.unknownPrefix'))); return; }

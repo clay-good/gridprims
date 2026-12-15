@@ -10,7 +10,7 @@ import { backtest, scenarioRun } from '../../core/lib/backtest.mjs';
 import { html } from '../lib/html.mjs';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
-import { backtestTable, changeTable, pct, scenarioCard } from '../ui/scenario.mjs';
+import { backtestTable, changeTable, pct, scenarioCard, signedWhole as signed } from '../ui/scenario.mjs';
 import { DISPATCHED, expandUnit } from '../../core/lib/fleet.mjs';
 
 const i18n = createI18n(strings, 'en-US');
@@ -22,7 +22,6 @@ const marginal = root.querySelector('[data-marginal]');
 const HOUR = 3_600_000;
 const whole = (x) => Math.round(x).toLocaleString('en-US');
 const money = (x) => x.toFixed(2);
-const signed = (x) => `${x < 0 ? '−' : ''}${whole(Math.abs(x))}`;
 
 let fleet; let rows; let units; let base; let bt; let localKeys;
 
@@ -53,8 +52,8 @@ function showMarginal() {
 function marginalMix() {
   const counts = Array.from({ length: 24 }, () => Object.fromEntries([...DISPATCHED, 'none'].map((c) => [c, 0])));
   rows.forEach((r, h) => { if (r.demand === null) return; const u = base.marginalUnit(h); counts[Number(localKeys[h].split('|')[1])][u ? u.class : 'none']++; });
-  return html`<h4>${t('scenario.marginalMix')}</h4><div class="table-wrap"><table data-marginal-mix-table><thead><tr><th scope="col">${t('scenario.marginalPick')}</th>${DISPATCHED.map((c) => html`<th scope="col" class="num">${t(`scenario.fuel.${c}`)}</th>`)}</tr></thead>
-  <tbody>${counts.map((c, hr) => { const n = Object.values(c).reduce((a, b) => a + b, 0) || 1; return html`<tr><th scope="row">${hr}:00</th>${DISPATCHED.map((f) => html`<td class="num">${Math.round((c[f] / n) * 100)}%</td>`)}</tr>`; })}</tbody></table></div>`;
+  return html`<h4>${t('scenario.marginalMix')}</h4><div class="table-wrap"><table data-marginal-mix-table><thead><tr><th scope="col">${t('scenario.marginalPick')}</th>${DISPATCHED.map((c) => html`<th scope="col" class="num">${t(`scenario.fuel.${c}`)}</th>`)}<th scope="col" class="num">${t('scenario.marginalNoUnit')}</th></tr></thead>
+  <tbody>${counts.map((c, hr) => { const n = Object.values(c).reduce((a, b) => a + b, 0) || 1; return html`<tr><th scope="row">${hr}:00</th>${[...DISPATCHED, 'none'].map((f) => html`<td class="num">${Math.round((c[f] / n) * 100)}%</td>`)}</tr>`; })}</tbody></table></div>`;
 }
 
 /** The form's change as edits and scales; refused inputs come back as a reason. */
@@ -63,12 +62,16 @@ function readForm() {
   const mw = Number(form.addMw.value);
   const cost = Number(form.addCost.value);
   if (form.addMw.value) {
-    if (!(mw > 0) || !(cost >= 0) || form.addCost.value === '') return { refused: t('scenario.addCost') };
+    if (!(mw > 0) || !(cost >= 0) || form.addCost.value === '') return { refused: t('scenario.addRefused') };
     edits.push({ kind: 'add', unit: { id: 'added-1', name: form.addName.value || t('scenario.add'), capacity_mw: mw, class: form.addFuel.value, cost, co2_t_per_mwh: Number(form.addCo2.value) || 0 } });
   }
   const solar = Number(form.solar.value || 1);
   const wind = Number(form.wind.value || 1);
-  return { edits, solar, wind, floor: form.floor.value === '' ? null : Number(form.floor.value), outage: form.outage.value === '' ? null : Number(form.outage.value) };
+  const floor = form.floor.value === '' ? null : Number(form.floor.value);
+  const outage = form.outage.value === '' ? null : Number(form.outage.value);
+  // A scale below zero, a floor below zero, or an outage rate outside 0 to 100% has no physical reading.
+  if (!(solar >= 0 && Number.isFinite(solar)) || !(wind >= 0 && Number.isFinite(wind)) || (floor !== null && !(floor >= 0)) || (outage !== null && !(outage >= 0 && outage <= 100)) || !(Number(form.addCo2.value || 0) >= 0)) return { refused: t('scenario.badInput') };
+  return { edits, solar, wind, floor, outage };
 }
 
 function fragment(f) {
@@ -80,6 +83,7 @@ function fragment(f) {
   if (f.solar !== 1) p.set('solar', String(f.solar));
   if (f.wind !== 1) p.set('wind', String(f.wind));
   if (f.floor !== null) p.set('floor', String(f.floor));
+  if (f.outage !== null) p.set('outage', String(f.outage));
   return `#${p}`;
 }
 
@@ -92,6 +96,7 @@ function fromFragment() {
   if (p.has('solar')) form.solar.value = p.get('solar');
   if (p.has('wind')) form.wind.value = p.get('wind');
   if (p.has('floor')) form.floor.value = p.get('floor');
+  if (p.has('outage')) form.outage.value = p.get('outage');
   return true;
 }
 

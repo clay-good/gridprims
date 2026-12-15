@@ -4,6 +4,7 @@
 // ZIP, the station, or a county.
 
 import { stationsForZip, stationWeather } from './weather-stations.js';
+import { showZipError } from './zip-utilities.js';
 import { coverage, GAP_FLOOR_DAYS } from '../../core/lib/weather-model.mjs';
 import { parsePeriods } from '../../core/lib/bill-entry.mjs';
 import { createI18n } from '../lib/i18n.mjs';
@@ -47,8 +48,7 @@ async function choose() {
 picker.querySelector('[data-picker-zip]').addEventListener('submit', async (e) => {
   e.preventDefault();
   const { parsed, stations, noPoint } = await stationsForZip(new FormData(e.target).get('zip'));
-  picker.querySelector('[data-picker-error]').textContent = parsed.ok ? '' : parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-  if (!parsed.ok) return;
+  if (!showZipError(e.target.elements.namedItem('zip'), picker.querySelector('[data-picker-error]'), parsed, t)) return;
   if (noPoint) { note.replaceChildren(el('p', t('weather.noZip'))); return; }
   ranked = stations;
   select.replaceChildren(...ranked.map((s, i) => el('option', t('weather.option', { name: s.name, miles: s.miles.toFixed(1) }), { value: String(i) })));

@@ -18,7 +18,7 @@ export function poleListPanel({ t }) {
   <div class="picker-row">
     <div class="field"><label for="pole-file">${t('poles.choose')}</label><input id="pole-file" type="file" accept=".csv,.txt,text/csv,text/plain" data-pole-file></div>
   </div>
-  <div data-pole-progress hidden><progress max="1" value="0"></progress> <span data-pole-count></span> <button class="button" type="button" data-pole-cancel>${t('poles.cancel')}</button></div>
+  <div data-pole-progress hidden><progress max="1" value="0" aria-label="${t('poles.checking')}"></progress> <span data-pole-count></span> <button class="button" type="button" data-pole-cancel>${t('poles.cancel')}</button></div>
   <div data-pole-result aria-live="polite"></div>
 </section>`;
 }

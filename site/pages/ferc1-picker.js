@@ -1,7 +1,7 @@
 // Fills the explainer from the chosen utility's FERC Form 1 figures (through
 // PUDL) and its EIA-861 residential share. The ZIP stays on this device.
 
-import { getJson, utilitiesForZip } from './zip-utilities.js';
+import { getJson, showZipError, utilitiesForZip } from './zip-utilities.js';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
 
@@ -38,9 +38,7 @@ async function choose() {
 picker.querySelector('[data-picker-zip]').addEventListener('submit', async (e) => {
   e.preventDefault();
   const found = await utilitiesForZip(new FormData(e.target).get('zip'));
-  const { parsed } = found;
-  picker.querySelector('[data-picker-error]').textContent = parsed.ok ? '' : parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-  if (!parsed.ok) return;
+  if (!showZipError(e.target.elements.namedItem('zip'), picker.querySelector('[data-picker-error]'), found.parsed, t)) return;
   utilities = found.utilities;
   if (!utilities.length) { note.replaceChildren(el('p', t('bill.picker.noUtility'))); return; }
   select.replaceChildren(...utilities.map((u, i) => el('option', `${u.name} · ${u.state}`, { value: String(i) })));

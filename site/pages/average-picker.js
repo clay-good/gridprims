@@ -1,7 +1,7 @@
 // Fills the usage benchmark's averages from the chosen utility's EIA-861
 // figures. The ZIP stays on this device.
 
-import { utilitiesForZip, utilityFromFragment } from './zip-utilities.js';
+import { showZipError, utilitiesForZip, utilityFromFragment } from './zip-utilities.js';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
 
@@ -15,9 +15,22 @@ const utilitySelect = picker.querySelector('[data-picker-utility]');
 const note = picker.querySelector('[data-picker-note]');
 const el = (tag, text, attrs = {}) => Object.assign(document.createElement(tag), { textContent: text ?? '' }, attrs);
 let found = { utilities: [], shards: {} };
+const FILLED = ['utilityAverage', 'stateAverage', 'dataYear'];
+const filled = {}; // what this picker last wrote, so a utility without figures clears only those
 
 function set(name, value) {
-  form.elements.namedItem(name).value = String(value);
+  form.elements.namedItem(name).value = filled[name] = String(value);
+}
+
+/** Empty the fields this picker filled and nobody has edited since. */
+function clearFilled() {
+  let changed = false;
+  for (const name of FILLED) {
+    const input = form.elements.namedItem(name);
+    if (filled[name] !== undefined && input.value === filled[name]) { input.value = ''; changed = true; }
+    delete filled[name];
+  }
+  if (changed) form.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
 function showUtility() {
@@ -25,7 +38,7 @@ function showUtility() {
   note.replaceChildren();
   if (!u) return;
   const shard = found.shards[u.state];
-  if (!u.resKwh || !shard?.resKwh) { note.append(el('p', t('usage.picker.none', { utility: u.name }))); return; }
+  if (!u.resKwh || !shard?.resKwh) { clearFilled(); note.append(el('p', t('usage.picker.none', { utility: u.name }))); return; }
   set('utilityAverage', u.resKwh);
   set('stateAverage', shard.resKwh);
   set('dataYear', shard.resYear);
@@ -39,12 +52,7 @@ zipForm.addEventListener('submit', async (e) => {
   utilityField.hidden = true;
   note.replaceChildren();
   found = await utilitiesForZip(new FormData(zipForm).get('zip'));
-  const { parsed } = found;
-  if (!parsed.ok) {
-    zipError.textContent = parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-    return;
-  }
-  zipError.textContent = '';
+  if (!showZipError(zipForm.elements.namedItem('zip'), zipError, found.parsed, t)) return;
   if (!found.utilities.length) { note.append(el('p', t('usage.picker.noUtility'))); return; }
   utilitySelect.replaceChildren(...found.utilities.map((u, i) => el('option', `${u.name} · ${u.state}`, { value: String(i) })));
   utilityField.hidden = false;
