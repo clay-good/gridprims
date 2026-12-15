@@ -37,7 +37,10 @@ self.addEventListener('fetch', (e) => {
     } catch (err) {
       const seen = await (await caches.open(VISITED)).match(e.request);
       if (seen) return seen;
-      if (e.request.mode === 'navigate') return (await shell.match('/404.html')) ?? Response.error();
+      // The host redirects /404.html to /404, so the cached copy is marked redirected, and a browser
+      // refuses a redirected response to a navigation; a fresh Response with the same body is not.
+      const page = e.request.mode === 'navigate' ? await shell.match('/404.html') : null;
+      if (page) return new Response(page.body, { status: page.status, headers: page.headers });
       throw err;
     }
   })());
