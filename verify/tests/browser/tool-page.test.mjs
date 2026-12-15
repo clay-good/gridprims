@@ -44,6 +44,19 @@ for (const kind of ['chrome', 'firefox']) {
       await browser.evaluate('new Promise((r) => setTimeout(r, 50))');
       assert.equal(await browser.evaluate(text('[data-answer] .sentence')), '2 therms is 58.61 kWh.');
 
+      // Copy says on the button whether it worked, then puts its label back.
+      const copy = `(async (ok) => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: (t) => (ok ? Promise.resolve(t) : Promise.reject(new Error('denied'))) } });
+        const b = document.querySelector('[data-copy]');
+        b.click();
+        await new Promise((r) => setTimeout(r, 50));
+        const said = b.textContent;
+        await new Promise((r) => setTimeout(r, 2100));
+        return [said, b.textContent];
+      })`;
+      assert.deepEqual(await browser.evaluate(`${copy}(true)`), ['Copied', 'Copy result']);
+      assert.deepEqual(await browser.evaluate(`${copy}(false)`), ['Could not copy. Select the text and copy it yourself.', 'Copy result']);
+
       // A shared link reproduces inputs and result in a fresh load.
       await browser.goto('about:blank');
       await browser.goto(`${server.url}${PATH}#value=1000&from=ft3-natural-gas&to=Btu`);

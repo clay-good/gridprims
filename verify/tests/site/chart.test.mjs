@@ -56,3 +56,15 @@ test('the table view has a caption, row headers, and right-aligned numbers', () 
   assert.match(t, /<caption>Monthly peaks<\/caption>/);
   assert.match(t, /<th scope="row">Jan 2026<\/th><td class="num">412<\/td>/);
 });
+
+test('the table view right-aligns columns of formatted numbers, and leaves text and mixed columns alone', () => {
+  const t = String(tableView(['Year', 'Solar MW', 'Share', 'Bill', 'Note', 'Mixed'], [
+    ['2024', '1,234.5', '12.5%', '$1,020.00', 'net metered', '40'],
+    ['2025', '–', '−3%', '$98', 'retail', 'n/a'],
+  ], 'Formatted'));
+  assert.match(t, /<th scope="col">Year<\/th><th scope="col" class="num">Solar MW<\/th><th scope="col" class="num">Share<\/th><th scope="col" class="num">Bill<\/th><th scope="col">Note<\/th><th scope="col">Mixed<\/th>/);
+  assert.match(t, /<th scope="row">2024<\/th><td class="num">1,234.5<\/td><td class="num">12.5%<\/td><td class="num">\$1,020.00<\/td><td>net metered<\/td><td>40<\/td>/);
+  assert.match(t, /<th scope="row">2025<\/th><td class="num">–<\/td><td class="num">−3%<\/td>/, 'a dash in a number column aligns with the numbers');
+  // A column of nothing but blanks is not a number column.
+  assert.doesNotMatch(String(tableView(['A', 'B'], [['x', '–'], ['y', '']], 'c')), /class="num"/);
+});
