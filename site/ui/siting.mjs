@@ -17,7 +17,7 @@ export function sitingReadout({ t }) {
     </div>
     <div class="field">
       <label for="siting-mw">${t('siting.mw')}</label>
-      <input id="siting-mw" name="mw" class="mono" inputmode="decimal" autocomplete="off">
+      <input id="siting-mw" name="mw" class="mono" inputmode="decimal" autocomplete="off" aria-describedby="siting-zip-error">
     </div>
     <div class="field">
       <label for="siting-direction">${t('siting.direction')}</label>

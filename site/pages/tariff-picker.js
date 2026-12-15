@@ -5,7 +5,7 @@
 import { ccaNotes, ccasForCounties } from '../../core/lib/cca.mjs';
 import { chargesFor } from '../../core/lib/tdu.mjs';
 import TDU_RATES from '../../data/curated/tdu-rates.mjs';
-import { getJson as get, utilitiesForZip, utilityFromFragment } from './zip-utilities.js';
+import { getJson as get, showZipError, utilitiesForZip, utilityFromFragment } from './zip-utilities.js';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
 
@@ -127,12 +127,7 @@ zipForm.addEventListener('submit', async (e) => {
   rateField.hidden = true;
   note.replaceChildren();
   const found = await utilitiesForZip(new FormData(zipForm).get('zip'));
-  const { parsed } = found;
-  if (!parsed.ok) {
-    zipError.textContent = parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-    return;
-  }
-  zipError.textContent = '';
+  if (!showZipError(zipForm.elements.namedItem('zip'), zipError, found.parsed, t)) return;
   utilities = found.utilities;
   showCcas(found.counties);
   if (!utilities.length) { note.append(el('p', t('bill.picker.noUtility'))); manual.open = true; return; }

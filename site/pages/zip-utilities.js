@@ -8,6 +8,23 @@ const cache = new Map();
 export const getJson = (path) => cache.get(path) ?? cache.set(path, fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${r.status}`))))).get(path);
 
 /**
+ * What to tell the visitor about a typed ZIP, or '' when it parsed.
+ * @param {{ok: boolean, reason?: string, suggestion?: string}} parsed from parseZip @param {Function} t
+ */
+export const zipErrorText = (parsed, t) => (parsed.ok ? '' : parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`));
+
+/**
+ * Show or clear a ZIP field's error, and mark the field invalid with it so the stroke and the screen reader agree.
+ * @param {HTMLInputElement | null} input @param {Element} error @param {any} parsed @param {Function} t
+ * @returns {boolean} whether the ZIP parsed
+ */
+export function showZipError(input, error, parsed, t) {
+  error.textContent = zipErrorText(parsed, t);
+  if (input) input.setAttribute('aria-invalid', parsed.ok ? 'false' : 'true');
+  return parsed.ok;
+}
+
+/**
  * @param {string} text the ZIP as typed
  * @returns {Promise<{parsed: any, utilities: any[], counties: any[], subregions: string[], shards: Record<string, any>}>}
  */

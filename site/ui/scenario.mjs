@@ -19,7 +19,16 @@ export const PUBLISHED_MARGINAL = 'https://scenarioviewer.nlr.gov/';
 
 const gwh = (x) => (x / 1000).toLocaleString('en-US', { maximumFractionDigits: 0 });
 const whole = (x) => Math.round(x).toLocaleString('en-US');
-export const pct = (x) => (x === null || x === undefined ? null : `${x >= 0 ? '+' : '−'}${Math.abs(x * 100).toFixed(1)}%`);
+/** Half rounds away from zero, so −0.5 and +0.5 round alike (Math.round sends −0.5 to −0). */
+const roundAway = (x) => Math.sign(x) * Math.round(Math.abs(x));
+/** A signed percent to one decimal; the sign follows the rounded figure, so a change too small to show reads 0.0%. */
+export const pct = (x) => {
+  if (x === null || x === undefined) return null;
+  const r = roundAway(x * 1000) / 10;
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(1)}%`;
+};
+/** A whole number with a true minus sign when it rounds below zero. */
+export const signedWhole = (x) => { const r = roundAway(x); return `${r < 0 ? '−' : ''}${Math.abs(r).toLocaleString('en-US')}`; };
 export const share = (x) => `${(x * 100).toFixed(0)}%`;
 
 /** The screening label and the omissions list, on every view. */

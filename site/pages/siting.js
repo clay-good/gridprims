@@ -7,7 +7,7 @@ import { sitingReadout } from '../../core/lib/siting.mjs';
 import { lookupZip, parseZip, statesFor } from '../../core/lib/zip-lookup.mjs';
 import { createI18n } from '../lib/i18n.mjs';
 import strings from '../strings/en-US.mjs';
-import { getJson } from './zip-utilities.js';
+import { getJson, showZipError } from './zip-utilities.js';
 
 const { t } = createI18n(strings, 'en-US');
 const root = document.querySelector('[data-siting]');
@@ -101,15 +101,14 @@ function processBlock(p, mw) {
 
 async function run(zipText, mw, direction) {
   const parsed = parseZip(zipText);
-  if (!parsed.ok) {
-    zipError.textContent = parsed.reason === 'four-digits' ? t('lookup.error.four', { suggestion: parsed.suggestion }) : t(`lookup.error.${parsed.reason}`);
-    return;
-  }
-  if (!(mw > 0)) {
+  const mwInput = form.elements.namedItem('mw');
+  mwInput.setAttribute('aria-invalid', 'false');
+  if (!showZipError(form.elements.namedItem('zip'), zipError, parsed, t)) return;
+  if (!(mw > 0) || !Number.isFinite(mw)) {
     zipError.textContent = t('siting.error.mw');
+    mwInput.setAttribute('aria-invalid', 'true');
     return;
   }
-  zipError.textContent = '';
   out.replaceChildren(el('p', t('siting.working')));
 
   const states = statesFor(parsed.zip, await getJson('/lookup/zip3.json'));
@@ -162,7 +161,8 @@ async function run(zipText, mw, direction) {
 form?.addEventListener('submit', (e) => {
   e.preventDefault();
   const data = new FormData(form);
-  run(String(data.get('zip') ?? ''), Number(data.get('mw')), String(data.get('direction')));
+  // "1,200" and " 300 " are sizes as people type them.
+  run(String(data.get('zip') ?? ''), Number(String(data.get('mw') ?? '').replace(/[,\s]/g, '')), String(data.get('direction')));
 });
 
 if (root) root.dataset.ready = 'true';

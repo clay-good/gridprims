@@ -25,11 +25,14 @@ let regions = null;
 async function show() {
   const r = regions?.regions.find((x) => x.ba === region.value);
   if (!r) { note.innerHTML = ''; return; }
-  const typ = r.typicalYears.length ? await getJson(`/carbon/typical/${r.ba}.json`).catch(() => null) : null;
-  if (!typ) { note.innerHTML = String(html`<p>${t('cleanest.none', { name: r.name })}</p>`); picker.dataset.chosen = r.ba; return; }
+  if (!r.typicalYears.length) { note.innerHTML = String(html`<p>${t('cleanest.none', { name: r.name })}</p>`); picker.dataset.chosen = r.ba; return; }
+  // A failed download is not a region without data, so it says so instead of reusing that answer.
+  const typ = await getJson(`/carbon/typical/${r.ba}.json`).catch(() => null);
+  if (!typ) { note.innerHTML = String(html`<p class="errors">${t('cleanest.unavailable')}</p>`); return; }
   const m = typ.months[Number(month.value) - 1];
-  const w = windows(m);
-  const hours = m.hours.filter((h) => h.median !== null);
+  const hours = m?.hours.filter((h) => h.median !== null) ?? [];
+  const w = hours.length ? windows(m) : null;
+  if (!w) { note.innerHTML = String(html`<p>${t('cleanest.noMonth', { name: r.name, month: MONTHS[Number(month.value) - 1] })}</p>`); picker.dataset.chosen = r.ba; return; }
   const dirtiest = hours.reduce((a, b) => (b.median > a.median ? b : a), hours[0]);
   const chart = lineChart({
     title: t('cleanest.chartTitle', { name: r.name, month: MONTHS[m.month - 1] }),
@@ -44,8 +47,10 @@ async function show() {
     highlight: { x: dirtiest.hour, y: dirtiest.median, label: t('cleanest.dirtiestHour', { hour: clock(dirtiest.hour) }) },
   });
   const table = tableView([t('cleanest.col.hour'), t('cleanest.median'), t('cleanest.q1'), t('cleanest.q3')], m.hours.map((h) => [clock(h.hour), h.median === null ? '' : lb(h.median), h.q1 === null ? '' : lb(h.q1), h.q3 === null ? '' : lb(h.q3)]), t('cleanest.tableCaption', { month: MONTHS[m.month - 1] }));
-  const now = yearWindowMean(typ.months, [win('now-from'), win('now-to')]);
-  const move = yearWindowMean(typ.months, [win('move-from'), win('move-to')]);
+  // A window that starts and ends on the same hour holds no hours, and its mean would be 0 ÷ 0.
+  const sameHour = win('now-from') === win('now-to') || win('move-from') === win('move-to');
+  const now = sameHour ? null : yearWindowMean(typ.months, [win('now-from'), win('now-to')]);
+  const move = sameHour ? null : yearWindowMean(typ.months, [win('move-from'), win('move-to')]);
   if (now !== null && move !== null) {
     form.elements.namedItem('currentLbPerMwh').value = String(Math.round(now * 10) / 10);
     form.elements.namedItem('proposedLbPerMwh').value = String(Math.round(move * 10) / 10);
@@ -55,7 +60,7 @@ async function show() {
   note.innerHTML = String(html`<p class="sentence" data-cleanest-sentence>${sentence}</p>
     ${chart}
     <details><summary>${t('cleanest.table')}</summary>${table}</details>
-    ${now !== null && move !== null ? html`<p data-cleanest-filled>${t('cleanest.filled', { now: lb(now), move: lb(move) })}</p>` : ''}
+    ${sameHour ? html`<p class="errors" data-cleanest-same>${t('cleanest.sameHour')}</p>` : now !== null && move !== null ? html`<p data-cleanest-filled>${t('cleanest.filled', { now: lb(now), move: lb(move) })}</p>` : ''}
     <p class="strip">${ATTRIBUTIONAL}</p>
     <p class="unit-hint">${t('cleanest.basis', { years: typ.years.join(', '), zone: typ.zone })} ${CAVEAT}</p>
     <p class="unit-hint">${regions.attribution}</p>`);
@@ -63,7 +68,8 @@ async function show() {
 }
 
 regions = await getJson('/carbon/regions.json').catch(() => null);
-if (regions) {
+if (!regions) note.innerHTML = String(html`<p class="errors">${t('cleanest.unavailable')}</p>`);
+else {
   for (const r of [...regions.regions].filter((x) => x.typicalYears.length).sort((a, b) => a.name.localeCompare(b.name))) region.append(Object.assign(document.createElement('option'), { value: r.ba, textContent: `${r.name} (${r.ba})` }));
 }
 month.value = String(new Date().getMonth() + 1);
