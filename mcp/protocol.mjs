@@ -98,7 +98,8 @@ export function createServer(opts = {}) {
    */
   async function handle(msg) {
     if (!msg || msg.jsonrpc !== '2.0' || typeof msg.method !== 'string') return error(msg?.id, -32600, 'Invalid request');
-    const { id, method, params = {} } = msg;
+    const { id, method } = msg;
+    const params = msg.params ?? {};
     const isNotification = id === undefined;
 
     if (method === 'notifications/cancelled') { cancelled.add(params.requestId); inflight.get(params.requestId)?.abort(new Error('canceled by the client')); return null; }
