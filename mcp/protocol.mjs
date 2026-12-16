@@ -67,7 +67,7 @@ export function checkArguments(schema, args) {
     if (p.type === 'integer' ? !Number.isInteger(v) : p.type === 'object' ? type !== 'object' : type !== p.type) return `"${k}" must be ${p.type === 'integer' ? 'a whole number' : `a ${p.type}`}.`;
     if (p.enum && !p.enum.includes(v)) return `"${k}" must be one of ${p.enum.join(', ')}.`;
     if (typeof v === 'string' && ((p.minLength && v.length < p.minLength) || (p.maxLength && v.length > p.maxLength))) return `"${k}" must be ${p.minLength ?? 0} to ${p.maxLength ?? 'any number of'} characters.`;
-    if (typeof v === 'number' && ((p.minimum !== undefined && v < p.minimum) || (p.maximum !== undefined && v > p.maximum))) return `"${k}" must be from ${p.minimum} to ${p.maximum}.`;
+    if (typeof v === 'number' && ((p.minimum !== undefined && v < p.minimum) || (p.maximum !== undefined && v > p.maximum))) return `"${k}" must be ${p.maximum === undefined ? `${p.minimum} or more` : p.minimum === undefined ? `${p.maximum} or less` : `from ${p.minimum} to ${p.maximum}`}.`;
   }
   return null;
 }

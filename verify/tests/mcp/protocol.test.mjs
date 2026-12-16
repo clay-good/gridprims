@@ -156,6 +156,12 @@ test('bad arguments name the field; unknown tools and methods are JSON-RPC error
   assert.equal((await s.handle({ id: 4 })).error.code, -32600);
 });
 
+test('a number past its only bound is told that bound, not "undefined"', async () => {
+  const r = await createServer().handle(modern(1, 'tools/call', { name: 'gridprims_query_data', arguments: { dataset: 'eia-930', offset: -1 } }));
+  assert.equal(r.result.isError, true);
+  assert.equal(r.result.content[0].text, '"offset" must be 0 or more.');
+});
+
 test('a report is prepared, never sent, and carries inputs only when asked', async () => {
   const s = createServer();
   const plain = (await s.handle(modern(1, 'tools/call', { name: 'gridprims_prepare_report', arguments: { tool: 'calc.energy-units.convert', message: 'x', inputs: { value: 9 } } }))).result.structuredContent;
