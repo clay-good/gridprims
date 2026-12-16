@@ -25,7 +25,7 @@ export function compute({ mwh, subregion }) {
   return {
     status: 'ok',
     outputs: { co2, co2e, ch4, n2o },
-    sentence: (out) => `${amount} MWh in ${subregion} is about ${out.co2.display} metric tons of CO₂. With other gases, it is ${out.co2e.display} tons of CO₂e (${EDITION.name}).`,
+    sentence: (out) => `${amount} MWh in ${subregion} is about ${out.co2.display} metric tons of CO₂. With other gases, it is ${out.co2e.display} metric tons of CO₂e (${EDITION.name}).`,
     steps: [
       `${EDITION.name} total output emission rates for ${subregion}: ${r.co2} lb/MWh CO₂, ${r.ch4} lb/MWh CH₄, ${r.n2o} lb/MWh N₂O.`,
       `CO₂: ${amount} MWh × ${r.co2} lb/MWh × 0.45359237 kg/lb ÷ 1,000 = ${formatNumber(co2, { decimals: 2 })} metric tons.`,

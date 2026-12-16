@@ -8,12 +8,12 @@ export default {
   inputs: [
     { name: 'kw', label: 'Real power', type: 'number', unit: 'kW', range: { min: 0.001, max: 1e7 }, precision: 'exact', example: 500 },
     { name: 'measured', label: 'Measured as', type: 'enum', options: [{ value: 'pf', label: 'Power factor' }, { value: 'kvar', label: 'Reactive power (kVAR)' }, { value: 'kva', label: 'Apparent power (kVA)' }], example: 'pf' },
-    { name: 'value', label: 'Measured value', type: 'number', unit: 'power factor, kVAR, or kVA', range: { min: 0, max: 1e7 }, precision: 'exact', example: 0.78 },
+    { name: 'value', label: 'Measured value', type: 'number', unit: 'power factor, kVAR, or kVA', range: { min: 0, max: 1e7 }, precision: 'exact', example: 0.78, hint: 'A power factor from 0 to 1, or the kVAR or kVA your bill or meter shows.' },
     { name: 'pfTarget', label: 'Target power factor', type: 'number', unit: 'power factor', range: { min: 0.01, max: 1 }, precision: 'exact', example: 0.95 },
     { name: 'volts', label: 'Service voltage', type: 'number', unit: 'V', range: { min: 1, max: 1e6 }, precision: 'exact', example: 480 },
     { name: 'phases', label: 'Service', type: 'enum', options: [{ value: 'three', label: 'Three-phase' }, { value: 'single', label: 'Single-phase' }], example: 'three' },
     { name: 'demandRate', label: 'Demand charge (0 if none)', type: 'number', unit: '$/kW-month', range: { min: 0, max: 1e4 }, precision: 'exact', example: 18 },
-    { name: 'tariffPf', label: 'Tariff\'s power-factor threshold (0 if none)', type: 'number', unit: 'power factor', range: { min: 0, max: 1 }, precision: 'exact', example: 0.9 },
+    { name: 'tariffPf', label: 'Tariff\'s power-factor threshold (0 if none)', type: 'number', unit: 'power factor', range: { min: 0, max: 1 }, precision: 'exact', example: 0.9, hint: 'Some tariffs raise the demand they bill when the power factor falls below a set level. Your tariff sheet says if yours does.' },
   ],
   outputs: [
     { name: 'kvar', label: 'Correction needed', unit: 'kVAR', rounding: { decimals: 1, fixed: true } },

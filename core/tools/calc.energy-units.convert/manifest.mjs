@@ -4,7 +4,7 @@ const options = UNITS.map((u) => ({ value: u.id, label: u.label, unit: u.unit, .
 
 export default {
   id: 'calc.energy-units.convert',
-  version: '0.2.0',
+  version: '0.3.0',
   title: 'Energy unit converter',
   purpose: 'Convert energy between kWh, MWh, Btu, therms, joules, and common fuels, with every constant and its source shown.',
   archetype: 'calculator',
@@ -27,14 +27,14 @@ export default {
   citations: [
     { source: 'NIST Special Publication 811, Guide for the Use of the International System of Units', edition: '2008', locator: 'Appendix B.8, British thermal unit (IT) and kilowatt hour to joule', url: 'https://www.nist.gov/pml/special-publication-811' },
     { source: 'EIA, Heat Content of Natural Gas Consumed', edition: 'Annual, 2025', locator: 'US, delivered to consumers, Btu per cubic foot', url: 'https://www.eia.gov/dnav/ng/ng_cons_heat_a_EPG0_VGTH_btucf_a.htm' },
-    { source: 'EIA, Monthly Energy Review', edition: 'Appendix A', locator: 'Table A1, approximate heat content of petroleum products', url: 'https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf' },
+    { source: 'EIA, Monthly Energy Review', edition: 'Appendix A', locator: 'Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)', url: 'https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf' },
     { source: 'EIA, Energy conversion calculators', edition: '2026 estimates', locator: 'Coal, electric power sector, Btu per short ton', url: 'https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php' },
     { source: 'EIA, British thermal units (Btu)', edition: 'Energy Explained', locator: 'Therm and MMBtu definitions', url: 'https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php' },
   ],
   datasets: [],
   examples: [
     { id: 'mwh-to-mmbtu', title: '12 MWh to MMBtu', inputs: { value: 12, from: 'MWh', to: 'MMBtu' }, expect: { value: { value: 40.9457, tolerance: { abs: 0.0001 }, display: '40.95' } }, source: 'calc/energy-units-and-emissions spec, scenario "MWh to MMBtu"; factor from the NIST SP 811 Btu (IT) definition' },
-    { id: 'gas-to-btu', title: '1,000 cubic feet of natural gas to Btu', inputs: { value: 1000, from: 'ft3-natural-gas', to: 'Btu' }, expect: { value: { value: 1036000, tolerance: { abs: 0.001 }, display: '1,036,000' } }, source: 'EIA 2025 US average of 1,036 Btu per cubic foot' },
+    { id: 'gas-to-btu', title: '1,000 cubic feet of natural gas to Btu', inputs: { value: 1000, from: 'ft3-natural-gas', to: 'Btu' }, expect: { value: { value: 1037000, tolerance: { abs: 0.001 }, display: '1,037,000' } }, source: 'EIA 2025 US average of 1,037 Btu per cubic foot' },
     { id: 'kwh-to-btu', title: '1 kWh to Btu', inputs: { value: 1, from: 'kWh', to: 'Btu' }, expect: { value: { value: 3412.14, tolerance: { abs: 0.005 }, display: '3,412' } }, source: 'NIST SI derivation: 3.6 MJ ÷ 1,055.05585262 J per Btu' },
     { id: 'therm-to-kwh', title: '1 therm to kWh', inputs: { value: 1, from: 'therm', to: 'kWh' }, expect: { value: { value: 29.3071, tolerance: { abs: 0.0001 }, display: '29.31' } }, source: '100,000 Btu (EIA) × 1,055.05585262 J (NIST) ÷ 3.6 MJ' },
     { id: 'coal-to-mmbtu', title: '1 short ton of coal to MMBtu', inputs: { value: 1, from: 'short-ton-coal', to: 'MMBtu' }, expect: { value: { value: 18.792, tolerance: { abs: 0.0001 }, display: '18.79' } }, source: 'EIA 2026 estimate, electric power sector' },

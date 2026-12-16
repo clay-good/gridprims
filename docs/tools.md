@@ -6,7 +6,7 @@ Generated from the tool manifests by `node site/docs.mjs`. Do not edit by hand.
 
 Convert energy between kWh, MWh, Btu, therms, joules, and common fuels, with every constant and its source shown.
 
-Version 0.2.0 · stable · validation level 2, cross-checked
+Version 0.3.0 · stable · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Version 0.2.0 · stable · validation level 2, cross-checked
 
 - NIST Special Publication 811, Guide for the Use of the International System of Units, 2008, Appendix B.8, British thermal unit (IT) and kilowatt hour to joule (https://www.nist.gov/pml/special-publication-811)
 - EIA, Heat Content of Natural Gas Consumed, Annual, 2025, US, delivered to consumers, Btu per cubic foot (https://www.eia.gov/dnav/ng/ng_cons_heat_a_EPG0_VGTH_btucf_a.htm)
-- EIA, Monthly Energy Review, Appendix A, Table A1, approximate heat content of petroleum products (https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf)
+- EIA, Monthly Energy Review, Appendix A, Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel) (https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf)
 - EIA, Energy conversion calculators, 2026 estimates, Coal, electric power sector, Btu per short ton (https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php)
 - EIA, British thermal units (Btu), Energy Explained, Therm and MMBtu definitions (https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php)
 
@@ -38,7 +38,7 @@ Version 0.2.0 · stable · validation level 2, cross-checked
 
 Estimate the CO₂ and other greenhouse gases from a year of electricity use at your eGRID subregion's average rates.
 
-Version 0.1.0 · experimental · validation level 2, cross-checked
+Version 0.1.1 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -209,7 +209,7 @@ Version 0.2.0 · experimental · validation level 2, cross-checked
 
 How much current a bare overhead conductor can carry in given weather, by the IEEE 738 heat balance.
 
-Version 0.1.1 · experimental · validation level 2, cross-checked
+Version 0.1.2 · experimental · validation level 2, cross-checked
 
 | Input | Name | Unit | Range | Example |
 |---|---|---|---|---|
@@ -225,7 +225,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 | Wind angle to the conductor | `windAngle` | degrees | 0 to 90 | 90 |
 | Emissivity | `emissivity` | fraction | 0 to 1 | 0.8 |
 | Solar absorptivity | `absorptivity` | fraction | 0 to 1 | 0.8 |
-| Elevation | `elevation` | ft or m | -500 to 30000 | 0 |
+| Elevation | `elevation` | ft or m | -500 to 16400 | 0 |
 | Latitude | `latitude` | degrees north | -90 to 90 | 30 |
 | Line bearing | `lineAzimuth` | degrees east of north | 0 to 360 | 90 |
 | Date | `date` |  |  | 2025-06-10 |
@@ -253,6 +253,7 @@ Version 0.1.1 · experimental · validation level 2, cross-checked
 - Steady state only: no transient or emergency rating.
 - Resistance must be entered from the manufacturer's data; no public-domain resistance table exists.
 - Clear-sky solar gain; haze, industrial atmosphere, and ground reflection are not modeled.
+- Elevations up to 5,000 m (16,400 ft); above that, the standard's formulas for air density and sunlight no longer hold.
 
 ## Revenue requirement explainer (`ratepayer.revenue-requirement.explain`)
 

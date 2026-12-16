@@ -75,3 +75,13 @@ test('the document behind the cross-check is the one that was read', () => {
   const evidence = manifest.validation.evidence.find((e) => e.kind === 'published-example');
   assert.equal(evidence.path, 'verify/reference/tsewg-tp1-transformer-sizing.json');
 });
+
+test('edge cases: no load is 0% with the whole rating as headroom; a kW load needs a power factor above 0', () => {
+  const zero = run({ load: 0 });
+  assert.deepEqual([zero.outputs.kva.display, zero.outputs.loading.display, zero.outputs.headroom.display], ['0.0', '0.0', '500.0']);
+  assert.equal(run({ loadAs: 'kw', load: 100, pf: 0 }).status, 'invalid');
+  // At unity power factor kW and kVA are the same; a load in kVA returns its line current.
+  assert.equal(run({ loadAs: 'kw', load: 100, pf: 1 }).outputs.kva.display, '100.0');
+  assert.equal(run({ loadAs: 'kva', load: 75, volts: 208 }).outputs.amps.display, '208.2');
+  assert.equal(run({ rating: 0 }).status, 'invalid');
+});

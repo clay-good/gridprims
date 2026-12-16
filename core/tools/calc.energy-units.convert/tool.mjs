@@ -26,7 +26,8 @@ export function compute({ value, from, to }) {
   const constants = [{ text: factorText, source: factorSource, exact: !usesFuel }];
   for (const u of a === b ? [a] : [a, b]) constants.push({ ...u.constant });
 
-  const amount = formatNumber(value, { sigFigs: 15 });
+  // The amount as typed: up to 15 figures, without the trailing zeros E notation would pad it with.
+  const amount = formatNumber(value, { sigFigs: 15 }).replace(/\.?0+E/, 'E');
   return {
     status: 'ok',
     outputs: { value: result },

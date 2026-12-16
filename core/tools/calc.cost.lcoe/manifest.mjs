@@ -6,10 +6,10 @@ export default {
   archetype: 'calculator',
   firstScreen: ['fcr', 'capex', 'fom', 'cf'],
   inputs: [
-    { name: 'fcr', label: 'Fixed charge rate', type: 'number', unit: 'per year', range: { min: 0, max: 1 }, precision: 'exact', example: 0.07 },
+    { name: 'fcr', label: 'Fixed charge rate', type: 'number', unit: 'per year', range: { min: 0, max: 1 }, precision: 'exact', example: 0.07, hint: 'A fraction, not a percent: 0.07 means 7% of the capital cost each year. It covers financing, taxes, and the project\'s life.' },
     { name: 'capex', label: 'Capital cost', type: 'number', unit: '$/kW', range: { min: 0, max: 1e6 }, precision: 'exact', example: 1000 },
     { name: 'fom', label: 'Fixed O&M', type: 'number', unit: '$/kW-year', range: { min: 0, max: 1e5 }, precision: 'exact', example: 20 },
-    { name: 'cf', label: 'Capacity factor', type: 'number', unit: '%', range: { min: 0.01, max: 100 }, precision: 'exact', example: 25 },
+    { name: 'cf', label: 'Capacity factor', type: 'number', unit: '%', range: { min: 0.01, max: 100 }, precision: 'exact', example: 25, hint: 'Average output as a share of full output over a year.' },
     { name: 'vom', label: 'Variable O&M', type: 'number', unit: '$/MWh', range: { min: 0, max: 1e5 }, precision: 'exact', example: 0 },
     { name: 'fuel', label: 'Fuel cost', type: 'number', unit: '$/MWh', range: { min: 0, max: 1e5 }, precision: 'exact', example: 0 },
   ],

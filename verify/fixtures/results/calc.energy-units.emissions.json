@@ -1,13 +1,13 @@
 {
   "toolId": "calc.energy-units.emissions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "results": [
     {
       "example": "erct-1000",
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.emissions",
-        "toolVersion": "0.1.0",
+        "toolVersion": "0.1.1",
         "outputs": {
           "co2": {
             "value": 332.87,
@@ -30,7 +30,7 @@
             "display": "0.0027"
           }
         },
-        "sentence": "1,000 MWh in ERCT is about 332.87 metric tons of CO₂. With other gases, it is 334.14 tons of CO₂e (eGRID2023).",
+        "sentence": "1,000 MWh in ERCT is about 332.87 metric tons of CO₂. With other gases, it is 334.14 metric tons of CO₂e (eGRID2023).",
         "notes": [],
         "work": {
           "method": "Multiply the energy by the subregion's eGRID2023 total output emission rate for each gas (lb/MWh), convert pounds to metric tons (0.45359237 kg/lb), and add CH₄ and N₂O to CO₂ with the 100-year global warming potentials eGRID uses (AR5: 28 and 265).",

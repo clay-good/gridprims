@@ -76,3 +76,33 @@ test('the conductor library: every entry has its RUS source and license, diamete
   for (const c of lib.conductors) assert.deepEqual(Object.keys(c).sort(), ['diameterIn', 'name', 'size', 'stranding'], c.name);
   assert.deepEqual(lib.conductors.find((c) => c.name === 'Drake'), { name: 'Drake', size: '795 kcmil', stranding: '26/7', diameterIn: 1.108 });
 });
+
+// The air-density and solar-elevation corrections are quadratics in elevation. The solar factor peaks near
+// 5,180 m and turns negative near 9,500 m, where the rating came back with a negative solar gain and rose
+// with altitude. The heat balance is now refused above 5,000 m in either unit.
+test('elevation: refused above 5,000 m (16,400 ft), where the fits stop holding; up to it, the rating falls as the air thins', () => {
+  const si = { units: 'si', diameter: 28.14, r1: 0.0727, r2: 0.08674, wind: 0.6096 };
+  assert.equal(run({ ...si, elevation: 5001 }).status, 'invalid');
+  assert.equal(run({ ...si, elevation: 20000 }).errors[0].field, 'elevation');
+  assert.equal(run({ elevation: 16401 }).status, 'invalid');
+  const amps = [0, 1000, 3000, 5000].map((e) => run({ ...si, elevation: e }).outputs.amps.value);
+  for (let i = 1; i < amps.length; i++) assert.ok(amps[i] < amps[i - 1], `rating at step ${i} should fall with elevation: ${amps}`);
+  const top = run({ ...si, elevation: 5000 });
+  assert.ok(top.outputs.solar.value > 0);
+  assert.equal(run({ elevation: 16400 }).status, 'ok');
+});
+
+test('no wind and a hot sun on a conductor near its limit: no current fits, and the answer is 0 A rather than NaN', () => {
+  const r = run({ wind: 0, maxTemp: 45, ambient: 44, absorptivity: 1, emissivity: 0 });
+  assert.equal(r.status, 'ok');
+  assert.equal(r.outputs.amps.value, 0);
+});
+
+test('zero wind falls back to natural convection, and a wind along the conductor cools less than one across it', () => {
+  const across = run({}).outputs.convection.value;
+  const along = run({ windAngle: 0 }).outputs.convection.value;
+  const still = run({ wind: 0 });
+  assert.ok(along < across);
+  assert.equal(still.status, 'ok');
+  assert.ok(still.outputs.convection.value > 0);
+});
