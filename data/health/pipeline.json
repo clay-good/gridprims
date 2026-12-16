@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:41:01.036Z",
+  "generatedAt": "2026-12-16T03:01:43.380Z",
   "workflows": [
     {
       "id": "refresh-data",
@@ -14,8 +14,8 @@
       "id": "link-check",
       "intervalHours": 168,
       "thresholdHours": 504,
-      "lastSuccess": "2026-12-08T19:41:13.506Z",
-      "lastRun": "2026-12-08T19:41:13.506Z",
+      "lastSuccess": "2026-12-16T03:01:43.380Z",
+      "lastRun": "2026-12-16T03:01:43.380Z",
       "enabled": true,
       "events": []
     },
@@ -233,8 +233,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/dnav/ng/ng_cons_heat_a_EPG0_VGTH_btucf_a.htm",
@@ -245,8 +245,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf",
@@ -257,8 +257,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/energyexplained/units-and-calculators/energy-conversion-calculators.php",
@@ -271,8 +271,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php",
@@ -283,8 +283,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.epa.gov/egrid",
@@ -297,8 +297,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.epa.gov/egrid/egrid-technical-guide",
@@ -309,8 +309,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.epa.gov/egrid/power-profiler",
@@ -322,8 +322,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.energy.gov/sites/prod/files/2014/04/f15/mc60405.pdf",
@@ -334,8 +334,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.clarkpublicutilities.com/wp-content/uploads/2016/05/ReducePowerFactor-4-page.pdf",
@@ -346,8 +346,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://atb.nlr.gov/",
@@ -362,8 +362,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://github.com/statnett/linerate",
@@ -376,8 +376,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://github.com/gteasoft/pypacity",
@@ -388,8 +388,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.raponline.org/knowledge-center/electricity-regulation-in-the-us-a-guide-2/",
@@ -400,7 +400,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -416,7 +417,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -428,8 +430,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ecmweb.com/national-electrical-code/qa/article/20899437/code-qa-calculating-feeder-or-service-loads",
@@ -440,8 +442,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://roughlogic.com/",
@@ -454,7 +456,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -468,8 +471,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/survey/form/eia_861/instructions.pdf",
@@ -482,8 +485,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://site.ieee.org/boston-pes/files/2019/03/IEEE-1366-Reliability-Indices-2-2019.pdf",
@@ -494,8 +497,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://openei.org/wiki/Utility_Rate_Database",
@@ -506,8 +509,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://openei.org/services/doc/rest/util_rates/?version=7",
@@ -518,8 +521,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.openei.org/USURDB/",
@@ -533,8 +536,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/data/eia861/",
@@ -551,8 +554,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/sales_revenue_price/",
@@ -563,8 +566,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/gridmonitor/",
@@ -578,8 +581,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://gridprims.com/files/",
@@ -591,8 +594,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://docs.caltrack.org/en/latest/methods.html",
@@ -603,8 +606,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://docs.recurve.com/flex-programs/measurement/energy%20efficiency%20and%20electrification/project-based-measurement-data-sufficiency-and-disqualification-guidelines/index.html",
@@ -615,8 +618,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://doi.org/10.7289/V5D21VHZ",
@@ -627,8 +630,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals",
@@ -639,8 +642,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.aepohio.com/company/about/rates/data-center-tariff",
@@ -652,44 +655,44 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
-      "url": "https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf",
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/89g601!.PDF",
       "state": "ok",
       "status": 200,
       "usedBy": [
-        "grid.large-load.take-or-pay citation",
-        "large-load terms (dominion-gs5)"
+        "grid.large-load.take-or-pay citation"
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
-      "url": "https://catalystcoop-pudl.readthedocs.io/en/latest/data_sources/ferc714.html",
+      "url": "https://docs.catalyst.coop/pudl/en/latest/data_sources/ferc714.html",
       "state": "blocked",
       "status": 403,
       "usedBy": [
         "grid.large-load.context citation"
       ],
-      "since": "2026-11-17T16:57:31.040Z",
-      "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "since": "2026-12-16T03:01:43.380Z",
+      "confirmed": false,
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
-      "url": "https://www.rd.usda.gov/files/UEP_Bulletin_1724E-152.pdf",
+      "url": "https://www.rd.usda.gov/sites/default/files/UEP_Bulletin_1724E-152.pdf",
       "state": "blocked",
       "status": 403,
       "usedBy": [
         "lines.midspan-clearance.check citation"
       ],
-      "since": "2026-11-17T16:57:31.040Z",
-      "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "since": "2026-12-16T03:01:43.380Z",
+      "confirmed": false,
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -701,8 +704,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://gridprims.com/lines/standards-template.csv",
@@ -714,8 +717,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://gridprims.com/lines/standards-template.xlsx",
@@ -727,8 +730,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://ia.cpuc.ca.gov/gos/go95/go_95_startup_page.html",
@@ -741,8 +744,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-1/subpart-J/section-1.1411",
@@ -755,7 +758,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -767,7 +771,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -779,8 +784,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://gridprims.com/lines/sample-poles.csv",
@@ -791,8 +796,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.federalregister.gov/documents/2013/12/05/2013-28515/small-generator-interconnection-agreements-and-procedures",
@@ -809,7 +814,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -821,8 +827,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.211/25.211.pdf",
@@ -833,8 +839,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html",
@@ -845,8 +851,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.census.gov/about/policies/citation.html",
@@ -858,8 +864,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2020.html",
@@ -870,8 +876,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://doi.org/10.6084/m9.figshare.24237376.v4",
@@ -882,8 +888,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://figshare.com/articles/dataset/The_Environment_for_Analysis_of_Geo-Located_Energy_Information_s_Recorded_Electricity_Outages_2014-2022/24237376",
@@ -894,8 +900,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.epa.gov/egrid/frequent-questions-about-egrid",
@@ -906,8 +912,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/data/eia860/",
@@ -918,8 +924,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/about/copyrights_reuse.php",
@@ -937,8 +943,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/data/eia860m/",
@@ -949,8 +955,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eia.gov/electricity/data/eia923/",
@@ -961,8 +967,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://campd.epa.gov/data",
@@ -973,8 +979,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
@@ -985,8 +991,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
@@ -997,8 +1003,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt",
@@ -1009,8 +1015,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://emp.lbl.gov/queues",
@@ -1022,7 +1028,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1034,7 +1041,7 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-10T15:51:10.680Z"
     },
     {
@@ -1046,7 +1053,7 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-10T15:51:10.680Z"
     },
     {
@@ -1059,8 +1066,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.alabama.gov/",
@@ -1071,8 +1078,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.pscpublicaccess.alabama.gov/pscpublicaccess/page/psc-searches/portal.aspx",
@@ -1083,8 +1090,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://rca.alaska.gov/",
@@ -1095,7 +1102,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1107,7 +1115,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1119,7 +1128,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1131,8 +1141,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://edocket.azcc.gov/",
@@ -1143,8 +1153,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://efiling.azcc.gov/online-services/utilities-public-comment-external",
@@ -1155,8 +1165,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apsc.arkansas.gov/",
@@ -1167,8 +1177,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.apsc.arkansas.gov/olsv2/docket_search.asp",
@@ -1179,8 +1189,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.apsc.arkansas.gov/olsv2/publiccomment.asp",
@@ -1191,8 +1201,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.cpuc.ca.gov/",
@@ -1203,8 +1213,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.cpuc.ca.gov/apex/f?p=401:1",
@@ -1215,8 +1225,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.cpuc.ca.gov/about-cpuc/divisions/news-and-public-information-office/public-advisors-office/providing-public-comments-at-the-cpuc",
@@ -1227,8 +1237,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.colorado.gov/",
@@ -1239,7 +1249,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1251,8 +1262,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.colorado.gov/participate",
@@ -1263,7 +1274,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1275,8 +1287,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://portal.ct.gov/PURA/Docket/Docket-and-Document-Information",
@@ -1287,8 +1299,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://portal.ct.gov/PURA/Consumer-Services/File-a-Public-Comment/File-a-Public-Comment",
@@ -1299,8 +1311,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://depsc.delaware.gov/",
@@ -1311,8 +1323,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://delafile.delaware.gov/AdvancedSearch/AdvancedSearchDocket.aspx",
@@ -1323,8 +1335,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://delafile.delaware.gov/Complaints/AddPublicComments.aspx",
@@ -1335,8 +1347,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dcpsc.org/",
@@ -1347,8 +1359,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://edocket.dcpsc.org/public/search",
@@ -1359,8 +1371,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://edocket.dcpsc.org/public/public_comments",
@@ -1371,8 +1383,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.floridapsc.com/",
@@ -1383,8 +1395,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.floridapsc.com/dockets",
@@ -1395,8 +1407,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.floridapsc.com/customer-comment",
@@ -1407,44 +1419,44 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ga.gov/",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "GA regulator home"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ga.gov/facts-advanced-search/",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "GA regulator docket"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ga.gov/public-comments/",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "GA regulator comment"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.hawaii.gov/",
@@ -1455,8 +1467,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://hpuc.my.site.com/cdms/s/search",
@@ -1467,8 +1479,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.hawaii.gov/all-puc-faq/what-are-different-ways-to-get-involved-in-puc-proceedings-2/",
@@ -1479,8 +1491,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.idaho.gov/",
@@ -1491,8 +1503,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.idaho.gov/case",
@@ -1503,8 +1515,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.idaho.gov/Form/CaseComment",
@@ -1515,8 +1527,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://icc.illinois.gov/",
@@ -1527,8 +1539,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://icc.illinois.gov/docket",
@@ -1539,8 +1551,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://icc.illinois.gov/consumers/make-a-public-comment",
@@ -1551,8 +1563,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.in.gov/iurc/",
@@ -1563,8 +1575,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.in.gov/iurc/docketed-cases/find-a-docketed-case/",
@@ -1575,8 +1587,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://iuc.iowa.gov/",
@@ -1587,8 +1599,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://efs.iowa.gov/",
@@ -1599,8 +1611,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://iuc.iowa.gov/customer-assistance/how-do-i-file-comment-objection-or-letter-support-open-docket",
@@ -1611,8 +1623,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.kcc.ks.gov/",
@@ -1623,8 +1635,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://kcc-connect.kcc.ks.gov/s/custom-search",
@@ -1635,8 +1647,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://kcc-connect.kcc.ks.gov/s/public-comments",
@@ -1647,8 +1659,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ky.gov/",
@@ -1659,8 +1671,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ky.gov/Case/SearchCases/",
@@ -1671,8 +1683,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ky.gov/Case/SearchCasesPublicComments",
@@ -1683,8 +1695,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://lpsc.louisiana.gov/",
@@ -1695,8 +1707,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://lpscpubvalence.lpsc.louisiana.gov/portal/lpsc-web-portal",
@@ -1707,8 +1719,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.maine.gov/mpuc/",
@@ -1719,7 +1731,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1731,8 +1744,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://mpuc-cms.maine.gov/CQM.Public.WebUI/Comments/CaseNumberSearch.aspx",
@@ -1743,8 +1756,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.maryland.gov/",
@@ -1755,8 +1768,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://webpscxb.pscmaryland.com/DMS/home",
@@ -1767,7 +1780,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -1779,8 +1793,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.mass.gov/orgs/department-of-public-utilities",
@@ -1791,7 +1805,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1803,8 +1818,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.michigan.gov/mpsc",
@@ -1815,7 +1830,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1827,8 +1843,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.michigan.gov/mpsc/consumer/get-involved",
@@ -1839,7 +1855,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1851,8 +1868,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://efiling.web.commerce.state.mn.us/",
@@ -1863,7 +1880,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1875,7 +1893,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -1887,19 +1906,20 @@
       ],
       "since": "2026-11-24T18:58:44.697Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-17T16:57:31.040Z"
     },
     {
       "url": "https://ctsportal.psc.ms.gov/portal/document-search",
-      "state": "ok",
-      "status": 202,
+      "state": "broken",
+      "status": 525,
       "usedBy": [
         "MS regulator docket"
       ],
-      "since": null,
+      "since": "2026-12-16T03:01:43.380Z",
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-12-08T19:41:13.506Z"
     },
     {
@@ -1911,8 +1931,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.efis.psc.mo.gov/",
@@ -1923,8 +1943,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.mo.gov/General/Submit_Comments",
@@ -1935,8 +1955,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.mt.gov/",
@@ -1947,21 +1967,21 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
       "url": "https://reddi.mt.gov/",
-      "state": "moved",
+      "state": "ok",
       "status": 200,
-      "finalUrl": "https://reddi.mt.gov/prweb/app/default/2Pw41a5yrkaCl4EwckJiIC00eRY1CgNA*/!STANDARD",
       "usedBy": [
         "MT regulator docket"
       ],
-      "since": "2026-11-17T16:57:31.040Z",
-      "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": null
+      "since": null,
+      "confirmed": false,
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.mt.gov/Documents-Proceedings/Public-Participation",
@@ -1972,7 +1992,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -1984,8 +2005,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.puc.nv.gov/",
@@ -1996,32 +2017,32 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
-      "url": "https://www.puc.nv.gov/dockets/",
-      "state": "broken",
-      "status": 404,
+      "url": "https://www.puc.nv.gov/proceedings-agendas/find-docket/",
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "NV regulator docket"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
-      "url": "https://www.puc.nv.gov/consumers/consumer-participation-in-pucn-proceedings/",
-      "state": "broken",
-      "status": 404,
+      "url": "https://www.puc.nv.gov/proceedings-agendas/consumer-sessions-comments/public-comment/",
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "NV regulator comment"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.puc.nh.gov/",
@@ -2032,7 +2053,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -2044,7 +2066,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -2056,7 +2079,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -2068,8 +2092,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://publicaccess.bpu.state.nj.us/",
@@ -2080,8 +2104,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.prc.nm.gov/",
@@ -2092,8 +2116,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://e360.prc.nm.gov/portal/public/",
@@ -2104,8 +2128,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.prc.nm.gov/get-involved/",
@@ -2116,8 +2140,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dps.ny.gov/",
@@ -2128,8 +2152,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://documents.dps.ny.gov/public/common/search.html",
@@ -2140,8 +2164,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dps.ny.gov/how-post-comments-and-receive-updates-psc-cases",
@@ -2152,8 +2176,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ncuc.gov/",
@@ -2164,8 +2188,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://starw1.ncuc.gov/NCUC/page/Dockets/portal.aspx",
@@ -2176,7 +2200,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -2188,8 +2213,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.psc.nd.gov/",
@@ -2200,8 +2225,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.psc.nd.gov/cases/pscasesearch",
@@ -2212,8 +2237,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puco.ohio.gov/",
@@ -2224,7 +2249,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -2236,8 +2262,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dis.puc.state.oh.us/PublicCommentEfiling.aspx",
@@ -2248,8 +2274,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://oklahoma.gov/occ.html",
@@ -2260,8 +2286,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://oklahoma.gov/occ/court-dockets/electronic-case-filing.html",
@@ -2272,8 +2298,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://oklahoma.gov/occ/divisions/public-utility/case-public-comments.html",
@@ -2284,8 +2310,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.oregon.gov/puc/Pages/default.aspx",
@@ -2296,8 +2322,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.puc.state.or.us/edocketsSearch/eDocketsSearch/",
@@ -2308,8 +2334,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.puc.state.or.us/DocketPublicComment",
@@ -2320,8 +2346,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.puc.pa.gov/",
@@ -2332,8 +2358,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.puc.pa.gov/search/document-search/",
@@ -2344,8 +2370,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.puc.pa.gov/general/onlineforms/pdf/Obj-Com_Proposed_Rate_Increase.pdf",
@@ -2356,8 +2382,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://ripuc.ri.gov/",
@@ -2368,7 +2394,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-01T07:24:08.467Z"
     },
     {
@@ -2380,8 +2407,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.sc.gov/",
@@ -2392,8 +2419,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dms.psc.sc.gov/Web/Dockets",
@@ -2404,8 +2431,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.sd.gov/",
@@ -2416,8 +2443,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.sd.gov/Dockets/Electric/default.aspx",
@@ -2428,8 +2455,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.sd.gov/contact/guidelines.aspx",
@@ -2440,8 +2467,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.tn.gov/tpuc.html",
@@ -2452,7 +2479,8 @@
       ],
       "since": "2026-12-02T04:37:56.520Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-24T18:58:44.697Z"
     },
     {
@@ -2464,8 +2492,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.tn.gov/tpuc/agency/public-participation-/tpuc-online-public-comment-form.html",
@@ -2476,7 +2504,8 @@
       ],
       "since": "2026-12-02T04:37:56.520Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": "2026-11-24T18:58:44.697Z"
     },
     {
@@ -2488,8 +2517,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://interchange.puc.texas.gov/",
@@ -2500,8 +2529,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.utah.gov/",
@@ -2512,8 +2541,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.utah.gov/electric/",
@@ -2524,8 +2553,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://puc.vermont.gov/",
@@ -2536,8 +2565,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://epuc.vermont.gov/",
@@ -2548,8 +2577,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://epuc.vermont.gov/?q=node/63",
@@ -2560,8 +2589,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.scc.virginia.gov/",
@@ -2572,8 +2601,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.scc.virginia.gov/docketsearch",
@@ -2584,8 +2613,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.scc.virginia.gov/case-information/submit-public-comments/",
@@ -2596,8 +2625,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.utc.wa.gov/",
@@ -2608,8 +2637,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.utc.wa.gov/documents-and-proceedings/dockets",
@@ -2620,8 +2649,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.utc.wa.gov/consumers/submit-comment/public-comment-form",
@@ -2632,8 +2661,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.psc.state.wv.us/",
@@ -2644,8 +2673,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.psc.state.wv.us/WebDocket/default.htm",
@@ -2656,8 +2685,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.psc.state.wv.us/scripts/onlinecomments/default.cfm",
@@ -2668,8 +2697,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.wi.gov/Pages/Home.aspx",
@@ -2680,32 +2709,32 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.psc.wi.gov/pages/CMS.htm",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "WI regulator docket"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.psc.wi.gov/pages/publicComment.htm",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "WI regulator comment"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.wyo.gov/",
@@ -2716,21 +2745,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dms.wyo.gov/external/publicusers.aspx",
-      "state": "moved",
+      "state": "ok",
       "status": 200,
-      "finalUrl": "https://dms.wyo.gov/(S(252yzri3ldotyf5ofgew1zsf))/external/publicusers.aspx",
       "usedBy": [
         "WY regulator docket"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": null
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.wyo.gov/about-us/contact-us",
@@ -2741,8 +2769,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.pge.com/en/about/doing-business-with-pge/interconnections/distributed-resource-planning-data-and-maps.html",
@@ -2753,8 +2781,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://grip.pge.com/",
@@ -2765,8 +2793,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://drpep.sce.com/drpep/",
@@ -2777,8 +2805,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.sdge.com/more-information/customer-generation/enhanced-integration-capacity-analysis-ica",
@@ -2789,8 +2817,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://interconnectionmapsdge.extweb.sempra.com/",
@@ -2801,20 +2829,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.coned.com/en/business-partners/hosting-capacity",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity coned"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/d9d758c7736b44909dc3781937ca2ed5",
@@ -2825,8 +2853,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.nationalgridus.com/Business-Partners/NY-System-Portal",
@@ -2837,8 +2865,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://systemdataportal.nationalgrid.com/NY/",
@@ -2849,8 +2877,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://jointutilitiesofny.org/utility-specific-pages/hosting-capacity/",
@@ -2861,8 +2889,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.arcgis.com/apps/instant/portfolio/index.html?appid=5fc7fc4820af48838cb5bdfd54e5baad",
@@ -2873,8 +2901,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.cenhud.com/en/my-energy/distributed-generation/hosting-capacity-maps/",
@@ -2885,8 +2913,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.cenhud.com/en/my-energy/distributed-generation/solar-pv-hc-map/",
@@ -2897,20 +2925,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.oru.com/en/business-partners/hosting-capacity",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity oru"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/11601d9b25344498aa0a820397e35721",
@@ -2921,8 +2949,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.eversource.com/residential/about/doing-business-with-us/interconnections/massachusetts/hosting-capacity-map",
@@ -2933,8 +2961,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://navigator.eversource.envelio.com/",
@@ -2945,8 +2973,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.nationalgridus.com/Business-Partners/MA-System-Portal",
@@ -2957,8 +2985,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://systemdataportal.nationalgrid.com/MA/",
@@ -2969,8 +2997,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/locational-value-maps",
@@ -2981,8 +3009,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.hawaiianelectric.com/products-and-services/smart-renewable-energy-programs/locational-value-maps/oahu-locational-value-map-(lvm)",
@@ -2993,8 +3021,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://mn.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map",
@@ -3005,8 +3033,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://co.my.xcelenergy.com/s/renewable/developers/interconnection/hosting-capacity-map",
@@ -3017,20 +3045,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.comed.com/smart-energy/my-green-power-connection/developers-contractors/smaller-generators",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity comed"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ameren.com/partners/hosting-capacity-map",
@@ -3041,8 +3069,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/4b187c402b8240a997e7e933cd7ff1a8/page/Distribution-Gen-HC",
@@ -3053,8 +3081,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.dominionenergy.com/about/delivering-energy/electric-projects/energy-grid-transformation/hosting-capacity-tool",
@@ -3065,8 +3093,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/4d2489b9416f41ba87e1d73810503a84/",
@@ -3077,8 +3105,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.aepohio.com/company/about/hosting-capacity",
@@ -3089,8 +3117,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://aepgis.maps.arcgis.com/apps/dashboards/15d8050c7d434a4e8780fdec02899640",
@@ -3101,8 +3129,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.aes-ohio.com/hosting-capacity-map",
@@ -3113,8 +3141,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://aesohio.maps.arcgis.com/apps/dashboards/c860ca4f410241bca364a139806c8b04",
@@ -3125,8 +3153,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.firstenergycorp.com/feconnect/ohio-interconnection/oh-hosting-capacity-map.html",
@@ -3137,8 +3165,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/48c0a5e1d9f64ea5aa77388b0a2399d9",
@@ -3149,56 +3177,56 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.pepco.com/smart-energy/my-green-power-connection/developers-contractors/technical-consideration/hosting-capacity-map",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity pepco"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.delmarva.com/smart-energy/my-green-power-connection/developers-contractors/technical-consideration/hosting-capacity-map",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity delmarva"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.atlanticcityelectric.com/smart-energy/my-green-power-connection/developers-contractors/technical-consideration/hosting-capacity-map",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity ace"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.bge.com/smart-energy/my-green-power-connection/developers-contractors/restricted-circuits-map",
-      "state": "blocked",
-      "status": 403,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "hosting-capacity bge"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://portlandgeneral.com/about/who-we-are/resource-planning/distribution-system-planning",
@@ -3209,8 +3237,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/14d44674036b4f6dbd52ab0964f83c2a",
@@ -3221,8 +3249,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.georgiapower.com/business/products-programs/business-solutions/commercial-solar-solutions/distributed-generation/hosting-capacity-tool.html",
@@ -3233,8 +3261,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://survey123.arcgis.com/share/51cfde58d9dc433d99ce476dd98ce201?portalUrl=https://gpchstcaptl.maps.arcgis.com",
@@ -3245,8 +3273,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://drp.nvenergy.com/drp-external/",
@@ -3257,8 +3285,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.consumersenergy.com/residential/savings-and-clean-energy/renewable-energy/generation-interconnection-information",
@@ -3269,8 +3297,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://cms.maps.arcgis.com/apps/instant/lookup/index.html?appid=b90ff63b338043b7bcae43dd685a419d",
@@ -3281,8 +3309,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://solutions.dteenergy.com/dte/en/Services/CleanVision-Service/Rooftop-Solar-and-Private-Generation/p/ROOFTOP_SOLAR",
@@ -3293,8 +3321,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://dte.maps.arcgis.com/apps/webappviewer/index.html?id=64e9f4e0f82c42e7b7ed847273ec2764",
@@ -3305,8 +3333,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://nj.pseg.com/saveenergyandmoney/solarandrenewableenergy/solarpowersustanibility",
@@ -3317,8 +3345,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://experience.arcgis.com/experience/c28232df7cad40dfb9cf049c9cb97237/",
@@ -3329,8 +3357,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.rienergy.com/site/other-parties/business-partners/rhode-island-system-data-portal",
@@ -3341,21 +3369,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
-      "url": "https://www.rienergy.com/utility/system-portal",
-      "state": "moved",
+      "url": "https://experience.arcgis.com/experience/b7f446f95c6b4d548d694737c9e66846",
+      "state": "ok",
       "status": 200,
-      "finalUrl": "https://experience.arcgis.com/experience/b7f446f95c6b4d548d694737c9e66846",
       "usedBy": [
         "hosting-capacity ri-energy map"
       ],
-      "since": "2026-11-24T18:58:44.697Z",
-      "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": null
+      "since": null,
+      "confirmed": false,
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.duke-energy.com/business/products/renewables/generate-your-own/cluster-process",
@@ -3366,7 +3393,8 @@
       ],
       "since": "2026-11-24T18:58:44.697Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -3379,8 +3407,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=AL",
@@ -3391,8 +3419,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=AK",
@@ -3403,8 +3431,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=AZ",
@@ -3415,8 +3443,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=AR",
@@ -3427,8 +3455,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=CA",
@@ -3439,8 +3467,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=CO",
@@ -3451,8 +3479,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=CT",
@@ -3463,8 +3491,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=DE",
@@ -3475,8 +3503,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=DC",
@@ -3487,8 +3515,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=FL",
@@ -3499,8 +3527,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=GA",
@@ -3511,8 +3539,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=HI",
@@ -3523,8 +3551,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=ID",
@@ -3535,8 +3563,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=IL",
@@ -3547,8 +3575,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=IN",
@@ -3559,8 +3587,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=IA",
@@ -3571,8 +3599,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=KS",
@@ -3583,8 +3611,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=KY",
@@ -3595,8 +3623,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=LA",
@@ -3607,8 +3635,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=ME",
@@ -3619,8 +3647,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MD",
@@ -3631,8 +3659,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MA",
@@ -3643,8 +3671,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MI",
@@ -3655,8 +3683,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MN",
@@ -3667,8 +3695,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MS",
@@ -3679,8 +3707,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MO",
@@ -3691,8 +3719,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=MT",
@@ -3703,8 +3731,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NE",
@@ -3715,8 +3743,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NV",
@@ -3727,8 +3755,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NH",
@@ -3739,8 +3767,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NJ",
@@ -3751,8 +3779,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NM",
@@ -3763,8 +3791,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NY",
@@ -3775,8 +3803,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=NC",
@@ -3787,8 +3815,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=ND",
@@ -3799,8 +3827,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=OH",
@@ -3811,8 +3839,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=OK",
@@ -3823,8 +3851,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=OR",
@@ -3835,8 +3863,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=PA",
@@ -3847,8 +3875,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=RI",
@@ -3859,8 +3887,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=SC",
@@ -3871,8 +3899,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=SD",
@@ -3883,8 +3911,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=TN",
@@ -3895,8 +3923,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=TX",
@@ -3907,8 +3935,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=UT",
@@ -3919,8 +3947,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=VT",
@@ -3931,8 +3959,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=VA",
@@ -3943,8 +3971,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=WA",
@@ -3955,8 +3983,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=WV",
@@ -3967,8 +3995,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=WI",
@@ -3979,8 +4007,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://programs.dsireusa.org/system/program?state=WY",
@@ -3991,8 +4019,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.ecfr.gov/current/title-18/section-292.203",
@@ -4006,7 +4034,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -4020,7 +4049,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -4036,7 +4066,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -4048,7 +4079,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -4060,7 +4092,8 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
@@ -4072,8 +4105,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
+    },
+    {
+      "url": "https://npr.brightspotcdn.com/b6/ac/706130b64d2b8eee6a9832b97e48/20251125-virginiascc-dominionenergyruling.pdf",
+      "state": "ok",
+      "status": 200,
+      "usedBy": [
+        "large-load terms (dominion-gs5)"
+      ],
+      "since": null,
+      "confirmed": false,
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.mo.gov/CMSInternetData/Community%20Outreach/Evergy%20Large%20Load%20Tariff.pdf",
@@ -4084,8 +4129,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.mo.gov/CMSInternetData/Community%20Outreach/Large%20Load%20Tariff%20Fact%20Sheet.pdf",
@@ -4096,20 +4141,20 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://psc.ga.gov/site/assets/files/8617/media_advisory_data_centers_rule_1-23-2025.pdf",
-      "state": "broken",
-      "status": 0,
+      "state": "ok",
+      "status": 200,
       "usedBy": [
         "large-load terms (georgia-power-large-load)"
       ],
-      "since": "2026-12-08T19:41:13.506Z",
+      "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-02T04:37:56.520Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://secure.in.gov/iurc/files/ord_46097_021925.pdf",
@@ -4120,8 +4165,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://apps.puc.state.or.us/orders/2026ords/26-154.pdf",
@@ -4132,8 +4177,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.194/25.194.pdf",
@@ -4144,8 +4189,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://interchange.puc.texas.gov/Documents/58481_218_1684654.PDF",
@@ -4156,8 +4201,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://content.govdelivery.com/accounts/MNPUBUC/bulletins/417d139",
@@ -4168,8 +4213,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.interconnection.fyi/",
@@ -4180,8 +4225,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://www.gridstatus.io/",
@@ -4192,21 +4237,21 @@
       ],
       "since": "2026-11-17T16:57:31.040Z",
       "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
+      "checkedByHand": "2026-12-12",
+      "checked": "2026-12-16T03:01:43.380Z",
       "lastOk": null
     },
     {
       "url": "https://programs.dsireusa.org/",
-      "state": "moved",
+      "state": "ok",
       "status": 200,
-      "finalUrl": "https://programs.dsireusa.org/system/program",
       "usedBy": [
         "program links: DSIRE (/learn/links/#dsire)"
       ],
-      "since": "2026-11-17T16:57:31.040Z",
-      "confirmed": true,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": null
+      "since": null,
+      "confirmed": false,
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://afdc.energy.gov/fuels/prices",
@@ -4217,8 +4262,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     },
     {
       "url": "https://gridprims.com/states/",
@@ -4229,8 +4274,8 @@
       ],
       "since": null,
       "confirmed": false,
-      "checked": "2026-12-08T19:41:13.506Z",
-      "lastOk": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z",
+      "lastOk": "2026-12-16T03:01:43.380Z"
     }
   ],
   "deposits": {
@@ -4264,6 +4309,17 @@
     "lastHeartbeat": null
   },
   "runs": [
+    {
+      "workflow": "link-check",
+      "started": "2026-12-16T03:00:09.880Z",
+      "finished": "2026-12-16T03:01:43.380Z",
+      "durationMs": 93500,
+      "ok": true,
+      "datasets": [],
+      "notes": [
+        "2 broken or moved links"
+      ]
+    },
     {
       "workflow": "refresh-data",
       "started": "2026-12-15T06:40:58.887Z",
@@ -5090,7 +5146,7 @@
       "url": "https://www.epa.gov/egrid",
       "have": 2023,
       "newest": null,
-      "checked": "2026-12-08T19:41:13.506Z"
+      "checked": "2026-12-16T03:01:43.380Z"
     }
   ]
 }
