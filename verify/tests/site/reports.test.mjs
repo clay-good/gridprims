@@ -66,6 +66,12 @@ test('a valid report is stored without its proof or honeypot, and gets an id', a
   assert.equal(res.headers.get('set-cookie'), null);
 });
 
+test('the media type is matched without regard to case', async () => {
+  const env = { DB: fakeD1(), REPORT_LIMITER: fakeLimiter() };
+  const res = await handleReport(new Request('https://gridprims.com/api/reports', { method: 'POST', headers: { 'content-type': 'Application/JSON; charset=utf-8', 'cf-connecting-ip': '1.2.3.4' }, body: JSON.stringify(signed(base)) }), env);
+  assert.equal(res.status, 201);
+});
+
 test('honeypot filled: a normal-looking answer, nothing stored', async () => {
   const env = { DB: fakeD1(), REPORT_LIMITER: fakeLimiter() };
   const res = await post({ ...signed(base), website: 'http://spam.example' }, env);
