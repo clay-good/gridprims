@@ -49,11 +49,11 @@ export function renderCp(p, e, cost, { t }, { when, source, note, reductionKw })
   if (e.status === 'date-only') return html`<p class="warning-chip">${t('cp.dateOnly', { flag: e.flag })}</p><ul>${e.dates.map((d) => html`<li>${d}</li>`)}</ul>`;
   return html`<p class="unit-hint">${t('cp.rule', { name: p.name, count: p.peaks, minutes: p.minutes, label: p.label, source: p.source })}</p>
   ${e.approximate ? html`<p class="strip">${e.approximate}</p>` : ''}
-  <table data-cp-intervals><thead><tr><th scope="col">${t('cp.interval')}</th><th scope="col" class="num">${t('cp.load')}</th></tr></thead>
-  <tbody>${e.intervals.map((i) => html`<tr><td>${when(i.startMs)} – ${when(i.endMs)}</td><td class="num">${i.kw === null ? t('cp.noData') : `${num(i.kw)} kW`}</td></tr>`)}</tbody></table>
+  <div class="table-wrap"><table data-cp-intervals><thead><tr><th scope="col">${t('cp.interval')}</th><th scope="col" class="num">${t('cp.load')}</th></tr></thead>
+  <tbody>${e.intervals.map((i) => html`<tr><td>${when(i.startMs)} – ${when(i.endMs)}</td><td class="num">${i.kw === null ? t('cp.noData') : `${num(i.kw)} kW`}</td></tr>`)}</tbody></table></div>
   <p class="number" data-cp-average>${e.averageKw === null ? '–' : `${num(e.averageKw)} kW`}</p>
   <p class="sentence">${e.averageKw === null ? t('cp.incomplete') : t(p.peaks > 1 ? 'cp.averageLine' : 'cp.tagLine', { kw: num(e.averageKw), name: p.name })}</p>
-  ${cost?.annual !== null && cost?.annual !== undefined ? html`<p data-cp-cost>${t('cp.cost', { annual: money(cost.annual), applies: cost.applies })}${cost.savings !== null ? ` ${t('cp.savings', { savings: money(cost.savings), kw: reductionKw })}` : ''}</p>` : html`<p class="unit-hint">${t('cp.needRate')}</p>`}
+  ${cost?.annual !== null && cost?.annual !== undefined ? html`<p data-cp-cost>${t('cp.cost', { annual: money(cost.annual), applies: cost.applies })}${cost.savings !== null ? ` ${t('cp.savings', { savings: money(cost.savings), kw: num(Math.min(reductionKw, e.averageKw)) })}` : ''}</p>` : html`<p class="unit-hint">${t('cp.needRate')}</p>`}
   ${note ? html`<p class="unit-hint">${note}</p>` : ''}
   ${source ? html`<p class="unit-hint">${t('report.sources', { list: source })}</p>` : ''}`;
 }
