@@ -52,7 +52,7 @@ test('no input turns a utility-only screen into a pass or a fail, on the server 
         for (const s of UTILITY_ONLY) assert.match(lines.get(s), /\)\. Open\.( |$)/, `§ ${s} with ${JSON.stringify(inputs)}`);
         // Only the three screens you and your installer can answer are ever counted met or not met;
         // the rest of the ten are open, or do not apply to this service.
-        const notApplicable = [...lines.values()].filter((l) => /Not on a shared secondary\.|Not a 240 V center-tap service/.test(l)).length;
+        const notApplicable = [...lines.values()].filter((l) => /Not on a shared secondary\.|Not a 240 V center-tap service|the screen covers only a single-phase generator/.test(l)).length;
         assert.equal(result.outputs.open.value + result.outputs.met.value + result.outputs.notMet.value + notApplicable, 10);
         assert.ok(result.outputs.met.value + result.outputs.notMet.value <= 3);
         assert.ok(result.outputs.open.value >= UTILITY_ONLY.length);
