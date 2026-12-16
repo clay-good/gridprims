@@ -59,6 +59,6 @@ export function renderImpact(diffs, r, { t }) {
   <p class="number" data-proposal-diff>${signed(r.diff)}</p>
   <p class="sentence">${t('proposal.sentence', { current: money(r.current), proposed: money(r.proposed), diff: signed(r.diff), pct: r.pct === null ? '' : ` (${r.pct >= 0 ? '+' : '−'}${Math.abs(r.pct)}%)`, span: r.label ?? t('proposal.year') })}</p>
   ${r.largest ? html`<p>${t('proposal.largest', { label: r.largest.label, diff: signed(r.largest.diff) })}</p>` : ''}
-  <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('proposal.col.current')}</th><th scope="col" class="num">${t('proposal.col.proposed')}</th><th scope="col" class="num">${t('proposal.col.diff')}</th></tr></thead>
-  <tbody>${r.monthly.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${money(m.current)}</td><td class="num">${money(m.proposed)}</td><td class="num">${signed(m.diff)}</td></tr>`)}</tbody></table>`;
+  <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('proposal.col.current')}</th><th scope="col" class="num">${t('proposal.col.proposed')}</th><th scope="col" class="num">${t('proposal.col.diff')}</th></tr></thead>
+  <tbody>${r.monthly.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${money(m.current)}</td><td class="num">${money(m.proposed)}</td><td class="num">${signed(m.diff)}</td></tr>`)}</tbody></table></div>`;
 }

@@ -37,7 +37,7 @@ export function renderEv(r, { t }) {
   <p class="sentence">${t('ev.sentence', { building: n1(top('buildingKw')), unmanaged: n1(top('unmanagedKw')), managed: n1(top('managedKw')) })}</p>
   ${r.bills ? html`<p data-ev-bills>${t('ev.bills', { building: money(r.bills.building), unmanaged: money(r.bills.unmanaged), managed: money(r.bills.managed), demand: money(r.bills.demandSaved) })}</p>` : html`<p class="unit-hint">${t('ev.priceFirst')}</p>`}
   ${r.service ? html`<p data-ev-service>${r.service.map((s) => html`${t(`ev.service.${s.scenario}`, { kw: n1(s.continuousKw), headroom: n1(s.headroomKva) })} ${s.flag ? html`<strong class="warning-chip" data-ev-flag>${s.flag}</strong>` : ''} `)}</p>` : html`<p class="unit-hint">${t('ev.headroomFirst')}</p>`}
-  <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('ev.col.building')}</th><th scope="col" class="num">${t('ev.col.unmanaged')}</th><th scope="col" class="num">${t('ev.col.managed')}</th></tr></thead>
-  <tbody>${r.peaks.map((p) => html`<tr data-ev-month><th scope="row">${p.month}</th><td class="num">${n1(p.buildingKw)}</td><td class="num">${n1(p.unmanagedKw)}</td><td class="num">${n1(p.managedKw)}</td></tr>`)}</tbody></table>
+  <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('ev.col.building')}</th><th scope="col" class="num">${t('ev.col.unmanaged')}</th><th scope="col" class="num">${t('ev.col.managed')}</th></tr></thead>
+  <tbody>${r.peaks.map((p) => html`<tr data-ev-month><th scope="row">${p.month}</th><td class="num">${n1(p.buildingKw)}</td><td class="num">${n1(p.unmanagedKw)}</td><td class="num">${n1(p.managedKw)}</td></tr>`)}</tbody></table></div>
   <p class="unit-hint">${t('ev.method')}</p>`;
 }

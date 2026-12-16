@@ -8,7 +8,7 @@ import { html } from '../lib/html.mjs';
 export const WORKBENCH_CAPABILITIES = [
   ['load.interval-insights', 'insights.title', 'data-insights'],
   ['load.bill-explainer', 'bill.title', 'data-bill'],
-  ['load.tariff-comparison', 'compare.title', 'data-compare-field'],
+  ['load.tariff-comparison', 'compare.ratesTitle', 'data-compare-field'],
   ['load.storage-screen', 'screen.title', 'data-screen-field'],
   ['load.coincident-peak', 'cp.title', 'data-cp'],
   ['electrify.service-headroom', 'headroom.title', 'data-headroom'],

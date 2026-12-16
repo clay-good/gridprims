@@ -9,7 +9,7 @@ import PROGRAMS from '../../data/curated/discount-programs.mjs';
 import { alignSolar, EXCLUDED, netLoad, payback, peakShave, readPvwatts, savings, UPPER_BOUND } from '../../core/lib/storage-screen.mjs';
 import { readNumber } from '../../core/lib/bill-totals.mjs';
 import { rateBucket } from '../../core/lib/tariff-record.mjs';
-import { rateOption, renderBills, renderComparison, renderRanking, renderScreen } from '../ui/workbench-bill.mjs';
+import { annualSavings, coveredDays, rateOption, renderBills, renderComparison, renderRanking, renderScreen } from '../ui/workbench-bill.mjs';
 import { billCard, rankingCard, screenCard } from '../../core/lib/result-cards.mjs';
 
 /** The workbench's version, printed on every result card. */
@@ -146,7 +146,8 @@ export function setupBill({ i18n, view, when, showOnChart, onUtility = () => {},
     }
     if (!solar && !shave) { out.replaceChildren(el('p', t('screen.nothing'))); return; }
     const saved = savings(v.series, after, priced.rec, { zone: v.zone });
-    const result = { shave, solar, saved, back: payback(n('cost'), saved.total * (12 / Math.max(1, saved.months))), excluded: EXCLUDED, upperBound: UPPER_BOUND };
+    const days = coveredDays(v.series);
+    const result = { shave, solar, saved, days, back: payback(n('cost'), annualSavings(saved, days)), excluded: EXCLUDED, upperBound: UPPER_BOUND };
     out.innerHTML = String(renderScreen(result, i18n));
     last.screen = { input: { ...(shave ? shave.assumptions : {}), solar: Boolean(solar) }, result };
     panel.dataset.screened = String(Number(panel.dataset.screened ?? 0) + 1);

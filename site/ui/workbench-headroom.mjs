@@ -22,7 +22,7 @@ export function headroomPanel({ t }, reviewed = new Set()) {
     <div class="field"><label for="hr-pf">${t('headroom.pf')}</label><input id="hr-pf" name="pf" class="mono" inputmode="decimal" autocomplete="off" value="1.0"></div>
     <div class="field"><label for="hr-edition">${t('headroom.edition')}</label><select id="hr-edition" name="edition"><option value="">${t('headroom.editionNone')}</option><option value="2023">${t('headroom.edition2023')}</option><option value="2026">${t('headroom.edition2026')}</option></select></div>
     </div>
-    <p><label><input type="checkbox" name="generation"> ${t('headroom.generation')}</label></p>
+    <p><label class="check"><input type="checkbox" name="generation"> ${t('headroom.generation')}</label></p>
     <p><button class="button" type="submit">${t('headroom.run')}</button></p>
   </form>
   <div data-headroom-result aria-live="polite"></div>

@@ -70,11 +70,11 @@ export function renderCarbon(r, { t }) {
   }
   const { e, m } = r;
   return html`<p class="sentence" data-carbon-sentence>${t('carbon.sentence', { t: t1(e.t), lb: whole(e.lb), ba: e.ba })}</p>
-  <table data-carbon-compare><thead><tr><th scope="col">${t('carbon.col.basis')}</th><th scope="col" class="num">${t('carbon.col.t')}</th><th scope="col">${t('carbon.col.gap')}</th></tr></thead><tbody>
+  <div class="table-wrap"><table data-carbon-compare><thead><tr><th scope="col">${t('carbon.col.basis')}</th><th scope="col" class="num">${t('carbon.col.t')}</th><th scope="col">${t('carbon.col.gap')}</th></tr></thead><tbody>
     <tr><th scope="row">${t('carbon.row.hourly', { ba: e.ba })}</th><td class="num">${t1(e.t)}</td><td></td></tr>
     <tr data-carbon-flat><th scope="row">${t('carbon.row.flat', { ba: e.ba })}</th><td class="num">${t1(e.flat.t)}</td><td>${t('carbon.gap.timing', { pct: signed(e.timing.pct) })}</td></tr>
     ${e.egrid ? html`<tr data-carbon-egrid><th scope="row">${t('carbon.row.egrid', { subregion: e.egrid.subregion, label: e.egrid.label })}</th><td class="num">${t1(e.egrid.t)}</td><td>${t('carbon.gap.egrid', { pct: signed(e.egrid.pct) })}</td></tr>` : ''}
-  </tbody></table>
+  </tbody></table></div>
   ${e.timing.drivers.length ? html`<p data-carbon-drivers>${t('carbon.drivers', { pct: signed(e.timing.pct), hours: e.timing.drivers.map(clock).join(', ') })}</p>` : ''}
   ${e.evening ? html`<p>${t('carbon.evening', { pct: signed(e.evening.pct) })}</p>` : ''}
   ${e.egrid ? html`<p class="unit-hint">${t('carbon.egridNote')}</p>` : ''}
@@ -92,7 +92,7 @@ export function renderCarbon(r, { t }) {
   <p class="strip">${m.label}</p>` : ''}
   <h3>${t('added.receipt')}</h3>
   <ol data-carbon-steps>${r.steps.map((s) => html`<li>${s}</li>`)}</ol>
-  <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">kWh</th><th scope="col" class="num">${t('carbon.col.t')}</th></tr></thead>
-  <tbody>${e.months.map((x) => html`<tr data-carbon-month><th scope="row">${x.month}</th><td class="num">${whole(x.kwh)}</td><td class="num">${t1(x.t)}</td></tr>`)}</tbody></table>
+  <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">kWh</th><th scope="col" class="num">${t('carbon.col.t')}</th></tr></thead>
+  <tbody>${e.months.map((x) => html`<tr data-carbon-month><th scope="row">${x.month}</th><td class="num">${whole(x.kwh)}</td><td class="num">${t1(x.t)}</td></tr>`)}</tbody></table></div>
   <p><button class="button" type="button" data-copy-card="carbon">${t('cards.copyCarbon')}</button></p>`;
 }

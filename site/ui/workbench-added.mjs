@@ -53,6 +53,6 @@ export function renderAdded(r, { t }) {
   ${r.emissions ? html`<p data-added-emissions>${r.emissions.reason ?? t('added.emissions', { before: n1(r.emissions.before), after: n1(r.emissions.after), diff: n1(r.emissions.after - r.emissions.before), ba: r.emissions.ba })}</p>` : html`<p class="unit-hint">${t('added.carbonFirst')}</p>`}
   <h3>${t('added.receipt')}</h3>
   <ol data-added-steps>${r.steps.map((s) => html`<li>${s}</li>`)}</ol>
-  <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('added.col.before')}</th><th scope="col" class="num">${t('added.col.after')}</th><th scope="col" class="num">${t('added.col.kwh')}</th></tr></thead>
-  <tbody>${c.months.map((m) => html`<tr data-added-month><th scope="row">${m.month}</th><td class="num">${n1(m.beforeKw)}</td><td class="num">${n1(m.afterKw)}</td><td class="num">${n1(m.afterKwh - m.beforeKwh)}</td></tr>`)}</tbody></table>`;
+  <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('added.col.before')}</th><th scope="col" class="num">${t('added.col.after')}</th><th scope="col" class="num">${t('added.col.kwh')}</th></tr></thead>
+  <tbody>${c.months.map((m) => html`<tr data-added-month><th scope="row">${m.month}</th><td class="num">${n1(m.beforeKw)}</td><td class="num">${n1(m.afterKw)}</td><td class="num">${n1(m.afterKwh - m.beforeKwh)}</td></tr>`)}</tbody></table></div>`;
 }

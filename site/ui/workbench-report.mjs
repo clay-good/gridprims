@@ -26,12 +26,12 @@ export function renderReport(p, { t }) {
   <p class="strip">${SCREENING} ${t('report.period', { period: p.period })}</p>
   <section><h3>${t('report.load')}</h3>
     <p>${t('report.loadLine', { kwh: num(st.totalKwh, 4), peak: num(st.peakKw), when: p.when(st.peakStartMs), lf: st.loadFactor === null ? '–' : num(st.loadFactor * 100), base: num(b.baseloadKw) })}</p>
-    <table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('files.col.peak')}</th><th scope="col">${t('files.col.when')}</th><th scope="col" class="num">${t('files.col.kwh')}</th></tr></thead>
-    <tbody>${st.monthly.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${num(m.peakKw)} kW</td><td>${p.when(m.peakStartMs)}</td><td class="num">${num(m.kwh, 4)}</td></tr>`)}</tbody></table>
+    <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('files.col.peak')}</th><th scope="col">${t('files.col.when')}</th><th scope="col" class="num">${t('files.col.kwh')}</th></tr></thead>
+    <tbody>${st.monthly.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${num(m.peakKw)} kW</td><td>${p.when(m.peakStartMs)}</td><td class="num">${num(m.kwh, 4)}</td></tr>`)}</tbody></table></div>
     ${source(t('report.yourFile'))}</section>
   <section><h3>${t('report.bill')}</h3>
     ${p.priced ? html`<p>${t('report.billLine', { rate: p.priced.rec.name, id: p.priced.rec.id, total: money(p.priced.bills.months.reduce((n, m) => n + m.total, 0)), months: p.priced.bills.months.length })}</p>
-      <table><tbody>${p.priced.bills.months.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${money(m.total)}</td></tr>`)}</tbody></table>
+      <div class="table-wrap"><table><tbody>${p.priced.bills.months.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${money(m.total)}</td></tr>`)}</tbody></table></div>
       ${p.priced.rec.unmodeled.length ? html`<p class="unit-hint">${t('bill.unmodeled', { list: p.priced.rec.unmodeled.join(', ') })}</p>` : ''}
       ${source(urdb)}` : html`<p>${t('report.notRun')}</p>`}</section>
   <section><h3>${t('report.alternative')}</h3>

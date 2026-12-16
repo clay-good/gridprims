@@ -19,6 +19,21 @@ export const CONDITION_BOXES = ['electric-vehicle', 'space-heating', 'net-meteri
 export const hourText = (h) => (h % 24 === 0 ? 'midnight' : h === 12 ? 'noon' : h < 12 ? `${h} am` : `${h - 12} pm`);
 const rateText = (r, unit) => (unit === 'kWh' ? `$${formatNumber(r, { decimals: 5 })}/kWh` : unit === 'kW' || unit === 'kVA' ? `$${formatNumber(r, { decimals: 2 })}/${unit}` : money(r));
 
+/**
+ * The screen's savings scaled to a year: demand and other monthly charges by billing month, energy by day,
+ * so two weeks of data are not counted as a whole month of energy savings.
+ * @param {{total: number, energy: number, months: number}} saved from storage-screen savings()
+ * @param {number} days the days the file covers
+ * @returns {number | null}
+ */
+export function annualSavings(saved, days) {
+  if (!(saved.months > 0) || !(days > 0)) return null;
+  return (saved.total - saved.energy) * (12 / saved.months) + saved.energy * (365 / days);
+}
+
+/** The days a series covers, from its first interval's start to its last interval's end. */
+export const coveredDays = (s) => (s.startMs.length ? (s.startMs[s.startMs.length - 1] - s.startMs[0]) / 86_400_000 + s.intervalMinutes / 1440 : 0);
+
 /** The empty panel the page script fills. @param {{t: Function}} i18n @param {Set<string>} [reviewed] */
 export function billPanel({ t }, reviewed = new Set()) {
   return html`<section class="panel picker" id="plans" data-bill aria-labelledby="bill-title">
@@ -32,10 +47,10 @@ export function billPanel({ t }, reviewed = new Set()) {
   </form>
   <div class="field" data-bill-utility-field hidden><label for="bill-utility">${t('bill.picker.utility')}</label><select id="bill-utility" data-bill-utility></select></div>
   <div class="field" data-bill-rate-field hidden><label for="bill-rate">${t('bill.rate')}</label><select id="bill-rate" data-bill-rate></select></div>
-  <p data-bill-holidays-field hidden><label><input type="checkbox" data-bill-holidays> ${t('bill.holidays')}</label></p>
+  <p data-bill-holidays-field hidden><label class="check"><input type="checkbox" data-bill-holidays> ${t('bill.holidays')}</label></p>
   <div data-bill-result aria-live="polite"></div>
   <div data-compare-field hidden>
-    <h3>${t('compare.title')} ${reviewChip('load.tariff-comparison', reviewed, { t })}</h3>
+    <h3>${t('compare.ratesTitle')} ${reviewChip('load.tariff-comparison', reviewed, { t })}</h3>
     <fieldset data-conditions hidden><legend>${t('plans.conditions')}</legend>
       ${CONDITION_BOXES.map((c) => html`<label class="check"><input type="checkbox" name="have" value="${c}"> ${t(`plans.have.${c}`)}</label>`)}
     </fieldset>
@@ -71,12 +86,12 @@ export function billPanel({ t }, reviewed = new Set()) {
 
 /**
  * The battery and solar screen's result.
- * @param {{shave: any, solar: any, saved: any, back: any, excluded: string[], upperBound: string}} r
+ * @param {{shave: any, solar: any, saved: any, back: any, days: number, excluded: string[], upperBound: string}} r
  * @param {{t: Function}} i18n
  */
 export function renderScreen(r, { t }) {
-  return html`${r.shave ? html`<table data-screen-months><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('screen.col.peak')}</th><th scope="col" class="num">${t('screen.col.newPeak')}</th><th scope="col">${t('screen.col.limit')}</th></tr></thead>
-    <tbody>${r.shave.months.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${qty(m.peakKw)} kW</td><td class="num">${qty(m.newPeakKw)} kW</td><td>${t(`screen.limit.${m.limit}`)}</td></tr>`)}</tbody></table>
+  return html`${r.shave ? html`<div class="table-wrap"><table data-screen-months><thead><tr><th scope="col">${t('bill.col.month')}</th><th scope="col" class="num">${t('screen.col.peak')}</th><th scope="col" class="num">${t('screen.col.newPeak')}</th><th scope="col">${t('screen.col.limit')}</th></tr></thead>
+    <tbody>${r.shave.months.map((m) => html`<tr><th scope="row">${m.month}</th><td class="num">${qty(m.peakKw)} kW</td><td class="num">${qty(m.newPeakKw)} kW</td><td>${t(`screen.limit.${m.limit}`)}</td></tr>`)}</tbody></table></div>
     <p>${r.shave.limitText} ${t('screen.cycles', { cycles: formatNumber(r.shave.cycles, { decimals: 1 }) })}</p>` : ''}
   ${r.solar ? html`<ul class="unit-hint">${r.solar.notes.map((n) => html`<li>${n}</li>`)}</ul>` : ''}
   <p class="number" data-screen-savings>${money(r.saved.total)}</p>
@@ -84,7 +99,7 @@ export function renderScreen(r, { t }) {
   ${r.solar && r.saved.lateMonths === r.saved.months && r.saved.demand < 1 ? html`<p>${t('screen.lateSolar')}</p>` : ''}
   <p class="strip" data-upper-bound>${r.upperBound}</p>
   ${r.saved.limits.map((x) => html`<p class="warning-chip">${x}</p>`)}
-  ${r.back.years !== null && r.saved.months < 12 ? html`<p class="unit-hint">${t('screen.annualized', { months: r.saved.months })}</p>` : ''}
+  ${r.back.years !== null && r.days < 365 ? html`<p class="unit-hint">${t('screen.annualized', { count: Math.round(r.days) })}</p>` : ''}
   <p data-payback>${r.back.years === null ? html`${r.back.prompt}${r.back.atbUrl ? html` <a href="${r.back.atbUrl}">${t('screen.atb')}</a>` : ''}` : t('screen.payback', { years: formatNumber(r.back.years, { decimals: 1, fixed: true }) })}</p>
   <p class="unit-hint" data-excluded>${t('screen.excluded', { list: r.excluded.join(', ') })}</p>
   <p><button class="button" type="button" data-copy-card="screen">${t('cards.copyScreen')}</button></p>
@@ -107,9 +122,9 @@ export function renderBills(rec, bills, { t }, { when, dataStart }) {
   const total = bills.months.reduce((n, m) => n + m.total, 0);
   const stale = rec.end && rec.end < dataStart;
   const month = (m) => html`<details class="bill-month" data-bill-month="${m.month}"><summary><strong>${m.month}</strong> · ${money(m.total)} · ${formatNumber(m.kwh, { decimals: 0 })} kWh</summary>
-    <table><thead><tr><th scope="col">${t('bill.col.charge')}</th><th scope="col" class="num">${t('bill.col.quantity')}</th><th scope="col" class="num">${t('bill.col.rate')}</th><th scope="col" class="num">${t('bill.col.amount')}</th></tr></thead>
+    <div class="table-wrap"><table><thead><tr><th scope="col">${t('bill.col.charge')}</th><th scope="col" class="num">${t('bill.col.quantity')}</th><th scope="col" class="num">${t('bill.col.rate')}</th><th scope="col" class="num">${t('bill.col.amount')}</th></tr></thead>
     <tbody>${m.lines.map((l) => html`<tr data-line="${l.kind}"><td>${l.label}${l.note ? html`<br><span class="unit-hint">${l.note}</span>` : ''}${l.setting && Number.isFinite(l.setting.startMs) ? html`<br><button class="button link" type="button" data-show-ms="${l.setting.startMs}" data-show-kw="${l.setting.kw}">${t('bill.setBy', { when: when(l.setting.startMs), kw: qty(l.setting.kw) })}</button>` : ''}</td>
-      <td class="num">${qty(l.quantity)} ${l.unit}</td><td class="num">${rateText(l.rate, l.unit)}</td><td class="num">${money(l.amount)}</td></tr>`)}</tbody></table>
+      <td class="num">${qty(l.quantity)} ${l.unit}</td><td class="num">${rateText(l.rate, l.unit)}</td><td class="num">${money(l.amount)}</td></tr>`)}</tbody></table></div>
     ${m.holidays.length ? html`<p class="unit-hint">${t('bill.holidaysUsed', { list: m.holidays.join(', ') })}</p>` : ''}
     ${m.excluded.length ? html`<ul class="unit-hint">${m.excluded.map((x) => html`<li>${x}</li>`)}</ul>` : ''}
     <div class="field"><label for="actual-${m.month}">${t('bill.actual')}</label><input id="actual-${m.month}" class="mono" inputmode="decimal" autocomplete="off" data-actual="${m.month}"></div>
@@ -144,11 +159,11 @@ export function renderRanking(r, { t, date }, { shifted } = {}) {
   return html`${shifted ? html`<p class="strip">${shifted}</p>` : ''}
   ${r.headline ? html`<p class="sentence" data-plans-headline>${r.headline}</p>` : ''}
   <p>${r.label ?? t('compare.pastUse')}</p>
-  <table data-ranking><thead><tr><th scope="col">${t('compare.col.rate')}</th><th scope="col" class="num">${t('compare.col.year')}</th><th scope="col" class="num">${t('compare.col.diff')}</th></tr></thead>
+  <div class="table-wrap"><table data-ranking><thead><tr><th scope="col">${t('compare.col.rate')}</th><th scope="col" class="num">${t('compare.col.year')}</th><th scope="col" class="num">${t('compare.col.diff')}</th></tr></thead>
   <tbody>${r.ranked.map((p) => html`<tr data-rate-id="${p.rec.id}" data-current="${p === r.current ? 'yes' : 'no'}"><td>${p.rec.name}${p === r.current ? html` <span class="chip">${t('compare.current')}</span>` : ''}
     <br><span class="unit-hint mono">${t('compare.meta', { id: p.rec.id, revised: p.rec.lastRevised ?? p.rec.effective ?? t('bill.picker.noDate') })}${p.rec.source ? html` · <a href="${p.rec.source}">${t('bill.picker.source')}</a>` : ''}</span>${p.sentence ? html`<br><span class="unit-hint">${p.sentence}</span>` : ''}${p.unmodeled.length ? html`<br><span class="unit-hint">${t('compare.excludes', { list: p.unmodeled.join(', ') })}</span>` : ''}${p.outsideLimits ? html`<br><span class="unit-hint">${t('compare.outside', { reason: p.outsideLimits })}</span>` : ''}${(p.programs ?? []).map((x) => html`<br><span class="unit-hint" data-program-note="${x.id}">${x.applied ? (x.discount !== undefined ? t('plans.programApplied', { name: x.name, amount: money(x.discount) }) : t('plans.programAdded', { name: x.name })) : t('plans.programNot', { name: x.name, why: x.why })}</span>`)}</td>
-    <td class="num">${money(p.annual)}</td><td class="num">${p.diff === undefined ? '' : `${diff(p.diff)} (${pct(p.pct)})`}</td></tr>`)}</tbody></table>
-  ${r.requires?.length ? html`<h4>${t('plans.requires')}</h4><table data-requires><tbody>${r.requires.map((p) => html`<tr data-rate-id="${p.rec.id}"><td>${p.rec.name}<br><span class="unit-hint">${t('plans.requiresWhat', { list: p.conditions.map((c) => t(`bill.condition.${c}`)).join(', ') })}</span></td><td class="num">${money(p.annual)}</td></tr>`)}</tbody></table>` : ''}
+    <td class="num">${money(p.annual)}</td><td class="num">${p.diff === undefined ? '' : `${diff(p.diff)} (${pct(p.pct)})`}</td></tr>`)}</tbody></table></div>
+  ${r.requires?.length ? html`<h4>${t('plans.requires')}</h4><div class="table-wrap"><table data-requires><tbody>${r.requires.map((p) => html`<tr data-rate-id="${p.rec.id}"><td>${p.rec.name}<br><span class="unit-hint">${t('plans.requiresWhat', { list: p.conditions.map((c) => t(`bill.condition.${c}`)).join(', ') })}</span></td><td class="num">${money(p.annual)}</td></tr>`)}</tbody></table></div>` : ''}
   ${r.notEligible.length ? html`<h4>${t('compare.notEligible')}</h4><ul>${r.notEligible.map((x) => html`<li>${x.rec.name}: ${x.reason}</li>`)}</ul>` : ''}
   <p class="unit-hint">${t('compare.data', { count: r.data.count, oldest: r.data.oldest ? date(r.data.oldest) : '–', newest: r.data.newest ? date(r.data.newest) : '–' })} ${r.data.note} <a href="${r.data.reportUrl}">${t('compare.report')}</a></p>
   <p><button class="button" type="button" data-copy-card="ranking">${t('cards.copyRanking')}</button></p>
