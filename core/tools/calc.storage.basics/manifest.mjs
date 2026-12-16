@@ -9,8 +9,8 @@ export default {
     { name: 'powerMw', label: 'Rated power', type: 'number', unit: 'MW', range: { min: 0.000001, max: 1e6 }, precision: 'exact', example: 100 },
     { name: 'energyMwh', label: 'Rated energy', type: 'number', unit: 'MWh', range: { min: 0.000001, max: 1e7 }, precision: 'exact', example: 400 },
     { name: 'dispatchMw', label: 'Dispatch power', type: 'number', unit: 'MW', range: { min: 0.000001, max: 1e6 }, precision: 'exact', example: 75 },
-    { name: 'dod', label: 'Depth of discharge', type: 'number', unit: '%', range: { min: 1, max: 100 }, precision: 'exact', example: 90 },
-    { name: 'roundTrip', label: 'Round-trip efficiency', type: 'number', unit: '%', range: { min: 1, max: 100 }, precision: 'exact', example: 85 },
+    { name: 'dod', label: 'Depth of discharge', type: 'number', unit: '%', range: { min: 1, max: 100 }, precision: 'exact', example: 90, hint: 'The share of rated energy the battery may deliver.' },
+    { name: 'roundTrip', label: 'Round-trip efficiency', type: 'number', unit: '%', range: { min: 1, max: 100 }, precision: 'exact', example: 85, hint: 'Energy you get back as a share of the energy you put in.' },
   ],
   outputs: [
     { name: 'durationDispatch', label: 'Duration at dispatch power', unit: 'h', rounding: { decimals: 2, fixed: true } },

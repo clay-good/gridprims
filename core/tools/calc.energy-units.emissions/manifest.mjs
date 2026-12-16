@@ -2,7 +2,7 @@ import { EDITION, RATES } from './rates.mjs';
 
 export default {
   id: 'calc.energy-units.emissions',
-  version: '0.1.0',
+  version: '0.1.1',
   title: 'Emissions from electricity use',
   purpose: 'Estimate the CO₂ and other greenhouse gases from a year of electricity use at your eGRID subregion\'s average rates.',
   archetype: 'calculator',

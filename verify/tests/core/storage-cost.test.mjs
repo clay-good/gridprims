@@ -58,3 +58,19 @@ test('the DOE/EPRI Electricity Storage Handbook\'s four published cases reproduc
   assert.equal(nas.outputs.durationUsable.display, '6.00');
   assert.match(nas.work.steps.join('\n'), /This is the figure published cost tables print as hours of storage/);
 });
+
+test('storage edge cases: dispatch at rated power matches the rated duration; dispatch of 0 MW is refused', () => {
+  const r = run('calc.storage.basics', { powerMw: 100, energyMwh: 400, dispatchMw: 100, dod: 100, roundTrip: 100 });
+  assert.deepEqual(['durationDispatch', 'durationRated', 'durationUsable', 'cRate', 'usable', 'charging'].map((k) => r.outputs[k].display), ['4.00', '4.00', '4.00', '0.25', '400.0', '400.0']);
+  assert.equal(run('calc.storage.basics', { powerMw: 100, energyMwh: 400, dispatchMw: 0, dod: 90, roundTrip: 85 }).status, 'invalid');
+});
+
+test('LCOE edge cases: zero costs give $0.00; a 100% capacity factor spreads capital over 8.76 MWh per kW-year; 0% is refused', () => {
+  const base = { fcr: 0.07, capex: 1000, fom: 20, cf: 25, vom: 0, fuel: 0 };
+  assert.equal(run('calc.cost.lcoe', { ...base, fcr: 0, capex: 0, fom: 0 }).outputs.lcoe.display, '0.00');
+  // 90 ÷ 8.76 = 10.27; variable O&M and fuel add as they are.
+  assert.equal(run('calc.cost.lcoe', { ...base, cf: 100 }).outputs.lcoe.display, '10.27');
+  assert.equal(run('calc.cost.lcoe', { ...base, cf: 100, vom: 2.5, fuel: 30 }).outputs.lcoe.display, '42.77');
+  assert.equal(run('calc.cost.lcoe', { ...base, cf: 0 }).status, 'invalid');
+  assert.equal(run('calc.cost.lcoe', { ...base, capex: -1 }).status, 'invalid');
+});

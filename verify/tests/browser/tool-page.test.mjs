@@ -48,7 +48,7 @@ for (const kind of ['chrome', 'firefox']) {
       await browser.goto('about:blank');
       await browser.goto(`${server.url}${PATH}#value=1000&from=ft3-natural-gas&to=Btu`);
       await browser.evaluate(ready);
-      assert.equal(await browser.evaluate(text('[data-answer] .sentence')), '1,000 ft³ of natural gas is about 1,036,000 Btu.');
+      assert.equal(await browser.evaluate(text('[data-answer] .sentence')), '1,000 ft³ of natural gas is about 1,037,000 Btu.');
       assert.equal(await browser.evaluate(`document.querySelector('#in-from').value`), 'ft3-natural-gas');
 
       // Every request went to our own origin.

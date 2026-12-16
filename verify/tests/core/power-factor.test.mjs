@@ -48,3 +48,35 @@ test('two published worked examples within 1 kVAR', () => {
     assert.ok(Math.abs(correctionKvar(e.kw, pf, e.pfTarget) - e.publishedKvar) <= 1, e.source);
   }
 });
+
+test('edge cases: a power factor of 1 or no kVAR needs nothing; a target of 1 removes all reactive power; kVA below kW is refused', () => {
+  for (const o of [{ value: 1 }, { measured: 'kvar', value: 0 }]) {
+    const r = run(o);
+    assert.equal(r.outputs.kvar.value, 0);
+    assert.equal(r.outputs.kvaBefore.display, '500.0');
+  }
+  // To unity, the correction is all of the reactive power: 500 × tan(arccos 0.78) = 401.1 kVAR.
+  const unity = run({ pfTarget: 1 });
+  assert.equal(unity.outputs.kvar.display, '401.1');
+  assert.equal(unity.outputs.kvaAfter.display, '500.0');
+  assert.equal(run({ measured: 'kva', value: 400 }).status, 'invalid');
+  assert.equal(run({ measured: 'kva', value: 0 }).status, 'invalid');
+  assert.equal(run({ value: 0 }).status, 'invalid');
+  assert.equal(run({ value: 1.2 }).status, 'invalid');
+});
+
+test('kVAR and kVA readings give the same power factor as the triangle: 400 kW and 300 kVAR is 500 kVA at 0.8', () => {
+  assert.equal(powerFactorFrom(400, 'kvar', 300), 0.8);
+  assert.equal(powerFactorFrom(400, 'kva', 500), 0.8);
+  const r = run({ kw: 400, measured: 'kvar', value: 300, pfTarget: 1 });
+  assert.equal(r.outputs.kvar.display, '300.0');
+});
+
+test('a target below the tariff threshold leaves part of the penalty, and single-phase current is √3 times three-phase', () => {
+  const r = run({ pfTarget: 0.85, demandRate: 18, tariffPf: 0.9 });
+  // Billing kW 500 × 0.9 ÷ 0.78 = 576.92 before and 500 × 0.9 ÷ 0.85 = 529.41 after: (576.92 − 529.41) × $18.
+  assert.equal(r.outputs.monthlySaving.display, '855.20');
+  const three = impl.compute({ ...base, phases: 'three' }).outputs.ampsSaved;
+  const single = impl.compute({ ...base, phases: 'single' }).outputs.ampsSaved;
+  assert.ok(Math.abs(single / three - Math.sqrt(3)) < 1e-9);
+});

@@ -1,13 +1,13 @@
 {
   "toolId": "calc.line-rating.ampacity",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "results": [
     {
       "example": "drake-like",
       "result": {
         "status": "ok",
         "toolId": "calc.line-rating.ampacity",
-        "toolVersion": "0.1.1",
+        "toolVersion": "0.1.2",
         "outputs": {
           "amps": {
             "value": 1026,

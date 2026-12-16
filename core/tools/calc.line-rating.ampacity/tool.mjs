@@ -3,6 +3,9 @@
 
 import { ampacity, mva, US } from '../../lib/line-rating.mjs';
 
+/** The highest elevation the heat balance is computed at, in meters (16,404 ft). */
+export const MAX_ELEVATION_M = 5000;
+
 const fmt = (x, d) => x.toLocaleString('en-US', { maximumFractionDigits: d });
 
 /** The day of the year for a YYYY-MM-DD date, or null. */
@@ -39,6 +42,9 @@ export function compute(v) {
     ambientC: v.ambient, windMps: us ? v.wind * US.ftPerS : v.wind, windAngleDeg: v.windAngle,
     elevationM: us ? v.elevation * US.ft : v.elevation, latitude: v.latitude, lineAzimuthDeg: v.lineAzimuth, dayOfYear: doy, solarHour: v.solarHour,
   };
+  // IEEE 738's air-density and solar-elevation fits are quadratics in elevation: the solar factor peaks near
+  // 5,180 m and then falls, turning negative near 9,500 m. Above 5,000 m the heat balance is not to be trusted.
+  if (w.elevationM > MAX_ELEVATION_M) return { status: 'invalid', errors: [{ field: 'elevation', message: `Enter an elevation of ${us ? '16,400 ft' : '5,000 m'} or less. Above that, the standard's air and sunlight formulas no longer hold.` }] };
   if (!(v.maxTemp > v.ambient)) return { status: 'invalid', errors: [{ field: 'maxTemp', message: 'The maximum conductor temperature must be above the air temperature.' }] };
   const r = ampacity(c, w, v.maxTemp);
   const per = us ? 'W/ft' : 'W/m';

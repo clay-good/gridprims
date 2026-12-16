@@ -22,7 +22,7 @@ test('the tool names the eGRID edition and the subregion, and says hourly data g
   const { manifest, impl } = getTool('calc.energy-units.emissions');
   const r = runTool(manifest, impl, { mwh: 1000, subregion: 'ERCT' });
   assert.equal(r.status, 'ok');
-  assert.match(r.sentence, /^1,000 MWh in ERCT is about [\d,.]+ metric tons of CO₂\. With other gases, it is [\d,.]+ tons of CO₂e \(eGRID2023\)\.$/);
+  assert.match(r.sentence, /^1,000 MWh in ERCT is about [\d,.]+ metric tons of CO₂\. With other gases, it is [\d,.]+ metric tons of CO₂e \(eGRID2023\)\.$/);
   assert.ok(r.work.steps.some((s) => /hourly rates give a better answer/.test(s)));
   assert.equal(r.outputs.co2.display, (Math.round(1000 * RATES.ERCT.co2 * 0.45359237) / 1000).toFixed(2));
 });
@@ -40,4 +40,19 @@ test('CO₂e from each subregion\'s three gases matches eGRID\'s published CO₂
 test('the rates module matches the served eGRID snapshot', () => {
   const fresh = execFileSync(process.execPath, [join(ROOT, 'verify/tools/egrid-rates.mjs')], { encoding: 'utf8' });
   assert.equal(readFileSync(join(ROOT, 'core/tools/calc.energy-units.emissions/rates.mjs'), 'utf8'), fresh, 'run node verify/tools/egrid-rates.mjs');
+});
+
+test('zero and fractional MWh: zero tons for zero use, and the sentence says metric tons for both gases', () => {
+  const { manifest, impl } = getTool('calc.energy-units.emissions');
+  const zero = runTool(manifest, impl, { mwh: 0, subregion: 'ERCT' });
+  assert.deepEqual([zero.outputs.co2.display, zero.outputs.co2e.display], ['0.00', '0.00']);
+  const half = runTool(manifest, impl, { mwh: 0.5, subregion: 'NYUP' });
+  assert.ok(Math.abs(impl.compute({ mwh: 0.5, subregion: 'NYUP' }).outputs.co2 - 0.5 * RATES.NYUP.co2 * 0.45359237 / 1000) < 1e-12);
+  assert.equal(half.outputs.co2.display, '0.05');
+  assert.doesNotMatch(half.sentence, /(?<!metric) tons/);
+  assert.equal(runTool(manifest, impl, { mwh: -1, subregion: 'ERCT' }).status, 'invalid');
+});
+
+test('the GWPs are the eGRID2023 technical guide\'s AR5 values, CH₄ 28 and N₂O 265', () => {
+  assert.deepEqual(GWP, { ch4: 28, n2o: 265 });
 });

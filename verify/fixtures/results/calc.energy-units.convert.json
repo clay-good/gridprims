@@ -1,13 +1,13 @@
 {
   "toolId": "calc.energy-units.convert",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "results": [
     {
       "example": "mwh-to-mmbtu",
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.convert",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "value": {
             "value": 40.95,
@@ -63,7 +63,7 @@
             {
               "source": "EIA, Monthly Energy Review",
               "edition": "Appendix A",
-              "locator": "Table A1, approximate heat content of petroleum products",
+              "locator": "Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)",
               "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf"
             },
             {
@@ -91,32 +91,32 @@
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.convert",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "value": {
-            "value": 1036000,
+            "value": 1037000,
             "unit": "Btu",
-            "display": "1,036,000"
+            "display": "1,037,000"
           }
         },
-        "sentence": "1,000 ft³ of natural gas is about 1,036,000 Btu.",
+        "sentence": "1,000 ft³ of natural gas is about 1,037,000 Btu.",
         "notes": [],
         "work": {
           "method": "Convert the amount to joules with its unit's definition, then from joules to the target unit. Fuels use EIA's published average heat content in Btu.",
           "steps": [
-            "Convert ft³ of natural gas to joules: 1 cubic foot of natural gas = 1,036 Btu (US average).",
+            "Convert ft³ of natural gas to joules: 1 cubic foot of natural gas = 1,037 Btu (US average).",
             "Convert joules to Btu: 1 Btu (International Table) = 1,055.05585262 J.",
-            "So 1 ft³ of natural gas = 1,036 Btu. 1,000 × 1,036 = 1,036,000.",
+            "So 1 ft³ of natural gas = 1,037 Btu. 1,000 × 1,037 = 1,037,000.",
             "A fuel heat content is an average, so real fuel varies. The result is shown to the figures that average carries."
           ],
           "constants": [
             {
-              "text": "1 ft³ of natural gas = 1,036 Btu",
+              "text": "1 ft³ of natural gas = 1,037 Btu",
               "source": "EIA average heat content, via the Btu",
               "exact": false
             },
             {
-              "text": "1 cubic foot of natural gas = 1,036 Btu (US average)",
+              "text": "1 cubic foot of natural gas = 1,037 Btu (US average)",
               "source": "EIA, Heat Content of Natural Gas Consumed, US delivered to consumers",
               "year": "2025",
               "exact": false
@@ -148,7 +148,7 @@
             {
               "source": "EIA, Monthly Energy Review",
               "edition": "Appendix A",
-              "locator": "Table A1, approximate heat content of petroleum products",
+              "locator": "Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)",
               "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf"
             },
             {
@@ -176,7 +176,7 @@
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.convert",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "value": {
             "value": 3412,
@@ -232,7 +232,7 @@
             {
               "source": "EIA, Monthly Energy Review",
               "edition": "Appendix A",
-              "locator": "Table A1, approximate heat content of petroleum products",
+              "locator": "Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)",
               "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf"
             },
             {
@@ -260,7 +260,7 @@
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.convert",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "value": {
             "value": 29.31,
@@ -316,7 +316,7 @@
             {
               "source": "EIA, Monthly Energy Review",
               "edition": "Appendix A",
-              "locator": "Table A1, approximate heat content of petroleum products",
+              "locator": "Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)",
               "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf"
             },
             {
@@ -344,7 +344,7 @@
       "result": {
         "status": "ok",
         "toolId": "calc.energy-units.convert",
-        "toolVersion": "0.2.0",
+        "toolVersion": "0.3.0",
         "outputs": {
           "value": {
             "value": 18.79,
@@ -401,7 +401,7 @@
             {
               "source": "EIA, Monthly Energy Review",
               "edition": "Appendix A",
-              "locator": "Table A1, approximate heat content of petroleum products",
+              "locator": "Table A1 (propane 3.841, residual fuel oil 6.287 MMBtu per barrel) and its notes (distillate fuel oil, 15 ppm sulfur and under, 5.770 MMBtu per barrel)",
               "url": "https://www.eia.gov/totalenergy/data/monthly/pdf/mer_A_FULL.pdf"
             },
             {
