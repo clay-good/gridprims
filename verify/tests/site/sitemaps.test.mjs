@@ -44,7 +44,7 @@ test('each lastmod is the newest as-of date of the data its page shows', () => {
   assert.equal(dates.get('/queue/tx/'), asOf('lbnl-queued-up'));
   // A plant page shows EIA-860, 860M, 923, eGRID, and EPA's measured emissions.
   assert.equal(dates.get('/plants/3470/'), ['eia-860', 'eia-860m', 'eia-923', 'egrid', 'epa-camd'].map(asOf).sort().at(-1));
-  assert.equal(dates.get('/tools/calc/energy-units/convert/'), '2026-10-31', 'a tool page is dated by its version');
+  assert.equal(dates.get('/tools/calc/energy-units/convert/'), '2026-12-15', 'a tool page is dated by its version');
 });
 
 test('files split at 50,000 URLs under one index; robots.txt allows all and points to it', () => {
