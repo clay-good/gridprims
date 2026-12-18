@@ -65,6 +65,17 @@ test('any chunking gives the same rows as parsing the whole text', () => {
   }
 });
 
+test('a quoted CRLF split across chunks counts as one line', () => {
+  const text = 'a,"x\r\ny"\nb,c\n';
+  for (let size = 1; size <= text.length; size++) {
+    const lines = [];
+    const p = createDelimitedParser({ delimiter: ',', onRow: (r, line) => lines.push(line) });
+    for (let i = 0; i < text.length; i += size) p.push(text.slice(i, i + size));
+    p.end();
+    assert.deepEqual(lines, [1, 3], `chunk size ${size}`);
+  }
+});
+
 test('an unclosed quote at end of file still yields its row', () => {
   assert.deepEqual(parseDelimited('a,"open\n', { delimiter: ',' }).rows, [['a', 'open\n']]);
 });

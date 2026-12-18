@@ -99,7 +99,8 @@ export function createDelimitedParser({ delimiter, onRow }) {
             else if (i + 1 === chunk.length) { quoted = false; afterQuote = 'maybe'; }
             else { quoted = false; afterQuote = true; }
           } else {
-            if (c === '\n' || (c === '\r' && chunk[i + 1] !== '\n')) line++;
+            // Count CRLF once even when a chunk ends between the CR and the LF.
+            if (c === '\r' || (c === '\n' && !field.endsWith('\r'))) line++;
             field += c;
           }
           continue;
