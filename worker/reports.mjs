@@ -24,7 +24,7 @@ export function reportId() {
  */
 export async function handleReport(request, env, now = Date.now) {
   if (request.method !== 'POST') return json(405, { error: 'Send reports with POST.' }, { allow: 'POST' });
-  if (!/^application\/json\b/.test(request.headers.get('content-type') ?? '')) return json(415, { error: 'Send the report as JSON.' });
+  if (!/^application\/json\b/i.test(request.headers.get('content-type') ?? '')) return json(415, { error: 'Send the report as JSON.' });
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BYTES) return json(413, { error: 'The report is too large.' });
 
   // Ten reports per ten minutes per client, counted by the host at each edge location. The limiter is a
