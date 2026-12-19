@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-18T15:47:22.027Z",
+  "generatedAt": "2026-12-19T14:59:50.367Z",
   "workflows": [
     {
       "id": "refresh-data",
       "intervalHours": 24,
       "thresholdHours": 72,
-      "lastSuccess": "2026-12-18T15:47:22.027Z",
-      "lastRun": "2026-12-18T15:47:22.027Z",
+      "lastSuccess": "2026-12-19T14:59:50.367Z",
+      "lastRun": "2026-12-19T14:59:50.367Z",
       "enabled": true,
       "events": []
     },
@@ -86,12 +86,12 @@
   "datasets": [
     {
       "id": "eia-860",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": null,
       "version": "2026-10",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -101,12 +101,12 @@
     },
     {
       "id": "eia-860m",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": null,
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -116,12 +116,12 @@
     },
     {
       "id": "eia-861",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": null,
       "version": "2026-10",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -136,7 +136,7 @@
       "version": "2026-11",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -146,12 +146,12 @@
     },
     {
       "id": "eia-923",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": null,
       "version": "2026-11",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -161,12 +161,12 @@
     },
     {
       "id": "eia-930",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": "2026-12-14T01:17:48.088Z",
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -176,12 +176,12 @@
     },
     {
       "id": "ghcn-daily",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": "2026-12-14T01:17:48.088Z",
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -196,7 +196,7 @@
       "version": "2026-11",
       "posture": "derive",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "derive"
       },
@@ -206,12 +206,12 @@
     },
     {
       "id": "urdb",
-      "lastCheck": "2026-12-18T15:47:22.027Z",
+      "lastCheck": "2026-12-19T14:59:50.367Z",
       "lastRefresh": "2026-12-14T01:17:48.088Z",
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-18",
+        "checked": "2026-12-19",
         "changed": false,
         "posture": "mirror"
       },
@@ -4311,6 +4311,97 @@
   "runs": [
     {
       "workflow": "refresh-data",
+      "started": "2026-12-19T14:59:47.329Z",
+      "finished": "2026-12-19T14:59:50.367Z",
+      "durationMs": 3038,
+      "ok": true,
+      "datasets": [
+        {
+          "id": "eia-861",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-10",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-860",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-10",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-923",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-860m",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "urdb",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "waiting": "already taken this month (2026-12)",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-930",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "waiting": "already taken this month (2026-12)",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "ghcn-daily",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "waiting": "already taken this month (2026-12)",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-861-net-metering",
+          "checked": false,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "mirror",
+          "waiting": "pinned to a release; a new one is bumped by hand",
+          "termsChanged": false
+        },
+        {
+          "id": "nlr-sharing-the-sun",
+          "checked": false,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "derive",
+          "waiting": "pinned to a release; a new one is bumped by hand",
+          "termsChanged": false
+        }
+      ],
+      "notes": [
+        "eia-930 2026-12 is still archive pending: no archive token: the deposit is pending",
+        "ghcn-daily 2026-12 is still archive pending: no archive token: the deposit is pending",
+        "urdb 2026-12 is still archive pending: no archive token: the deposit is pending"
+      ]
+    },
+    {
+      "workflow": "refresh-data",
       "started": "2026-12-18T15:47:18.193Z",
       "finished": "2026-12-18T15:47:22.027Z",
       "durationMs": 3834,
@@ -5395,117 +5486,117 @@
     {
       "id": "calc.energy-units.convert",
       "version": "0.3.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.energy-units.emissions",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.power-factor.correct",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.transformer.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.storage.basics",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.cost.lcoe",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "calc.line-rating.ampacity",
       "version": "0.1.2",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "ratepayer.revenue-requirement.explain",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "electrify.service-headroom.check",
       "version": "0.2.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "electrify.backup-power.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "reliability.outage-log.indices",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "household.bill-totals.check",
       "version": "0.3.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "household.usage-benchmark.compare",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "carbon.load-shift.estimate",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "weather.change.explain",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "grid.large-load.take-or-pay",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "grid.large-load.context",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "lines.midspan-clearance.check",
       "version": "0.4.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "lines.attachment-height.find",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "interconnect.minimum-load.screen",
       "version": "0.4.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "interconnect.process.route",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "interconnect.fast-track.screens",
       "version": "0.2.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     },
     {
       "id": "interconnect.inverter.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-18T16:02:41.468Z"
+      "evidencePassed": "2026-12-19T15:10:48.362Z"
     }
   ],
   "curated": {
