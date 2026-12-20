@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:59:47.560Z",
+  "generatedAt": "2026-12-20T15:15:45.271Z",
   "archives": {},
   "series": {},
   "versions": {},
@@ -9,24 +9,24 @@
       "version": "2026-12",
       "reason": "no archive token: the deposit is pending",
       "since": "2026-12-14T01:08:43.297Z",
-      "last": "2026-12-19T14:59:47.552Z",
-      "attempts": 7
+      "last": "2026-12-20T15:15:45.266Z",
+      "attempts": 8
     },
     {
       "dataset": "ghcn-daily",
       "version": "2026-12",
       "reason": "no archive token: the deposit is pending",
       "since": "2026-12-14T01:17:47.756Z",
-      "last": "2026-12-19T14:59:47.559Z",
-      "attempts": 7
+      "last": "2026-12-20T15:15:45.270Z",
+      "attempts": 8
     },
     {
       "dataset": "urdb",
       "version": "2026-12",
       "reason": "no archive token: the deposit is pending",
       "since": "2026-12-14T00:56:41.623Z",
-      "last": "2026-12-19T14:59:47.560Z",
-      "attempts": 7
+      "last": "2026-12-20T15:15:45.271Z",
+      "attempts": 8
     }
   ],
   "canary": null
