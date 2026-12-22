@@ -33,7 +33,7 @@ function decodeEntities(s, lineAt) {
     if (!whole.endsWith(';')) throw new XmlSyntaxError('Bare "&" in text', lineAt());
     if (ref.startsWith('#x') || ref.startsWith('#X')) return codePoint(parseInt(ref.slice(2), 16), lineAt);
     if (ref.startsWith('#')) return codePoint(parseInt(ref.slice(1), 10), lineAt);
-    if (ref in PREDEFINED) return PREDEFINED[ref];
+    if (Object.hasOwn(PREDEFINED, ref)) return PREDEFINED[ref];
     throw new XmlRefusal(DTD_MESSAGE, 'entity');
   });
 }
@@ -143,7 +143,7 @@ function readAttributes(s, lineAt) {
     re.lastIndex = pos;
     const m = re.exec(s);
     if (!m) throw new XmlSyntaxError('Bad attribute', lineAt());
-    if (m[1] in attrs) throw new XmlSyntaxError(`Repeated attribute ${m[1]}`, lineAt());
+    if (Object.hasOwn(attrs, m[1])) throw new XmlSyntaxError(`Repeated attribute ${m[1]}`, lineAt());
     attrs[m[1]] = decodeEntities(m[3] ?? m[4], lineAt);
     pos = re.lastIndex;
   }

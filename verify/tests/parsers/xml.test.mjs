@@ -61,6 +61,13 @@ test('refuses an undeclared entity reference', () => {
   assert.throws(() => parseXml('<a>&nbsp;</a>'), (e) => e instanceof XmlRefusal && e.code === 'entity');
 });
 
+test('names Object.prototype carries are not entities, and not repeats of an attribute', () => {
+  for (const x of ['<a>&constructor;</a>', '<a>&toString;</a>']) {
+    assert.throws(() => parseXml(x), (e) => e instanceof XmlRefusal && e.code === 'entity', x);
+  }
+  assert.equal(parseXml('<a toString="1"/>').attrs.toString, '1');
+});
+
 test('the refusal message says Green Button files never need a DTD and asks for a fresh export', () => {
   assert.match(DTD_MESSAGE, /Green Button files never need one/);
   assert.match(DTD_MESSAGE, /fresh export/);
