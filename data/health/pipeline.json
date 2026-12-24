@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T16:39:23.490Z",
+  "generatedAt": "2026-12-24T14:58:22.542Z",
   "workflows": [
     {
       "id": "refresh-data",
@@ -23,8 +23,8 @@
       "id": "go95-watch",
       "intervalHours": 168,
       "thresholdHours": 504,
-      "lastSuccess": "2026-12-17T14:30:11.576Z",
-      "lastRun": "2026-12-17T14:30:11.576Z",
+      "lastSuccess": "2026-12-24T14:58:22.542Z",
+      "lastRun": "2026-12-24T14:58:22.542Z",
       "enabled": true,
       "events": []
     },
@@ -4310,6 +4310,18 @@
   },
   "runs": [
     {
+      "workflow": "go95-watch",
+      "started": "2026-12-24T14:58:16.335Z",
+      "finished": "2026-12-24T14:58:22.542Z",
+      "durationMs": 6207,
+      "ok": true,
+      "datasets": [],
+      "notes": [
+        "GO 95 Table 1: matches its stored capture",
+        "GO 95 Table 2: matches its stored capture"
+      ]
+    },
+    {
       "workflow": "refresh-data",
       "started": "2026-12-23T16:39:19.275Z",
       "finished": "2026-12-23T16:39:23.490Z",
@@ -5988,7 +6000,7 @@
   "curated": {
     "go95-clearances": {
       "needsReview": [],
-      "checked": "2026-12-17"
+      "checked": "2026-12-24"
     }
   },
   "editions": [
