@@ -202,6 +202,11 @@ test('a modern request must carry both _meta keys the schema requires, and a leg
   assert.equal((await legacyServer.handle(legacy(2, 'tools/list'))).result.tools.length, TOOL_SURFACE.length);
 });
 
+test('null params are read as no params, not an internal error', async () => {
+  const r = await createServer().handle({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: null });
+  assert.equal(r.error.code, -32602, 'a modern request with no _meta is invalid params');
+});
+
 test('ping and logging/setLevel are gone for a modern client and still answered for a legacy one', async () => {
   const server = createServer();
   const gone = await server.handle(modern(1, 'ping'));
