@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-31T17:14:08.804Z",
+  "generatedAt": "2027-01-01T18:04:23.000Z",
   "workflows": [
     {
       "id": "refresh-data",
       "intervalHours": 24,
       "thresholdHours": 72,
-      "lastSuccess": "2026-12-31T17:14:08.804Z",
-      "lastRun": "2026-12-31T17:14:08.804Z",
+      "lastSuccess": "2027-01-01T18:04:23.000Z",
+      "lastRun": "2027-01-01T18:04:23.000Z",
       "enabled": true,
       "events": []
     },
@@ -86,12 +86,12 @@
   "datasets": [
     {
       "id": "eia-860",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
       "lastRefresh": null,
       "version": "2026-10",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -101,12 +101,12 @@
     },
     {
       "id": "eia-860m",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
       "lastRefresh": null,
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -116,12 +116,12 @@
     },
     {
       "id": "eia-861",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
       "lastRefresh": null,
       "version": "2026-10",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -136,7 +136,7 @@
       "version": "2026-11",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -146,12 +146,12 @@
     },
     {
       "id": "eia-923",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
       "lastRefresh": null,
       "version": "2026-11",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -161,27 +161,31 @@
     },
     {
       "id": "eia-930",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
       "lastRefresh": "2026-12-14T01:17:48.088Z",
       "version": "2026-12",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
-      "failure": null,
+      "failure": {
+        "reason": "https://www.eia.gov/electricity/gridmonitor/knownissues/xls/PJM.xlsx did not answer",
+        "since": "2027-01-01T18:04:23.000Z",
+        "last": "2027-01-01T18:04:23.000Z"
+      },
       "pinned": null,
       "releasePromises": []
     },
     {
       "id": "ghcn-daily",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
-      "lastRefresh": "2026-12-14T01:17:48.088Z",
-      "version": "2026-12",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
+      "lastRefresh": "2027-01-01T18:04:23.000Z",
+      "version": "2027-01",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
@@ -196,7 +200,7 @@
       "version": "2026-11",
       "posture": "derive",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "derive"
       },
@@ -206,18 +210,19 @@
     },
     {
       "id": "urdb",
-      "lastCheck": "2026-12-31T17:14:08.804Z",
-      "lastRefresh": "2026-12-14T01:17:48.088Z",
-      "version": "2026-12",
+      "lastCheck": "2027-01-01T18:04:23.000Z",
+      "lastRefresh": "2027-01-01T18:04:23.000Z",
+      "version": "2027-01",
       "posture": "mirror",
       "terms": {
-        "checked": "2026-12-31",
+        "checked": "2027-01-01",
         "changed": false,
         "posture": "mirror"
       },
       "failure": null,
       "pinned": null,
-      "releasePromises": []
+      "releasePromises": [],
+      "lastRelease": "https://github.com/clay-good/gridprims/releases/download/data-urdb-2027-01/usurdb.json.gz"
     }
   ],
   "links": [
@@ -4297,9 +4302,21 @@
         "reason": "no archive token: the deposit is pending"
       },
       {
+        "dataset": "ghcn-daily",
+        "version": "2027-01",
+        "since": "2027-01-01",
+        "reason": "no archive token: the deposit is pending"
+      },
+      {
         "dataset": "urdb",
         "version": "2026-12",
         "since": "2026-12-14",
+        "reason": "no archive token: the deposit is pending"
+      },
+      {
+        "dataset": "urdb",
+        "version": "2027-01",
+        "since": "2027-01-01",
         "reason": "no archive token: the deposit is pending"
       }
     ],
@@ -4310,6 +4327,108 @@
     "lastHeartbeat": null
   },
   "runs": [
+    {
+      "workflow": "refresh-data",
+      "started": "2027-01-01T17:27:12.736Z",
+      "finished": "2027-01-01T18:04:23.000Z",
+      "durationMs": 2230264,
+      "ok": true,
+      "datasets": [
+        {
+          "id": "eia-861",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-10",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-860",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-10",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-923",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "eia-860m",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "urdb",
+          "checked": true,
+          "refreshed": true,
+          "version": "2027-01",
+          "found": "monthly refresh 2027-01",
+          "posture": "mirror",
+          "release": "https://github.com/clay-good/gridprims/releases/download/data-urdb-2027-01/usurdb.json.gz",
+          "archive": {
+            "pending": true,
+            "reason": "no archive token: the deposit is pending"
+          },
+          "termsChanged": false
+        },
+        {
+          "id": "eia-930",
+          "checked": true,
+          "refreshed": false,
+          "version": "2026-12",
+          "failure": "https://www.eia.gov/electricity/gridmonitor/knownissues/xls/PJM.xlsx did not answer",
+          "posture": "mirror",
+          "termsChanged": false
+        },
+        {
+          "id": "ghcn-daily",
+          "checked": true,
+          "refreshed": true,
+          "version": "2027-01",
+          "found": "monthly refresh 2027-01",
+          "posture": "mirror",
+          "archive": {
+            "pending": true,
+            "reason": "no archive token: the deposit is pending"
+          },
+          "termsChanged": false
+        },
+        {
+          "id": "eia-861-net-metering",
+          "checked": false,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "mirror",
+          "waiting": "pinned to a release; a new one is bumped by hand",
+          "termsChanged": false
+        },
+        {
+          "id": "nlr-sharing-the-sun",
+          "checked": false,
+          "refreshed": false,
+          "version": "2026-11",
+          "posture": "derive",
+          "waiting": "pinned to a release; a new one is bumped by hand",
+          "termsChanged": false
+        }
+      ],
+      "notes": [
+        "eia-930 2026-12 is still archive pending: no archive token: the deposit is pending",
+        "ghcn-daily 2026-12 is still archive pending: no archive token: the deposit is pending",
+        "urdb 2026-12 is still archive pending: no archive token: the deposit is pending",
+        "urdb 2027-01 is archive pending: no archive token: the deposit is pending",
+        "ghcn-daily 2027-01 is archive pending: no archive token: the deposit is pending"
+      ]
+    },
     {
       "workflow": "refresh-data",
       "started": "2026-12-31T17:14:06.180Z",
@@ -6647,117 +6766,117 @@
     {
       "id": "calc.energy-units.convert",
       "version": "0.3.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.energy-units.emissions",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.power-factor.correct",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.transformer.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.storage.basics",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.cost.lcoe",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "calc.line-rating.ampacity",
       "version": "0.1.2",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "ratepayer.revenue-requirement.explain",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "electrify.service-headroom.check",
       "version": "0.2.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "electrify.backup-power.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "reliability.outage-log.indices",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "household.bill-totals.check",
       "version": "0.3.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "household.usage-benchmark.compare",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "carbon.load-shift.estimate",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "weather.change.explain",
       "version": "0.2.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "grid.large-load.take-or-pay",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "grid.large-load.context",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "lines.midspan-clearance.check",
       "version": "0.4.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "lines.attachment-height.find",
       "version": "0.1.0",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "interconnect.minimum-load.screen",
       "version": "0.4.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "interconnect.process.route",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "interconnect.fast-track.screens",
       "version": "0.2.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     },
     {
       "id": "interconnect.inverter.size",
       "version": "0.1.1",
-      "evidencePassed": "2026-12-31T17:26:20.951Z"
+      "evidencePassed": "2027-01-01T18:14:21.551Z"
     }
   ],
   "curated": {
